@@ -1,8 +1,8 @@
 # Drifting Plates: product spec
 
-22 December 2026 · Chris Zoller
+23 December 2026 · Chris Zoller
 
-> Exported on 22 December 2026 from the [working doc](https://claude.ai/artifact/RFPGhy4KrVAuWaSzKoCz1j). The doc is the working copy while the spec is under review. Re-export this file when the doc changes.
+> Exported on 23 December 2026 from the [working doc](https://claude.ai/artifact/RFPGhy4KrVAuWaSzKoCz1j). Re-export this file when the doc changes.
 
 ## Summary
 
@@ -24,7 +24,7 @@ No current site lets you follow a place of your choosing smoothly through time, 
 | Ancient coastlines and seas | Yes | Yes, in snapshot view only | Yes, blended while moving | Yes, blended, in one reference frame |
 | When a place was under the sea | By eye, one snapshot at a time | By eye, in snapshot view | By eye while scrubbing, for preset places | A sea history strip and a one-line summary for any pin |
 | Plates and their boundaries | Not shown | Not shown | Not shown | A plates view with boundaries and motion |
-| Future | None | One extrapolation to +100 Myr | None | Four published scenarios to about +250 Myr |
+| Future | None | One extrapolation to +100 Myr | None | Four published scenarios, to +200 or +250 Myr |
 | Sourcing and confidence | Credits panel | Notes page that states its limits | “What’s real and what’s stylised” notes | In the timeline and on every layer, with links to the data |
 | Time span | 1,000 Ma | 300 Ma | 4,500 Ma (plate model to 1,800 Ma) | 1,000 Ma |
 | Overall feel | Best-looking globe, older interface | Clean interface, soft globe | Most complete, dense like a dashboard | Calm, one action at a time, phone-first |
@@ -111,7 +111,7 @@ v1 is five groups of features. Must items define the launch, Should items follow
 
 | Area | Feature | Priority |
 | --- | --- | --- |
-| Globe and time | Smooth motion from 1,000 Ma to about +250 Myr, with rotations stored every 1 Myr and interpolated between | Must |
+| Globe and time | Smooth motion from 1,000 Ma to +200 or +250 Myr, depending on the scenario. Each plate’s rotations are stored as keyframes and blended between | Must |
 | Globe and time | Land, shallow sea, deep ocean and ice that change with time, from 540 Ma to today | Must |
 | Globe and time | See-through oceans: the sea floor is drawn in shaded relief under a thin water tint, so ridges and trenches show at a glance | Must |
 | Globe and time | Surviving sea floor carried back: ocean floor that still exists keeps its measured shapes as it moves back in time, and floor since lost is a smoother estimate | Should |
@@ -134,10 +134,11 @@ v1 is five groups of features. Must items define the launch, Should items follow
 | Follow a place | Up to three pins at once, to compare places | Should |
 | Follow a place | Place story: a 5 to 7 line history of the pin, assembled from the data by fixed templates | Should |
 | Follow a place | Model spread: ghost markers where other published models put the same spot | Later |
-| Futures | One track for the near future, carried forward from today’s measured motion | Must |
-| Futures | A fork into four named scenarios beyond that. The visitor picks one | Must |
+| Futures | One track to +25 Myr, the path all four scenarios share | Must |
+| Futures | A fork at +25 Myr into four named scenarios. The visitor picks one. Two end at +200 Myr and two at +250 Myr | Must |
 | Futures | Scenario cards: the assumption, the reference, and what would have to happen | Must |
 | Futures | Sketch-style drawing for every future view | Must |
+| Futures | Future plate boundaries drawn as sketches that change by time slice. The data has no moving boundaries for the future | Should |
 | Stories | Two guided stories at launch: “Pangaea breaks apart” and “How we know” | Must |
 | Stories | Four more: the Atlantic opens, India’s run into Asia, Australia leaves Antarctica, four futures | Should |
 | Stories | Narration for guided stories: recorded ahead from the checked script in one voice, off until the visitor turns it on, with the same words on screen | Should |
@@ -161,7 +162,7 @@ A strip under the timeline shows how well each period is known. Tapping it expla
 | Back to roughly 180 Ma | Magnetic stripes in the ocean floor that still exists | How plates moved relative to each other, east-west included | High |
 | Roughly 180 to 540 Ma | Magnetism frozen in continental rocks; matching rocks and fossils | Latitude and orientation. East-west position is inferred | Medium |
 | 540 to 1,000 Ma | Sparse rock magnetism; ages of old mountain belts | The broad arrangement. Published models differ | Low |
-| Near future | Today’s motion carried forward | Likely positions, for a limited time | Medium |
+| Near future | The path all four published scenarios share, to +25 Myr | Likely positions, for a limited time | Medium |
 | Far future | Assumptions about where new subduction zones start | A set of scenarios, not a forecast | Speculative |
 
 The 180 Ma boundary is the approximate age of the oldest surviving ocean floor. Phase 0 confirms it against the seafloor age data.
@@ -192,7 +193,7 @@ One plain-language page has two halves: “How scientists know” and “How thi
 
 ### How the futures are explained
 
-The near future is today’s measured motion carried forward. Further out, the answer depends on where new subduction zones form, so the site shows four published scenarios instead of one forecast.
+To 25 million years ahead, the four published scenarios follow one shared path. Further out, the answer depends on where new subduction zones form, so the site shows four published scenarios instead of one forecast.
 
 | Scenario | Core assumption | Outcome |
 | --- | --- | --- |
@@ -247,7 +248,7 @@ v1 can be built from open, citable datasets. The future scenarios are licensed f
 | Seafloor age through time | Age grids released with Müller et al. 2022 | To inspect | To confirm | [Zenodo](https://zenodo.org/records/13636799) |
 | Fossil finds | Paleobiology Database | Global | CC BY 4.0 | [paleobiodb.org](https://paleobiodb.org) |
 
-Licences were read on 21 December 2026 from each dataset’s own record, except the Paleobiology Database’s, which comes from its GBIF listing. Still to choose in Phase 0: a GPS station velocity set, a city gazetteer, modern coastlines and borders, and a present-day sea floor depth grid.
+Licences were read on 21 December 2026 from each dataset’s own record, except the Paleobiology Database’s, which comes from its GBIF listing. Phase 0 recommended sources for the four smaller datasets, which are still to confirm: a GPS station velocity set, a city gazetteer, modern coastlines and borders, and a present-day sea floor depth grid.
 
 Reconstruction runs offline with the [GPlates](https://gplates.org/) tools. The public [GPlates Web Service](https://gws.gplates.org/) is an independent check: on 21 December 2026 it returned reconstructed points and listed 15 models, the Cao 2024 model among them.
 
@@ -260,26 +261,27 @@ Cao et al. 2024 is the recommended spine, the single model that moves every laye
 - It is given in a paleomagnetic reference frame, so positions are relative to Earth’s spin axis. That is what a latitude readout means.
 - It reaches 1,800 Ma, so the time span can grow later without a change of model.
 
-Müller et al. 2022 uses a mantle reference frame, built for studying the deep Earth. Phase 0 compares the two at test points before the choice is final.
+Müller et al. 2022 uses a mantle reference frame, built for studying the deep Earth. Phase 0 compared the two at 20 test cities and confirmed Cao et al. 2024. Its latitudes match the rock record, and the mantle frame’s do not: that frame puts Britain 15° north of the equator at 400 Ma.
 
 ### One reference frame for coastlines and motion
 
 The PaleoDEMs were made with Scotese’s own plate model. Drawn unchanged beside another model’s motion, coastlines and continents disagree, which is the mismatch Pangea Earth and World Evolution both note.
 
-The build step moves each PaleoDEM slice back to present-day coordinates using Scotese’s published rotations. The site then moves every layer with the spine model, so coastlines and motion cannot disagree.
+For the picture on the globe, the build step moves each PaleoDEM slice back to present-day coordinates using Scotese’s published rotations. The site then moves every layer with the spine model, so coastlines and motion cannot disagree. Phase 0 measured how far the two models differ: before 100 Ma they place the same spots hundreds of kilometres apart. This step is therefore its own Phase 2 task, with a seam test. A pin’s sea history does not wait on it, because it is read in the maps’ own frame.
 
 - **Limit:** ocean floor that has since sunk into the mantle has no present-day position. Ancient deep oceans are drawn from the spine model’s own plates, in a plainer style.
 - **Fallback:** if seams at plate edges look poor, v1 blends PaleoDEM snapshots as World Evolution does and says so.
 
 ### What the sea history can and cannot say
 
-The strip is built by sampling the PaleoDEM at the pin’s position in every slice.
+The strip is built by moving the pin back with Scotese’s plate model, the one the PaleoDEMs were drawn with, and sampling the PaleoDEM at that spot in every slice. The answer is exact for the data and needs no redrawing.
 
 - **Reach.** It covers 540 Ma to today. Before that there is no coastline data and the strip is blank.
 - **Precision.** Slices are 5 Myr apart on a grid of about 110 km. The answer is sound for a region and uncertain for one town near an old shoreline.
 - **Near the shoreline.** Where neighbouring grid cells disagree, the strip shows a third state instead of choosing land or sea.
 - **Short floodings.** Sea-level swings shorter than the 5 Myr step are not recorded.
-- **The future.** The scenarios describe where continents go, not where shorelines sit, so the strip ends at today. Phase 0 confirms this when the scenario files are inspected.
+- **The future.** The scenarios describe where continents go, not where shorelines sit, so the strip ends at today. Phase 0 confirmed it: the scenario files hold outlines but no elevation.
+- **Deep ocean.** Deep ocean starts at 1,000 m of water. In the maps, flooded continents and shelves are shallower than that.
 - **Sea level and ice.** Flooding driven by melting ice is a separate question with separate data. It is out of scope for v1.
 
 ### What the plates view and the sea floor can and cannot show
@@ -291,7 +293,7 @@ The strip is built by sampling the PaleoDEM at the pin’s position in every sli
 - **Relief is exaggerated.** At true scale even the deepest trench would be invisible on a globe, so heights are stretched and the methods page says by how much.
 - **Cross-sections are diagrams.** A cross-section card is a labelled illustration of a boundary type, not data.
 - **The interior is not shown.** Sinking slabs and mantle flow are observed only for today, so a cutaway of the past would be invention.
-- **The future is unchecked.** Whether the scenario files include plate boundaries is confirmed in Phase 0.
+- **The future has sketches only.** The scenario files hold schematic ridges and subduction zones for each time slice. They do not move with the plates, so future boundaries are drawn as sketches that change from slice to slice.
 
 ### Honesty rules
 
@@ -367,16 +369,16 @@ Drifting Plates is a static site. All science is computed offline, and the brows
 ### Build pipeline
 
 1. Download pinned versions of each dataset and verify checksums.
-2. With pyGPlates, export every plate’s rotation at each 1 Myr step, plus plate outlines and boundary lines.
-3. Move the PaleoDEM slices to present-day coordinates, classify land, shallow sea, deep ocean and ice, and pack them as textures.
-4. Convert the four future scenarios the same way.
+2. With pyGPlates, sample every plate’s rotation every 0.25 Myr and keep the keyframes each plate needs, so that blending stays within 1 km. Export plate outlines and boundary lines.
+3. Classify each PaleoDEM slice as land, shallow sea, deep ocean or ice, with deep ocean starting at 1,000 m. Pack two things: small maps in Scotese’s own frame, with his rotations, for pin sea histories; and textures moved to present-day coordinates for the globe.
+4. Convert the four future scenarios the same way, each to where its data ends, with their schematic boundary lines for each time slice.
 5. Write compact binary files and the sources manifest.
 6. Run the accuracy checks and fail the build on any miss.
 7. Publish the app to Cloudflare and the data files to Cloudflare R2.
 
 ### In the browser
 
-- **A custom Three.js globe.** Every point of the surface knows its plate. The graphics chip rotates each plate to its place at the chosen time, blending between 1 Myr steps.
+- **A custom Three.js globe.** Every point of the surface knows its plate. For each frame the site blends every plate’s keyframes to the chosen time, about 500 small sums, and hands the graphics chip one rotation per plate.
 - **Pins share the maths.** A pin uses the same rotations as its continent, so the two cannot drift apart.
 - **No backend.** Nothing calls an outside science service while the site runs, and place search uses a bundled city list.
 - **Why not Cesium.** Pangea Earth is built on it. A custom globe gives full control of the stylised shading and a smaller download.
@@ -388,7 +390,7 @@ The site uses the same Cloudflare setup as sazips.com: static hosting for the ap
 - **App.** HTML, code and styles deploy as a static site. Cloudflare Pages works. Cloudflare now recommends Workers static assets for new projects, with the same file limits, so either is fine.
 - **Data bundles.** The precomputed rotations and textures go to R2 under a version number and are cached for a long time. Data can then change without a code deploy, and a code deploy never re-uploads data.
 - **Raw datasets.** Pinned copies of the source downloads are kept in R2, so builds are repeatable and do not depend on the source archives being reachable.
-- **Fit.** A Pages site allows [25 MiB per file and 20,000 files on the free plan](https://developers.cloudflare.com/pages/platform/limits/). R2’s free tier covers [10 GB, with no charge for downloads](https://developers.cloudflare.com/r2/pricing/). The generated data is expected to be far below both, and Phase 0 measures it.
+- **Fit.** A Pages site allows [25 MiB per file and 20,000 files on the free plan](https://developers.cloudflare.com/pages/platform/limits/). R2’s free tier covers [10 GB, with no charge for downloads](https://developers.cloudflare.com/r2/pricing/). Phase 0 measured the generated data at far below both: under 1 MB for plate motion and about 42 MB for all 109 land-and-sea pictures.
 - **One exception to “no backend”.** A preview image for each shared link needs a small function at the edge. A visitor who saves the postcard gets that same image. Nothing else runs server-side.
 - **Narration audio.** One compressed file per story step, stored in R2 beside the data bundles and fetched only after a visitor turns sound on.
 
@@ -417,9 +419,9 @@ Drifting Plates is one responsive web app for phones, tablets and computers. Pho
 
 ### Accuracy checks
 
-- **Point test.** 500 places at 20 ages are reconstructed by the site’s code and by pyGPlates. The build fails if any pair differs by more than 10 km.
+- **Point test.** 500 places are reconstructed by the site’s code and by pyGPlates at 60 ages: 20 whole ages, 20 half-way between, and 20 just beside moments where a plate changes course. The 300 hardest plate-moments found by scanning every plate are added. The build fails if any pair differs by more than 10 km.
 - **Independent check.** A sample of those points is compared with the GPlates Web Service.
-- **Known events.** A short list of textbook facts must hold, for example that South America and Africa fit together at 150 Ma. The list is agreed in Phase 0.
+- **Known events.** Twelve textbook facts must hold, for example that South America and Africa fit together at 150 Ma. The list is in the Phase 0 report and awaits a geoscientist’s check.
 - **Picture test.** Screenshots at 12 key ages are compared with the previous build.
 - **Expert read.** One working geoscientist reviews the methods page, scenario cards, why cards and stories before launch.
 
@@ -452,13 +454,15 @@ The work runs in five phases, and each ends at a gate that must pass before the 
 
 Gates in full: Phase 0 ends when the site’s own maths matches pyGPlates. Phase 1 ends when a newcomer gets a personal answer within 10 seconds on a phone, and the chosen look passes the no-logo test. Phase 2 ends when coastlines and motion show no seams. Phase 3 ends when test readers describe the future as scenarios, not a forecast. Phase 4 ends when every accuracy and performance check passes. The plates view and the see-through oceans are built in Phase 2.
 
+Phase 0 finished on 23 December 2026 and its gate passed. Its measurements, and the reasons for the changes it led to, are in the [Phase 0 report](phase-0-report.md).
+
 ### Risks
 
 | Risk | Effect | Response |
 | --- | --- | --- |
 | A later wish to earn money from the site | The future scenario data is licensed for non-commercial use only | Ask the authors for permission before any such change, or replace the scenario layer |
-| The scenario files have not been inspected yet | They may be too coarse or need rework | Inspect in Phase 0. Fall back to the near-future track plus illustrated scenario cards |
-| Moving PaleoDEMs into the spine model’s frame leaves seams | Visible gaps at plate edges | Fill and blend. Fall back to snapshot blending |
+| The future scenarios are coarse: ten rigid blocks with a stored position every 50 Myr | Future motion looks stiff beside the past | Sketch style for every future view, and scenario cards that say how the scenarios were made |
+| Moving PaleoDEMs into the spine model’s frame leaves seams | Gaps and overlaps between plates. Phase 0 measured mismatches of hundreds of kilometres before 100 Ma | A Phase 2 seam test decides between filling and blending or the snapshot fallback. Pin sea histories do not depend on it |
 | A future view is taken for a forecast | Lost trust and criticism from scientists | Sketch style, scenario names, scenario cards and the forked timeline |
 | World Evolution adds pins or futures | The feature gap narrows | Compete on design, the place hook, sourcing and speed |
 | Poor frame rates on phones | The main audience gets a weak experience | Targets enforced in the build, plus a low-detail mode |
@@ -473,13 +477,17 @@ Gates in full: Phase 0 ends when the site’s own maths matches pyGPlates. Phase
 - **Name.** Drifting Plates. A trademark search is still to do before launch.
 - **Visual direction.** Relief model, decided on 22 December 2026. Lines keep the map convention of solid, dashed and dotted.
 - **Narration.** Decided on 22 December 2026. Guided stories get optional recorded narration as a Should. Video versions may follow later.
+- **Spine model.** Cao et al. 2024, in its palaeomagnetic frame. Confirmed by Phase 0 on 22 December 2026.
+- **Fork.** The timeline forks 25 million years ahead. Decided on 23 December 2026, because the four scenarios share one path to that point.
+- **Phase 0.** Finished on 23 December 2026, and its gate passed. Plate motion is stored as keyframes, sea history is read in the maps’ own frame, and deep ocean starts at 1,000 m.
 
 ### Open decisions
 
 1. **Time span for v1.** Recommended: 1,000 Ma. Alternatives: 540 Ma, where every view has real coastlines, or 1,800 Ma.
-2. **Where the fork begins.** Candidates are +10, +25 or +50 Myr. Phase 0 informs the choice.
-3. **Open source.** Recommended: publish the code and the data pipeline, which backs the sourcing promise. The future scenario files keep their non-commercial terms whatever licence the code takes.
-4. **Languages.** Recommended: English only at launch.
+2. **Plates that lurch.** On 61 small plates the spine model moves a plate faster than 400 km per million years for a moment. The choices are to show them as the model has them, to smooth them and say so, or to hide them.
+3. **Australia and East Africa before the fork.** The scenarios already disagree on these two blocks before +25 Myr, by up to 1,070 km. The shared track needs one rule for drawing them.
+4. **Open source.** Recommended: publish the code and the data pipeline, which backs the sourcing promise. The future scenario files keep their non-commercial terms whatever licence the code takes.
+5. **Languages.** Recommended: English only at launch.
 
 ## Sources
 
