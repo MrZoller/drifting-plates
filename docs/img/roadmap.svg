@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 204" role="img" aria-label="Five phases, each closed by a gate" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="760" height="204" rx="8" fill="#ffffff"/>
+<text x="24" y="28" font-size="15" fill="#1f1f1f" font-weight="600">Five phases, each closed by a gate</text>
+<rect x="24" y="48" width="136" height="92" rx="8" fill="none" stroke="#b5b2a6" stroke-width="1.25"/>
+<text x="36" y="72" font-size="13" fill="#1f1f1f" font-weight="600">0 Data spike</text>
+<text x="36" y="92" font-size="11.5" fill="#1f1f1f">Inspect datasets</text>
+<text x="36" y="108" font-size="11.5" fill="#1f1f1f">Confirm licences</text>
+<text x="36" y="124" font-size="11.5" fill="#1f1f1f">Pick spine model</text>
+<path d="M42 150l6 6l-6 6l-6 -6z" fill="#2f7fd6" fill-opacity="0.12" stroke="#2f7fd6" stroke-width="1.5"/>
+<text x="54" y="160" font-size="11.5" fill="#66645e">Gate</text>
+<text x="36" y="180" font-size="11.5" fill="#1f1f1f">Point test passes</text>
+<rect x="168" y="48" width="136" height="92" rx="8" fill="none" stroke="#b5b2a6" stroke-width="1.25"/>
+<text x="180" y="72" font-size="13" fill="#1f1f1f" font-weight="600">1 Core globe</text>
+<text x="180" y="92" font-size="11.5" fill="#1f1f1f">Smooth motion</text>
+<text x="180" y="108" font-size="11.5" fill="#1f1f1f">Pin and trail</text>
+<text x="180" y="124" font-size="11.5" fill="#1f1f1f">Phone layout</text>
+<path d="M186 150l6 6l-6 6l-6 -6z" fill="#2f7fd6" fill-opacity="0.12" stroke="#2f7fd6" stroke-width="1.5"/>
+<text x="198" y="160" font-size="11.5" fill="#66645e">Gate</text>
+<text x="180" y="180" font-size="11.5" fill="#1f1f1f">Answer in 10 s</text>
+<rect x="312" y="48" width="136" height="92" rx="8" fill="none" stroke="#b5b2a6" stroke-width="1.25"/>
+<text x="324" y="72" font-size="13" fill="#1f1f1f" font-weight="600">2 Ancient world</text>
+<text x="324" y="92" font-size="11.5" fill="#1f1f1f">Coastlines, seas</text>
+<text x="324" y="108" font-size="11.5" fill="#1f1f1f">Confidence band</text>
+<text x="324" y="124" font-size="11.5" fill="#1f1f1f">Sources drawer</text>
+<path d="M330 150l6 6l-6 6l-6 -6z" fill="#2f7fd6" fill-opacity="0.12" stroke="#2f7fd6" stroke-width="1.5"/>
+<text x="342" y="160" font-size="11.5" fill="#66645e">Gate</text>
+<text x="324" y="180" font-size="11.5" fill="#1f1f1f">No visible seams</text>
+<rect x="456" y="48" width="136" height="92" rx="8" fill="none" stroke="#b5b2a6" stroke-width="1.25"/>
+<text x="468" y="72" font-size="13" fill="#1f1f1f" font-weight="600">3 Futures</text>
+<text x="468" y="92" font-size="11.5" fill="#1f1f1f">Forked timeline</text>
+<text x="468" y="108" font-size="11.5" fill="#1f1f1f">Scenario cards</text>
+<text x="468" y="124" font-size="11.5" fill="#1f1f1f">Evidence layers</text>
+<path d="M474 150l6 6l-6 6l-6 -6z" fill="#2f7fd6" fill-opacity="0.12" stroke="#2f7fd6" stroke-width="1.5"/>
+<text x="486" y="160" font-size="11.5" fill="#66645e">Gate</text>
+<text x="468" y="180" font-size="11.5" fill="#1f1f1f">Seen as scenarios</text>
+<rect x="600" y="48" width="136" height="92" rx="8" fill="none" stroke="#b5b2a6" stroke-width="1.25"/>
+<text x="612" y="72" font-size="13" fill="#1f1f1f" font-weight="600">4 Launch</text>
+<text x="612" y="92" font-size="11.5" fill="#1f1f1f">Stories, sharing</text>
+<text x="612" y="108" font-size="11.5" fill="#1f1f1f">Expert read</text>
+<text x="612" y="124" font-size="11.5" fill="#1f1f1f">Performance pass</text>
+<path d="M618 150l6 6l-6 6l-6 -6z" fill="#2f7fd6" fill-opacity="0.12" stroke="#2f7fd6" stroke-width="1.5"/>
+<text x="630" y="160" font-size="11.5" fill="#66645e">Gate</text>
+<text x="612" y="180" font-size="11.5" fill="#1f1f1f">All checks green</text>
+</svg>
