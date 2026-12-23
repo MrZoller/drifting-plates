@@ -15,13 +15,14 @@ Phase 0, the data spike, starts after the spec has been reviewed.
 - [Product spec](docs/spec.md): what the site is, why it can beat the existing options, the v1 features, data sources, phases and open decisions.
 - [Survey of existing sites](docs/research/existing-sites.md): what was tested on 21 December 2026, what each site does well, and what to learn from it.
 
-## The idea in five points
+## The idea in six points
 
 1. **Any place, followed through all of time.** Drop a pin anywhere and get its trail, plain readouts, and a strip showing when that spot was under the sea.
 2. **A future that is published science.** Four named scenarios on a timeline that forks, not one extrapolation.
 3. **Evidence inside the experience.** A confidence band, evidence layers you can switch on, and linked sources at every moment.
 4. **One consistent picture.** Coastlines and motion share one reference frame.
-5. **Calm, fast, phone-first design.** One planet, one timeline, one prompt.
+5. **Calm, fast, phone-first design with a character of its own.** One planet, one timeline, one prompt, in a look and voice no other site shares.
+6. **The why, not only the what.** Short cards say what a feature is, why it happens and how we know.
 
 ![Timeline concept: one past with a confidence band, the pin's sea history, and a fork into four futures](docs/img/timeline-concept.svg)
 
@@ -48,4 +49,4 @@ docs/
 
 ## Licence
 
-No licence has been chosen. Whether to open-source the code and data pipeline is open decision 4 in the spec.
+No licence has been chosen. Whether to open-source the code and data pipeline is open decision 3 in the spec.
