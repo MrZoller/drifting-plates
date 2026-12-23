@@ -205,9 +205,9 @@ Florida and West Africa come together only in Aurica, and only near its end.
 
 None of these was downloaded. The licence lines were read from search results of the sources' own pages on 22 December 2026 and should be re-read on the pages themselves before use.
 
-## 10. Proposed changes to the spec
+## 10. Changes to the spec
 
-These need a decision before Phase 1. None has been applied to the spec.
+These were approved and applied to the spec on 23 December 2026. Item 7 is recorded there as an open decision, with one more: how to draw Australia and East Africa before the fork.
 
 1. **Store keyframes, not one rotation per million years.** Blend on the processor and send one rotation per plate to the graphics chip.
 2. **Make the point test harder.** Add half-way ages, awkward ages and the hardest plate-moments, as in section 2.
