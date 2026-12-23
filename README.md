@@ -6,7 +6,7 @@ Drifting Plates is a planned 3D globe for driftingplates.com. Pick a place and w
 
 ## Status
 
-Phase 0, the data spike, is done except for one manual download. Its gate passes with one change to the plan. See the [Phase 0 report](docs/phase-0-report.md).
+Phase 0, the data spike, is done. Its gate passes with one change to the plan. See the [Phase 0 report](docs/phase-0-report.md), which ends with changes proposed to the spec.
 
 This repo holds documents and the Phase 0 scripts. It holds no datasets and no site code yet.
 

@@ -1,10 +1,10 @@
 # Phase 0 report: the data spike
 
-22 December 2026
+22 December 2026, updated 23 December 2026
 
 The gate passes, with one change to the plan. The site's own maths matches pyGPlates to within 4 km at 500 places and 60 ages, against a limit of 10 km. It does so only if each plate stores the rotations it needs, not one rotation per million years as the spec planned.
 
-One job is not finished. The four future scenario files could not be downloaded by script, so their time steps are still unread. They need one manual download (see section 8).
+The four future scenarios were read on 23 December from a copy downloaded by hand (section 8). They are the same up to 25 million years ahead, so that is where the fork belongs.
 
 Every number below comes from a script in [`phase0/`](../phase0/) and a result file in [`phase0/results/`](../phase0/results/).
 
@@ -16,7 +16,9 @@ Every number below comes from a script in [`phase0/`](../phase0/) and a result f
 | Which spine model? | Cao et al. 2024, in its palaeomagnetic frame. From today to 540 Ma it places all 20 test cities exactly where the Müller et al. 2022 palaeomagnetic rotations do. The Müller mantle frame puts Britain at 15° north at 400 Ma, where the rock record puts it south of the equator |
 | Is 180 Ma the right edge for "known"? | Yes. 99% of surviving sea floor is younger than 172 Ma, and 0.6% is older than 180 Ma |
 | Can the data say when a place was under the sea? | Yes. San Antonio reads as shallow sea from about 105 to 80 Ma and from about 505 to 345 Ma, and as land since about 75 Ma |
-| Do the future scenarios include plate boundaries? | Yes. Each scenario ships a rotation file, a ridges file and a subduction zones file |
+| What are the future scenarios' time steps? | Stored positions at +25 and +50 Myr, then every 50 Myr, for ten rigid blocks. Two scenarios end at +200 Myr and two at +250 Myr |
+| Where should the fork begin? | At +25 Myr. To that point the four scenarios are identical for 17 of 20 test places |
+| Do the future scenarios include plate boundaries? | Only as schematic lines drawn for each time slice. They do not move with the plates |
 | Do the future scenarios include shorelines? | No. There are continent outlines but no elevation, so the sea history stops at today, as the spec assumed |
 | Does the data fit the hosting limits? | Yes, by a wide margin (section 7) |
 
@@ -30,7 +32,7 @@ Licences and checksums were read from each record on 22 December 2026. Checksums
 | [Müller et al. 2022](https://zenodo.org/records/13636799) | 1.2.4 | CC BY 4.0 | 11.6 MB | The same kind of model for 0 to 1,000 Ma, with both a mantle-frame and a palaeomagnetic-frame rotation file |
 | [Scotese & Wright 2018 PaleoDEMs](https://zenodo.org/records/5460860) | 2018 | CC BY 4.0 | 9.3 MB and 207 MB | 109 maps of land height and sea depth from 0 to 540 Ma, about every 5 Myr, on 1° and 6 arc-minute grids, in 40 m steps |
 | PALEOMAP PaleoAtlas v3 (same record) | 3 | CC BY 4.0 | 58 MB | The plate model the PaleoDEMs were drawn with: 471 plate polygons, rotations to 1,100 Ma |
-| [Davies, Green & Duarte 2018](https://data.mendeley.com/datasets/342zcbtvw9/1) | 1 | CC BY-NC 3.0 | 7.5 MB | Four future scenarios: per scenario a rotation file, ridges, subduction zones and a movie; plus continent outlines and a ReadMe. **Not yet downloaded** |
+| [Davies, Green & Duarte 2018](https://data.mendeley.com/datasets/342zcbtvw9/1) | 1 | CC BY-NC 3.0 | 7.5 MB | Four future scenarios: per scenario a rotation file, ridges, subduction zones and a movie; plus continent outlines and a ReadMe. Downloaded by hand; all 19 files match the record's checksums |
 | [Seton et al. 2020 sea floor age grid](https://earthbyte.org/webdav/ftp/earthbyte/agegrid/2020/Grids/) | 2020 | To confirm | 8 MB | Present-day age of the sea floor on a 6 arc-minute grid. Used here only to check the 180 Ma edge |
 
 Two things to know when using them:
@@ -75,10 +77,11 @@ Positions of the 20 test cities, every 10 Myr, Cao 2024 against Müller 2022.
 | 0 to 100 Ma | identical | median 4° of latitude, up to 9° |
 | 110 to 250 Ma | identical | median 7°, up to 18° |
 | 260 to 540 Ma | identical | median 33°, up to 86° |
-| 550 to 1,000 Ma | median 0°, up to 24° | median 40°, up to 108° |
+| 550 to 1,000 Ma | median 0°, up to 24° | median 53°, up to 108° |
 
-- From today to 540 Ma, Cao 2024 and the Müller palaeomagnetic rotations are the same model for these places. They part only before 540 Ma.
-- The two models agree on how far apart places are back to 540 Ma in either frame. The mantle frame turns the whole globe, which changes every latitude.
+- From today to 540 Ma, Cao 2024 and the Müller palaeomagnetic rotations are the same model for these places. Before 540 Ma they still agree for most of them.
+- The two models agree on how far apart places are at every age, in either frame. The mantle frame turns the whole globe, which changes every latitude.
+- Before 540 Ma some plates have no rotation in the files. A place is compared only at ages where both models have one, which leaves 14 to 20 of the cities in the oldest band. An earlier run counted the missing ones as "has not moved", which the review of this pull request caught.
 - A site about where a place was needs latitudes that match the rock record. That is the palaeomagnetic frame.
 
 **Recommendation: Cao et al. 2024, as the spec proposed.** It also reaches 1,800 Ma if the time span is ever extended.
@@ -159,11 +162,37 @@ The spec's limits are 25 MiB per file on Pages and 10 GB free on R2. Everything 
 
 ## 8. Future scenarios
 
-The dataset's own file list answers two of the spec's three questions (see the table at the top). The third, the time steps, needs the rotation files.
+Read on 23 December 2026 from a copy downloaded by hand, because the download links answer scripts with a "verify you are human" page. All 19 files match the checksums in the dataset's record. `scenarios.py` produces the numbers.
 
-Those files could not be fetched. The download links answer scripts with a "verify you are human" page, and the same check appeared in the cloud browser. The check was left alone.
+- **Coarse by design.** Each scenario moves ten rigid blocks, which are whole continents drawn as 11 outlines. There is no finer plate detail.
+- **Time steps.** Each block has a stored position at +25 and +50 Myr, then every 50 Myr. Pangaea Ultima has two more, at +75 and +85 Myr. Motion in between is a straight blend.
+- **Where they end.** Novopangaea and Amasia end at +200 Myr. Pangaea Ultima and Aurica end at +250 Myr.
+- **Boundaries.** Ridges and subduction zones are included, but as schematic lines drawn for each time slice in the paper. They switch on and off by slice and do not move with the plates.
+- **No shorelines.** There are outlines but no elevation, so the sea history stops at today.
+- **Their "present" is slightly off.** The files place today's continents up to 58 km from where they are. The script removes that offset, so every place starts at its true position.
 
-**To finish this:** open the [dataset page](https://data.mendeley.com/datasets/342zcbtvw9/1), press "Download All" (7.5 MB) and unpack it to `phase0/data/work/davies2018/`, or attach the zip to the conversation. The open decision on where the fork begins waits on it.
+### Where the fork begins
+
+To +25 Myr the four scenarios are identical for 17 of the 20 test places. Only Australia and East Africa differ, by up to 1,070 km. By +50 Myr the scenarios are a median of 5,178 km apart. The fork belongs at +25 Myr.
+
+| Myr ahead | Median gap between scenarios | Largest gap |
+| --- | --- | --- |
+| +10 | 0 km | 423 km |
+| +25 | 0 km | 1,070 km |
+| +50 | 5,178 km | 10,299 km |
+| +100 | 8,074 km | 14,177 km |
+| +200 | 11,206 km | 17,969 km |
+
+### The two questions that started the project
+
+| Scenario | Miami to Dakar, 6,600 km today | San Antonio's latitude at +200 Myr, 29° north today |
+| --- | --- | --- |
+| Pangaea Ultima | closest at +150 Myr: 3,866 km | 24° north |
+| Novopangaea | widens to 11,626 km by +100 Myr | 14° north |
+| Aurica | 871 km at +250 Myr | 13° north |
+| Amasia | 6,102 km at +200 Myr | 48° north |
+
+Florida and West Africa come together only in Aurica, and only near its end.
 
 ## 9. The four smaller datasets
 
@@ -178,7 +207,7 @@ None of these was downloaded. The licence lines were read from search results of
 
 ## 10. Proposed changes to the spec
 
-These need a decision before Phase 1.
+These need a decision before Phase 1. None has been applied to the spec.
 
 1. **Store keyframes, not one rotation per million years.** Blend on the processor and send one rotation per plate to the graphics chip.
 2. **Make the point test harder.** Add half-way ages, awkward ages and the hardest plate-moments, as in section 2.
@@ -187,10 +216,12 @@ These need a decision before Phase 1.
 5. **Set "deep ocean" at 1,000 m.**
 6. **Adopt the twelve known events**, subject to a geoscientist's check.
 7. **Decide what to do with the 61 plates that lurch**: show them as the model has them, smooth them and say so, or hide them.
+8. **Begin the fork at +25 Myr.** The scenarios can supply the single track up to that point, since they share it.
+9. **End each scenario where its data ends**: +200 Myr for Novopangaea and Amasia, +250 Myr for Pangaea Ultima and Aurica.
+10. **Draw future plate boundaries as sketches per time slice.** The data has no moving boundaries for the future, so the plates view cannot animate them.
 
 ## Not done
 
-- The future scenario files: not downloaded, so time steps and the start of the fork are open.
 - The sea floor age grid's licence, and the four smaller datasets' licences on their own pages.
 - Cutting the PaleoDEM pictures to plates. That is Phase 2.
 - The Paleobiology Database and the two explainer pages the spec listed as "to open in Phase 0" were not opened.

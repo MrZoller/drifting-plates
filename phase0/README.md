@@ -20,6 +20,7 @@ python3 compare_models.py        # spine comparison, known events, web service c
 python3 sea_history.py           # sea history from the PaleoDEMs, and the figure in docs/img
 python3 seafloor_age.py          # how old is the oldest surviving sea floor
 python3 measure_sizes.py         # rough download sizes
+python3 scenarios.py             # the four future scenarios (needs the hand-downloaded files)
 ```
 
 Datasets go to `./data`, which git ignores. Set `DRIFTING_PLATES_DATA` to put them elsewhere.

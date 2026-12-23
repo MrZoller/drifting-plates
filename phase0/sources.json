@@ -10,7 +10,12 @@
    "version": "2.4",
    "licence": "CC BY 4.0",
    "files": [
-    {"name": "1.8Ga_model_GSF.zip", "md5": "4a032d3ab46e6023d14add8a54b6a541", "bytes": 20700000, "unpack_to": "cao2024"}
+    {
+     "name": "1.8Ga_model_GSF.zip",
+     "md5": "4a032d3ab46e6023d14add8a54b6a541",
+     "bytes": 20700000,
+     "unpack_to": "cao2024"
+    }
    ],
    "url_template": "https://zenodo.org/api/records/13628813/files/{name}/content"
   },
@@ -23,7 +28,12 @@
    "version": "1.2.4",
    "licence": "CC BY 4.0",
    "files": [
-    {"name": "Muller_etal_2022_SE_v1.2.4.zip", "md5": "1f409e19e42128a8cf245ce54b75f1ae", "bytes": 11600000, "unpack_to": "muller2022"}
+    {
+     "name": "Muller_etal_2022_SE_v1.2.4.zip",
+     "md5": "1f409e19e42128a8cf245ce54b75f1ae",
+     "bytes": 11600000,
+     "unpack_to": "muller2022"
+    }
    ],
    "url_template": "https://zenodo.org/api/records/13636799/files/{name}/content"
   },
@@ -35,9 +45,24 @@
    "doi": "10.5281/zenodo.5460860",
    "licence": "CC BY 4.0",
    "files": [
-    {"name": "Scotese_Wright_2018_Maps_1-88_1degX1deg_PaleoDEMS_nc.zip", "md5": "77147998623ab039d86ff3e0b5e40344", "bytes": 9300000, "unpack_to": "paleodem_1deg"},
-    {"name": "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc.zip", "md5": "89eb50d8645707ab221b023078535bda", "bytes": 207300000, "unpack_to": "paleodem_6min"},
-    {"name": "Scotese_PaleoAtlas_v3.zip", "md5": "9a8d16ab2d7f070ae3e89da7835ce4d4", "bytes": 58100000, "unpack_to": "paleoatlas"}
+    {
+     "name": "Scotese_Wright_2018_Maps_1-88_1degX1deg_PaleoDEMS_nc.zip",
+     "md5": "77147998623ab039d86ff3e0b5e40344",
+     "bytes": 9300000,
+     "unpack_to": "paleodem_1deg"
+    },
+    {
+     "name": "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc.zip",
+     "md5": "89eb50d8645707ab221b023078535bda",
+     "bytes": 207300000,
+     "unpack_to": "paleodem_6min"
+    },
+    {
+     "name": "Scotese_PaleoAtlas_v3.zip",
+     "md5": "9a8d16ab2d7f070ae3e89da7835ce4d4",
+     "bytes": 58100000,
+     "unpack_to": "paleoatlas"
+    }
    ],
    "url_template": "https://zenodo.org/api/records/5460860/files/{name}/content"
   },
@@ -49,7 +74,28 @@
    "doi": "10.17632/342zcbtvw9.1",
    "licence": "CC BY-NC 3.0",
    "files": [],
-   "manual": "The file downloads sit behind a browser check that a script cannot pass. Download the dataset by hand from the record page and unpack it to work/davies2018."
+   "manual": "The file downloads sit behind a browser check that a script cannot pass. Press \"Download All\" on the record page and unpack the zip to work/davies2018.",
+   "files_sha256": {
+    "1_Pangea_Ultima_Ridges.gpml": "3a329cb8efba67773b2f977cc20494e0b1abe03ef8e7a0852852063c880714b9",
+    "1_Pangea_Ultima.mov": "5fab578b1f2751f92f1f1d0c9cd8b7e40b66ac67f17a9a6c79cfd8a0dfb3ee9b",
+    "1_Pangea_Ultima.rot": "2341f9d5010c635c670a7969a2fbc2607b7d2a2c4a510528ce5be2ee4fa14460",
+    "1._Pangea Ultima Subduction zones.gpml": "bc2646e7e411a2dfdcfb59c399ec8a77b092da110550b200f07784a7e6aa371b",
+    "2_Novopangea_Ridges.gpml": "d8529fb84fcad139d851126b8e182630b46b8e2bd9bf67d2e957e7b13f2c35f6",
+    "2_Novopangea_Subduction_zones.gpml": "ea4c71b807b64483c32290213593293bb5f829ad640b4f73138b02ba1e3e1568",
+    "2_Novopangea.mov": "dda6e73a06296949f13294f7f0908f50c071cee2d4b15881018dec00e96f7d4d",
+    "2_Novopangea.rot": "8cea95e52e76967687a9c6ea16a65d48840bd90ba044dd9e5b7a7d18ac10d0b2",
+    "3_Aurica_Ridges.gpml": "e18f8d725a06a5366e937c0590a1d94dee573e6f1dc15486600980f1fdc2da90",
+    "3_Aurica_Subduction_zones.gpml": "8b6d16b1ec427bf7e1c6b2c68db414d51f2a4239e27bc69612722039ad97d738",
+    "3_Aurica.mov": "b14377805d96be3675e04eb2d745169dea889838d5912035b27fe4e8184ac455",
+    "3_Aurica.rot": "46b1211c9190e938be7e443aa9b14060cdd11bc3642e2d13742a1d14cad446b0",
+    "4_Amasia_Ridges.gpml": "7993a51a6c4432e42e747dec51bd7a3c1b45673a9e272f329e91d26e741f28f7",
+    "4_Amasia_Subduction_zones.gpml": "4e3fd32fac3db93a4790a0fcfe7290c3de2ce6ede66f8ac2ef50484a8d91bfed",
+    "4_Amasia.mov": "4a17b8826b7e3a40b3ae6e6e5a532683fffbeb7e186c96bd9b440c0dc0a1654d",
+    "4_Amasia.rot": "206fdfe41d15700db532860e480fa663a32eff350ef9cf03d628e10e4b244a05",
+    "LLSVPs.gpml": "3be66a2c49825d47fce50375c41958f4102b2c6edc9df2f558b4b4f775823081",
+    "Matthews_Cont_Lith_extents.gpml": "a1cf5139bce379e53dfc7a35dee95d3784571a21f19c93782a40efadce7f4012",
+    "ReadMe.txt": "bc6f9ace41706dc75eb801a22acd7c05911ae7bddc400de18591da1a122e220e"
+   }
   }
  ]
 }

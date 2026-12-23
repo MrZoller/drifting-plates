@@ -46,7 +46,13 @@ def build_paths(key):
         begin, _ = f.get_valid_time()
         track = []
         for age in AGES:
-            la, lo = (rm.get_rotation(float(age), pid) * pt).to_lat_lon()
+            # None means the rotation file has no rotation for this plate at this age. Without this
+            # check pyGPlates would hand back "no movement" and the place would sit at today's spot.
+            rot = rm.get_rotation(float(age), pid, use_identity_for_missing_plate_ids=False)
+            if rot is None:
+                track.append([age, None, None])
+                continue
+            la, lo = (rot * pt).to_lat_lon()
             track.append([age, round(lo, 3), round(la, 3)])
         paths[name] = {'plate': pid, 'crust_appears_ma': None if begin == float('inf') else begin, 'track': track}
     return paths
@@ -55,6 +61,10 @@ def build_paths(key):
 def at(paths, name, age):
     _, lon, lat = paths[name]['track'][AGES.index(age)]
     return lon, lat
+
+
+def known(paths, name, age):
+    return at(paths, name, age)[0] is not None
 
 
 def dist(paths, a, b, age):
@@ -67,12 +77,14 @@ def spine_compare(paths):
     for other in MODELS[1:]:
         rows = []
         for age in AGES:
-            d_pos = [haversine_km(*at(paths['cao2024'], n, age), *at(paths[other], n, age)) for n in names]
-            d_lat = [abs(at(paths['cao2024'], n, age)[1] - at(paths[other], n, age)[1]) for n in names]
+            ok = [n for n in names if known(paths['cao2024'], n, age) and known(paths[other], n, age)]
+            d_pos = [haversine_km(*at(paths['cao2024'], n, age), *at(paths[other], n, age)) for n in ok]
+            d_lat = [abs(at(paths['cao2024'], n, age)[1] - at(paths[other], n, age)[1]) for n in ok]
             # Frame-independent: do the two models agree on how far apart places are?
             d_rel = [abs(dist(paths['cao2024'], a, b, age) - dist(paths[other], a, b, age))
-                     for a, b in itertools.combinations(names, 2)]
-            rows.append({'age': age, 'median_position_km': round(statistics.median(d_pos)),
+                     for a, b in itertools.combinations(ok, 2)]
+            rows.append({'age': age, 'places_compared': len(ok),
+                         'median_position_km': round(statistics.median(d_pos)),
                          'median_latitude_deg': round(statistics.median(d_lat), 1),
                          'max_latitude_deg': round(max(d_lat), 1),
                          'median_spacing_km': round(statistics.median(d_rel))})
@@ -82,6 +94,7 @@ def spine_compare(paths):
             bands[f'{lo}-{hi} Ma'] = {k: round(statistics.median(r[k] for r in sel), 1)
                                       for k in ('median_position_km', 'median_latitude_deg', 'median_spacing_km')}
             bands[f'{lo}-{hi} Ma']['max_latitude_deg'] = max(r['max_latitude_deg'] for r in sel)
+            bands[f'{lo}-{hi} Ma']['fewest_places_compared'] = min(r['places_compared'] for r in sel)
         out['pairs'][f'cao2024 vs {other}'] = {'by_band': bands, 'by_age': rows}
     return out
 
@@ -90,6 +103,10 @@ def known_events(paths):
     def check(model):
         p = paths[model]
         today = lambda a, b: dist(p, a, b, 0)
+        for name, age in (('Natal', 150), ('Douala', 150), ('Miami', 250), ('Dakar', 250), ('Halifax', 200),
+                          ('Casablanca', 200), ('Mumbai', 100), ('Lhasa', 60), ('Hobart', 100), ('London', 400),
+                          ('San Antonio', 250), ('Antananarivo', 200), ('Cape Town', 200), ('New York', 500)):
+            assert known(p, name, age), f'{model} has no rotation for {name} at {age} Ma'
         facts = [
             ('South America and Africa fit together at 150 Ma',
              'Natal to Douala', dist(p, 'Natal', 'Douala', 150), 'km', lambda v: v < 0.25 * today('Natal', 'Douala')),
@@ -140,6 +157,9 @@ def gws_check(paths):
             if c is None or name not in paths['cao2024'] or c[0] is None:
                 continue
             lon, lat = at(paths['cao2024'], name, age)
+            if lon is None:
+                rows.append({'place': name, 'age': age, 'local': 'no rotation in the model'})
+                continue
             if abs(c[0]) > 360 or abs(c[1]) > 90:      # the service marks "did not exist yet" this way
                 rows.append({'place': name, 'age': age, 'service': 'not reconstructed'})
                 continue

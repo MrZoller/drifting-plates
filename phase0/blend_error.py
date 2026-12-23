@@ -59,10 +59,11 @@ def main():
     n = int(MAX_AGE / FINE) + 1
     ages = np.arange(n) * FINE
     cache = BUILD / MODEL / 'fine_samples.npz'
-    if cache.exists():
-        z = np.load(cache)
+    z = np.load(cache) if cache.exists() else None
+    if z is not None and z['ages'].shape == ages.shape and np.allclose(z['ages'], ages) \
+            and list(z['plate_ids']) == plate_ids:
         q, defined = z['q'], z['defined']
-    else:
+    else:               # no cache, or one made for another age range or plate list
         q = np.zeros((len(plate_ids), n, 4))
         defined = np.zeros((len(plate_ids), n), dtype=bool)
         for i, pid in enumerate(plate_ids):

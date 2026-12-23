@@ -113,7 +113,10 @@ def main():
         for age in WHOLE_AGES + HALF_AGES + ODD_AGES:
             if age > min(p['appears'], MAX_AGE):
                 continue
-            lat, lon = (rm.get_rotation(float(age), p['plate']) * pt).to_lat_lon()
+            rot = rm.get_rotation(float(age), p['plate'], use_identity_for_missing_plate_ids=False)
+            if rot is None:         # the model has no rotation for this plate this far back
+                continue
+            lat, lon = (rot * pt).to_lat_lon()
             cases.append([places.index(p), age, round(lon, 7), round(lat, 7)])
     write_json(out / 'cases.json', {'model': MODEL, 'whole_ages': WHOLE_AGES, 'half_ages': HALF_AGES, 'odd_ages': ODD_AGES,
                                     'places': places, 'cases': cases})

@@ -64,10 +64,11 @@ def main():
             z = z[::-1]
         assert abs(float(ds.variables['longitude'][0]) + 180) < 1e-6
         for p in places:
-            if age > p['appears']:
+            rot = rm.get_rotation(age, p['plate'], use_identity_for_missing_plate_ids=False)
+            if age > p['appears'] or rot is None:
                 p['rows'].append([age, None, None, None, 'not yet formed'])
                 continue
-            la, lo = (rm.get_rotation(age, p['plate']) * p['pt']).to_lat_lon()
+            la, lo = (rot * p['pt']).to_lat_lon()
             i = int(round((la + 90) / 0.1))
             j = int(round((lo + 180) / 0.1)) % 3600
             i0, i1 = max(0, i - half), min(1800, i + half)
@@ -102,10 +103,11 @@ def main():
         pos, lat_d = {}, []
         for n in names:
             p = by_name[n]
-            if age > p['appears']:
-                continue
-            la, lo = (rm.get_rotation(float(age), p['plate']) * p['pt']).to_lat_lon()
+            rot = rm.get_rotation(float(age), p['plate'], use_identity_for_missing_plate_ids=False)
             _, clo, cla = cao_paths[n]['track'][cao_ages.index(age)]
+            if age > p['appears'] or rot is None or clo is None:
+                continue
+            la, lo = (rot * p['pt']).to_lat_lon()
             pos[n] = ((lo, la), (clo, cla))
             lat_d.append(abs(la - cla))
         spacing = [abs(haversine_km(*pos[a][0], *pos[b][0]) - haversine_km(*pos[a][1], *pos[b][1]))
