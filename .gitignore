@@ -4,3 +4,7 @@ dist/
 .venv/
 __pycache__/
 *.pyc
+
+# Phase 0 datasets and build outputs
+phase0/data/
+__pycache__/

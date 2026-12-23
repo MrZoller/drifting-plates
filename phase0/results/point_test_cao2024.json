@@ -1,0 +1,82 @@
+{
+ "model": "cao2024",
+ "limit_km": 10,
+ "places": 500,
+ "ages_tested": {
+  "whole": 20,
+  "half": 20,
+  "odd": 20
+ },
+ "skipped_note": "A place is not tested at ages before its crust exists.",
+ "stored_steps": {
+  "pairs": 7349,
+  "median_km": 0.00005520101870041497,
+  "p99_km": 0.0009997727654997022,
+  "max_km": 0.012688899572164873
+ },
+ "between_steps": {
+  "pairs": 16060,
+  "median_km": 0.009285396968421442,
+  "p99_km": 6.4660449591398494,
+  "max_km": 20.267129092554207
+ },
+ "stored_steps_float32": {
+  "pairs": 7349,
+  "median_km": 0.0002555697159649908,
+  "p99_km": 0.0027669192615511437,
+  "max_km": 0.048563567760343825
+ },
+ "between_steps_float32": {
+  "pairs": 16060,
+  "median_km": 0.009358064440819928,
+  "p99_km": 6.465923028273522,
+  "max_km": 20.266227539299372
+ },
+ "worst_pair": {
+  "km": 20.267129092554207,
+  "place": "old 224",
+  "plate": 50101,
+  "age": 67.63,
+  "site": [
+   59.610692045928666,
+   -19.63743446160011
+  ],
+  "pygplates": [
+   59.4810956,
+   -19.7728426
+  ]
+ },
+ "one_rotation_per_myr_pass": false,
+ "keyframes_whole_ages": {
+  "pairs": 7349,
+  "median_km": 0.00014334787082813342,
+  "p99_km": 0.9300819269802587,
+  "max_km": 0.9921869000003126
+ },
+ "keyframes_half_ages": {
+  "pairs": 7349,
+  "median_km": 0.02928482762223065,
+  "p99_km": 0.9200129685924844,
+  "max_km": 0.9709134096402467
+ },
+ "keyframes_odd_ages": {
+  "pairs": 8711,
+  "median_km": 0.15458351750561394,
+  "p99_km": 1.5978270670740622,
+  "max_km": 3.817276077598046
+ },
+ "keyframes_hard_cases": {
+  "pairs": 300,
+  "median_km": 0.00005280227788444542,
+  "p99_km": 0.1276855834324869,
+  "max_km": 0.2830254765036681
+ },
+ "one_rotation_per_myr_hard_cases": {
+  "pairs": 300,
+  "median_km": 9.428439652880021,
+  "p99_km": 38.490312201620455,
+  "max_km": 66.53996599574182
+ },
+ "pairs_with_no_rotation_in_the_model": 0,
+ "pass": true
+}

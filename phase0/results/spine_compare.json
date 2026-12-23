@@ -1,0 +1,1500 @@
+{
+ "places": [
+  "San Antonio",
+  "Miami",
+  "Dakar",
+  "New York",
+  "Halifax",
+  "Casablanca",
+  "London",
+  "Moscow",
+  "Mumbai",
+  "Lhasa",
+  "Beijing",
+  "Tokyo",
+  "Sydney",
+  "Hobart",
+  "Cape Town",
+  "Nairobi",
+  "Douala",
+  "Natal",
+  "Lima",
+  "Anchorage"
+ ],
+ "pairs": {
+  "cao2024 vs muller2022_mantle": {
+   "by_band": {
+    "0-100 Ma": {
+     "median_position_km": 1200,
+     "median_latitude_deg": 4.3,
+     "median_spacing_km": 0,
+     "max_latitude_deg": 9.3
+    },
+    "110-250 Ma": {
+     "median_position_km": 1806,
+     "median_latitude_deg": 6.5,
+     "median_spacing_km": 0,
+     "max_latitude_deg": 18.3
+    },
+    "260-540 Ma": {
+     "median_position_km": 4805,
+     "median_latitude_deg": 32.5,
+     "median_spacing_km": 0,
+     "max_latitude_deg": 85.7
+    },
+    "550-1000 Ma": {
+     "median_position_km": 9034.5,
+     "median_latitude_deg": 39.9,
+     "median_spacing_km": 573.0,
+     "max_latitude_deg": 108.2
+    }
+   },
+   "by_age": [
+    {
+     "age": 0,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 10,
+     "median_position_km": 512,
+     "median_latitude_deg": 3.7,
+     "max_latitude_deg": 4.4,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 20,
+     "median_position_km": 736,
+     "median_latitude_deg": 4.0,
+     "max_latitude_deg": 5.5,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 30,
+     "median_position_km": 872,
+     "median_latitude_deg": 4.5,
+     "max_latitude_deg": 6.1,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 40,
+     "median_position_km": 1200,
+     "median_latitude_deg": 7.5,
+     "max_latitude_deg": 9.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 50,
+     "median_position_km": 1229,
+     "median_latitude_deg": 7.1,
+     "max_latitude_deg": 8.9,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 60,
+     "median_position_km": 1301,
+     "median_latitude_deg": 6.8,
+     "max_latitude_deg": 8.5,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 70,
+     "median_position_km": 1292,
+     "median_latitude_deg": 5.2,
+     "max_latitude_deg": 8.4,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 80,
+     "median_position_km": 1213,
+     "median_latitude_deg": 3.3,
+     "max_latitude_deg": 5.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 90,
+     "median_position_km": 1198,
+     "median_latitude_deg": 1.3,
+     "max_latitude_deg": 1.6,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 100,
+     "median_position_km": 1469,
+     "median_latitude_deg": 4.3,
+     "max_latitude_deg": 4.7,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 110,
+     "median_position_km": 1638,
+     "median_latitude_deg": 5.9,
+     "max_latitude_deg": 6.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 120,
+     "median_position_km": 1830,
+     "median_latitude_deg": 7.6,
+     "max_latitude_deg": 8.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 130,
+     "median_position_km": 1877,
+     "median_latitude_deg": 8.2,
+     "max_latitude_deg": 9.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 140,
+     "median_position_km": 1943,
+     "median_latitude_deg": 7.5,
+     "max_latitude_deg": 8.2,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 150,
+     "median_position_km": 1992,
+     "median_latitude_deg": 5.9,
+     "max_latitude_deg": 6.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 160,
+     "median_position_km": 1833,
+     "median_latitude_deg": 6.3,
+     "max_latitude_deg": 8.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 170,
+     "median_position_km": 1803,
+     "median_latitude_deg": 6.6,
+     "max_latitude_deg": 11.4,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 180,
+     "median_position_km": 1634,
+     "median_latitude_deg": 7.5,
+     "max_latitude_deg": 14.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 190,
+     "median_position_km": 1806,
+     "median_latitude_deg": 7.2,
+     "max_latitude_deg": 16.5,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 200,
+     "median_position_km": 1964,
+     "median_latitude_deg": 6.5,
+     "max_latitude_deg": 18.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 210,
+     "median_position_km": 1923,
+     "median_latitude_deg": 6.0,
+     "max_latitude_deg": 18.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 220,
+     "median_position_km": 1724,
+     "median_latitude_deg": 6.8,
+     "max_latitude_deg": 16.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 230,
+     "median_position_km": 1386,
+     "median_latitude_deg": 4.1,
+     "max_latitude_deg": 8.6,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 240,
+     "median_position_km": 1187,
+     "median_latitude_deg": 2.3,
+     "max_latitude_deg": 3.2,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 250,
+     "median_position_km": 960,
+     "median_latitude_deg": 3.0,
+     "max_latitude_deg": 4.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 260,
+     "median_position_km": 1114,
+     "median_latitude_deg": 3.1,
+     "max_latitude_deg": 6.7,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 270,
+     "median_position_km": 1076,
+     "median_latitude_deg": 2.1,
+     "max_latitude_deg": 6.2,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 280,
+     "median_position_km": 1015,
+     "median_latitude_deg": 3.7,
+     "max_latitude_deg": 8.2,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 290,
+     "median_position_km": 1184,
+     "median_latitude_deg": 7.4,
+     "max_latitude_deg": 12.1,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 300,
+     "median_position_km": 1257,
+     "median_latitude_deg": 8.7,
+     "max_latitude_deg": 12.8,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 310,
+     "median_position_km": 1349,
+     "median_latitude_deg": 8.9,
+     "max_latitude_deg": 13.9,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 320,
+     "median_position_km": 1715,
+     "median_latitude_deg": 11.6,
+     "max_latitude_deg": 18.8,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 330,
+     "median_position_km": 2010,
+     "median_latitude_deg": 13.4,
+     "max_latitude_deg": 21.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 340,
+     "median_position_km": 2712,
+     "median_latitude_deg": 20.2,
+     "max_latitude_deg": 27.5,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 350,
+     "median_position_km": 3566,
+     "median_latitude_deg": 28.6,
+     "max_latitude_deg": 35.6,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 360,
+     "median_position_km": 4193,
+     "median_latitude_deg": 31.2,
+     "max_latitude_deg": 40.8,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 370,
+     "median_position_km": 4446,
+     "median_latitude_deg": 32.5,
+     "max_latitude_deg": 42.5,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 380,
+     "median_position_km": 4678,
+     "median_latitude_deg": 33.9,
+     "max_latitude_deg": 43.8,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 390,
+     "median_position_km": 4735,
+     "median_latitude_deg": 33.5,
+     "max_latitude_deg": 43.1,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 400,
+     "median_position_km": 5308,
+     "median_latitude_deg": 36.2,
+     "max_latitude_deg": 46.9,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 410,
+     "median_position_km": 4805,
+     "median_latitude_deg": 34.0,
+     "max_latitude_deg": 43.2,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 420,
+     "median_position_km": 5716,
+     "median_latitude_deg": 39.0,
+     "max_latitude_deg": 54.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 430,
+     "median_position_km": 6224,
+     "median_latitude_deg": 37.7,
+     "max_latitude_deg": 65.4,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 440,
+     "median_position_km": 7345,
+     "median_latitude_deg": 25.6,
+     "max_latitude_deg": 75.7,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 450,
+     "median_position_km": 8489,
+     "median_latitude_deg": 24.2,
+     "max_latitude_deg": 76.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 460,
+     "median_position_km": 9096,
+     "median_latitude_deg": 28.8,
+     "max_latitude_deg": 80.8,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 470,
+     "median_position_km": 9380,
+     "median_latitude_deg": 33.1,
+     "max_latitude_deg": 85.7,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 480,
+     "median_position_km": 9572,
+     "median_latitude_deg": 40.2,
+     "max_latitude_deg": 85.1,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 490,
+     "median_position_km": 9661,
+     "median_latitude_deg": 43.1,
+     "max_latitude_deg": 85.1,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 500,
+     "median_position_km": 9684,
+     "median_latitude_deg": 49.1,
+     "max_latitude_deg": 83.9,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 510,
+     "median_position_km": 9505,
+     "median_latitude_deg": 51.0,
+     "max_latitude_deg": 80.4,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 520,
+     "median_position_km": 9348,
+     "median_latitude_deg": 53.2,
+     "max_latitude_deg": 81.8,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 530,
+     "median_position_km": 8361,
+     "median_latitude_deg": 55.5,
+     "max_latitude_deg": 80.9,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 540,
+     "median_position_km": 7985,
+     "median_latitude_deg": 54.4,
+     "max_latitude_deg": 77.7,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 550,
+     "median_position_km": 7915,
+     "median_latitude_deg": 53.4,
+     "max_latitude_deg": 78.1,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 560,
+     "median_position_km": 7983,
+     "median_latitude_deg": 47.3,
+     "max_latitude_deg": 77.1,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 570,
+     "median_position_km": 8048,
+     "median_latitude_deg": 51.0,
+     "max_latitude_deg": 76.4,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 580,
+     "median_position_km": 8009,
+     "median_latitude_deg": 53.2,
+     "max_latitude_deg": 75.6,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 590,
+     "median_position_km": 7901,
+     "median_latitude_deg": 52.6,
+     "max_latitude_deg": 74.4,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 600,
+     "median_position_km": 8170,
+     "median_latitude_deg": 51.8,
+     "max_latitude_deg": 77.5,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 610,
+     "median_position_km": 8993,
+     "median_latitude_deg": 53.7,
+     "max_latitude_deg": 83.6,
+     "median_spacing_km": 22
+    },
+    {
+     "age": 620,
+     "median_position_km": 9021,
+     "median_latitude_deg": 50.1,
+     "max_latitude_deg": 89.3,
+     "median_spacing_km": 135
+    },
+    {
+     "age": 630,
+     "median_position_km": 9119,
+     "median_latitude_deg": 50.8,
+     "max_latitude_deg": 91.0,
+     "median_spacing_km": 180
+    },
+    {
+     "age": 640,
+     "median_position_km": 9383,
+     "median_latitude_deg": 50.4,
+     "max_latitude_deg": 88.7,
+     "median_spacing_km": 472
+    },
+    {
+     "age": 650,
+     "median_position_km": 9946,
+     "median_latitude_deg": 50.8,
+     "max_latitude_deg": 85.6,
+     "median_spacing_km": 353
+    },
+    {
+     "age": 660,
+     "median_position_km": 10479,
+     "median_latitude_deg": 51.3,
+     "max_latitude_deg": 87.8,
+     "median_spacing_km": 579
+    },
+    {
+     "age": 670,
+     "median_position_km": 10756,
+     "median_latitude_deg": 52.0,
+     "max_latitude_deg": 89.9,
+     "median_spacing_km": 379
+    },
+    {
+     "age": 680,
+     "median_position_km": 10522,
+     "median_latitude_deg": 55.2,
+     "max_latitude_deg": 91.7,
+     "median_spacing_km": 334
+    },
+    {
+     "age": 690,
+     "median_position_km": 10555,
+     "median_latitude_deg": 58.3,
+     "max_latitude_deg": 93.3,
+     "median_spacing_km": 586
+    },
+    {
+     "age": 700,
+     "median_position_km": 10979,
+     "median_latitude_deg": 58.2,
+     "max_latitude_deg": 94.8,
+     "median_spacing_km": 911
+    },
+    {
+     "age": 710,
+     "median_position_km": 10927,
+     "median_latitude_deg": 56.8,
+     "max_latitude_deg": 94.6,
+     "median_spacing_km": 937
+    },
+    {
+     "age": 720,
+     "median_position_km": 10843,
+     "median_latitude_deg": 55.4,
+     "max_latitude_deg": 94.1,
+     "median_spacing_km": 861
+    },
+    {
+     "age": 730,
+     "median_position_km": 10780,
+     "median_latitude_deg": 51.0,
+     "max_latitude_deg": 90.5,
+     "median_spacing_km": 753
+    },
+    {
+     "age": 740,
+     "median_position_km": 10745,
+     "median_latitude_deg": 44.9,
+     "max_latitude_deg": 87.0,
+     "median_spacing_km": 864
+    },
+    {
+     "age": 750,
+     "median_position_km": 10833,
+     "median_latitude_deg": 40.4,
+     "max_latitude_deg": 83.1,
+     "median_spacing_km": 765
+    },
+    {
+     "age": 760,
+     "median_position_km": 10685,
+     "median_latitude_deg": 39.7,
+     "max_latitude_deg": 75.9,
+     "median_spacing_km": 681
+    },
+    {
+     "age": 770,
+     "median_position_km": 8736,
+     "median_latitude_deg": 33.5,
+     "max_latitude_deg": 72.4,
+     "median_spacing_km": 1074
+    },
+    {
+     "age": 780,
+     "median_position_km": 8243,
+     "median_latitude_deg": 33.7,
+     "max_latitude_deg": 69.5,
+     "median_spacing_km": 1342
+    },
+    {
+     "age": 790,
+     "median_position_km": 8306,
+     "median_latitude_deg": 36.4,
+     "max_latitude_deg": 71.6,
+     "median_spacing_km": 1283
+    },
+    {
+     "age": 800,
+     "median_position_km": 8199,
+     "median_latitude_deg": 40.0,
+     "max_latitude_deg": 72.9,
+     "median_spacing_km": 1113
+    },
+    {
+     "age": 810,
+     "median_position_km": 8085,
+     "median_latitude_deg": 42.2,
+     "max_latitude_deg": 73.0,
+     "median_spacing_km": 1160
+    },
+    {
+     "age": 820,
+     "median_position_km": 7967,
+     "median_latitude_deg": 36.5,
+     "max_latitude_deg": 73.3,
+     "median_spacing_km": 1083
+    },
+    {
+     "age": 830,
+     "median_position_km": 7994,
+     "median_latitude_deg": 38.1,
+     "max_latitude_deg": 73.0,
+     "median_spacing_km": 952
+    },
+    {
+     "age": 840,
+     "median_position_km": 8019,
+     "median_latitude_deg": 36.6,
+     "max_latitude_deg": 72.9,
+     "median_spacing_km": 883
+    },
+    {
+     "age": 850,
+     "median_position_km": 7776,
+     "median_latitude_deg": 31.7,
+     "max_latitude_deg": 72.9,
+     "median_spacing_km": 827
+    },
+    {
+     "age": 860,
+     "median_position_km": 7724,
+     "median_latitude_deg": 27.1,
+     "max_latitude_deg": 72.5,
+     "median_spacing_km": 787
+    },
+    {
+     "age": 870,
+     "median_position_km": 7652,
+     "median_latitude_deg": 22.5,
+     "max_latitude_deg": 71.9,
+     "median_spacing_km": 693
+    },
+    {
+     "age": 880,
+     "median_position_km": 8315,
+     "median_latitude_deg": 23.9,
+     "max_latitude_deg": 77.8,
+     "median_spacing_km": 567
+    },
+    {
+     "age": 890,
+     "median_position_km": 8712,
+     "median_latitude_deg": 27.6,
+     "max_latitude_deg": 83.4,
+     "median_spacing_km": 492
+    },
+    {
+     "age": 900,
+     "median_position_km": 9009,
+     "median_latitude_deg": 31.8,
+     "max_latitude_deg": 88.8,
+     "median_spacing_km": 399
+    },
+    {
+     "age": 910,
+     "median_position_km": 9030,
+     "median_latitude_deg": 30.8,
+     "max_latitude_deg": 94.1,
+     "median_spacing_km": 293
+    },
+    {
+     "age": 920,
+     "median_position_km": 9039,
+     "median_latitude_deg": 26.5,
+     "max_latitude_deg": 99.1,
+     "median_spacing_km": 297
+    },
+    {
+     "age": 930,
+     "median_position_km": 9190,
+     "median_latitude_deg": 26.6,
+     "max_latitude_deg": 103.9,
+     "median_spacing_km": 289
+    },
+    {
+     "age": 940,
+     "median_position_km": 9426,
+     "median_latitude_deg": 27.0,
+     "max_latitude_deg": 108.2,
+     "median_spacing_km": 446
+    },
+    {
+     "age": 950,
+     "median_position_km": 9651,
+     "median_latitude_deg": 26.6,
+     "max_latitude_deg": 108.2,
+     "median_spacing_km": 549
+    },
+    {
+     "age": 960,
+     "median_position_km": 9889,
+     "median_latitude_deg": 26.5,
+     "max_latitude_deg": 108.1,
+     "median_spacing_km": 645
+    },
+    {
+     "age": 970,
+     "median_position_km": 10134,
+     "median_latitude_deg": 26.4,
+     "max_latitude_deg": 107.9,
+     "median_spacing_km": 685
+    },
+    {
+     "age": 980,
+     "median_position_km": 10386,
+     "median_latitude_deg": 28.8,
+     "max_latitude_deg": 107.5,
+     "median_spacing_km": 500
+    },
+    {
+     "age": 990,
+     "median_position_km": 10643,
+     "median_latitude_deg": 32.6,
+     "max_latitude_deg": 107.0,
+     "median_spacing_km": 473
+    },
+    {
+     "age": 1000,
+     "median_position_km": 10910,
+     "median_latitude_deg": 36.1,
+     "max_latitude_deg": 106.3,
+     "median_spacing_km": 585
+    }
+   ]
+  },
+  "cao2024 vs muller2022_pmag": {
+   "by_band": {
+    "0-100 Ma": {
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "median_spacing_km": 0,
+     "max_latitude_deg": 0.0
+    },
+    "110-250 Ma": {
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "median_spacing_km": 0,
+     "max_latitude_deg": 0.0
+    },
+    "260-540 Ma": {
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "median_spacing_km": 0,
+     "max_latitude_deg": 0.0
+    },
+    "550-1000 Ma": {
+     "median_position_km": 0.0,
+     "median_latitude_deg": 0.0,
+     "median_spacing_km": 0.0,
+     "max_latitude_deg": 24.3
+    }
+   },
+   "by_age": [
+    {
+     "age": 0,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 10,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 30,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 40,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 50,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 60,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 70,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 80,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 90,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 100,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 110,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 120,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 130,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 140,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 150,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 160,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 170,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 180,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 190,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 200,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 210,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 220,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 230,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 240,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 250,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 260,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 270,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 280,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 290,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 300,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 310,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 320,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 330,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 340,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 350,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 360,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 370,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 380,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 390,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 400,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 410,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 420,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 430,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 440,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 450,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 460,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 470,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 480,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 490,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 500,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 510,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 520,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 530,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 540,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 550,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 560,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 570,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 580,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 590,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 600,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 610,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 4.7,
+     "median_spacing_km": 22
+    },
+    {
+     "age": 620,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 7.8,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 630,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 8.6,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 640,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 4.4,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 650,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 3.6,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 660,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 7.5,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 670,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 13.7,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 680,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 16.9,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 690,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 19.6,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 700,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 21.8,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 710,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 22.4,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 720,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 22.9,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 730,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 23.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 740,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 23.8,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 750,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 24.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 760,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 21.0,
+     "median_spacing_km": 166
+    },
+    {
+     "age": 770,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 11.5,
+     "median_spacing_km": 174
+    },
+    {
+     "age": 780,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 15.7,
+     "median_spacing_km": 260
+    },
+    {
+     "age": 790,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 13.9,
+     "median_spacing_km": 167
+    },
+    {
+     "age": 800,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 19.8,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 810,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 16.1,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 820,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 14.7,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 830,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 13.2,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 840,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 11.8,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 850,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 10.5,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 860,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 9.1,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 870,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 7.7,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 880,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 6.4,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 890,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 6.2,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 900,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 7.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 910,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 8.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 920,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 8.4,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 930,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 8.7,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 940,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 8.9,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 950,
+     "median_position_km": 157,
+     "median_latitude_deg": 1.2,
+     "max_latitude_deg": 10.0,
+     "median_spacing_km": 52
+    },
+    {
+     "age": 960,
+     "median_position_km": 243,
+     "median_latitude_deg": 2.0,
+     "max_latitude_deg": 11.0,
+     "median_spacing_km": 86
+    },
+    {
+     "age": 970,
+     "median_position_km": 369,
+     "median_latitude_deg": 3.0,
+     "max_latitude_deg": 12.2,
+     "median_spacing_km": 110
+    },
+    {
+     "age": 980,
+     "median_position_km": 498,
+     "median_latitude_deg": 4.1,
+     "max_latitude_deg": 13.3,
+     "median_spacing_km": 136
+    },
+    {
+     "age": 990,
+     "median_position_km": 629,
+     "median_latitude_deg": 5.1,
+     "max_latitude_deg": 14.4,
+     "median_spacing_km": 168
+    },
+    {
+     "age": 1000,
+     "median_position_km": 762,
+     "median_latitude_deg": 6.1,
+     "max_latitude_deg": 15.6,
+     "median_spacing_km": 204
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,506 @@
+{
+ "model": "cao2024",
+ "max_km_apart": 0.07,
+ "rows": [
+  {
+   "place": "San Antonio",
+   "age": 50,
+   "km_apart": 0.05
+  },
+  {
+   "place": "Miami",
+   "age": 50,
+   "km_apart": 0.02
+  },
+  {
+   "place": "Dakar",
+   "age": 50,
+   "km_apart": 0.04
+  },
+  {
+   "place": "New York",
+   "age": 50,
+   "km_apart": 0.05
+  },
+  {
+   "place": "Halifax",
+   "age": 50,
+   "km_apart": 0.07
+  },
+  {
+   "place": "Casablanca",
+   "age": 50,
+   "km_apart": 0.06
+  },
+  {
+   "place": "London",
+   "age": 50,
+   "km_apart": 0.06
+  },
+  {
+   "place": "Moscow",
+   "age": 50,
+   "km_apart": 0.02
+  },
+  {
+   "place": "Mumbai",
+   "age": 50,
+   "km_apart": 0.04
+  },
+  {
+   "place": "Lhasa",
+   "age": 50,
+   "km_apart": 0.04
+  },
+  {
+   "place": "Beijing",
+   "age": 50,
+   "km_apart": 0.06
+  },
+  {
+   "place": "Tokyo",
+   "age": 50,
+   "km_apart": 0.06
+  },
+  {
+   "place": "Sydney",
+   "age": 50,
+   "km_apart": 0.05
+  },
+  {
+   "place": "Hobart",
+   "age": 50,
+   "km_apart": 0.01
+  },
+  {
+   "place": "Cape Town",
+   "age": 50,
+   "km_apart": 0.03
+  },
+  {
+   "place": "Nairobi",
+   "age": 50,
+   "km_apart": 0.02
+  },
+  {
+   "place": "Douala",
+   "age": 50,
+   "km_apart": 0.06
+  },
+  {
+   "place": "Natal",
+   "age": 50,
+   "km_apart": 0.05
+  },
+  {
+   "place": "Lima",
+   "age": 50,
+   "km_apart": 0.05
+  },
+  {
+   "place": "Anchorage",
+   "age": 50,
+   "km_apart": 0.04
+  },
+  {
+   "place": "San Antonio",
+   "age": 100,
+   "km_apart": 0.03
+  },
+  {
+   "place": "Miami",
+   "age": 100,
+   "km_apart": 0.05
+  },
+  {
+   "place": "Dakar",
+   "age": 100,
+   "km_apart": 0.02
+  },
+  {
+   "place": "New York",
+   "age": 100,
+   "km_apart": 0.02
+  },
+  {
+   "place": "Halifax",
+   "age": 100,
+   "km_apart": 0.04
+  },
+  {
+   "place": "Casablanca",
+   "age": 100,
+   "km_apart": 0.06
+  },
+  {
+   "place": "London",
+   "age": 100,
+   "km_apart": 0.05
+  },
+  {
+   "place": "Moscow",
+   "age": 100,
+   "km_apart": 0.04
+  },
+  {
+   "place": "Mumbai",
+   "age": 100,
+   "km_apart": 0.02
+  },
+  {
+   "place": "Lhasa",
+   "age": 100,
+   "km_apart": 0.01
+  },
+  {
+   "place": "Beijing",
+   "age": 100,
+   "km_apart": 0.05
+  },
+  {
+   "place": "Tokyo",
+   "age": 100,
+   "km_apart": 0.05
+  },
+  {
+   "place": "Sydney",
+   "age": 100,
+   "km_apart": 0.05
+  },
+  {
+   "place": "Hobart",
+   "age": 100,
+   "km_apart": 0.05
+  },
+  {
+   "place": "Cape Town",
+   "age": 100,
+   "km_apart": 0.05
+  },
+  {
+   "place": "Nairobi",
+   "age": 100,
+   "km_apart": 0.02
+  },
+  {
+   "place": "Douala",
+   "age": 100,
+   "km_apart": 0.06
+  },
+  {
+   "place": "Natal",
+   "age": 100,
+   "km_apart": 0.04
+  },
+  {
+   "place": "Lima",
+   "age": 100,
+   "km_apart": 0.06
+  },
+  {
+   "place": "Anchorage",
+   "age": 100,
+   "service": "not reconstructed"
+  },
+  {
+   "place": "San Antonio",
+   "age": 250,
+   "km_apart": 0.06
+  },
+  {
+   "place": "Miami",
+   "age": 250,
+   "km_apart": 0.02
+  },
+  {
+   "place": "Dakar",
+   "age": 250,
+   "service": "not reconstructed"
+  },
+  {
+   "place": "New York",
+   "age": 250,
+   "km_apart": 0.05
+  },
+  {
+   "place": "Halifax",
+   "age": 250,
+   "km_apart": 0.0
+  },
+  {
+   "place": "Casablanca",
+   "age": 250,
+   "km_apart": 0.04
+  },
+  {
+   "place": "London",
+   "age": 250,
+   "km_apart": 0.03
+  },
+  {
+   "place": "Moscow",
+   "age": 250,
+   "km_apart": 0.02
+  },
+  {
+   "place": "Mumbai",
+   "age": 250,
+   "km_apart": 0.05
+  },
+  {
+   "place": "Lhasa",
+   "age": 250,
+   "km_apart": 0.06
+  },
+  {
+   "place": "Beijing",
+   "age": 250,
+   "km_apart": 0.03
+  },
+  {
+   "place": "Tokyo",
+   "age": 250,
+   "km_apart": 0.03
+  },
+  {
+   "place": "Sydney",
+   "age": 250,
+   "km_apart": 0.01
+  },
+  {
+   "place": "Hobart",
+   "age": 250,
+   "km_apart": 0.0
+  },
+  {
+   "place": "Cape Town",
+   "age": 250,
+   "km_apart": 0.04
+  },
+  {
+   "place": "Nairobi",
+   "age": 250,
+   "km_apart": 0.07
+  },
+  {
+   "place": "Douala",
+   "age": 250,
+   "km_apart": 0.03
+  },
+  {
+   "place": "Natal",
+   "age": 250,
+   "km_apart": 0.01
+  },
+  {
+   "place": "Lima",
+   "age": 250,
+   "km_apart": 0.03
+  },
+  {
+   "place": "Anchorage",
+   "age": 250,
+   "service": "not reconstructed"
+  },
+  {
+   "place": "San Antonio",
+   "age": 400,
+   "km_apart": 0.05
+  },
+  {
+   "place": "Miami",
+   "age": 400,
+   "km_apart": 0.02
+  },
+  {
+   "place": "Dakar",
+   "age": 400,
+   "service": "not reconstructed"
+  },
+  {
+   "place": "New York",
+   "age": 400,
+   "km_apart": 0.04
+  },
+  {
+   "place": "Halifax",
+   "age": 400,
+   "km_apart": 0.01
+  },
+  {
+   "place": "Casablanca",
+   "age": 400,
+   "km_apart": 0.05
+  },
+  {
+   "place": "London",
+   "age": 400,
+   "km_apart": 0.05
+  },
+  {
+   "place": "Moscow",
+   "age": 400,
+   "km_apart": 0.06
+  },
+  {
+   "place": "Mumbai",
+   "age": 400,
+   "km_apart": 0.05
+  },
+  {
+   "place": "Lhasa",
+   "age": 400,
+   "km_apart": 0.05
+  },
+  {
+   "place": "Beijing",
+   "age": 400,
+   "km_apart": 0.05
+  },
+  {
+   "place": "Tokyo",
+   "age": 400,
+   "service": "not reconstructed"
+  },
+  {
+   "place": "Sydney",
+   "age": 400,
+   "km_apart": 0.05
+  },
+  {
+   "place": "Hobart",
+   "age": 400,
+   "km_apart": 0.04
+  },
+  {
+   "place": "Cape Town",
+   "age": 400,
+   "km_apart": 0.02
+  },
+  {
+   "place": "Nairobi",
+   "age": 400,
+   "km_apart": 0.05
+  },
+  {
+   "place": "Douala",
+   "age": 400,
+   "km_apart": 0.01
+  },
+  {
+   "place": "Natal",
+   "age": 400,
+   "km_apart": 0.04
+  },
+  {
+   "place": "Lima",
+   "age": 400,
+   "km_apart": 0.04
+  },
+  {
+   "place": "Anchorage",
+   "age": 400,
+   "service": "not reconstructed"
+  },
+  {
+   "place": "San Antonio",
+   "age": 540,
+   "km_apart": 0.06
+  },
+  {
+   "place": "Miami",
+   "age": 540,
+   "service": "not reconstructed"
+  },
+  {
+   "place": "Dakar",
+   "age": 540,
+   "service": "not reconstructed"
+  },
+  {
+   "place": "New York",
+   "age": 540,
+   "km_apart": 0.03
+  },
+  {
+   "place": "Halifax",
+   "age": 540,
+   "service": "not reconstructed"
+  },
+  {
+   "place": "Casablanca",
+   "age": 540,
+   "km_apart": 0.05
+  },
+  {
+   "place": "London",
+   "age": 540,
+   "service": "not reconstructed"
+  },
+  {
+   "place": "Moscow",
+   "age": 540,
+   "km_apart": 0.03
+  },
+  {
+   "place": "Mumbai",
+   "age": 540,
+   "km_apart": 0.01
+  },
+  {
+   "place": "Lhasa",
+   "age": 540,
+   "km_apart": 0.02
+  },
+  {
+   "place": "Beijing",
+   "age": 540,
+   "km_apart": 0.02
+  },
+  {
+   "place": "Tokyo",
+   "age": 540,
+   "service": "not reconstructed"
+  },
+  {
+   "place": "Sydney",
+   "age": 540,
+   "service": "not reconstructed"
+  },
+  {
+   "place": "Hobart",
+   "age": 540,
+   "km_apart": 0.02
+  },
+  {
+   "place": "Cape Town",
+   "age": 540,
+   "service": "not reconstructed"
+  },
+  {
+   "place": "Nairobi",
+   "age": 540,
+   "km_apart": 0.04
+  },
+  {
+   "place": "Douala",
+   "age": 540,
+   "km_apart": 0.03
+  },
+  {
+   "place": "Natal",
+   "age": 540,
+   "km_apart": 0.01
+  },
+  {
+   "place": "Lima",
+   "age": 540,
+   "service": "not reconstructed"
+  },
+  {
+   "place": "Anchorage",
+   "age": 540,
+   "service": "not reconstructed"
+  }
+ ]
+}
