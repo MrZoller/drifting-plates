@@ -37,6 +37,7 @@ The backdrop is two flat tones that meet behind the globe, like a table's far ed
 - Relief is shaded as if lit from the north-west, the convention on printed relief maps, and stretched about 34 times on land so that it reads.
 - One studio light from the upper left gives the water a small highlight. The light stays put as the globe turns.
 - Before 540 million years ago the relief gives way to flat tones, because only the blocks are known.
+- The equator, latitude circles every 30° and both poles are always drawn, in thin ink. Longitude lines are not drawn: before about 180 million years ago east-west position is inferred, and a grid would suggest it is known.
 
 ### Geologic periods
 
@@ -81,6 +82,7 @@ A pin's trail is a pale cord with an ink edge. The part between today and the sh
 - A released drag glides for about a quarter of a second.
 - Time eases toward where the timeline was set, over about a tenth of a second.
 - The first run carries a new pin back 250 million years in 8 seconds, with the camera following.
+- Playback has three speeds, slow, normal and fast, on one button. Normal is the pace of the first run.
 - With reduced motion set, camera moves and the first run become cuts, and the globe does not turn by itself.
 
 ## Voice

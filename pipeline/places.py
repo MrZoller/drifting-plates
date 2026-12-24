@@ -56,7 +56,7 @@ def main():
     for line in (work / 'cities15000.txt').read_text(encoding='utf-8').splitlines():
         c = line.split('\t')
         rows.append({'name': c[1], 'ascii': c[2], 'lat': float(c[4]), 'lon': float(c[5]), 'cc': c[8],
-                     'region': regions.get(f'{c[8]}.{c[10]}', ''), 'pop': int(c[14])})
+                     'region': regions.get(f'{c[8]}.{c[10]}', ''), 'pop': int(c[14]), 'capital': c[7] == 'PPLC'})
     rows.sort(key=lambda r: -r['pop'])
     country_list = sorted({countries.get(r['cc'], r['cc']) for r in rows})
     region_list = sorted({r['region'] for r in rows if r['region']})
@@ -64,9 +64,11 @@ def main():
     ri = {n: i for i, n in enumerate(region_list)}
 
     def pack(r):
-        # name, plain-letter name when it differs, region, country, lat, lon, people in thousands
-        return [r['name'], r['ascii'] if r['ascii'] != r['name'] else 0, ri.get(r['region'], -1),
-                ci[countries.get(r['cc'], r['cc'])], round(r['lat'], 3), round(r['lon'], 3), round(r['pop'] / 1000)]
+        # name, plain-letter name when it differs, region, country, lat, lon, people in thousands,
+        # and a final 1 for a national capital, so a search for a country can offer it
+        row = [r['name'], r['ascii'] if r['ascii'] != r['name'] else 0, ri.get(r['region'], -1),
+               ci[countries.get(r['cc'], r['cc'])], round(r['lat'], 3), round(r['lon'], 3), round(r['pop'] / 1000)]
+        return row + [1] if r['capital'] else row
 
     OUT.mkdir(parents=True, exist_ok=True)
     first = [pack(r) for r in rows if r['pop'] >= FIRST_TIER]
@@ -102,7 +104,7 @@ def main():
     write_json(FIXTURES / 'cities_pygplates.json', {
         'note': 'Written by pipeline/places.py. Plate ids and reconstructed positions come from pyGPlates and the Cao et al. 2024 model.',
         'ages': FIXTURE_AGES, 'cases': cases})
-    summary = {'places': len(rows), 'first_tier': len(first), 'second_tier': len(rest),
+    summary = {'places': len(rows), 'capitals': sum(r['capital'] for r in rows), 'first_tier': len(first), 'second_tier': len(rest),
                'bytes': [(OUT / 'places-1.json').stat().st_size, (OUT / 'places-2.json').stat().st_size],
                'fixture_cities': len(cases),
                'source_sha256': {n: sha256(raw / n) for n in FILES[:3]}}

@@ -122,3 +122,30 @@ test('smaller places that fail to arrive are fetched again on a later search, wi
     globalThis.fetch = realFetch;
   }
 });
+
+test('a country or a region can be searched for, and offers a place that stands for it', () => {
+  const p = new Places('');
+  p.countries = ['Georgia', 'Kenya', 'United States'];
+  p.regions = ['Georgia', 'Nairobi Area', 'Texas'];
+  p.add([
+    ['Nairobi', 0, 1, 1, -1.283, 36.817, 2750, 1],
+    ['Mombasa', 0, -1, 1, -4.054, 39.663, 799],
+    ['Tbilisi', 0, -1, 0, 41.694, 44.834, 1049, 1],
+    ['Atlanta', 0, 0, 2, 33.749, -84.388, 499],
+    ['Houston', 0, 2, 2, 29.763, -95.363, 2304],
+    ['San Antonio', 0, 2, 2, 29.424, -98.494, 1434],
+    ['Kenyatta', 0, -1, 1, -1.1, 37.0, 30],
+  ]);
+  const kenya = p.search('Kenya');
+  assert.equal(kenya[0].name, 'Nairobi');
+  assert.equal(kenya[0].via, 'Capital of Kenya');
+  assert.equal(kenya[1].name, 'Kenyatta', 'places whose own names match still follow');
+  const texas = p.search('texas');
+  assert.equal(texas[0].name, 'Houston');
+  assert.equal(texas[0].via, 'Largest city in Texas, United States');
+  const georgia = p.search('georgia').map((r) => r.via);
+  assert.deepEqual(georgia, ['Capital of Georgia', 'Largest city in Georgia, United States']);
+  assert.equal(p.search('united st')[0].via, 'Largest city in United States', 'with no capital in the list, the largest place stands in');
+  assert.equal(p.search('ke').some((r) => r.via), false, 'two letters are too few to guess a country from');
+  assert.equal(p.search('nairobi')[0].via, undefined, 'a place found by its own name is listed as itself');
+});

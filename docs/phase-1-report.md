@@ -9,8 +9,9 @@ Phase 1 is built and its automated checks pass. Its gate is not passed yet, beca
 | Part | What it does |
 | --- | --- |
 | Globe | Every plate in the model moves through the last billion years, in the Relief model look. One draw call, with one rotation per plate handed to the graphics chip each frame |
-| Time | A timeline with the geologic periods and the certainty line. Drag or tap to set the time, play in either direction, arrow keys to step, space to play or pause |
-| Pin | Pick a place by typing a city or town, by tapping the globe at any age, or by device location. The pin rides its plate |
+| Time | A timeline with the geologic periods and the certainty line. Drag or tap to set the time, play in either direction at three speeds, arrow keys to step, space to play or pause |
+| Pin | Pick a place by typing a city, town or country, by tapping the globe at any age, or by device location. A country offers its capital, and a state or region its largest city. The card shows the state or country beside the pin's name. The pin rides its plate |
+| Orientation | The equator, latitude circles every 30° and both poles are always drawn |
 | Trail | The pin's whole path, drawn solid, dashed or dotted by how well that stretch is known, with a bead where each geologic period begins |
 | Readout | Fixed sentences filled from the data: latitude then, and how far north or south the place has moved since. No east-west number is given for the past |
 | First run | A new pin is carried back 250 million years in 8 seconds while the camera follows |
@@ -76,7 +77,7 @@ Not measured: frame rate on real devices, and load time over a mobile connection
 
 ### Tests
 
-`npm test` in `site/` runs 21 tests: the plate-motion math, the crust lookup against pyGPlates, pins, links, the timeline's scale, the readout sentences and place search. All pass.
+`npm test` in `site/` runs 22 tests: the plate-motion math, the crust lookup against pyGPlates, pins, links, the timeline's scale, the readout sentences and place search. All pass.
 
 ## What the build found
 
@@ -112,6 +113,9 @@ Before about 180 million years ago almost no present-day sea floor exists, so th
 4. **The place list is GeoNames, places of 15,000 people or more.** Its license, CC BY 4.0, was read from the readme in its download folder on 24 December 2026. Smaller towns are not in it; the page says to try a larger town nearby or tap the globe. GeoNames also publishes a list down to 5,000 people, at about twice the size.
 5. **Period boundaries follow the 2024/12 chart** of the International Commission on Stratigraphy, which moved the start of the Cretaceous to 143.1 million years ago.
 6. **The mesh is the model's present-day plate polygons, slightly simplified.** Outlines move by up to 2 km and are then grown by 3 km so that neighbors overlap by a hair. Without that, hairline gaps show between pieces of the same continent.
+
+7. **Latitude lines are drawn and longitude lines are not.** Latitude is the one coordinate the model pins down through deep time. Before about 180 million years ago east-west position is inferred, and a full grid would suggest it is known.
+8. **Three playback speeds:** 8, 31 and 125 million years per second. The first run keeps its own pace whatever the setting.
 
 ## What the gate needs
 

@@ -19,6 +19,8 @@ const DATA = new URL('data/v1/', document.baseURI).href;
 const FIRST_STOP = 250;        // the first run rests here, at Pangaea
 const FIRST_RUN_SECONDS = 8;
 const PLAY_RATE = FIRST_STOP / FIRST_RUN_SECONDS;      // million years per second
+// Playback speeds, in million years per second. Normal is the pace of the first run.
+const SPEEDS = [{ name: 'slow', rate: 8 }, { name: 'normal', rate: PLAY_RATE }, { name: 'fast', rate: 125 }];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const $ = (id) => document.getElementById(id);
@@ -26,7 +28,7 @@ const app = $('app');
 const el = {
   when: $('when'), period: $('period'), stage: $('stage'), shadow: $('shadow'), toast: $('toast'),
   pick: $('pick'), pinned: $('pinned'), form: $('place-form'), input: $('place'), matches: $('matches'),
-  pinName: $('pin-name'),
+  pinName: $('pin-name'), pinWhere: $('pin-where'), speed: $('speed'),
   formNote: $('form-note'), main: $('readout-main'), note: $('readout-note'), status: $('status'),
   track: $('track'), periods: $('periods'), sure: $('sure'), handle: $('handle'),
   playPast: $('play-past'), playToday: $('play-today'), credit: $('credit'),
@@ -38,6 +40,8 @@ const state = {
   target: 0,           // the age the timeline was last set to; the shown age eases toward it
   playing: 0,          // +1 back in time, -1 toward today, 0 stopped
   rate: PLAY_RATE,
+  speed: 1,            // which of SPEEDS the play buttons use
+  ownPace: false,      // the current run set its own rate, such as the first run
   stopAt: null,        // where the current run ends
   pin: null,
   follow: false,       // the camera keeps the pin in view
@@ -104,7 +108,7 @@ async function start() {
   setAgeUi(state.age);
   requestFrame();
   // The place list is not needed for the first picture; fetch it once that is up.
-  (window.requestIdleCallback ?? ((f) => setTimeout(f, 300)))(() => places.load().catch(() => {}));
+  (window.requestIdleCallback ?? ((f) => setTimeout(f, 300)))(() => places.load().then(fillContext).catch(() => {}));
 }
 
 // No blank screens: a device that cannot draw the globe gets a still picture of it and a plain reason.
@@ -242,14 +246,15 @@ function cancelFlight() {
   state.flight = null;
 }
 
-function play(direction, { stopAt = null, rate = PLAY_RATE } = {}) {
+function play(direction, { stopAt = null, rate = null } = {}) {
   touched();
   cancelFlight();
   if (direction > 0 && state.target >= SPAN) return;
   if (direction < 0 && state.target <= 0) return;
   state.playing = direction;
   state.stopAt = stopAt;
-  state.rate = rate;
+  state.ownPace = rate !== null;
+  state.rate = rate ?? SPEEDS[state.speed].rate;
   if (state.pin) state.follow = true;
   if (reducedMotion.matches && stopAt !== null) {        // no long animations: go straight there
     state.target = stopAt;
@@ -285,14 +290,17 @@ function pinNow() {
 
 // Drop a pin on a piece of crust: what findCrust returned for a tap, or crustToday for a place
 // picked by name. Returns false when there is no crust to pin.
-function dropPin(crust, name, { run = true, personal = false, subject } = {}) {
+function dropPin(crust, name, { run = true, personal = false, subject, context = '' } = {}) {
   if (!crust) return false;
   placeChoice += 1;
   state.pin = makePin(motion, crust, { name, subject, personal });
+  state.pin.context = context;          // the state or country, shown beside the name
   const { lon, lat } = state.pin;
   el.pick.hidden = true;
   el.pinned.hidden = false;
   el.pinName.textContent = name;
+  el.pinWhere.textContent = context;
+  if (!context) fillContext();
   el.formNote.textContent = '';
   touched();
   drawnAge = -1;
@@ -360,11 +368,24 @@ function onTap(x, y) {
   dropPin(hit, name, options);       // the crust that was tapped, not a second lookup at today's positions
 }
 
-// A tag for a pin that was not picked by name, and how a sentence should refer to it.
+// A tag for a pin that was not picked by name, how a sentence should refer to it, and the state
+// or country of the place it is named after.
 function spotName(near, lat, lon, options = {}) {
-  if (near && near.km < 12) return [near.place.name, options];
-  if (near) return [`Near ${near.place.name}`, { ...options, subject: `this spot near ${near.place.name}` }];
-  return [coordinateName(lat, lon), { ...options, subject: 'this spot' }];
+  if (!near) return [coordinateName(lat, lon), { ...options, subject: 'this spot' }];
+  const context = placeLabel(near.place);
+  if (near.km < 12) return [near.place.name, { ...options, context }];
+  return [`Near ${near.place.name}`, { ...options, context, subject: `this spot near ${near.place.name}` }];
+}
+
+// A pin restored from a link, or dropped before the place list arrived, has no state or country
+// yet. Once the list is in, take it from the nearest listed place.
+function fillContext() {
+  const pin = state.pin;
+  if (!pin || pin.context || !places.rows.length) return;
+  const near = places.nearest(pin.lat, pin.lon, 80);
+  if (!near) return;
+  pin.context = placeLabel(near.place);
+  el.pinWhere.textContent = pin.context;
 }
 
 // ---------- camera ----------
@@ -478,13 +499,21 @@ function bindUi() {
   };
   // The smaller places arrive after the larger ones. If someone is mid-search then, search again.
   places.onMore = () => {
+    fillContext();
     if (!el.pick.hidden && document.activeElement === el.input && el.input.value.trim().length >= 2) refresh();
   };
+
+  // Playback speed: one button that steps through slow, normal and fast.
+  el.speed.addEventListener('click', () => {
+    state.speed = (state.speed + 1) % SPEEDS.length;
+    el.speed.textContent = `Speed: ${SPEEDS[state.speed].name}`;
+    if (state.playing && !state.ownPace) state.rate = SPEEDS[state.speed].rate;
+  });
   const choose = (r) => {
     el.input.value = r.name;
     showMatches([]);
     el.input.blur();
-    pinToday(r.lon, r.lat, r.name);
+    pinToday(r.lon, r.lat, r.name, { context: placeLabel(r) });
   };
   el.input.addEventListener('focus', () => { touched(); places.load().catch(() => {}); });
   el.input.addEventListener('input', refresh);
@@ -557,7 +586,7 @@ function showMatches(list, onChoose) {
     const name = document.createElement('span');
     name.textContent = r.name;
     const where = document.createElement('span');
-    where.textContent = placeLabel(r);
+    where.textContent = r.via ?? placeLabel(r);
     li.append(name, where);
     li.addEventListener('pointerdown', (e) => { e.preventDefault(); onChoose(r); });
     return li;

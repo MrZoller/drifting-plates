@@ -31,6 +31,8 @@ export class Overlay {
     const c = this.ctx;
     c.setTransform(this.ratio, 0, 0, this.ratio, 0, 0);
     c.clearRect(0, 0, this.width, this.height);
+    this.pole([0, 0, 1], 'North Pole');
+    this.pole([0, 0, -1], 'South Pole');
     if (!pin) return { pinVisible: false };
     const pts = pin.trail.map((v) => this.globe.toScreen(v));
     this.cord(pts, age);
@@ -47,6 +49,31 @@ export class Overlay {
       this.tag(pin.name, here.x, here.y, { side: 1, tilt: -4 });
     }
     return { pinVisible: Boolean(here && here.front) };
+  }
+
+  // The poles are always marked, so that north and south can be told at any age.
+  pole(v, label) {
+    const p = this.globe.toScreen(v);
+    if (!p.front) return;
+    const c = this.ctx;
+    c.beginPath();
+    c.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
+    c.fillStyle = INK;
+    c.fill();
+    c.lineWidth = 1.5;
+    c.strokeStyle = PAPER;
+    c.stroke();
+    c.font = '600 11px "Instrument Sans Variable", "Instrument Sans", system-ui, sans-serif';
+    c.textBaseline = 'middle';
+    c.textAlign = 'left';
+    const w = c.measureText(label).width;
+    const x = p.x + 8 + w > this.width - 2 ? p.x - 8 - w : p.x + 8;
+    c.lineWidth = 3;
+    c.lineJoin = 'round';
+    c.strokeStyle = 'rgba(251, 250, 247, 0.85)';
+    c.strokeText(label, x, p.y);
+    c.fillStyle = INK;
+    c.fillText(label, x, p.y);
   }
 
   cord(pts, age) {

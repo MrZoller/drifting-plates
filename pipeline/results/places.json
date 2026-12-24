@@ -1,10 +1,11 @@
 {
  "places": 34304,
+ "capitals": 241,
  "first_tier": 6292,
  "second_tier": 28012,
  "bytes": [
-  318135,
-  1234851
+  318461,
+  1235007
  ],
  "fixture_cities": 400,
  "source_sha256": {

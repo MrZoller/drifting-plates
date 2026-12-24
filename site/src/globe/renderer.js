@@ -32,6 +32,19 @@ const SHARED = /* glsl */ `
     float gloss = pow(max(r, 0.0), 90.0) * 0.20 + pow(max(r, 0.0), 6.0) * 0.10;
     return c + gloss * wet * uShine;
   }
+  // Latitude lines, about a pixel wide at any zoom: the equator, and fainter circles every 30 degrees.
+  // Only latitude is drawn. In this reference frame it is the one coordinate that is known through
+  // deep time; a full grid would suggest that east-west position is known too.
+  float lineAt(float lat, float at, float width) {
+    float d = abs(lat - at) / max(fwidth(lat), 1e-5);
+    return 1.0 - smoothstep(width - 0.5, width + 0.5, d);
+  }
+  vec3 latitudeLines(vec3 c, vec3 world) {
+    float lat = degrees(asin(clamp(world.z, -1.0, 1.0)));
+    float minor = max(max(lineAt(lat, 30.0, 0.55), lineAt(lat, -30.0, 0.55)), max(lineAt(lat, 60.0, 0.55), lineAt(lat, -60.0, 0.55)));
+    c = mix(c, vec3(0.106, 0.114, 0.118), minor * 0.26);
+    return mix(c, vec3(0.106, 0.114, 0.118), lineAt(lat, 0.0, 0.8) * 0.6);
+  }
 `;
 
 const PLATE_VERTEX = /* glsl */ `
@@ -42,6 +55,7 @@ const PLATE_VERTEX = /* glsl */ `
   uniform float uAge;
   uniform float uAgeScale;
   out vec3 vPresent;
+  out vec3 vWorld;
   out vec3 vNormal;
   out float vAlpha;
   vec3 turn(vec4 q, vec3 v) {
@@ -58,6 +72,7 @@ const PLATE_VERTEX = /* glsl */ `
     if (q.w > 1.5) alpha = 0.0;                              // the model has no rotation this far back
     vec3 world = q.w > 1.5 ? p : turn(q, p);
     vPresent = p;
+    vWorld = world;
     vNormal = mat3(viewMatrix) * world;
     vAlpha = alpha;
     gl_Position = alpha <= 0.002 ? vec4(2.0, 2.0, 2.0, 1.0) : projectionMatrix * viewMatrix * vec4(world, 1.0);
@@ -71,6 +86,7 @@ const PLATE_FRAGMENT = /* glsl */ `
   uniform float uLod;
   uniform float uDetail;
   in vec3 vPresent;
+  in vec3 vWorld;
   in vec3 vNormal;
   in float vAlpha;
   out vec4 fragColor;
@@ -83,13 +99,15 @@ const PLATE_FRAGMENT = /* glsl */ `
     // Before the record of ancient shorelines begins, only the blocks are known: flat tones, no relief.
     vec3 plain = mix(vec3(0.886, 0.855, 0.757), mix(vec3(0.60, 0.80, 0.78), vec3(0.24, 0.52, 0.59), smoothstep(0.25, 0.8, wet)), step(0.04, wet));
     vec3 color = mix(plain, relief, uDetail);
-    fragColor = vec4(light(color, normalize(vNormal), smoothstep(0.05, 0.3, wet)), vAlpha);
+    fragColor = vec4(light(latitudeLines(color, normalize(vWorld)), normalize(vNormal), smoothstep(0.05, 0.3, wet)), vAlpha);
   }
 `;
 
 const BASE_VERTEX = /* glsl */ `
   out vec3 vNormal;
+  out vec3 vWorld;
   void main() {
+    vWorld = normalize(position);
     vNormal = mat3(viewMatrix) * normalize(position);
     gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.0);
   }
@@ -100,10 +118,11 @@ const BASE_VERTEX = /* glsl */ `
 const BASE_FRAGMENT = /* glsl */ `
   precision highp float;
   in vec3 vNormal;
+  in vec3 vWorld;
   out vec4 fragColor;
   ${SHARED}
   void main() {
-    fragColor = vec4(light(vec3(0.118, 0.392, 0.467), normalize(vNormal), 1.0), 1.0);
+    fragColor = vec4(light(latitudeLines(vec3(0.118, 0.392, 0.467), normalize(vWorld)), normalize(vNormal), 1.0), 1.0);
   }
 `;
 

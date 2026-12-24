@@ -116,14 +116,14 @@ v1 is five groups of features. Must items define the launch, Should items follow
 | Globe and time | See-through oceans: the sea floor is drawn in shaded relief under a thin water tint, so ridges and trenches show at a glance | Must |
 | Globe and time | Surviving sea floor carried back: ocean floor that still exists keeps its measured shapes as it moves back in time, and floor since lost is a smoother estimate | Should |
 | Globe and time | Plainer drawing before 540 Ma, where only continental blocks are known | Must |
-| Globe and time | Play, scrub and step controls, plus jump buttons for about 8 named moments | Must |
-| Globe and time | Faint modern coastlines and borders, on by default, to keep visitors oriented | Must |
+| Globe and time | Play at three speeds, scrub and step controls, plus jump buttons for about 8 named moments | Must |
+| Globe and time | The equator, latitude circles and both poles, always drawn, to keep visitors oriented. Faint modern coastlines and borders, on by default | Must |
 | Globe and time | Plates view: one toggle fades the terrain and shows each plate, its boundaries by type, and streaks for direction and speed. Outlines, pins, trails and labels stay | Must |
 | Globe and time | Sea floor colored by age in the plates view | Should |
 | Globe and time | Cross-section cards: tapping a boundary shows a labeled diagram of what happens beneath that kind of boundary | Should |
 | Globe and time | Why cards: about 20 short cards, each opened from the thing it explains, saying what it is, why it happens and how we know | Should |
 | Globe and time | Lens: a draggable circle that reveals the plates view inside it | Later |
-| Follow a place | Add a pin by city search, tap or device location. Search uses a bundled list, so nothing typed leaves the device | Must |
+| Follow a place | Add a pin by searching for a city, town or country, by tap or by device location. A country offers its capital. Search uses a bundled list, so nothing typed leaves the device | Must |
 | Follow a place | Trail showing the pin’s whole path, colored by age | Must |
 | Follow a place | Readout at any time: latitude, and whether the spot was land, shallow sea, deep ocean or ice | Must |
 | Follow a place | Sea history strip: a band for the pin showing dry land, shallow sea or deep ocean from 540 Ma to today, with a “near the shoreline” state where the data cannot decide | Must |

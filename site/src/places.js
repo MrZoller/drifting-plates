@@ -25,6 +25,8 @@ export class Places {
     this.rest = null;
     this.complete = false;      // true once the smaller places are in too
     this.onMore = null;         // called when they arrive
+    this.byCountry = new Map();  // country -> { key, capital, largest }
+    this.byRegion = new Map();   // "region, country" -> { key, largest }
   }
 
   // Starts loading if it has not begun. Resolves when the first file is in; the second follows.
@@ -77,11 +79,41 @@ export class Places {
   }
 
   add(rows) {
-    for (const [name, plain, region, country, lat, lon, thousands] of rows) {
+    for (const [name, plain, region, country, lat, lon, thousands, capital] of rows) {
       // a place is found by its own name and by its plain-letter spelling: Łódź and Lodz
       const keys = [...new Set([fold(name), fold(plain || name)])].filter(Boolean);
-      this.rows.push({ name, keys, region: region >= 0 ? this.regions[region] : '', country: this.countries[country], lat, lon, thousands });
+      const row = { name, keys, region: region >= 0 ? this.regions[region] : '', country: this.countries[country], lat, lon, thousands };
+      this.rows.push(row);
+      // what a search for a country or a region offers: the capital, or the largest place
+      let c = this.byCountry.get(row.country);
+      if (!c) this.byCountry.set(row.country, (c = { key: fold(row.country), capital: null, largest: row }));
+      if (capital) c.capital = row;
+      if (thousands > c.largest.thousands) c.largest = row;
+      if (row.region && row.region !== row.name) {
+        const label = `${row.region}, ${row.country}`;
+        const r = this.byRegion.get(label);
+        if (!r) this.byRegion.set(label, { key: fold(row.region), largest: row });
+        else if (thousands > r.largest.thousands) r.largest = row;
+      }
     }
+  }
+
+  // Places that stand for a country or a region whose name matches: "Kenya" offers Nairobi.
+  areas(q) {
+    if (q.length < 3) return [];
+    const found = [];
+    for (const [country, c] of this.byCountry) {
+      const at = wordStart(c.key, q);
+      if (at < 0) continue;
+      const row = c.capital ?? c.largest;
+      found.push({ ...row, via: c.capital ? `Capital of ${country}` : `Largest city in ${country}`, rank: (at === 0 ? 0 : 1) + (c.key === q ? -1 : 0), size: c.largest.thousands });
+    }
+    for (const [label, r] of this.byRegion) {
+      const at = wordStart(r.key, q);
+      if (at < 0) continue;
+      found.push({ ...r.largest, via: `Largest city in ${label}`, rank: (at === 0 ? 0.5 : 1.5) + (r.key === q ? -1 : 0), size: r.largest.thousands });
+    }
+    return found.sort((a, b) => a.rank - b.rank || b.size - a.size).slice(0, 3);
   }
 
   // Best matches for what has been typed: names that start with it first, larger places first.
@@ -109,7 +141,17 @@ export class Places {
     const bySize = (a, b) => b.thousands - a.thousands;
     exact.sort(bySize);
     const others = starts.sort(bySize);
-    return [...exact, ...others, ...inside.sort(bySize)].slice(0, limit);
+    // A country or region by that name comes right after any place with exactly that name.
+    const seen = new Set();
+    const out = [];
+    for (const r of [...exact, ...(extra.length ? [] : this.areas(q)), ...others, ...inside.sort(bySize)]) {
+      const id = `${r.name}|${r.lat}|${r.lon}`;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      out.push(r);
+      if (out.length === limit) break;
+    }
+    return out;
   }
 
   // The nearest listed place within maxKm of a point, for naming a tapped spot.

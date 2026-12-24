@@ -177,6 +177,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pin-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -6px 0 0; }
 .card .pin-name { font-family: var(--text); font-size: 13px; font-weight: 700; letter-spacing: 0; line-height: 1.3; }
 .pin-head .link { min-height: 40px; font-size: 13px; white-space: nowrap; }
+.pin-where { font-weight: 500; color: var(--ink-soft); }
+.pin-where:empty { display: none; }
 
 /* The timeline */
 .timeline { grid-area: timeline; display: flex; flex-direction: column; gap: 3px; }
@@ -207,7 +209,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   pointer-events: none;
 }
 .track:focus-visible { outline-offset: 4px; }
-.legend { display: flex; justify-content: center; gap: 18px; font-size: 12px; font-weight: 500; color: var(--ink-soft); }
+.legend { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 18px; font-size: 12px; font-weight: 500; color: var(--ink-soft); }
+.legend .link { font-size: 12px; min-height: 32px; min-width: 96px; text-align: right; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .line { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--ink); }
 
