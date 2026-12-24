@@ -483,12 +483,12 @@ Phase 0 finished on 23 December 2026 and its gate passed. Its measurements, and 
 - **Time span.** v1 reaches back to 1,000 Ma. Decided on 24 December 2026.
 - **Open source.** Decided on 24 December 2026. The code and the data pipeline will be published, which backs the sourcing promise. The future scenario files keep their non-commercial terms whatever licence the code takes.
 - **Languages.** English only at launch. Decided on 24 December 2026.
+- **Plates that lurch.** Decided on 24 December 2026: smooth and say so. Where the spine model moves a small plate faster than 400 km per million years for a moment, the site eases the jump, and the methods page says which plates and by how much. The accuracy checks still run on the model’s own motion.
 
 ### Open decisions
 
-1. **Plates that lurch.** On 61 small plates the spine model moves a plate faster than 400 km per million years for a moment. The choices are to show them as the model has them, to smooth them and say so, or to hide them.
-2. **Australia and East Africa before the fork.** The scenarios already disagree on these two blocks before +25 Myr, by up to 1,070 km. The shared track needs one rule for drawing them.
-3. **Code licence.** Which open licence the code and the data pipeline take. To choose before the repo is made public.
+1. **Australia and East Africa before the fork.** The scenarios already disagree on these two blocks before +25 Myr, by up to 1,070 km. The shared track needs one rule for drawing them.
+2. **Code licence.** Which open licence the code and the data pipeline take. To choose before the repo is made public.
 
 ## Sources
 
