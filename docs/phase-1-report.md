@@ -16,7 +16,7 @@ Phase 1 is built and its automated checks pass. Its gate is not passed yet, beca
 | First run | A new pin is carried back 250 million years in 8 seconds while the camera follows |
 | Layout | One column on an upright phone. The card docks at the side on a phone turned sideways and on screens 860 px or wider |
 | Sources | A credit line that is always on screen, and a sources sheet generated from the build's manifest |
-| Link | The page address keeps the time and the pin, so a copied link opens the same view. A pin placed by device location is left out of the address |
+| Link | The page address keeps the time, the pin and the plate the pin rides, so a copied link opens the same view. A pin placed by device location is left out of the address |
 | Fallback | A device without WebGL 2 gets a still picture and a plain reason |
 | Pipeline | `pipeline/build.py` turns the published datasets into the bundle the site loads, and writes a manifest with a checksum for every file |
 
@@ -76,7 +76,7 @@ Not measured: frame rate on real devices, and load time over a mobile connection
 
 ### Tests
 
-`npm test` in `site/` runs 17 tests: the plate-motion math, the crust lookup against pyGPlates, pins, the timeline's scale, the readout sentences and place search. All pass.
+`npm test` in `site/` runs 20 tests: the plate-motion math, the crust lookup against pyGPlates, pins, links, the timeline's scale, the readout sentences and place search. All pass.
 
 ## What the build found
 

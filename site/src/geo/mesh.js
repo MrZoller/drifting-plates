@@ -40,13 +40,14 @@ export function loadMesh(meta, buffer) {
 //   rotations  x, y, z, w per plate number, from fillRotations at the same age
 // Returns { plate, present, until, since } with the point's present-day unit vector, or null where
 // no crust that still exists today was there. Where pieces overlap, the one drawn last wins, to
-// match the picture.
-export function findCrust(mesh, rotations, age, world) {
+// match the picture. Pass `only`, a plate number, to look on that plate alone.
+export function findCrust(mesh, rotations, age, world, only = -1) {
   const { position: P, index: I, caps, until, since, ageScale } = mesh;
   const scaled = age * ageScale;
   let best = null;
   for (let p = mesh.meta.plates - 1; p >= 0 && !best; p -= 1) {
     const o = p * 4;
+    if (only >= 0 && p !== only) continue;
     if (rotations[o + 3] > 1.5) continue;
     const local = unrotate([rotations[o], rotations[o + 1], rotations[o + 2], rotations[o + 3]], world);
     const [lx, ly, lz] = local;

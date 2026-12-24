@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { fillRotations, kmBetween, loadMotion, lonLatToVec } from '../src/geo/rotate.js';
 import { findCrust, loadMesh } from '../src/geo/mesh.js';
 import { crustToday, makePin, pinPosition } from '../src/pin.js';
+import { decodeLink, encodeLink } from '../src/link.js';
 
 // Two pieces of crust whose present-day outlines overlap exactly, on two plates. Plate 202 is drawn
 // on top today. Back in time it turns a quarter of the way round the pole; plate 101 stays put.
@@ -40,6 +41,32 @@ test('a pin dropped by a tap in the past keeps the crust that was tapped', () =>
 
   const wrong = makePin(motion, crustToday(mesh, motion, tapped.present), { name: 'Looked up again' });
   assert.ok(kmBetween(pinPosition(motion, wrong, 100), where) > 9000, 'a second lookup at today\'s positions would put it a quarter turn away');
+});
+
+test('a saved pin finds its own plate again, and its link carries the plate', () => {
+  const { mesh, motion } = overlapping();
+  const where = lonLatToVec(0, 0);
+  const tapped = findCrust(mesh, fillRotations(motion, 100, new Float32Array(8)), 100, where);
+  const pin = makePin(motion, tapped, { name: 'Near Nowhere' });
+  const hash = encodeLink({ age: 100, pin });
+  assert.equal(hash, '#t=100&p=0.000,0.000&c=101&n=Near%20Nowhere');
+  const back = decodeLink(hash);
+  assert.deepEqual(back, { age: 100, pin: { lat: 0, lon: 0, name: 'Near Nowhere', plateId: 101 } });
+  const again = makePin(motion, crustToday(mesh, motion, lonLatToVec(back.pin.lon, back.pin.lat), back.pin.plateId), { name: back.pin.name });
+  assert.equal(again.plateId, 101);
+  assert.ok(kmBetween(pinPosition(motion, again, 100), where) < 1, 'the restored pin is where the tap was');
+  // a plate the bundle does not know, or one with no crust at that spot, falls back to the plate on top
+  assert.equal(motion.ids[crustToday(mesh, motion, where, 999).plate], 202);
+  assert.equal(motion.ids[crustToday(mesh, motion, where).plate], 202);
+});
+
+test('links leave out a pin placed by device location, and drop anything malformed', () => {
+  assert.equal(encodeLink({ age: 0, pin: null }), '');
+  assert.equal(encodeLink({ age: 66, pin: { lat: 1, lon: 2, name: 'x', plateId: 5, personal: true } }), '#t=66');
+  assert.deepEqual(decodeLink('#t=abc&p=95,10'), { age: null, pin: null });
+  assert.deepEqual(decodeLink('#t=5000'), { age: 1000, pin: null });
+  assert.deepEqual(decodeLink('#p=29.42,-98.49&c=x'), { age: null, pin: { lat: 29.42, lon: -98.49, name: '', plateId: null } });
+  assert.deepEqual(decodeLink(''), { age: null, pin: null });
 });
 
 test('a pin has no position before its ground existed', () => {

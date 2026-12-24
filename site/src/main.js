@@ -13,6 +13,7 @@ import { CERTAINTY, PERIODS, SPAN, ageToX, ageWords, periodAt, snapAge, xToAge }
 import { coordinateName, readout } from './readout.js';
 import { Places, placeLabel } from './places.js';
 import { crustToday, makePin, pinPosition } from './pin.js';
+import { decodeLink, encodeLink } from './link.js';
 
 const DATA = new URL('data/v1/', document.baseURI).href;
 const FIRST_STOP = 250;        // the first run rests here, at Pangaea
@@ -84,7 +85,14 @@ async function start() {
   overlay = new Overlay($('overlay'), globe);
   controls = new Controls($('overlay'), globe.view, () => globe.size.radius, {
     change: requestFrame,
-    grab: () => { touched(); state.follow = false; state.flight = null; },
+    grab: () => {
+      // Taking hold of the globe ends a camera move, but not the run that was to follow it.
+      touched();
+      const flight = state.flight;
+      state.flight = null;
+      flight?.then?.();
+      state.follow = false;
+    },
     tap: onTap,
   });
   bindUi();
@@ -228,8 +236,14 @@ function setTarget(age) {
   requestFrame();
 }
 
+// A camera move that is under way, and whatever was to follow it, such as the first run.
+function cancelFlight() {
+  state.flight = null;
+}
+
 function play(direction, { stopAt = null, rate = PLAY_RATE } = {}) {
   touched();
+  cancelFlight();
   if (direction > 0 && state.target >= SPAN) return;
   if (direction < 0 && state.target <= 0) return;
   state.playing = direction;
@@ -292,9 +306,11 @@ function dropPin(crust, name, { run = true, personal = false, subject } = {}) {
   return true;
 }
 
-const pinToday = (lon, lat, name, options) => dropPin(crustToday(mesh, motion, lonLatToVec(lon, lat)), name, options);
+const pinToday = (lon, lat, name, options, plateId = null) => dropPin(crustToday(mesh, motion, lonLatToVec(lon, lat), plateId), name, options);
 
 function clearPin() {
+  cancelFlight();
+  if (state.playing) stopPlaying();
   state.pin = null;
   state.follow = false;
   el.pinned.hidden = true;
@@ -398,6 +414,7 @@ function bindUi() {
     dragging = true;
     el.track.setPointerCapture(e.pointerId);
     touched();
+    cancelFlight();                 // setting the time by hand calls off a first run that has not begun
     if (state.playing) stopPlaying();
     if (state.pin) state.follow = true;
     setTarget(fromPointer(e));
@@ -409,6 +426,7 @@ function bindUi() {
 
   const stepTime = (delta) => {
     touched();
+    cancelFlight();
     if (state.playing) stopPlaying();
     if (state.pin) state.follow = true;
     const fine = state.target < 10 && Math.abs(delta) === 1 ? delta * 0.5 : delta;
@@ -582,13 +600,7 @@ function buildSources(sources) {
 
 function saveLink() {
   if (!motion) return;
-  const parts = [];
-  if (state.target > 0) parts.push(`t=${snapAge(state.target)}`);
-  const pin = state.pin;
-  if (pin && !pin.personal) {
-    parts.push(`p=${pin.lat.toFixed(3)},${pin.lon.toFixed(3)}`, `n=${encodeURIComponent(pin.name)}`);
-  }
-  const hash = parts.length ? `#${parts.join('&')}` : '';
+  const hash = encodeLink({ age: state.target, pin: state.pin });
   if (hash === location.hash) return;
   try {
     history.replaceState(null, '', hash || location.pathname + location.search);
@@ -598,21 +610,17 @@ function saveLink() {
 }
 
 function restoreFromLink() {
-  const q = new URLSearchParams(location.hash.slice(1));
-  const t = Number(q.get('t'));
-  const p = (q.get('p') ?? '').split(',').map(Number);
-  if (Number.isFinite(t) && t > 0) {
-    state.target = Math.min(SPAN, t);
-    state.age = state.target;
+  const { age, pin } = decodeLink(location.hash);
+  if (age !== null) {
+    state.target = age;
+    state.age = age;
     touched();
   }
-  if (p.length === 2 && p.every(Number.isFinite) && Math.abs(p[0]) <= 90 && Math.abs(p[1]) <= 180) {
-    const name = (q.get('n') ?? '').slice(0, 60) || coordinateName(p[0], p[1]);
-    const subject = name.startsWith('Near ') ? `this spot near ${name.slice(5)}` : (q.get('n') ? undefined : 'this spot');
-    if (pinToday(p[1], p[0], name, { run: false, subject })) {
-      const now = pinNow() ?? state.pin.present;
-      const [lon, lat] = vecToLonLat(now);
-      Object.assign(globe.view, { lon, lat: lat * 0.85 });
-    }
+  if (!pin) return;
+  const name = pin.name || coordinateName(pin.lat, pin.lon);
+  const subject = name.startsWith('Near ') ? `this spot near ${name.slice(5)}` : (pin.name ? undefined : 'this spot');
+  if (pinToday(pin.lon, pin.lat, name, { run: false, subject }, pin.plateId)) {
+    const [lon, lat] = vecToLonLat(pinNow() ?? state.pin.present);
+    Object.assign(globe.view, { lon, lat: lat * 0.85 });
   }
 }

@@ -1,0 +1,31 @@
+// The page address keeps the view: the time, and the pin with the plate it rides.
+//
+// The plate is kept because a pin dropped by a tap in the past may sit on crust that lies under
+// another plate's outline today; the coordinates alone would not say which of the two it was.
+// A pin placed by device location is never written to the address.
+
+import { SPAN, snapAge } from './time.js';
+
+export function encodeLink({ age, pin }) {
+  const parts = [];
+  if (age > 0) parts.push(`t=${snapAge(age)}`);
+  if (pin && !pin.personal) {
+    parts.push(`p=${pin.lat.toFixed(3)},${pin.lon.toFixed(3)}`, `c=${pin.plateId}`, `n=${encodeURIComponent(pin.name)}`);
+  }
+  return parts.length ? `#${parts.join('&')}` : '';
+}
+
+// Returns { age, pin } where age is a number or null, and pin is null or
+// { lat, lon, name (may be empty), plateId (a number or null) }. Anything malformed is dropped.
+export function decodeLink(hash) {
+  const q = new URLSearchParams(String(hash).replace(/^#/, ''));
+  const t = Number(q.get('t'));
+  const age = q.has('t') && Number.isFinite(t) && t > 0 ? Math.min(SPAN, t) : null;
+  const p = (q.get('p') ?? '').split(',').map(Number);
+  let pin = null;
+  if (p.length === 2 && p.every(Number.isFinite) && Math.abs(p[0]) <= 90 && Math.abs(p[1]) <= 180) {
+    const c = Number(q.get('c'));
+    pin = { lat: p[0], lon: p[1], name: (q.get('n') ?? '').slice(0, 60), plateId: q.has('c') && Number.isInteger(c) && c >= 0 ? c : null };
+  }
+  return { age, pin };
+}

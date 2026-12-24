@@ -8,10 +8,13 @@ import { fillRotations, plateRotation, rotate, vecToLonLat } from './geo/rotate.
 import { findCrust } from './geo/mesh.js';
 import { SPAN } from './time.js';
 
-// The crust under a present-day point (unit vector), as the globe draws it today.
-export function crustToday(mesh, motion, present) {
+// The crust under a present-day point (unit vector), as the globe draws it today. With plateId,
+// the crust of that plate there if it has any: this is how a saved pin finds its own plate again
+// where two outlines overlap.
+export function crustToday(mesh, motion, present, plateId = null) {
   const today = fillRotations(motion, 0, new Float32Array(motion.ids.length * 4));
-  return findCrust(mesh, today, 0, present);
+  const number = plateId === null ? -1 : motion.ids.indexOf(plateId);
+  return (number >= 0 ? findCrust(mesh, today, 0, present, number) : null) ?? findCrust(mesh, today, 0, present);
 }
 
 // crust: what findCrust returned, for today or for any age. The trail holds the pin's position

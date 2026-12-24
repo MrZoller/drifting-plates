@@ -2,7 +2,17 @@
 //
 // The list comes in two files: places of 100,000 people or more load first, the rest after.
 
-const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+// Lower case, accents dropped, anything that is not a letter or a digit turned into one space.
+// Letters that have no plain form, such as the Polish Ł, are kept as they are.
+const fold = (s) => s.normalize('NFD').replace(/\p{M}+/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+// Where q starts a word in key: 0 at the very start, a larger number inside, -1 if nowhere.
+function wordStart(key, q) {
+  for (let at = key.indexOf(q); at >= 0; at = key.indexOf(q, at + 1)) {
+    if (at === 0 || key[at - 1] === ' ') return at;
+  }
+  return -1;
+}
 
 export class Places {
   constructor(base) {
@@ -50,7 +60,9 @@ export class Places {
 
   add(rows) {
     for (const [name, plain, region, country, lat, lon, thousands] of rows) {
-      this.rows.push({ name, key: fold(plain || name), region: region >= 0 ? this.regions[region] : '', country: this.countries[country], lat, lon, thousands });
+      // a place is found by its own name and by its plain-letter spelling: Łódź and Lodz
+      const keys = [...new Set([fold(name), fold(plain || name)])].filter(Boolean);
+      this.rows.push({ name, keys, region: region >= 0 ? this.regions[region] : '', country: this.countries[country], lat, lon, thousands });
     }
   }
 
@@ -63,16 +75,22 @@ export class Places {
     const extra = rest.map(fold).filter(Boolean);
     const starts = [];
     const inside = [];
+    const exact = [];
     for (const r of this.rows) {
-      const at = r.key.indexOf(q);
-      if (at < 0) continue;
+      let best = -1;
+      for (const key of r.keys) {
+        const at = wordStart(key, q);
+        if (at >= 0 && (best < 0 || at < best)) best = at;
+      }
+      if (best < 0) continue;
       if (extra.length && !extra.every((w) => fold(`${r.region} ${r.country}`).includes(w))) continue;
-      if (at === 0) starts.push(r);
-      else if (r.key[at - 1] === ' ') inside.push(r);
+      if (best > 0) inside.push(r);
+      else if (r.keys.includes(q)) exact.push(r);
+      else starts.push(r);
     }
     const bySize = (a, b) => b.thousands - a.thousands;
-    const exact = starts.filter((r) => r.key === q).sort(bySize);
-    const others = starts.filter((r) => r.key !== q).sort(bySize);
+    exact.sort(bySize);
+    const others = starts.sort(bySize);
     return [...exact, ...others, ...inside.sort(bySize)].slice(0, limit);
   }
 

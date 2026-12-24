@@ -26,6 +26,20 @@ test('search ranks exact names first, then larger places, and ignores accents an
   assert.equal(p.search('nowhere').length, 0);
 });
 
+test('a place is found by its own letters and by plain ones', () => {
+  const p = new Places('');
+  p.countries = ['Poland', 'Turkey'];
+  p.regions = [];
+  p.add([['Łódź', 'Lodz', -1, 0, 51.75, 19.47, 768], ['İzmir', 'Izmir', -1, 1, 38.41, 27.14, 2500], ['Nowy Sącz', 'Nowy Sacz', -1, 0, 49.62, 20.7, 84]]);
+  assert.equal(p.search('Łódź')[0].name, 'Łódź');
+  assert.equal(p.search('łód')[0].name, 'Łódź');
+  assert.equal(p.search('lodz')[0].name, 'Łódź');
+  assert.equal(p.search('izmir')[0].name, 'İzmir');
+  assert.equal(p.search('sącz')[0].name, 'Nowy Sącz', 'a later word of the name');
+  assert.equal(p.search('sacz')[0].name, 'Nowy Sącz');
+  assert.equal(p.search('odz').length, 0, 'the middle of a word does not match');
+});
+
 test('words after a comma narrow by region or country', () => {
   const p = sample();
   assert.equal(p.search('san antonio, chile')[0].country, 'Chile');
