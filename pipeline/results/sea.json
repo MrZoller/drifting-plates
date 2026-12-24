@@ -10,18 +10,18 @@
  "share_by_class_today": {
   "no record": 0.0031,
   "land": 0.1898,
-  "near the shoreline": 0.0866,
-  "shallow sea": 0.0554,
-  "deep ocean": 0.5488,
-  "ice sheet": 0.1162
+  "near the shoreline": 0.0864,
+  "shallow sea": 0.0548,
+  "deep ocean": 0.5492,
+  "ice sheet": 0.1167
  },
  "share_by_class_all_ages": {
   "no record": 0.6002,
-  "land": 0.2071,
+  "land": 0.207,
   "near the shoreline": 0.0641,
   "shallow sea": 0.0847,
   "deep ocean": 0.0229,
-  "ice sheet": 0.021
+  "ice sheet": 0.0211
  },
  "ice": {
   "note": "Ages at which ice.py finds an ice sheet, the atlas map each was read from, and its share of the globe.",
@@ -177,8 +177,8 @@
  },
  "bytes": {
   "raw": 28252800,
-  "gzip_maps_in_turn": 889752,
-  "gzip_cell_histories_together": 880324
+  "gzip_maps_in_turn": 889209,
+  "gzip_cell_histories_together": 879562
  },
  "cities_exact_spot_against_grid_cell": {
   "cities": 400,

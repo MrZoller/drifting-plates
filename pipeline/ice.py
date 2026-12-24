@@ -105,7 +105,7 @@ def ice_sheets(white, filled):
 
 def ice_mask(path, z, age):
     """Ice sheets on an atlas map, checked against a PaleoDEM. North first, 1800 x 3600."""
-    bed = z[::-1][:1800]                      # PaleoDEM heights, turned north first, on the map's pixels
+    bed = z[::-1][:1800]                      # PaleoDEM heights, north first: pixel k against node k (see on_nodes)
     north = np.zeros(bed.shape, bool)
     north[:900] = True
     sea_ice_painted = north & (age <= SEA_ICE_PAINTED_MA)
@@ -119,6 +119,17 @@ def ice_mask(path, z, age):
     # in its middle: fill gaps up to about 2.5 degrees across, but never over deep ocean
     filled = cv2.morphologyEx(white, cv2.MORPH_CLOSE, np.ones((25, 25), np.uint8)) & (bed > DEEP_M).astype(np.uint8)
     return ice_sheets(white, filled)
+
+
+def on_nodes(mask):
+    """The mask on the PaleoDEM's 1801 rows of nodes, south first.
+
+    ice_mask checks map pixel k, counted from the north, against the node k rows from the North
+    Pole. Each node gets the pixel that was checked against it, so ice is never put on a node
+    whose own height was not looked at. The South Pole node has no pixel and takes its neighbor's.
+    """
+    n = mask.shape[0]
+    return mask[np.clip(n - np.arange(n + 1), 0, n - 1)]
 
 
 def share_of_globe(mask):

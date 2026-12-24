@@ -33,7 +33,7 @@ import pygplates
 
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from lib import FIXTURES, OUT, REPO, RESULTS, WORK, load_model, write_json  # noqa: E402
-from ice import atlas_maps, ice_mask, nearest_map, share_of_globe  # noqa: E402
+from ice import atlas_maps, ice_mask, nearest_map, on_nodes, share_of_globe  # noqa: E402
 
 CELL_DEG = 0.5            # the grid of present-day places; the maps themselves hold about 1 degree of detail
 DEEP_M = -1000            # below this the sea counts as deep ocean (Phase 0, section 5)
@@ -72,8 +72,9 @@ def classify(z, lo, hi, ice=None):
     out = np.where(z > 0, LAND, np.where(z > DEEP_M, SHALLOW, DEEP)).astype(np.uint8)
     out[(lo <= 0) & (hi > 0)] = SHORE
     if ice is not None:
-        # the ice mask is on the atlas map's pixels, north first; the heights are on nodes, south first
-        out[ice[::-1][np.minimum(np.arange(out.shape[0]), ice.shape[0] - 1)]] = ICE
+        # the ice mask is on the atlas map's pixels, north first; the heights are on nodes, south first.
+        # The depth test is repeated on the node itself, so ice is never read over deep ocean.
+        out[on_nodes(ice) & (z > DEEP_M)] = ICE
     return out
 
 
@@ -163,6 +164,7 @@ def main():
         if ice.any():
             ice_rows.append({'age_ma': age, 'atlas_map_ma': painted, 'share_of_globe': round(share_of_globe(ice), 4)})
         classes = classify(z, *box_extremes(z), ice)
+        assert not ((classes == ICE) & (z <= DEEP_M)).any(), f'ice over deep ocean at {age} Ma'
         stack[n] = grid.at(age, classes).reshape(rows, cols)
         direct[n] = exact.at(age, classes)
         if n % 20 == 0:

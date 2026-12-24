@@ -1,5 +1,5 @@
 {
- "first_view_bytes": 1745443,
+ "first_view_bytes": 1745441,
  "budget_bytes": 2500000,
  "within_budget": true,
  "first_view_files": {
@@ -12,7 +12,7 @@
   "data/v1/mesh.json": 2817,
   "data/v1/motion.bin": 398056,
   "data/v1/motion.json": 4211,
-  "data/v1/manifest.json": 1899,
+  "data/v1/manifest.json": 1897,
   "data/v1/relief.webp": 266788,
   "data/v1/water.webp": 49026
  },
@@ -20,6 +20,6 @@
   "data/v1/places-1.json": 135366,
   "data/v1/places-2.json": 515640,
   "data/v1/sea.json": 523,
-  "data/v1/sea.bin": 889752
+  "data/v1/sea.bin": 889209
  }
 }

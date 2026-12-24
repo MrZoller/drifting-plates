@@ -124,7 +124,7 @@ test('the bundle puts ice where the atlas draws ice sheets, and nowhere else it 
   for (const [name, lat, lon] of [['Lhasa', 29.65, 91.1], ['Tiksi', 71.64, 128.87], ['Murmansk', 68.97, 33.09], ['Reykjavik', 64.15, -21.94], ['Chicago', 41.88, -87.63], ['San Antonio', 29.42, -98.49]]) {
     assert.equal(everIce(lat, lon), false, `${name} never reads as ice`);
   }
-  // an ice sheet is never read over deep ocean, and most of the record has no ice at all
+  // most of the record has no ice at all
   const icy = meta.ages.filter((age, a) => sea.bytes.subarray(a * meta.rows * meta.cols, (a + 1) * meta.rows * meta.cols).includes(ICE));
   assert.deepEqual(icy, [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 290, 295, 300, 305, 310, 315, 320, 325, 330, 335, 350, 355, 360, 365, 440, 445, 450, 455, 465]);
 });

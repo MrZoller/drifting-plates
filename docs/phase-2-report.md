@@ -32,10 +32,10 @@ The site looks up the grid cell a pin sits in today. Because the answer is store
 | Measure | Result |
 | --- | --- |
 | Time to build | 65 seconds, with the ice reading |
-| File size | 890 KB as sent, 28 MB unpacked. The pipeline packs it and the site unpacks it, so the size on the wire does not depend on the host |
+| File size | 889 KB as sent, 28 MB unpacked. The pipeline packs it and the site unpacks it, so the size on the wire does not depend on the host |
 | When it loads | With the first pin, not with the first view. The first view stays at 1.75 MB of its 2.5 MB budget |
-| Grid cell against exact spot, 400 cities | 96.3% of 38,566 readings the same. Land and sea swapped in 0.01%. The rest differ by one step, to or from "near the shoreline" |
-| Against Phase 0's 20 cities | 95.4% of 2,180 readings the same, for the same reason |
+| Grid cell against exact spot, 400 cities | 96.3% of 38,566 readings the same. Land and sea swapped in 0.02%. The rest differ by one step, to or from "near the shoreline" |
+| Against Phase 0's 20 cities | 95.4% of 2,123 readings the same, for the same reason. Another 57 now read as ice, which Phase 0 could not see, and are left out |
 | San Antonio | Under the sea for about 200 of the last 540 million years, near the shoreline for about 120 more, last under the sea about 80 million years ago. Phase 0 read 36% under the sea, which is 194 million years |
 | Known events | San Antonio under a shallow sea from 85 to 100 million years ago, Denver at 80, Lhasa at 100. All three are tests |
 | Places with a record at each age | 99.7% today, about 40% from 100 million years ago back. Most of today's sea floor has no older record |
@@ -68,6 +68,8 @@ The atlas maps are pictures, so `pipeline/ice.py` reads the ice off them by colo
 4. part of a white area that covers at least 0.2% of the globe and is white nearly throughout.
 
 In the north over the last 15 million years, where sea ice is painted, the ground must also be above sea level and wider than 3°.
+
+The depth test is made on the PaleoDEM's own grid points, so no ice is ever read over deep ocean; the pipeline stops if that fails.
 
 Every age with ice was checked by eye against the map it was read from. Three false readings turned up and each set a rule:
 
