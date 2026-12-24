@@ -201,11 +201,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .periods i { position: relative; display: block; height: 100%; overflow: hidden; font-style: normal; }
 /* Each period's name, written in the bar when the bar is wide enough for nearly all of them. */
 .periods span {
-  position: absolute; left: 50%; top: 0; transform: translateX(-50%); visibility: hidden;
+  position: absolute; left: 50%; top: 0; transform: translateX(-50%); opacity: 0;
   font-size: var(--name-size, 11px); font-weight: 600; line-height: 22px; white-space: nowrap;
 }
 .periods.named { top: 9px; height: 22px; border-radius: 4px; }
-.periods.named .fits span { visibility: visible; }
+.periods.named .fits span { opacity: 1; }
 /* The period under a pointer or a finger, named at once. */
 .period-tag {
   position: absolute; left: 0; bottom: 100%; transform: translateX(-50%); z-index: 6; pointer-events: none;
