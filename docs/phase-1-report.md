@@ -64,13 +64,13 @@ Measured in a headless browser at phone size, with the site served from the same
 
 | Moment | Seconds after the page starts loading |
 | --- | --- |
-| Globe on screen | 1.2 |
-| City typed, at an unhurried pace | 4.9 |
-| Pin dropped, first readout shown | 5.3 |
-| Place moving back through time, readout updating | 6.0 |
-| At rest 250 million years back | 14.0 |
+| Globe on screen | 1.3 |
+| City typed, at an unhurried pace | 4.6 |
+| Pin dropped, first readout shown | 4.9 |
+| Place moving back through time, readout updating | 5.5 |
+| At rest 250 million years back | 13.6 |
 
-So a visitor has a personal answer on screen about 5 seconds in and watches it change from 6 seconds. The resting answer at 250 million years arrives at 14 seconds, because the first run itself takes 8. If the gate is read as "at rest within 10 seconds", the run would have to be cut to about 4 seconds. That is a choice about feel, and it is open.
+So a visitor has a personal answer on screen about 5 seconds in and watches it change from about 6 seconds. The resting answer at 250 million years arrives at about 14 seconds, because the first run itself takes 8. If the gate is read as "at rest within 10 seconds", the run would have to be cut to about 4 seconds. That is a choice about feel, and it is open.
 
 Not measured: frame rate on real devices, and load time over a mobile connection. The headless browser draws in software, so its frame rate means nothing. The site does drop to a lower resolution by itself if frames run slow.
 
