@@ -52,6 +52,7 @@ let lastTime = 0;
 let drawnAge = -1;
 let slowFrames = 0;
 let pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+let placeChoice = 0;        // goes up whenever a place is chosen or cleared, so a slow answer can tell it is out of date
 
 // A handle for automated checks and for poking at the site from the browser console.
 window.driftingPlates = { state, get globe() { return globe; }, get motion() { return motion; }, get mesh() { return mesh; } };
@@ -286,6 +287,7 @@ function pinNow() {
 // picked by name. Returns false when there is no crust to pin.
 function dropPin(crust, name, { run = true, personal = false, subject } = {}) {
   if (!crust) return false;
+  placeChoice += 1;
   state.pin = makePin(motion, crust, { name, subject, personal });
   const { lon, lat } = state.pin;
   el.pick.hidden = true;
@@ -309,6 +311,7 @@ function dropPin(crust, name, { run = true, personal = false, subject } = {}) {
 const pinToday = (lon, lat, name, options, plateId = null) => dropPin(crustToday(mesh, motion, lonLatToVec(lon, lat), plateId), name, options);
 
 function clearPin() {
+  placeChoice += 1;
   cancelFlight();
   if (state.playing) stopPlaying();
   state.pin = null;
@@ -499,6 +502,7 @@ function bindUi() {
       el.formNote.textContent = 'Type the name of a city or town.';
       return;
     }
+    const asked = placeChoice;
     await places.load().catch(() => {});
     let pick = active >= 0 && current[active] ? current[active] : places.search(typed)[0];
     if (!pick && !places.complete) {              // the name may be among the smaller places still on their way
@@ -507,6 +511,7 @@ function bindUi() {
       if (el.input.value !== typed) return;       // they kept typing; the list under the box is already fresh
       pick = places.search(typed)[0];
     }
+    if (asked !== placeChoice) return;            // a place was picked another way while this was waiting
     if (pick) choose(pick);
     else el.formNote.textContent = places.complete ? 'No place by that name is in the list. Try a larger town nearby, or tap the globe.' : 'The place list did not load. Check the connection, or tap the globe.';
   });
@@ -517,15 +522,17 @@ function bindUi() {
       return;
     }
     el.formNote.textContent = '';
+    const asked = placeChoice;
     navigator.geolocation.getCurrentPosition(async (pos) => {
       const { latitude, longitude } = pos.coords;
       await places.load().catch(() => {});
+      if (asked !== placeChoice) return;          // the answer came after another place was picked: leave that pin alone
       const near = places.nearest(latitude, longitude, 60);
       // The location stays on this device: it is not put in the page address or sent anywhere.
       const [name, options] = spotName(near, latitude, longitude, { personal: true });
       pinToday(longitude, latitude, near ? name : 'Where you are', options);
     }, () => {
-      el.formNote.textContent = 'Location is off for this page. Type a place instead.';
+      if (asked === placeChoice) el.formNote.textContent = 'Location is off for this page. Type a place instead.';
     }, { maximumAge: 600000, timeout: 10000 });
   });
 
