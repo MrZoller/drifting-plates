@@ -13,6 +13,7 @@ import { CERTAINTY, PERIODS, SPAN, ageToX, ageWords, letteringOn, periodAt, peri
 import { coordinateName, readout } from './readout.js';
 import { PERIOD_NOTES } from './period-notes.js';
 import { Places, placeLabel } from './places.js';
+import { NONE, SEA_WORDS, Sea, readingAt, seaSummary, spans } from './sea.js';
 import { crustToday, makePin, pinPosition } from './pin.js';
 import { decodeLink, encodeLink } from './link.js';
 
@@ -34,6 +35,7 @@ const el = {
   track: $('track'), periods: $('periods'), sure: $('sure'), handle: $('handle'), periodChip: $('period-chip'),
   whenPeriod: $('when-period'), periodButton: $('period-button'), periodNote: $('period-note-text'), periodMore: $('period-note-more'),
   tag: $('period-tag'), tagChip: $('period-tag-chip'), tagName: $('period-tag-name'), tagSpan: $('period-tag-span'),
+  tagSea: $('period-tag-sea'), sea: $('sea'), seaLegend: $('sea-legend'),
   playPast: $('play-past'), playToday: $('play-today'), credit: $('credit'),
   sources: $('sources'), sourceList: $('source-list'), loadingWords: $('loading-words'),
 };
@@ -54,6 +56,7 @@ const state = {
 
 let globe, overlay, controls, motion, mesh;
 const places = new Places(DATA);
+const sea = new Sea(DATA);
 let frameRequested = false;
 let lastTime = 0;
 let drawnAge = -1;
@@ -342,6 +345,7 @@ function dropPin(crust, name, { run = true, personal = false, subject, context =
   el.pinWhere.textContent = context;
   if (!context) fillContext();
   el.formNote.textContent = '';
+  attachSea();
   touched();
   drawnAge = -1;
   if (run && state.age < 0.5) {
@@ -364,6 +368,7 @@ function clearPin() {
   if (state.playing) stopPlaying();
   state.pin = null;
   state.follow = false;
+  attachSea();
   el.pinned.hidden = true;
   el.pick.hidden = false;
   el.input.value = '';
@@ -376,7 +381,7 @@ function clearPin() {
 function setReadout(now) {
   if (!state.pin) return;
   const lat = now ? vecToLonLat(now)[1] : null;
-  const r = readout(state.pin, snapAge(state.age), lat);
+  const r = readout(state.pin, snapAge(state.age), lat, seaFor(state.pin, snapAge(state.age)));
   if (el.main.textContent !== r.main) el.main.textContent = r.main;
   if (el.note.textContent !== r.note) el.note.textContent = r.note;
   $('go-back').hidden = state.age >= Math.min(state.pin.until, SPAN) - 0.5;
@@ -394,7 +399,55 @@ function announce() {
     return;
   }
   const there = pinPosition(motion, state.pin, age);
-  el.status.textContent = `${words} ${readout(state.pin, age, there ? vecToLonLat(there)[1] : null).main}`;
+  el.status.textContent = `${words} ${readout(state.pin, age, there ? vecToLonLat(there)[1] : null, seaFor(state.pin, age)).main}`;
+}
+
+// ---------- the pin's history of land and sea ----------
+
+// What the readout needs from the sea history at an age, or null while it is not loaded.
+function seaFor(pin, age) {
+  if (!pin.sea) return null;
+  return { then: readingAt(pin.sea, sea.meta.ages, age), summary: pin.seaSummary };
+}
+
+// Looks up the pin's history, fetching the grid first if this is the first pin, and draws its strip.
+function attachSea() {
+  const pin = state.pin;
+  el.track.classList.toggle('has-pin', Boolean(pin));
+  if (!pin) return drawSea();
+  const read = () => {
+    pin.sea = sea.history(pin.lat, pin.lon);
+    pin.seaSummary = seaSummary(pin.sea, sea.meta.ages);
+  };
+  if (sea.ready) read();
+  else {
+    sea.load().then(() => {
+      if (state.pin !== pin) return;             // the pin was changed while the grid was on its way
+      read();
+      drawSea();
+      setReadout(pinNow());
+    }).catch(() => {});                          // without the grid the site works as before, with no strip
+  }
+  drawSea();
+}
+
+// The strip under the timeline: one band per stretch of the same reading, from the oldest map to today.
+function drawSea() {
+  const pin = state.pin;
+  const reads = pin?.sea;
+  el.sea.hidden = !reads;
+  el.seaLegend.hidden = !reads;
+  if (!reads) return;
+  const { ages } = sea.meta;
+  const left = ageToX(ages[ages.length - 1]);
+  el.sea.style.left = `${(left * 100).toFixed(2)}%`;
+  el.sea.style.right = '0';
+  const kind = ['sea-none', 'sea-land', 'sea-shore', 'sea-shallow', 'sea-deep'];
+  const within = (age) => ((ageToX(age) - left) / (1 - left)) * 100;
+  el.sea.innerHTML = spans(reads, ages).map((p) => {
+    const x0 = within(p.to);
+    return `<i class="${kind[p.code]}" style="left:${x0.toFixed(2)}%;width:${(within(p.from) - x0).toFixed(2)}%"></i>`;
+  }).join('');
 }
 
 function onTap(x, y) {
@@ -496,6 +549,14 @@ function bindUi() {
       el.tagName.textContent = p.name;
       el.tagSpan.textContent = periodSpan(p);
       el.tagChip.style.background = p.color;
+    }
+    // with a pin placed, the tag also says what that place was at the time under the pointer
+    const reads = state.pin?.sea;
+    const then = reads ? readingAt(reads, sea.meta.ages, xToAge(x / r.width)) : null;
+    el.tagSea.hidden = !reads;
+    if (reads) {
+      el.tagSea.textContent = then === null ? 'The sea maps do not reach this far back'
+        : then === NONE ? `${state.pin.name}: no record` : `${state.pin.name}: ${SEA_WORDS[then]}`;
     }
     el.tag.hidden = false;
     el.tag.classList.toggle('lifted', e.pointerType !== 'mouse');
@@ -725,8 +786,10 @@ function buildSources(sources) {
     return a;
   };
   const byKey = (key) => sources.find((s) => s.key === key);
-  el.credit.replaceChildren('Plate motion from ', link(byKey('motion')), '. Land and sea floor from ', link(byKey('relief')),
-    ', drawn as they are today and carried back on the plates.');
+  const more = document.createElement('span');
+  more.className = 'credit-more';
+  more.textContent = '. The land and sea floor are drawn as they are today and carried back on the plates';
+  el.credit.replaceChildren('Plate motion from ', link(byKey('motion')), '. Land, sea floor and sea history from ', link(byKey('relief')), more, '.');
   el.sourceList.replaceChildren(...sources.map((s) => {
     const div = document.createElement('div');
     div.className = 'source';

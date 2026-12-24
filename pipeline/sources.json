@@ -34,6 +34,13 @@
    "processing": "The present-day map from the set, tinted by height and depth and shaded as if lit from the north-west. It rides on the plates, so before today it shows today's shapes in older positions, not ancient shorelines."
   },
   {
+   "key": "sea",
+   "label": "Sea history",
+   "dataset": "scotese2018",
+   "short": "Scotese and Wright, 2018",
+   "processing": "All 109 maps in the set, one about every 5 million years back to 540 million years ago. Each place on a half-degree grid of today's Earth was moved back with the PALEOMAP plate model, the one the maps were drawn with, and the map was read at that spot: land above sea level, shallow sea down to 1,000 m, deep ocean below. Where land and sea both fall within about 100 km, the reading is \"near the shoreline\"."
+  },
+  {
    "key": "places",
    "label": "Place names",
    "dataset": "geonames",

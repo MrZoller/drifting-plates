@@ -1,0 +1,40 @@
+{
+ "grid": {
+  "cell_deg": 0.5,
+  "cols": 720,
+  "rows": 360,
+  "ages": 109,
+  "oldest_ma": 540.0
+ },
+ "spots_on_no_plate": 801,
+ "share_by_class_today": {
+  "no record": 0.0031,
+  "land": 0.2342,
+  "near the shoreline": 0.1296,
+  "shallow sea": 0.0839,
+  "deep ocean": 0.5492
+ },
+ "share_by_class_all_ages": {
+  "no record": 0.6002,
+  "land": 0.2206,
+  "near the shoreline": 0.0681,
+  "shallow sea": 0.0882,
+  "deep ocean": 0.0229
+ },
+ "bytes": {
+  "raw": 28252800,
+  "gzip_maps_in_turn": 899132,
+  "gzip_cell_histories_together": 879399
+ },
+ "cities_exact_spot_against_grid_cell": {
+  "cities": 400,
+  "readings_compared": 38566,
+  "same": 0.9628,
+  "land_and_sea_swapped": 0.0001,
+  "note": "A reading differs when the city and the center of its cell fall on different sides of an old shoreline."
+ },
+ "phase0_cities": {
+  "readings": 2180,
+  "same": 0.9537
+ }
+}

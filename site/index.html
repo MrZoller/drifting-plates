@@ -76,21 +76,31 @@
            aria-valuemin="-1000" aria-valuemax="0" aria-valuenow="0" aria-valuetext="Today">
         <div class="periods" id="periods"></div>
         <div class="sure" id="sure" aria-hidden="true"></div>
+        <div class="sea" id="sea" aria-hidden="true" hidden></div>
         <div class="handle" id="handle"></div>
         <div class="period-tag" id="period-tag" aria-hidden="true" hidden>
           <b><i class="chip" id="period-tag-chip"></i><span id="period-tag-name"></span></b>
           <span id="period-tag-span"></span>
+          <span id="period-tag-sea" hidden></span>
         </div>
       </div>
       <button type="button" class="round" id="play-today" aria-label="Play toward today" aria-pressed="false">
         <svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M6 4v12l9-6z"/><path class="i-pause" d="M5 4h4v12H5zM11 4h4v12h-4z"/></svg>
       </button>
     </div>
+    <div class="legends">
+    <div class="legend sea-legend" id="sea-legend" hidden>
+      <span><i class="swatch sea-land"></i>Land</span>
+      <span><i class="swatch sea-shore"></i>Near shore</span>
+      <span><i class="swatch sea-shallow"></i>Shallow sea</span>
+      <span><i class="swatch sea-deep"></i>Deep ocean</span>
+    </div>
     <div class="legend">
       <span><i class="line dotted"></i>Inferred</span>
       <span><i class="line dashed"></i>Approximate</span>
       <span><i class="line solid"></i>Known</span>
       <button type="button" class="link" id="speed">Speed: normal</button>
+    </div>
     </div>
   </div>
 
@@ -112,6 +122,8 @@
       <li>Only latitude is given as a number. Before about 180 million years ago, how far east or west a place sat is inferred.</li>
       <li>Before about 540 million years ago the evidence is sparse, and published models differ. The globe turns to flat tones there.</li>
       <li>Relief is stretched so that mountains and trenches show. At true scale the globe would look smooth.</li>
+      <li>A place's history of land and sea comes from maps about 5 million years apart, with detail of about 100 km. It is sound for a region and uncertain for one town near an old shoreline, and it misses floodings shorter than the gap between maps. The maps reach back 540 million years.</li>
+      <li>The globe still draws today's land and sea, so a pin can sit on what looks like land while its history says it was under a sea then. The maps behind the history were also drawn with a different plate model, which before 100 million years ago puts places hundreds of kilometers from where this globe does.</li>
       <li>The short note on each period was written for this site and checked against the page it links to. The notes have not yet been reviewed by a geoscientist.</li>
     </ul>
   </div>
