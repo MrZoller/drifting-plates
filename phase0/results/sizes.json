@@ -1,0 +1,187 @@
+{
+ "plate_boundaries": {
+  "sampled_ages": {
+   "0": {
+    "plates": 46,
+    "vertices": 2757,
+    "bytes": 11028,
+    "bytes_gzip": 9789,
+    "vertices_by_type": {
+     "ContinentalRift": 45,
+     "Fault": 69,
+     "OrogenicBelt": 81,
+     "FractureZone": 44,
+     "UnclassifiedFeature": 71,
+     "MidOceanRidge": 1486,
+     "InferredPaleoBoundary": 147,
+     "SubductionZone": 589,
+     "Transform": 195,
+     "TerraneBoundary": 30
+    }
+   },
+   "50": {
+    "plates": 27,
+    "vertices": 1536,
+    "bytes": 6144,
+    "bytes_gzip": 5625,
+    "vertices_by_type": {
+     "Fault": 28,
+     "FractureZone": 11,
+     "InferredPaleoBoundary": 53,
+     "MidOceanRidge": 693,
+     "SubductionZone": 545,
+     "TerraneBoundary": 54,
+     "Transform": 140,
+     "UnclassifiedFeature": 12
+    }
+   },
+   "100": {
+    "plates": 26,
+    "vertices": 1364,
+    "bytes": 5456,
+    "bytes_gzip": 4941,
+    "vertices_by_type": {
+     "ContinentalRift": 111,
+     "Transform": 96,
+     "InferredPaleoBoundary": 43,
+     "MidOceanRidge": 504,
+     "SubductionZone": 458,
+     "TerraneBoundary": 61,
+     "Fault": 14,
+     "UnclassifiedFeature": 27,
+     "ExtendedContinentalCrust": 50
+    }
+   },
+   "150": {
+    "plates": 23,
+    "vertices": 1143,
+    "bytes": 4572,
+    "bytes_gzip": 4119,
+    "vertices_by_type": {
+     "ContinentalRift": 233,
+     "Transform": 85,
+     "InferredPaleoBoundary": 13,
+     "SubductionZone": 359,
+     "TerraneBoundary": 43,
+     "MidOceanRidge": 370,
+     "OrogenicBelt": 12,
+     "Fault": 9,
+     "ExtendedContinentalCrust": 19
+    }
+   },
+   "200": {
+    "plates": 12,
+    "vertices": 593,
+    "bytes": 2372,
+    "bytes_gzip": 2204,
+    "vertices_by_type": {
+     "ContinentalRift": 90,
+     "InferredPaleoBoundary": 17,
+     "SubductionZone": 306,
+     "Transform": 51,
+     "TerraneBoundary": 34,
+     "UnclassifiedFeature": 15,
+     "MidOceanRidge": 80
+    }
+   },
+   "250": {
+    "plates": 11,
+    "vertices": 458,
+    "bytes": 1832,
+    "bytes_gzip": 1671,
+    "vertices_by_type": {
+     "SubductionZone": 301,
+     "Transform": 82,
+     "MidOceanRidge": 70,
+     "OrogenicBelt": 5
+    }
+   },
+   "300": {
+    "plates": 17,
+    "vertices": 386,
+    "bytes": 1544,
+    "bytes_gzip": 1385,
+    "vertices_by_type": {
+     "SubductionZone": 173,
+     "Transform": 129,
+     "MidOceanRidge": 84
+    }
+   },
+   "400": {
+    "plates": 18,
+    "vertices": 434,
+    "bytes": 1736,
+    "bytes_gzip": 1517,
+    "vertices_by_type": {
+     "SubductionZone": 180,
+     "Transform": 145,
+     "MidOceanRidge": 109
+    }
+   },
+   "500": {
+    "plates": 23,
+    "vertices": 720,
+    "bytes": 2880,
+    "bytes_gzip": 2519,
+    "vertices_by_type": {
+     "SubductionZone": 266,
+     "MidOceanRidge": 244,
+     "Transform": 210
+    }
+   },
+   "750": {
+    "plates": 13,
+    "vertices": 342,
+    "bytes": 1368,
+    "bytes_gzip": 1225,
+    "vertices_by_type": {
+     "SubductionZone": 200,
+     "MidOceanRidge": 65,
+     "Transform": 77
+    }
+   },
+   "1000": {
+    "plates": 15,
+    "vertices": 471,
+    "bytes": 1884,
+    "bytes_gzip": 1680,
+    "vertices_by_type": {
+     "SubductionZone": 221,
+     "MidOceanRidge": 135,
+     "Transform": 115
+    }
+   }
+  },
+  "mean_bytes_gzip_per_age": 3334,
+  "estimate_every_1_myr_mb": 3.3,
+  "estimate_every_5_myr_mb": 0.7
+ },
+ "elevation_pictures": {
+  "sampled_ages": {
+   "0.0": {
+    "png_3601x1801_bytes": 2972949,
+    "png_1801x901_bytes": 847777
+   },
+   "100.0": {
+    "png_3601x1801_bytes": 1376743,
+    "png_1801x901_bytes": 437795
+   },
+   "250.0": {
+    "png_3601x1801_bytes": 816776,
+    "png_1801x901_bytes": 252970
+   },
+   "400.0": {
+    "png_3601x1801_bytes": 643263,
+    "png_1801x901_bytes": 198395
+   },
+   "540.0": {
+    "png_3601x1801_bytes": 646902,
+    "png_1801x901_bytes": 191130
+   }
+  },
+  "maps_available": 109,
+  "estimate_all_maps_full_mb": 140.8,
+  "estimate_all_maps_half_mb": 42.0,
+  "note": "These are the PaleoDEMs as published, before they are cut to plates."
+ }
+}

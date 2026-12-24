@@ -1,0 +1,18 @@
+{
+ "source": "Seton et al. 2020 present-day sea floor age grid, 6 arc-minute, GTS2012 timescale",
+ "share_of_globe_with_an_age": 0.574,
+ "oldest_ma": 338.7,
+ "share_older_than": {
+  "100 Ma": 0.2453,
+  "150 Ma": 0.0507,
+  "170 Ma": 0.0114,
+  "180 Ma": 0.0057,
+  "190 Ma": 0.0014,
+  "200 Ma": 0.0006,
+  "250 Ma": 0.0005
+ },
+ "age_below_which_0.5_of_sea_floor_lies_ma": 55.3,
+ "age_below_which_0.9_of_sea_floor_lies_ma": 132.7,
+ "age_below_which_0.99_of_sea_floor_lies_ma": 172.2,
+ "age_below_which_0.999_of_sea_floor_lies_ma": 191.7
+}

@@ -1,0 +1,260 @@
+{
+ "cao2024": [
+  {
+   "fact": "South America and Africa fit together at 150 Ma",
+   "measure": "Natal to Douala",
+   "value": 208.8,
+   "unit": "km",
+   "holds": true
+  },
+  {
+   "fact": "Florida lay against West Africa inside Pangaea at 250 Ma",
+   "measure": "Miami to Dakar",
+   "value": 872.2,
+   "unit": "km",
+   "holds": true
+  },
+  {
+   "fact": "Nova Scotia and Morocco were joined at 200 Ma",
+   "measure": "Halifax to Casablanca",
+   "value": 642.0,
+   "unit": "km",
+   "holds": true
+  },
+  {
+   "fact": "India was deep in the southern hemisphere at 100 Ma",
+   "measure": "Mumbai latitude",
+   "value": -34.4,
+   "unit": "deg",
+   "holds": true
+  },
+  {
+   "fact": "India was still south of Asia at 60 Ma: Mumbai to Lhasa was far wider than today",
+   "measure": "Mumbai to Lhasa",
+   "value": 4518.3,
+   "unit": "km",
+   "holds": true
+  },
+  {
+   "fact": "Australia was joined to Antarctica at 100 Ma",
+   "measure": "Hobart to Oates Coast",
+   "value": 582.0,
+   "unit": "km",
+   "holds": true
+  },
+  {
+   "fact": "Greenland and Norway were joined at 60 Ma",
+   "measure": "Scoresbysund to Trondheim",
+   "value": 515.4,
+   "unit": "km",
+   "holds": true
+  },
+  {
+   "fact": "Britain was south of the equator at 400 Ma",
+   "measure": "London latitude",
+   "value": -28.3,
+   "unit": "deg",
+   "holds": true
+  },
+  {
+   "fact": "Texas was near the equator at 250 Ma",
+   "measure": "San Antonio latitude",
+   "value": 4.1,
+   "unit": "deg",
+   "holds": true
+  },
+  {
+   "fact": "Madagascar was joined to Africa at 200 Ma",
+   "measure": "Antananarivo to Nairobi",
+   "value": 936.7,
+   "unit": "km",
+   "holds": true
+  },
+  {
+   "fact": "Africa and Antarctica were joined at 200 Ma",
+   "measure": "Cape Town to Dronning Maud Land",
+   "value": 1957.5,
+   "unit": "km",
+   "holds": true
+  },
+  {
+   "fact": "North America straddled the equator at 500 Ma",
+   "measure": "New York latitude",
+   "value": -16.7,
+   "unit": "deg",
+   "holds": true
+  }
+ ],
+ "muller2022_mantle": [
+  {
+   "fact": "South America and Africa fit together at 150 Ma",
+   "measure": "Natal to Douala",
+   "value": 208.9,
+   "unit": "km",
+   "holds": true
+  },
+  {
+   "fact": "Florida lay against West Africa inside Pangaea at 250 Ma",
+   "measure": "Miami to Dakar",
+   "value": 872.2,
+   "unit": "km",
+   "holds": true
+  },
+  {
+   "fact": "Nova Scotia and Morocco were joined at 200 Ma",
+   "measure": "Halifax to Casablanca",
+   "value": 642.0,
+   "unit": "km",
+   "holds": true
+  },
+  {
+   "fact": "India was deep in the southern hemisphere at 100 Ma",
+   "measure": "Mumbai latitude",
+   "value": -36.8,
+   "unit": "deg",
+   "holds": true
+  },
+  {
+   "fact": "India was still south of Asia at 60 Ma: Mumbai to Lhasa was far wider than today",
+   "measure": "Mumbai to Lhasa",
+   "value": 4518.2,
+   "unit": "km",
+   "holds": true
+  },
+  {
+   "fact": "Australia was joined to Antarctica at 100 Ma",
+   "measure": "Hobart to Oates Coast",
+   "value": 582.0,
+   "unit": "km",
+   "holds": true
+  },
+  {
+   "fact": "Greenland and Norway were joined at 60 Ma",
+   "measure": "Scoresbysund to Trondheim",
+   "value": 515.4,
+   "unit": "km",
+   "holds": true
+  },
+  {
+   "fact": "Britain was south of the equator at 400 Ma",
+   "measure": "London latitude",
+   "value": 14.6,
+   "unit": "deg",
+   "holds": false
+  },
+  {
+   "fact": "Texas was near the equator at 250 Ma",
+   "measure": "San Antonio latitude",
+   "value": 0.2,
+   "unit": "deg",
+   "holds": true
+  },
+  {
+   "fact": "Madagascar was joined to Africa at 200 Ma",
+   "measure": "Antananarivo to Nairobi",
+   "value": 936.7,
+   "unit": "km",
+   "holds": true
+  },
+  {
+   "fact": "Africa and Antarctica were joined at 200 Ma",
+   "measure": "Cape Town to Dronning Maud Land",
+   "value": 1957.6,
+   "unit": "km",
+   "holds": true
+  },
+  {
+   "fact": "North America straddled the equator at 500 Ma",
+   "measure": "New York latitude",
+   "value": -39.3,
+   "unit": "deg",
+   "holds": false
+  }
+ ],
+ "muller2022_pmag": [
+  {
+   "fact": "South America and Africa fit together at 150 Ma",
+   "measure": "Natal to Douala",
+   "value": 208.8,
+   "unit": "km",
+   "holds": true
+  },
+  {
+   "fact": "Florida lay against West Africa inside Pangaea at 250 Ma",
+   "measure": "Miami to Dakar",
+   "value": 872.2,
+   "unit": "km",
+   "holds": true
+  },
+  {
+   "fact": "Nova Scotia and Morocco were joined at 200 Ma",
+   "measure": "Halifax to Casablanca",
+   "value": 642.0,
+   "unit": "km",
+   "holds": true
+  },
+  {
+   "fact": "India was deep in the southern hemisphere at 100 Ma",
+   "measure": "Mumbai latitude",
+   "value": -34.4,
+   "unit": "deg",
+   "holds": true
+  },
+  {
+   "fact": "India was still south of Asia at 60 Ma: Mumbai to Lhasa was far wider than today",
+   "measure": "Mumbai to Lhasa",
+   "value": 4518.3,
+   "unit": "km",
+   "holds": true
+  },
+  {
+   "fact": "Australia was joined to Antarctica at 100 Ma",
+   "measure": "Hobart to Oates Coast",
+   "value": 582.0,
+   "unit": "km",
+   "holds": true
+  },
+  {
+   "fact": "Greenland and Norway were joined at 60 Ma",
+   "measure": "Scoresbysund to Trondheim",
+   "value": 515.4,
+   "unit": "km",
+   "holds": true
+  },
+  {
+   "fact": "Britain was south of the equator at 400 Ma",
+   "measure": "London latitude",
+   "value": -28.3,
+   "unit": "deg",
+   "holds": true
+  },
+  {
+   "fact": "Texas was near the equator at 250 Ma",
+   "measure": "San Antonio latitude",
+   "value": 4.1,
+   "unit": "deg",
+   "holds": true
+  },
+  {
+   "fact": "Madagascar was joined to Africa at 200 Ma",
+   "measure": "Antananarivo to Nairobi",
+   "value": 936.7,
+   "unit": "km",
+   "holds": true
+  },
+  {
+   "fact": "Africa and Antarctica were joined at 200 Ma",
+   "measure": "Cape Town to Dronning Maud Land",
+   "value": 1957.5,
+   "unit": "km",
+   "holds": true
+  },
+  {
+   "fact": "North America straddled the equator at 500 Ma",
+   "measure": "New York latitude",
+   "value": -16.7,
+   "unit": "deg",
+   "holds": true
+  }
+ ]
+}

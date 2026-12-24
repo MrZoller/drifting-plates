@@ -1,0 +1,1710 @@
+{
+ "places": [
+  "San Antonio",
+  "Miami",
+  "Dakar",
+  "New York",
+  "Halifax",
+  "Casablanca",
+  "London",
+  "Moscow",
+  "Mumbai",
+  "Lhasa",
+  "Beijing",
+  "Tokyo",
+  "Sydney",
+  "Hobart",
+  "Cape Town",
+  "Nairobi",
+  "Douala",
+  "Natal",
+  "Lima",
+  "Anchorage"
+ ],
+ "pairs": {
+  "cao2024 vs muller2022_mantle": {
+   "by_band": {
+    "0-100 Ma": {
+     "median_position_km": 1200,
+     "median_latitude_deg": 4.3,
+     "median_spacing_km": 0,
+     "max_latitude_deg": 9.3,
+     "fewest_places_compared": 20
+    },
+    "110-250 Ma": {
+     "median_position_km": 1806,
+     "median_latitude_deg": 6.5,
+     "median_spacing_km": 0,
+     "max_latitude_deg": 18.3,
+     "fewest_places_compared": 20
+    },
+    "260-540 Ma": {
+     "median_position_km": 4805,
+     "median_latitude_deg": 32.5,
+     "median_spacing_km": 0,
+     "max_latitude_deg": 85.7,
+     "fewest_places_compared": 20
+    },
+    "550-1000 Ma": {
+     "median_position_km": 10335.0,
+     "median_latitude_deg": 53.1,
+     "median_spacing_km": 0.0,
+     "max_latitude_deg": 108.2,
+     "fewest_places_compared": 14
+    }
+   },
+   "by_age": [
+    {
+     "age": 0,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 10,
+     "places_compared": 20,
+     "median_position_km": 512,
+     "median_latitude_deg": 3.7,
+     "max_latitude_deg": 4.4,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 20,
+     "places_compared": 20,
+     "median_position_km": 736,
+     "median_latitude_deg": 4.0,
+     "max_latitude_deg": 5.5,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 30,
+     "places_compared": 20,
+     "median_position_km": 872,
+     "median_latitude_deg": 4.5,
+     "max_latitude_deg": 6.1,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 40,
+     "places_compared": 20,
+     "median_position_km": 1200,
+     "median_latitude_deg": 7.5,
+     "max_latitude_deg": 9.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 50,
+     "places_compared": 20,
+     "median_position_km": 1229,
+     "median_latitude_deg": 7.1,
+     "max_latitude_deg": 8.9,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 60,
+     "places_compared": 20,
+     "median_position_km": 1301,
+     "median_latitude_deg": 6.8,
+     "max_latitude_deg": 8.5,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 70,
+     "places_compared": 20,
+     "median_position_km": 1292,
+     "median_latitude_deg": 5.2,
+     "max_latitude_deg": 8.4,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 80,
+     "places_compared": 20,
+     "median_position_km": 1213,
+     "median_latitude_deg": 3.3,
+     "max_latitude_deg": 5.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 90,
+     "places_compared": 20,
+     "median_position_km": 1198,
+     "median_latitude_deg": 1.3,
+     "max_latitude_deg": 1.6,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 100,
+     "places_compared": 20,
+     "median_position_km": 1469,
+     "median_latitude_deg": 4.3,
+     "max_latitude_deg": 4.7,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 110,
+     "places_compared": 20,
+     "median_position_km": 1638,
+     "median_latitude_deg": 5.9,
+     "max_latitude_deg": 6.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 120,
+     "places_compared": 20,
+     "median_position_km": 1830,
+     "median_latitude_deg": 7.6,
+     "max_latitude_deg": 8.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 130,
+     "places_compared": 20,
+     "median_position_km": 1877,
+     "median_latitude_deg": 8.2,
+     "max_latitude_deg": 9.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 140,
+     "places_compared": 20,
+     "median_position_km": 1943,
+     "median_latitude_deg": 7.5,
+     "max_latitude_deg": 8.2,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 150,
+     "places_compared": 20,
+     "median_position_km": 1992,
+     "median_latitude_deg": 5.9,
+     "max_latitude_deg": 6.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 160,
+     "places_compared": 20,
+     "median_position_km": 1833,
+     "median_latitude_deg": 6.3,
+     "max_latitude_deg": 8.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 170,
+     "places_compared": 20,
+     "median_position_km": 1803,
+     "median_latitude_deg": 6.6,
+     "max_latitude_deg": 11.4,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 180,
+     "places_compared": 20,
+     "median_position_km": 1634,
+     "median_latitude_deg": 7.5,
+     "max_latitude_deg": 14.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 190,
+     "places_compared": 20,
+     "median_position_km": 1806,
+     "median_latitude_deg": 7.2,
+     "max_latitude_deg": 16.5,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 200,
+     "places_compared": 20,
+     "median_position_km": 1964,
+     "median_latitude_deg": 6.5,
+     "max_latitude_deg": 18.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 210,
+     "places_compared": 20,
+     "median_position_km": 1923,
+     "median_latitude_deg": 6.0,
+     "max_latitude_deg": 18.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 220,
+     "places_compared": 20,
+     "median_position_km": 1724,
+     "median_latitude_deg": 6.8,
+     "max_latitude_deg": 16.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 230,
+     "places_compared": 20,
+     "median_position_km": 1386,
+     "median_latitude_deg": 4.1,
+     "max_latitude_deg": 8.6,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 240,
+     "places_compared": 20,
+     "median_position_km": 1187,
+     "median_latitude_deg": 2.3,
+     "max_latitude_deg": 3.2,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 250,
+     "places_compared": 20,
+     "median_position_km": 960,
+     "median_latitude_deg": 3.0,
+     "max_latitude_deg": 4.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 260,
+     "places_compared": 20,
+     "median_position_km": 1114,
+     "median_latitude_deg": 3.1,
+     "max_latitude_deg": 6.7,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 270,
+     "places_compared": 20,
+     "median_position_km": 1076,
+     "median_latitude_deg": 2.1,
+     "max_latitude_deg": 6.2,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 280,
+     "places_compared": 20,
+     "median_position_km": 1015,
+     "median_latitude_deg": 3.7,
+     "max_latitude_deg": 8.2,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 290,
+     "places_compared": 20,
+     "median_position_km": 1184,
+     "median_latitude_deg": 7.4,
+     "max_latitude_deg": 12.1,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 300,
+     "places_compared": 20,
+     "median_position_km": 1257,
+     "median_latitude_deg": 8.7,
+     "max_latitude_deg": 12.8,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 310,
+     "places_compared": 20,
+     "median_position_km": 1349,
+     "median_latitude_deg": 8.9,
+     "max_latitude_deg": 13.9,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 320,
+     "places_compared": 20,
+     "median_position_km": 1715,
+     "median_latitude_deg": 11.6,
+     "max_latitude_deg": 18.8,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 330,
+     "places_compared": 20,
+     "median_position_km": 2010,
+     "median_latitude_deg": 13.4,
+     "max_latitude_deg": 21.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 340,
+     "places_compared": 20,
+     "median_position_km": 2712,
+     "median_latitude_deg": 20.2,
+     "max_latitude_deg": 27.5,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 350,
+     "places_compared": 20,
+     "median_position_km": 3566,
+     "median_latitude_deg": 28.6,
+     "max_latitude_deg": 35.6,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 360,
+     "places_compared": 20,
+     "median_position_km": 4193,
+     "median_latitude_deg": 31.2,
+     "max_latitude_deg": 40.8,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 370,
+     "places_compared": 20,
+     "median_position_km": 4446,
+     "median_latitude_deg": 32.5,
+     "max_latitude_deg": 42.5,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 380,
+     "places_compared": 20,
+     "median_position_km": 4678,
+     "median_latitude_deg": 33.9,
+     "max_latitude_deg": 43.8,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 390,
+     "places_compared": 20,
+     "median_position_km": 4735,
+     "median_latitude_deg": 33.5,
+     "max_latitude_deg": 43.1,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 400,
+     "places_compared": 20,
+     "median_position_km": 5308,
+     "median_latitude_deg": 36.2,
+     "max_latitude_deg": 46.9,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 410,
+     "places_compared": 20,
+     "median_position_km": 4805,
+     "median_latitude_deg": 34.0,
+     "max_latitude_deg": 43.2,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 420,
+     "places_compared": 20,
+     "median_position_km": 5716,
+     "median_latitude_deg": 39.0,
+     "max_latitude_deg": 54.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 430,
+     "places_compared": 20,
+     "median_position_km": 6224,
+     "median_latitude_deg": 37.7,
+     "max_latitude_deg": 65.4,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 440,
+     "places_compared": 20,
+     "median_position_km": 7345,
+     "median_latitude_deg": 25.6,
+     "max_latitude_deg": 75.7,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 450,
+     "places_compared": 20,
+     "median_position_km": 8489,
+     "median_latitude_deg": 24.2,
+     "max_latitude_deg": 76.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 460,
+     "places_compared": 20,
+     "median_position_km": 9096,
+     "median_latitude_deg": 28.8,
+     "max_latitude_deg": 80.8,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 470,
+     "places_compared": 20,
+     "median_position_km": 9380,
+     "median_latitude_deg": 33.1,
+     "max_latitude_deg": 85.7,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 480,
+     "places_compared": 20,
+     "median_position_km": 9572,
+     "median_latitude_deg": 40.2,
+     "max_latitude_deg": 85.1,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 490,
+     "places_compared": 20,
+     "median_position_km": 9661,
+     "median_latitude_deg": 43.1,
+     "max_latitude_deg": 85.1,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 500,
+     "places_compared": 20,
+     "median_position_km": 9684,
+     "median_latitude_deg": 49.1,
+     "max_latitude_deg": 83.9,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 510,
+     "places_compared": 20,
+     "median_position_km": 9505,
+     "median_latitude_deg": 51.0,
+     "max_latitude_deg": 80.4,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 520,
+     "places_compared": 20,
+     "median_position_km": 9348,
+     "median_latitude_deg": 53.2,
+     "max_latitude_deg": 81.8,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 530,
+     "places_compared": 20,
+     "median_position_km": 8361,
+     "median_latitude_deg": 55.5,
+     "max_latitude_deg": 80.9,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 540,
+     "places_compared": 20,
+     "median_position_km": 7985,
+     "median_latitude_deg": 54.4,
+     "max_latitude_deg": 77.7,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 550,
+     "places_compared": 20,
+     "median_position_km": 7915,
+     "median_latitude_deg": 53.4,
+     "max_latitude_deg": 78.1,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 560,
+     "places_compared": 20,
+     "median_position_km": 7983,
+     "median_latitude_deg": 47.3,
+     "max_latitude_deg": 77.1,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 570,
+     "places_compared": 20,
+     "median_position_km": 8048,
+     "median_latitude_deg": 51.0,
+     "max_latitude_deg": 76.4,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 580,
+     "places_compared": 20,
+     "median_position_km": 8009,
+     "median_latitude_deg": 53.2,
+     "max_latitude_deg": 75.6,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 590,
+     "places_compared": 20,
+     "median_position_km": 7901,
+     "median_latitude_deg": 52.6,
+     "max_latitude_deg": 74.4,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 600,
+     "places_compared": 20,
+     "median_position_km": 8170,
+     "median_latitude_deg": 51.8,
+     "max_latitude_deg": 77.5,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 610,
+     "places_compared": 20,
+     "median_position_km": 8993,
+     "median_latitude_deg": 53.7,
+     "max_latitude_deg": 83.6,
+     "median_spacing_km": 22
+    },
+    {
+     "age": 620,
+     "places_compared": 17,
+     "median_position_km": 9352,
+     "median_latitude_deg": 56.6,
+     "max_latitude_deg": 89.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 630,
+     "places_compared": 17,
+     "median_position_km": 9907,
+     "median_latitude_deg": 59.8,
+     "max_latitude_deg": 91.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 640,
+     "places_compared": 17,
+     "median_position_km": 10391,
+     "median_latitude_deg": 63.2,
+     "max_latitude_deg": 88.7,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 650,
+     "places_compared": 17,
+     "median_position_km": 10718,
+     "median_latitude_deg": 64.2,
+     "max_latitude_deg": 85.6,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 660,
+     "places_compared": 17,
+     "median_position_km": 10981,
+     "median_latitude_deg": 66.5,
+     "max_latitude_deg": 87.8,
+     "median_spacing_km": 1
+    },
+    {
+     "age": 670,
+     "places_compared": 17,
+     "median_position_km": 11072,
+     "median_latitude_deg": 68.1,
+     "max_latitude_deg": 89.9,
+     "median_spacing_km": 1
+    },
+    {
+     "age": 680,
+     "places_compared": 17,
+     "median_position_km": 11681,
+     "median_latitude_deg": 69.1,
+     "max_latitude_deg": 91.7,
+     "median_spacing_km": 1
+    },
+    {
+     "age": 690,
+     "places_compared": 17,
+     "median_position_km": 11561,
+     "median_latitude_deg": 66.1,
+     "max_latitude_deg": 93.3,
+     "median_spacing_km": 1
+    },
+    {
+     "age": 700,
+     "places_compared": 17,
+     "median_position_km": 11226,
+     "median_latitude_deg": 63.4,
+     "max_latitude_deg": 94.8,
+     "median_spacing_km": 1
+    },
+    {
+     "age": 710,
+     "places_compared": 17,
+     "median_position_km": 11529,
+     "median_latitude_deg": 63.2,
+     "max_latitude_deg": 94.6,
+     "median_spacing_km": 1
+    },
+    {
+     "age": 720,
+     "places_compared": 17,
+     "median_position_km": 11751,
+     "median_latitude_deg": 59.8,
+     "max_latitude_deg": 94.1,
+     "median_spacing_km": 1
+    },
+    {
+     "age": 730,
+     "places_compared": 17,
+     "median_position_km": 11833,
+     "median_latitude_deg": 56.4,
+     "max_latitude_deg": 90.5,
+     "median_spacing_km": 1
+    },
+    {
+     "age": 740,
+     "places_compared": 17,
+     "median_position_km": 11811,
+     "median_latitude_deg": 51.9,
+     "max_latitude_deg": 87.0,
+     "median_spacing_km": 1
+    },
+    {
+     "age": 750,
+     "places_compared": 17,
+     "median_position_km": 11622,
+     "median_latitude_deg": 48.3,
+     "max_latitude_deg": 83.1,
+     "median_spacing_km": 1
+    },
+    {
+     "age": 760,
+     "places_compared": 17,
+     "median_position_km": 11311,
+     "median_latitude_deg": 47.1,
+     "max_latitude_deg": 75.9,
+     "median_spacing_km": 325
+    },
+    {
+     "age": 770,
+     "places_compared": 15,
+     "median_position_km": 10279,
+     "median_latitude_deg": 53.1,
+     "max_latitude_deg": 72.4,
+     "median_spacing_km": 345
+    },
+    {
+     "age": 780,
+     "places_compared": 15,
+     "median_position_km": 10117,
+     "median_latitude_deg": 48.0,
+     "max_latitude_deg": 69.5,
+     "median_spacing_km": 523
+    },
+    {
+     "age": 790,
+     "places_compared": 15,
+     "median_position_km": 9912,
+     "median_latitude_deg": 52.9,
+     "max_latitude_deg": 71.6,
+     "median_spacing_km": 276
+    },
+    {
+     "age": 800,
+     "places_compared": 15,
+     "median_position_km": 9686,
+     "median_latitude_deg": 53.1,
+     "max_latitude_deg": 72.9,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 810,
+     "places_compared": 15,
+     "median_position_km": 9497,
+     "median_latitude_deg": 51.7,
+     "max_latitude_deg": 73.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 820,
+     "places_compared": 14,
+     "median_position_km": 8863,
+     "median_latitude_deg": 46.4,
+     "max_latitude_deg": 73.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 830,
+     "places_compared": 14,
+     "median_position_km": 8760,
+     "median_latitude_deg": 45.5,
+     "max_latitude_deg": 73.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 840,
+     "places_compared": 14,
+     "median_position_km": 8621,
+     "median_latitude_deg": 46.7,
+     "max_latitude_deg": 72.9,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 850,
+     "places_compared": 14,
+     "median_position_km": 8507,
+     "median_latitude_deg": 46.7,
+     "max_latitude_deg": 72.9,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 860,
+     "places_compared": 14,
+     "median_position_km": 8576,
+     "median_latitude_deg": 45.3,
+     "max_latitude_deg": 72.5,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 870,
+     "places_compared": 14,
+     "median_position_km": 8585,
+     "median_latitude_deg": 43.4,
+     "max_latitude_deg": 71.9,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 880,
+     "places_compared": 14,
+     "median_position_km": 8932,
+     "median_latitude_deg": 46.8,
+     "max_latitude_deg": 77.8,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 890,
+     "places_compared": 14,
+     "median_position_km": 9440,
+     "median_latitude_deg": 45.7,
+     "max_latitude_deg": 83.4,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 900,
+     "places_compared": 14,
+     "median_position_km": 9794,
+     "median_latitude_deg": 43.4,
+     "max_latitude_deg": 88.8,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 910,
+     "places_compared": 14,
+     "median_position_km": 10404,
+     "median_latitude_deg": 44.5,
+     "max_latitude_deg": 94.1,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 920,
+     "places_compared": 14,
+     "median_position_km": 10908,
+     "median_latitude_deg": 46.5,
+     "max_latitude_deg": 99.1,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 930,
+     "places_compared": 14,
+     "median_position_km": 11548,
+     "median_latitude_deg": 48.9,
+     "max_latitude_deg": 103.9,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 940,
+     "places_compared": 14,
+     "median_position_km": 12192,
+     "median_latitude_deg": 55.8,
+     "max_latitude_deg": 108.2,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 950,
+     "places_compared": 14,
+     "median_position_km": 12234,
+     "median_latitude_deg": 57.4,
+     "max_latitude_deg": 108.2,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 960,
+     "places_compared": 14,
+     "median_position_km": 12276,
+     "median_latitude_deg": 58.9,
+     "max_latitude_deg": 108.1,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 970,
+     "places_compared": 14,
+     "median_position_km": 12334,
+     "median_latitude_deg": 60.0,
+     "max_latitude_deg": 107.9,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 980,
+     "places_compared": 14,
+     "median_position_km": 12474,
+     "median_latitude_deg": 59.9,
+     "max_latitude_deg": 107.5,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 990,
+     "places_compared": 14,
+     "median_position_km": 12496,
+     "median_latitude_deg": 60.2,
+     "max_latitude_deg": 107.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 1000,
+     "places_compared": 14,
+     "median_position_km": 12507,
+     "median_latitude_deg": 61.3,
+     "max_latitude_deg": 106.3,
+     "median_spacing_km": 0
+    }
+   ]
+  },
+  "cao2024 vs muller2022_pmag": {
+   "by_band": {
+    "0-100 Ma": {
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "median_spacing_km": 0,
+     "max_latitude_deg": 0.0,
+     "fewest_places_compared": 20
+    },
+    "110-250 Ma": {
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "median_spacing_km": 0,
+     "max_latitude_deg": 0.0,
+     "fewest_places_compared": 20
+    },
+    "260-540 Ma": {
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "median_spacing_km": 0,
+     "max_latitude_deg": 0.0,
+     "fewest_places_compared": 20
+    },
+    "550-1000 Ma": {
+     "median_position_km": 0.0,
+     "median_latitude_deg": 0.0,
+     "median_spacing_km": 0.0,
+     "max_latitude_deg": 24.3,
+     "fewest_places_compared": 14
+    }
+   },
+   "by_age": [
+    {
+     "age": 0,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 10,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 20,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 30,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 40,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 50,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 60,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 70,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 80,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 90,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 100,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 110,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 120,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 130,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 140,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 150,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 160,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 170,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 180,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 190,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 200,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 210,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 220,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 230,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 240,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 250,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 260,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 270,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 280,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 290,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 300,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 310,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 320,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 330,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 340,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 350,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 360,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 370,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 380,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 390,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 400,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 410,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 420,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 430,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 440,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 450,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 460,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 470,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 480,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 490,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 500,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 510,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 520,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 530,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 540,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 550,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 560,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 570,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 580,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 590,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 600,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 0.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 610,
+     "places_compared": 20,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 4.7,
+     "median_spacing_km": 22
+    },
+    {
+     "age": 620,
+     "places_compared": 17,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 7.8,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 630,
+     "places_compared": 17,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 8.6,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 640,
+     "places_compared": 17,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 4.4,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 650,
+     "places_compared": 17,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 3.6,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 660,
+     "places_compared": 17,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 7.5,
+     "median_spacing_km": 1
+    },
+    {
+     "age": 670,
+     "places_compared": 17,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 13.7,
+     "median_spacing_km": 1
+    },
+    {
+     "age": 680,
+     "places_compared": 17,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 16.9,
+     "median_spacing_km": 1
+    },
+    {
+     "age": 690,
+     "places_compared": 17,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 19.6,
+     "median_spacing_km": 1
+    },
+    {
+     "age": 700,
+     "places_compared": 17,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 21.8,
+     "median_spacing_km": 1
+    },
+    {
+     "age": 710,
+     "places_compared": 17,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 22.4,
+     "median_spacing_km": 1
+    },
+    {
+     "age": 720,
+     "places_compared": 17,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 22.9,
+     "median_spacing_km": 1
+    },
+    {
+     "age": 730,
+     "places_compared": 17,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 23.3,
+     "median_spacing_km": 1
+    },
+    {
+     "age": 740,
+     "places_compared": 17,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 23.8,
+     "median_spacing_km": 1
+    },
+    {
+     "age": 750,
+     "places_compared": 17,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 24.3,
+     "median_spacing_km": 1
+    },
+    {
+     "age": 760,
+     "places_compared": 17,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 21.0,
+     "median_spacing_km": 325
+    },
+    {
+     "age": 770,
+     "places_compared": 15,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 11.5,
+     "median_spacing_km": 345
+    },
+    {
+     "age": 780,
+     "places_compared": 15,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 15.7,
+     "median_spacing_km": 522
+    },
+    {
+     "age": 790,
+     "places_compared": 15,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 13.9,
+     "median_spacing_km": 276
+    },
+    {
+     "age": 800,
+     "places_compared": 15,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 19.8,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 810,
+     "places_compared": 15,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 16.1,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 820,
+     "places_compared": 14,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 14.7,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 830,
+     "places_compared": 14,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 13.2,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 840,
+     "places_compared": 14,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 11.8,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 850,
+     "places_compared": 14,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 10.5,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 860,
+     "places_compared": 14,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 9.1,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 870,
+     "places_compared": 14,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 7.7,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 880,
+     "places_compared": 14,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 6.4,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 890,
+     "places_compared": 14,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 6.2,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 900,
+     "places_compared": 14,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 7.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 910,
+     "places_compared": 14,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 8.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 920,
+     "places_compared": 14,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 8.4,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 930,
+     "places_compared": 14,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 8.7,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 940,
+     "places_compared": 14,
+     "median_position_km": 0,
+     "median_latitude_deg": 0.0,
+     "max_latitude_deg": 8.9,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 950,
+     "places_compared": 14,
+     "median_position_km": 175,
+     "median_latitude_deg": 1.3,
+     "max_latitude_deg": 10.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 960,
+     "places_compared": 14,
+     "median_position_km": 348,
+     "median_latitude_deg": 2.4,
+     "max_latitude_deg": 11.0,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 970,
+     "places_compared": 14,
+     "median_position_km": 523,
+     "median_latitude_deg": 3.7,
+     "max_latitude_deg": 12.2,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 980,
+     "places_compared": 14,
+     "median_position_km": 698,
+     "median_latitude_deg": 4.9,
+     "max_latitude_deg": 13.3,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 990,
+     "places_compared": 14,
+     "median_position_km": 875,
+     "median_latitude_deg": 6.1,
+     "max_latitude_deg": 14.4,
+     "median_spacing_km": 0
+    },
+    {
+     "age": 1000,
+     "places_compared": 14,
+     "median_position_km": 1052,
+     "median_latitude_deg": 7.3,
+     "max_latitude_deg": 15.6,
+     "median_spacing_km": 0
+    }
+   ]
+  }
+ }
+}
