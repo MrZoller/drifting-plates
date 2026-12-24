@@ -1,0 +1,109 @@
+# Design system
+
+Drifting Plates looks like a relief model on a table: one bold object, lit like a thing you could pick up, with quiet paper around it. This file records the look and the voice so that a new screen matches the old ones. The tokens live in `site/src/styles.css`, and the globe's own colors in `pipeline/relief.py` and `site/src/globe/renderer.js`.
+
+The direction, Relief model, was chosen on 22 December 2026 from [three mock-ups](https://claude.ai/artifact/8Chimwqi4xXc3sfntCUgxC). One thing is borrowed from the Map sheet direction: the line language below.
+
+## Principles
+
+1. **One bold thing.** The globe is the only loud element. Everything else is ink on paper.
+2. **Certainty is drawn, not explained.** A line is solid where a position is known, dashed where it is approximate and dotted where it is inferred. The same three lines appear on the timeline and on a pin's trail.
+3. **Color comes from the science.** Period colors follow the international geologic time scale. Land and sea take map tints. There is no brand gradient.
+4. **Time is set in words.** "250 million years ago" is the largest type on the screen.
+5. **Motion has weight.** A drag glides and settles. Time eases to where it was put. Nothing bounces, and nothing moves by itself after the first touch.
+
+## Color
+
+| Token | Value | Used for |
+| --- | --- | --- |
+| `--table` | `#DDE2E3` | The backdrop above the table's far edge |
+| `--table-front` | `#CAD0D1` | The table in front of the globe |
+| `--ink` | `#1B1D1E` | Text, borders, hard shadows, lines |
+| `--ink-soft` | `#2E3437` | Secondary text |
+| `--muted` | `#8F8A7C` | Placeholder text |
+| `--paper` | `#FBFAF7` | Cards, tags, the trail's cord |
+| `--pin` | `#E2522C` | The pin, the timeline handle, the one primary button |
+| `--pin-dark` | `#B93A1A` | The pin's shaded side, error notes |
+| `--link` | `#14586B` | Links and focus rings |
+| `--land`, `--shallow`, `--deep` | `#E6DFCF`, `#8FCFC2`, `#1A6074` | Land, shallow sea and deep ocean in keys and strips |
+
+The backdrop is two flat tones that meet behind the globe, like a table's far edge. The globe casts one soft shadow on it. There are no gradients elsewhere, no glass, and no starfield.
+
+### The globe
+
+- Land runs from `#C9D2B2` in the lowlands through `#E6DCBA` to `#F8F4EC` on the highest ground.
+- Sea floor runs from `#A9DCD0` on the shelves to `#1A6074` on the deep plains and `#124F62` in the trenches, so ridges and trenches show through the water.
+- Lost sea floor, which has since sunk into the mantle, is one plain tone, `#1E6477`.
+- Relief is shaded as if lit from the north-west, the convention on printed relief maps, and stretched about 34 times on land so that it reads.
+- One studio light from the upper left gives the water a small highlight. The light stays put as the globe turns.
+- Before 540 million years ago the relief gives way to flat tones, because only the blocks are known.
+- The equator, latitude circles every 30° and both poles are always drawn, in thin ink. Longitude lines are not drawn: before about 180 million years ago east-west position is inferred, and a grid would suggest it is known.
+
+### Geologic periods
+
+Names, boundaries and colors follow the International Chronostratigraphic Chart, version 2024/12. The list is in `site/src/time.js`.
+
+## Type
+
+| Role | Face | Setting |
+| --- | --- | --- |
+| Time, card titles, the wordmark | Bricolage Grotesque | Weight 800, tight tracking, line height near 1 |
+| Everything else | Instrument Sans | Weights 500 to 700, 12 to 16.5 px |
+
+Both are open fonts, shipped with the site. Nothing is set in capitals, and no label sits above a heading.
+
+## Line language
+
+| Line | Means | Where |
+| --- | --- | --- |
+| Solid | Known | The last 180 million years, for which sea floor survives |
+| Dashed | Approximate | 180 to 540 million years ago: latitude from rock magnetism, east-west position inferred |
+| Dotted | Inferred | Before 540 million years ago: sparse evidence, and models differ |
+
+A pin's trail is a pale cord with an ink edge. The part between today and the shown time is drawn at full strength and the rest at half. A bead in a period's color sits where the trail enters that period.
+
+## Parts
+
+- **Card.** Paper, a 1 px ink border, corners of 3 px, and a hard shadow 3 px straight down. No soft shadows.
+- **Buttons.** The same border and hard shadow. One primary button per view, in the pin's color. A pressed button drops 2 px onto its shadow.
+- **Tags.** Small paper labels on the globe, tilted a few degrees, as on a museum model.
+- **Timeline.** A bar of period colors, the certainty line under it, and a handle that looks like the pin. Where the bar is about 860 px wide or more, each period's name is written on its own color, in ink or paper, whichever reads better. The Quaternary's stretch is too short for a name. A narrower bar is a slim pill with no names, because a bar with only two or three names on it would read as a mistake.
+- **Period tag.** A small paper tag names the period under a mouse pointer, or under a finger while it is on the timeline, with the years it ran. It appears at once and stands clear of a fingertip.
+- **Period chip.** A square chip in the period's color sits beside the period's name under the time, so the name and its stretch of the timeline are tied together on any screen.
+- **Notices.** A paper strip at the foot of the globe, tilted one degree.
+
+## Layout
+
+- **Phone, upright.** Header, time, globe, card, timeline, credit, in one column. The globe takes whatever height is left.
+- **Phone on its side, and screens 860 px or wider.** The card docks at the left and the globe takes the rest. The timeline runs across the bottom.
+- Touch targets are at least 40 px. Every control works by touch alone or by keyboard alone.
+
+## Motion
+
+- The globe turns slowly until the first touch, then never again by itself.
+- A released drag glides for about a quarter of a second.
+- Time eases toward where the timeline was set, over about a tenth of a second.
+- The first run carries a new pin back 250 million years in 8 seconds, with the camera following.
+- Playback has three speeds, slow, normal and fast, on one button. Normal is the pace of the first run.
+- With reduced motion set, camera moves and the first run become cuts, and the globe does not turn by itself.
+
+## Voice
+
+Short sentences, plain words, one person talking. It says what it does not know.
+
+| Moment | The site says |
+| --- | --- |
+| A pin in the past | "250 million years ago, San Antonio sat about 4° north of the equator, in the tropics." |
+| What changed | "It has since moved 25° north." |
+| Middle ages of the record | "Its latitude is known from rock magnetism; how far east or west it sat is inferred." |
+| The deep past | "Positions this old are inferred from sparse evidence." |
+| Young crust | "This ground did not exist yet." |
+| A tap on lost sea floor | "That sea floor has since sunk into the mantle. Tap ground that still exists today." |
+| No match in search | "No place by that name is in the list. Try a larger town nearby, or tap the globe." |
+| Loading | "Loading the plates" |
+
+Never: exclamation marks, "explore the wonders of", emoji, "250 Ma" in place of "250 million years ago", or a number for east-west position in the past.
+
+## What it must not become
+
+A dark space dashboard, a kit of identical rounded cards with soft shadows, a cream page with a serif headline, a near-black page with one acid accent, or a landing page that stands between the visitor and the globe. The spec's "A character of its own" section gives the full list.

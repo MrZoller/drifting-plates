@@ -64,6 +64,8 @@ In 32-bit arithmetic, as a graphics chip would compute it, the worst case at who
 
 **A finding for the expert read.** On 61 plates the model moves a plate faster than 400 km per million years for a moment. Real plates top out near 200. These are most likely joins where the model hands a plate from one chain of rotations to another. The site follows them faithfully, so a pin on one of those plates would lurch. Most are small ocean plates. Their ids are in `results/keyframes_cao2024.json`.
 
+> **Correction, 24 December 2026.** This count measured the size of each rotation step, which is how far the fastest point anywhere on the globe would move. Measured on each plate's own ground, one step on one small plate is faster than 400 km per million years. Most of the 61 are small plates turning in place, so a pin on them does not lurch. See [the Phase 1 report](phase-1-report.md#the-plates-do-not-lurch).
+
 ### Independent check
 
 `compare_models.py` sent the 20 cities at five ages to the GPlates Web Service. The service reconstructed 85 of the 100; the rest it does not place at that age. The largest difference from the local pyGPlates answer is 0.07 km.
@@ -215,7 +217,7 @@ These were approved and applied to the spec on 23 December 2026. Item 7 is recor
 4. **Read sea history in PALEOMAP's frame**, and split the globe picture into its own Phase 2 task with a seam test.
 5. **Set "deep ocean" at 1,000 m.**
 6. **Adopt the twelve known events**, subject to a geoscientist's check.
-7. **Decide what to do with the 61 plates that lurch**: show them as the model has them, smooth them and say so, or hide them.
+7. **Decide what to do with the 61 plates that lurch**: show them as the model has them, smooth them and say so, or hide them. Phase 1 found this count overstated: see the correction in section 2.
 8. **Begin the fork at +25 Myr.** The scenarios can supply the single track up to that point, since they share it.
 9. **End each scenario where its data ends**: +200 Myr for Novopangaea and Amasia, +250 Myr for Pangaea Ultima and Aurica.
 10. **Draw future plate boundaries as sketches per time slice.** The data has no moving boundaries for the future, so the plates view cannot animate them.

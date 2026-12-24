@@ -1,0 +1,133 @@
+{
+ "plates": 497,
+ "keyframes": 44268,
+ "bytes": 885360,
+ "speeds": {
+  "measured_on": "each plate's own outline, every 0.25 Myr, while that crust exists",
+  "ground_speed_km_per_myr": {
+   "median": 42,
+   "p99": 201,
+   "p99_9": 233,
+   "max": 416
+  },
+  "faster_than_400": {
+   "quarter_myr_steps": 1,
+   "plates": 1,
+   "share_of_surface_pct": 0.02
+  },
+  "faster_than_300": {
+   "quarter_myr_steps": 28,
+   "plates": 6,
+   "share_of_surface_pct": 1.16
+  },
+  "faster_than_250": {
+   "quarter_myr_steps": 531,
+   "plates": 15,
+   "share_of_surface_pct": 1.72
+  },
+  "fastest_ground": [
+   {
+    "km_per_myr": 416,
+    "plate": 855,
+    "name": "North Loyalty Basin",
+    "at_ma": 35.0
+   },
+   {
+    "km_per_myr": 354,
+    "plate": 821,
+    "name": "Lau Basin Tonga Side",
+    "at_ma": 28.0
+   },
+   {
+    "km_per_myr": 341,
+    "plate": 823,
+    "name": "Lau Ridge",
+    "at_ma": 28.0
+   },
+   {
+    "km_per_myr": 319,
+    "plate": 601,
+    "name": "Phanerozoic North China?",
+    "at_ma": 429.75
+   },
+   {
+    "km_per_myr": 315,
+    "plate": 839,
+    "name": "East South Fiji Basin",
+    "at_ma": 28.0
+   },
+   {
+    "km_per_myr": 306,
+    "plate": 602,
+    "name": "Cathaysia",
+    "at_ma": 430.0
+   },
+   {
+    "km_per_myr": 297,
+    "plate": 42300,
+    "name": "Wrangel Island Block",
+    "at_ma": 142.25
+   },
+   {
+    "km_per_myr": 287,
+    "plate": 6013,
+    "name": "Qinling",
+    "at_ma": 414.25
+   }
+  ],
+  "turning_faster_than_5_deg_per_myr": {
+   "plates": 38,
+   "share_of_surface_pct": 1.64
+  },
+  "fastest_turns": [
+   {
+    "deg_per_myr": 16.7,
+    "plate": 907,
+    "name": "Jan Mayen Plate",
+    "at_ma": 50.0
+   },
+   {
+    "deg_per_myr": 15.7,
+    "plate": 70844,
+    "name": "GK4 (Grande Kabylie)",
+    "at_ma": 19.0
+   },
+   {
+    "deg_per_myr": 14.5,
+    "plate": 825,
+    "name": "Fiji",
+    "at_ma": 5.75
+   },
+   {
+    "deg_per_myr": 10.1,
+    "plate": 970,
+    "name": "Rivera",
+    "at_ma": 3.75
+   },
+   {
+    "deg_per_myr": 8.9,
+    "plate": 69702,
+    "name": "Torricelli Terrane, North New Guinea",
+    "at_ma": 0.0
+   },
+   {
+    "deg_per_myr": 8.1,
+    "plate": 830,
+    "name": "South Bismark Basin",
+    "at_ma": 4.75
+   },
+   {
+    "deg_per_myr": 7.6,
+    "plate": 735,
+    "name": "Semitau Block",
+    "at_ma": 54.75
+   },
+   {
+    "deg_per_myr": 7.1,
+    "plate": 69701,
+    "name": "Torricelli Terrane, North New Guinea",
+    "at_ma": 0.0
+   }
+  ]
+ }
+}

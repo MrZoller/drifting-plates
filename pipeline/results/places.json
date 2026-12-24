@@ -1,0 +1,16 @@
+{
+ "places": 34304,
+ "capitals": 241,
+ "first_tier": 6292,
+ "second_tier": 28012,
+ "bytes": [
+  318461,
+  1235007
+ ],
+ "fixture_cities": 400,
+ "source_sha256": {
+  "cities15000.zip": "3f9e986b9cd9512d33b33f5a7b33c2503fa9f6ea6154e57543f7cf251e594476",
+  "admin1CodesASCII.txt": "f8f097f17c62ce2d751a235be3cae5ca5d099c5794d8eab3afb0385f08f05813",
+  "countryInfo.txt": "79f8f59ea01cbb40438bf1856dd6c2ff201f03f8fc72d0530b2646aaf603ef04"
+ }
+}

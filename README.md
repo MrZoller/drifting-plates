@@ -6,14 +6,32 @@ Drifting Plates is a planned 3D globe for driftingplates.com. Pick a place and w
 
 ## Status
 
-Phase 0, the data spike, is done. Its gate passes with one change to the plan. See the [Phase 0 report](docs/phase-0-report.md), which ends with changes proposed to the spec.
+Phase 1, the core globe, is built and waiting at its gate. The globe moves every plate through the last billion years, a pin follows any place, and the layout is phone-first. The automated checks pass. The gate itself needs people: a newcomer trying it on a phone, and the no-logo test of the look. See the [Phase 1 report](docs/phase-1-report.md).
 
-This repo holds documents and the Phase 0 scripts. It holds no datasets and no site code yet.
+Phase 0, the data spike, is done and its gate passed. See the [Phase 0 report](docs/phase-0-report.md).
+
+## Run it
+
+The site needs a data bundle, which is built from the published datasets and is not committed.
+
+```
+python3 phase0/fetch.py          # download the datasets (about 300 MB, 3 GB unpacked) into phase0/data
+python3 pipeline/build.py        # build the bundle into site/public/data/v1
+cd site
+npm install
+npm run dev                      # the site, at the address Vite prints
+npm test                         # the site's own checks, including against pyGPlates
+npm run build                    # the static site, in site/dist
+```
+
+The pipeline needs Python with pygplates, numpy, shapely, mapbox_earcut, opencv, netCDF4 and Pillow. To keep the datasets somewhere else, set `DRIFTING_PLATES_DATA`.
 
 ## Read first
 
 - [Product spec](docs/spec.md): what the site is, why it can beat the existing options, the v1 features, data sources, phases and open decisions.
-- [Phase 0 report](docs/phase-0-report.md): what the real data showed, the gate result, and changes proposed to the spec.
+- [Phase 1 report](docs/phase-1-report.md): what was built, what was measured, and what the gate still needs.
+- [Design system](docs/design-system.md): the look and the voice, written down so new screens match.
+- [Phase 0 report](docs/phase-0-report.md): what the real data showed, the gate result, and the changes it led to.
 - [Survey of existing sites](docs/research/existing-sites.md): what was tested on 21 December 2026, what each site does well, and what to learn from it.
 
 ## The idea in six points
@@ -43,11 +61,27 @@ The site replays reconstructions published by geoscientists. It does not run its
 README.md
 docs/
   spec.md                    product spec, exported from the working doc
-  img/                       diagrams used by the spec and this README
+  design-system.md           color, type, line language, motion and voice
   phase-0-report.md          findings of the data spike
+  phase-1-report.md          the core globe: what was built and measured
+  img/                       diagrams used by the spec and this README
   research/
     existing-sites.md        survey notes
-phase0/                      scripts and results of the data spike
+phase0/                      the data spike: dataset fetch, rotation sampling, keyframes, the gate test
+pipeline/                    builds the data bundle the site loads
+  build.py                   runs every step and writes the manifest
+  mesh.py                    plate polygons to one triangle mesh
+  motion.py                  keyframes, and the plate speed check
+  relief.py                  the present-day relief picture
+  places.py                  the bundled place list, and a pyGPlates test fixture
+  measure.py                 what a first visit downloads
+  sources.json               what each layer is made from
+  results/                   numbers from the last build
+site/                        the site: plain JavaScript modules, Three.js, built with Vite
+  src/geo/                   plate-motion math and the crust lookup
+  src/globe/                 renderer, controls, the pin and trail overlay
+  src/                       time, readout sentences, place search, the page itself
+  tests/                     run with npm test
 ```
 
 ## License

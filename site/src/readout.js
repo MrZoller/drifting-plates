@@ -1,0 +1,56 @@
+// The sentences under the globe. Every one is a fixed template filled from data: the pin's
+// present-day position, its plate's rotation, and the ages at which its crust exists.
+// Only latitude is given as a number. In this reference frame east-west position before the
+// oldest surviving sea floor is inferred, so the site does not print a longitude for the past.
+
+import { ageWords } from './time.js';
+
+const round = (lat) => Math.round(Math.abs(lat));
+
+function where(lat) {
+  const n = round(lat);
+  if (n === 0) return 'on the equator';
+  const side = lat > 0 ? 'north' : 'south';
+  if (n >= 88) return `at the ${lat > 0 ? 'North' : 'South'} Pole`;
+  return `about ${n}° ${side} of the equator`;
+}
+
+function zone(lat) {
+  const a = Math.abs(lat);
+  if (a >= 66.5) return `, inside the ${lat > 0 ? 'Arctic' : 'Antarctic'} Circle as it lies today`;
+  if (a <= 23.5 && round(lat) !== 0) return ', in the tropics';
+  return '';
+}
+
+function moved(latThen, latNow) {
+  const d = Math.round(latNow) - Math.round(latThen);
+  if (d === 0) return 'Its latitude is the same today.';
+  return `It has since moved ${Math.abs(d)}° ${d > 0 ? 'north' : 'south'}.`;
+}
+
+const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+// pin: { name, subject?, lat (today), until, since }; latThen: its latitude at this age, or null
+// when its plate has no rotation that far back. `subject` is how a sentence refers to a pin whose
+// name is not a place name, such as "this spot near Lima".
+export function readout(pin, age, latThen) {
+  const name = pin.subject ?? pin.name;
+  if (age < 0.0005) {
+    return { main: `${capital(name)} today, ${where(pin.lat)}.`, note: 'Move the timeline to see where it has been.' };
+  }
+  if (age > pin.until + 1e-6 || latThen === null) {
+    const born = pin.until < 1 ? 'less than a million years ago' : ageWords(pin.until);
+    return { main: 'This ground did not exist yet.', note: `The crust under ${name} formed ${born}, as far as the model follows it.`, missing: true };
+  }
+  const main = `${ageWords(age)}, ${name} sat ${where(latThen)}${zone(latThen)}.`;
+  let note = moved(latThen, pin.lat);
+  if (age > 540) note += ' Positions this old are inferred from sparse evidence.';
+  else if (age > 180) note += ' Its latitude is known from rock magnetism; how far east or west it sat is inferred.';
+  return { main, note };
+}
+
+// A name for a pin dropped by a tap: the nearest listed place if one is close, else coordinates.
+export function coordinateName(lat, lon) {
+  const f = (v, pos, neg) => `${Math.abs(v).toFixed(1)}° ${v >= 0 ? pos : neg}`;
+  return `${f(lat, 'N', 'S')}, ${f(lon, 'E', 'W')}`;
+}

@@ -1,0 +1,267 @@
+// The globe: a matte relief model with resin-clear seas, lit like an object on a table.
+//
+// Every vertex of the plate mesh knows its plate. Each frame the site hands the graphics chip one
+// rotation per plate, in a small texture, and the vertex shader turns each vertex by its plate's
+// rotation. The picture on the surface is looked up from where each point sits today, so land and
+// sea floor ride with their plates.
+//
+// Axes: x points at longitude 0 on the equator, y at 90 degrees east, z at the north pole.
+
+import {
+  BufferAttribute, BufferGeometry, DataTexture, FloatType, FrontSide, GLSL3, LinearFilter,
+  LinearMipmapLinearFilter, LinearSRGBColorSpace, Mesh, NearestFilter, NoColorSpace, PerspectiveCamera,
+  RGBAFormat, RepeatWrapping, ClampToEdgeWrapping, Scene, ShaderMaterial, SphereGeometry, TextureLoader,
+  Vector3, WebGLRenderer,
+} from 'three';
+
+const FOV = 26;
+const MAX_PLATES = 512;
+const FADE_MYR = 1.5;                 // new crust fades in over this long, so strips do not pop
+
+// Studio light from the upper left, a little in front. Given in view space, so it stays put as the globe turns.
+const LIGHT = new Vector3(-0.52, 0.58, 0.63).normalize();
+
+const SHARED = /* glsl */ `
+  uniform vec3 uLight;
+  uniform float uShine;
+  vec3 light(vec3 color, vec3 n, float wet) {
+    float lit = max(dot(n, uLight), 0.0);
+    vec3 c = color * (0.84 + 0.22 * lit);
+    c *= 0.64 + 0.36 * pow(max(n.z, 0.0), 0.45);          // the edge of the ball falls into shade
+    float r = 2.0 * dot(n, uLight) * n.z - uLight.z;        // the light's mirror image, as the eye sees it
+    float gloss = pow(max(r, 0.0), 90.0) * 0.20 + pow(max(r, 0.0), 6.0) * 0.10;
+    return c + gloss * wet * uShine;
+  }
+  // Latitude lines, about a pixel wide at any zoom: the equator, and fainter circles every 30 degrees.
+  // Only latitude is drawn. In this reference frame it is the one coordinate that is known through
+  // deep time; a full grid would suggest that east-west position is known too.
+  float lineAt(float lat, float at, float width) {
+    float d = abs(lat - at) / max(fwidth(lat), 1e-5);
+    return 1.0 - smoothstep(width - 0.5, width + 0.5, d);
+  }
+  vec3 latitudeLines(vec3 c, vec3 world) {
+    float lat = degrees(asin(clamp(world.z, -1.0, 1.0)));
+    float minor = max(max(lineAt(lat, 30.0, 0.55), lineAt(lat, -30.0, 0.55)), max(lineAt(lat, 60.0, 0.55), lineAt(lat, -60.0, 0.55)));
+    c = mix(c, vec3(0.106, 0.114, 0.118), minor * 0.26);
+    return mix(c, vec3(0.106, 0.114, 0.118), lineAt(lat, 0.0, 0.8) * 0.6);
+  }
+`;
+
+const PLATE_VERTEX = /* glsl */ `
+  in float aPlate;
+  in float aUntil;
+  in float aSince;
+  uniform sampler2D uRotations;
+  uniform float uAge;
+  uniform float uAgeScale;
+  out vec3 vPresent;
+  out vec3 vWorld;
+  out vec3 vNormal;
+  out float vAlpha;
+  vec3 turn(vec4 q, vec3 v) {
+    vec3 t = 2.0 * cross(q.xyz, v);
+    return v + q.w * t + cross(q.xyz, t);
+  }
+  void main() {
+    vec3 p = normalize(position);
+    vec4 q = texelFetch(uRotations, ivec2(int(aPlate + 0.5), 0), 0);
+    float until = aUntil / uAgeScale;
+    float since = aSince / uAgeScale;
+    float alpha = 1.0 - smoothstep(until, until + ${FADE_MYR.toFixed(1)}, uAge);
+    if (since > 0.0) alpha *= smoothstep(since - ${FADE_MYR.toFixed(1)}, since, uAge);
+    if (q.w > 1.5) alpha = 0.0;                              // the model has no rotation this far back
+    vec3 world = q.w > 1.5 ? p : turn(q, p);
+    vPresent = p;
+    vWorld = world;
+    vNormal = mat3(viewMatrix) * world;
+    vAlpha = alpha;
+    gl_Position = alpha <= 0.002 ? vec4(2.0, 2.0, 2.0, 1.0) : projectionMatrix * viewMatrix * vec4(world, 1.0);
+  }
+`;
+
+const PLATE_FRAGMENT = /* glsl */ `
+  precision highp float;
+  uniform sampler2D uRelief;
+  uniform sampler2D uWater;
+  uniform float uLod;
+  uniform float uDetail;
+  in vec3 vPresent;
+  in vec3 vWorld;
+  in vec3 vNormal;
+  in float vAlpha;
+  out vec4 fragColor;
+  ${SHARED}
+  void main() {
+    vec3 p = normalize(vPresent);
+    vec2 uv = vec2(atan(p.y, p.x) / 6.28318530718 + 0.5, 0.5 - asin(clamp(p.z, -1.0, 1.0)) / 3.14159265359);
+    vec3 relief = textureLod(uRelief, uv, uLod).rgb;
+    float wet = textureLod(uWater, uv, max(uLod - 1.0, 0.0)).r;
+    // Before the record of ancient shorelines begins, only the blocks are known: flat tones, no relief.
+    vec3 plain = mix(vec3(0.886, 0.855, 0.757), mix(vec3(0.60, 0.80, 0.78), vec3(0.24, 0.52, 0.59), smoothstep(0.25, 0.8, wet)), step(0.04, wet));
+    vec3 color = mix(plain, relief, uDetail);
+    fragColor = vec4(light(latitudeLines(color, normalize(vWorld)), normalize(vNormal), smoothstep(0.05, 0.3, wet)), vAlpha);
+  }
+`;
+
+const BASE_VERTEX = /* glsl */ `
+  out vec3 vNormal;
+  out vec3 vWorld;
+  void main() {
+    vWorld = normalize(position);
+    vNormal = mat3(viewMatrix) * normalize(position);
+    gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.0);
+  }
+`;
+
+// Under the plates: sea floor that has since sunk into the mantle. Nothing is known of its shape,
+// so it is one plain tone.
+const BASE_FRAGMENT = /* glsl */ `
+  precision highp float;
+  in vec3 vNormal;
+  in vec3 vWorld;
+  out vec4 fragColor;
+  ${SHARED}
+  void main() {
+    fragColor = vec4(light(latitudeLines(vec3(0.118, 0.392, 0.467), normalize(vWorld)), normalize(vNormal), 1.0), 1.0);
+  }
+`;
+
+export function webglAvailable() {
+  try {
+    return Boolean(document.createElement('canvas').getContext('webgl2'));
+  } catch {
+    return false;
+  }
+}
+
+export class Globe {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
+    this.renderer.outputColorSpace = LinearSRGBColorSpace;      // colors are worked in display space throughout
+    this.renderer.setClearColor(0x000000, 0);
+    this.scene = new Scene();
+    this.camera = new PerspectiveCamera(FOV, 1, 0.1, 50);
+    this.camera.up.set(0, 0, 1);
+    this.view = { lon: -95, lat: 22, zoom: 1 };
+    this.size = { width: 1, height: 1, radius: 1, ratio: 1 };
+    this.rotations = new Float32Array(MAX_PLATES * 4);
+    this.rotationTexture = new DataTexture(this.rotations, MAX_PLATES, 1, RGBAFormat, FloatType);
+    this.rotationTexture.minFilter = NearestFilter;
+    this.rotationTexture.magFilter = NearestFilter;
+    this.uniforms = {
+      uRotations: { value: this.rotationTexture }, uAge: { value: 0 }, uAgeScale: { value: 10 },
+      uRelief: { value: null }, uWater: { value: null }, uLod: { value: 0 }, uDetail: { value: 1 },
+      uLight: { value: LIGHT }, uShine: { value: 1 },
+    };
+    const base = new Mesh(new SphereGeometry(0.9985, 96, 64), new ShaderMaterial({
+      glslVersion: GLSL3, vertexShader: BASE_VERTEX, fragmentShader: BASE_FRAGMENT, uniforms: this.uniforms,
+      side: FrontSide, depthTest: false, depthWrite: false,
+    }));
+    base.renderOrder = 0;
+    this.scene.add(base);
+    this.scratch = new Vector3();
+  }
+
+  // mesh: from loadMesh. Builds the one draw call that is every plate.
+  setMesh(mesh) {
+    const g = new BufferGeometry();
+    g.setAttribute('position', new BufferAttribute(mesh.position, 3, true));
+    g.setAttribute('aPlate', new BufferAttribute(mesh.plate, 1));
+    g.setAttribute('aUntil', new BufferAttribute(mesh.until, 1));
+    g.setAttribute('aSince', new BufferAttribute(mesh.since, 1));
+    g.setIndex(new BufferAttribute(mesh.index, 1));
+    this.uniforms.uAgeScale.value = mesh.ageScale;
+    const plates = new Mesh(g, new ShaderMaterial({
+      glslVersion: GLSL3, vertexShader: PLATE_VERTEX, fragmentShader: PLATE_FRAGMENT, uniforms: this.uniforms,
+      side: FrontSide, transparent: true, depthTest: false, depthWrite: false,
+    }));
+    plates.frustumCulled = false;       // vertices move in the shader, so the stored bounds mean nothing
+    plates.renderOrder = 1;
+    this.scene.add(plates);
+  }
+
+  async loadPictures(reliefUrl, waterUrl) {
+    const loader = new TextureLoader();
+    const [relief, water] = await Promise.all([loader.loadAsync(reliefUrl), loader.loadAsync(waterUrl)]);
+    for (const t of [relief, water]) {
+      t.flipY = false;                  // row 0 is the north pole
+      t.colorSpace = NoColorSpace;
+      t.wrapS = RepeatWrapping;
+      t.wrapT = ClampToEdgeWrapping;
+      t.minFilter = LinearMipmapLinearFilter;
+      t.magFilter = LinearFilter;
+      t.generateMipmaps = true;
+      t.needsUpdate = true;
+    }
+    this.uniforms.uRelief.value = relief;
+    this.uniforms.uWater.value = water;
+    this.reliefWidth = relief.image.width;
+  }
+
+  // age in million years; rotations already filled by fillRotations for that age.
+  setAge(age) {
+    this.uniforms.uAge.value = age;
+    this.uniforms.uDetail.value = 1 - smoothstep(500, 560, age);
+    this.rotationTexture.needsUpdate = true;
+  }
+
+  resize(width, height, ratio) {
+    this.size.width = width;
+    this.size.height = height;
+    this.size.ratio = ratio;
+    this.renderer.setPixelRatio(ratio);
+    this.renderer.setSize(width, height, false);
+    this.camera.aspect = width / height;
+    this.place();
+  }
+
+  // Put the camera where the view says. The globe keeps a fixed share of the smaller side of the stage.
+  place() {
+    const { width, height } = this.size;
+    const { lon, lat, zoom } = this.view;
+    const radius = Math.min(width, height) * 0.445 * zoom;
+    const tanA = (radius * Math.tan((FOV * Math.PI) / 360)) / (height / 2);
+    const distance = 1 / Math.sin(Math.atan(tanA));
+    const cl = Math.cos((lat * Math.PI) / 180);
+    this.camera.position.set(cl * Math.cos((lon * Math.PI) / 180) * distance, cl * Math.sin((lon * Math.PI) / 180) * distance, Math.sin((lat * Math.PI) / 180) * distance);
+    this.camera.lookAt(0, 0, 0);
+    this.camera.updateProjectionMatrix();
+    this.camera.updateMatrixWorld();
+    this.size.radius = radius;
+    this.distance = distance;
+    if (this.reliefWidth) this.uniforms.uLod.value = Math.max(0, Math.min(4, Math.log2(this.reliefWidth / (2 * Math.PI * radius * this.size.ratio))));
+  }
+
+  render() {
+    this.renderer.render(this.scene, this.camera);
+  }
+
+  // Where a point of the globe (unit vector) falls on the stage, in CSS pixels. `front` is false
+  // when the point is round the far side.
+  toScreen(v) {
+    const c = this.camera.position;
+    const front = (v[0] * c.x + v[1] * c.y + v[2] * c.z) / this.distance > 1 / this.distance;
+    const p = this.scratch.set(v[0], v[1], v[2]).project(this.camera);
+    return { x: (p.x * 0.5 + 0.5) * this.size.width, y: (0.5 - p.y * 0.5) * this.size.height, front };
+  }
+
+  // The point of the globe under a stage position, as a unit vector, or null off the globe.
+  fromScreen(x, y) {
+    const p = this.scratch.set((x / this.size.width) * 2 - 1, 1 - (y / this.size.height) * 2, 0.5).unproject(this.camera);
+    const o = this.camera.position;
+    const dx = p.x - o.x, dy = p.y - o.y, dz = p.z - o.z;
+    const len = Math.hypot(dx, dy, dz);
+    const ux = dx / len, uy = dy / len, uz = dz / len;
+    const b = o.x * ux + o.y * uy + o.z * uz;
+    const disc = b * b - (o.x * o.x + o.y * o.y + o.z * o.z - 1);
+    if (disc < 0) return null;
+    const t = -b - Math.sqrt(disc);
+    return [o.x + ux * t, o.y + uy * t, o.z + uz * t];
+  }
+}
+
+function smoothstep(a, b, x) {
+  const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+}

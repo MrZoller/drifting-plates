@@ -1,0 +1,12 @@
+{
+ "source": "Map01_PALEOMAP_6min_Holocene_0Ma.nc",
+ "size": [
+  2048,
+  1024
+ ],
+ "land_exaggeration": 34.0,
+ "sea_exaggeration": 22.0,
+ "bytes": 266788,
+ "water_bytes": 49026,
+ "land_share": 0.3203
+}
