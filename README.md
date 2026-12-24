@@ -26,6 +26,8 @@ npm run build                    # the static site, in site/dist
 
 The pipeline needs Python with pygplates, numpy, shapely, mapbox_earcut, opencv, netCDF4 and Pillow. To keep the datasets somewhere else, set `DRIFTING_PLATES_DATA`.
 
+Every pull request, and every push to `main`, runs the site's tests and build on GitHub (`.github/workflows/ci.yml`). The two tests that compare the data bundle with pyGPlates need the bundle, so they run only on a machine that has built it.
+
 ## Read first
 
 - [Product spec](docs/spec.md): what the site is, why it can beat the existing options, the v1 features, data sources, phases and open decisions.
@@ -59,6 +61,7 @@ The site replays reconstructions published by geoscientists. It does not run its
 
 ```
 README.md
+.github/workflows/ci.yml     the tests and build that run on every pull request
 docs/
   spec.md                    product spec, exported from the working doc
   design-system.md           color, type, line language, motion and voice
