@@ -1,4 +1,4 @@
-"""Sea history for every place: land, shoreline, shallow sea or deep ocean, 540 Ma to today.
+"""Sea history for every place: land, shoreline, shallow sea, deep ocean or ice, 540 Ma to today.
 
 The PaleoDEMs (Scotese & Wright 2018) are maps of land height and sea depth, one about every
 5 million years, drawn in the PALEOMAP plate model. To read a place's history we move the place
@@ -8,6 +8,9 @@ pin by looking up the grid cell the pin sits in today.
 
 Because the answer is stored against where a place is today, it does not depend on the model
 the site uses to move the globe.
+
+The PaleoDEMs hold no ice. Ice sheets are read off the painted PaleoAtlas maps of the same
+reconstructions by ice.py, and a place under one reads "ice sheet" whatever lies beneath.
 
 Writes:
   site/public/data/v1/sea.bin    one byte per cell per map, a run of whole maps, oldest last, packed with gzip
@@ -30,12 +33,13 @@ import pygplates
 
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from lib import FIXTURES, OUT, REPO, RESULTS, WORK, load_model, write_json  # noqa: E402
+from ice import atlas_maps, ice_mask, nearest_map, share_of_globe  # noqa: E402
 
 CELL_DEG = 0.5            # the grid of present-day places; the maps themselves hold about 1 degree of detail
 DEEP_M = -1000            # below this the sea counts as deep ocean (Phase 0, section 5)
 BOX_NODES = 5             # half-width, in 6 arc-minute nodes, of the box that decides "near the shoreline"
-CLASSES = ['no record', 'land', 'near the shoreline', 'shallow sea', 'deep ocean']
-NONE, LAND, SHORE, SHALLOW, DEEP = range(5)
+CLASSES = ['no record', 'land', 'near the shoreline', 'shallow sea', 'deep ocean', 'ice sheet']
+NONE, LAND, SHORE, SHALLOW, DEEP, ICE = range(6)
 
 
 def dem_files():
@@ -64,9 +68,12 @@ def box_extremes(z):
     return lo, hi
 
 
-def classify(z, lo, hi):
+def classify(z, lo, hi, ice=None):
     out = np.where(z > 0, LAND, np.where(z > DEEP_M, SHALLOW, DEEP)).astype(np.uint8)
     out[(lo <= 0) & (hi > 0)] = SHORE
+    if ice is not None:
+        # the ice mask is on the atlas map's pixels, north first; the heights are on nodes, south first
+        out[ice[::-1][np.minimum(np.arange(out.shape[0]), ice.shape[0] - 1)]] = ICE
     return out
 
 
@@ -145,15 +152,21 @@ def main():
 
     dems = dem_files()
     ages = [a for a, _ in dems]
+    maps = atlas_maps()
+    ice_rows = []
     stack = np.zeros((len(ages), rows, cols), np.uint8)
     direct = np.zeros((len(ages), len(cities)), np.uint8)
     for n, (age, path) in enumerate(dems):
         z = read_dem(path)
-        classes = classify(z, *box_extremes(z))
+        painted, gap = nearest_map(age, maps)
+        ice = ice_mask(maps[painted], z, age)
+        if ice.any():
+            ice_rows.append({'age_ma': age, 'atlas_map_ma': painted, 'share_of_globe': round(share_of_globe(ice), 4)})
+        classes = classify(z, *box_extremes(z), ice)
         stack[n] = grid.at(age, classes).reshape(rows, cols)
         direct[n] = exact.at(age, classes)
         if n % 20 == 0:
-            print(f'  {age:5.0f} Ma  land {np.mean(stack[n] == LAND):.1%}  no record {np.mean(stack[n] == NONE):.1%}')
+            print(f'  {age:5.0f} Ma  land {np.mean(stack[n] == LAND):.1%}  ice {np.mean(stack[n] == ICE):.1%}  no record {np.mean(stack[n] == NONE):.1%}')
 
     # Unpacked the file is 28 MB of mostly repeated bytes, and packed it is under 1 MB. It is packed
     # here, and unpacked by the site, so its size on the wire does not depend on how a host serves it.
@@ -172,7 +185,7 @@ def main():
     both = (direct != NONE) & (looked_up != NONE)
     same = (direct == looked_up) & both
     wet = lambda a: (a == SHALLOW) | (a == DEEP)                 # noqa: E731
-    dry = lambda a: a == LAND                                     # noqa: E731
+    dry = lambda a: (a == LAND) | (a == ICE)                      # noqa: E731
     flipped = both & ((wet(direct) & dry(looked_up)) | (dry(direct) & wet(looked_up)))
     write_json(FIXTURES / 'sea_cities.json', {
         'note': 'The class each of 400 cities reads from sea.bin at every age, written by pipeline/sea.py. '
@@ -184,22 +197,28 @@ def main():
     # Against Phase 0, which read 20 cities one at a time.
     phase0 = json.loads((REPO / 'phase0' / 'results' / 'sea_history.json').read_text())
     names = {'land': LAND, 'near shore': SHORE, 'shallow sea': SHALLOW, 'deep ocean': DEEP, 'not yet formed': NONE}
-    checked = agree = 0
+    checked = agree = iced = 0
     for place in phase0['places'].values():
         # the cell is found from today's position, which is the first row's
         lon0, lat0 = place['rows'][0][1], place['rows'][0][2]
         i = min(rows - 1, int((90 - lat0) / CELL_DEG))
         j = min(cols - 1, int((lon0 + 180) / CELL_DEG))
         for age, _, _, _, label in place['rows']:
+            now = stack[ages.index(age), i, j]
+            if now == ICE:                       # Phase 0 had no ice reading to compare with
+                iced += 1
+                continue
             checked += 1
-            agree += int(stack[ages.index(age), i, j] == names[label])
+            agree += int(now == names[label])
 
     by_cell = np.ascontiguousarray(stack.transpose(1, 2, 0)).tobytes()       # each cell's whole history together
     write_json(RESULTS / 'sea.json', {
         'grid': {'cell_deg': CELL_DEG, 'cols': cols, 'rows': rows, 'ages': len(ages), 'oldest_ma': ages[-1]},
         'spots_on_no_plate': int(np.sum(plate < 0)),
-        'share_by_class_today': {CLASSES[c]: round(float(np.mean(stack[0] == c)), 4) for c in range(5)},
-        'share_by_class_all_ages': {CLASSES[c]: round(float(np.mean(stack == c)), 4) for c in range(5)},
+        'share_by_class_today': {CLASSES[c]: round(float(np.mean(stack[0] == c)), 4) for c in range(6)},
+        'share_by_class_all_ages': {CLASSES[c]: round(float(np.mean(stack == c)), 4) for c in range(6)},
+        'ice': {'note': 'Ages at which ice.py finds an ice sheet, the atlas map each was read from, and its share of the globe.',
+                'ages_with_ice': len(ice_rows), 'atlas_maps': len(maps), 'rows': ice_rows},
         'bytes': {'raw': len(raw), 'gzip_maps_in_turn': len(gzip.compress(raw, 9)),
                   'gzip_cell_histories_together': len(gzip.compress(by_cell, 9))},
         'cities_exact_spot_against_grid_cell': {
@@ -207,7 +226,7 @@ def main():
             'same': round(float(same.sum() / both.sum()), 4),
             'land_and_sea_swapped': round(float(flipped.sum() / both.sum()), 4),
             'note': 'A reading differs when the city and the center of its cell fall on different sides of an old shoreline.'},
-        'phase0_cities': {'readings': checked, 'same': round(agree / checked, 4)}})
+        'phase0_cities': {'readings': checked, 'same': round(agree / checked, 4), 'now_read_as_ice': iced}})
     print(json.dumps(json.loads((RESULTS / 'sea.json').read_text()), indent=1))
 
 

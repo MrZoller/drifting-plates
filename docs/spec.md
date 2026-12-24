@@ -458,7 +458,7 @@ Phase 0 finished on 23 December 2026 and its gate passed. Its measurements, and 
 
 Phase 1 was built on 24 December 2026 and waits at its gate, which needs a newcomer on a real phone and the no-logo test. What was built and measured is in the [Phase 1 report](phase-1-report.md).
 
-Phase 2 began on 24 December 2026, while Phase 1’s gate was still open. Its first part is built: a pin’s history of land and sea, shown as a strip under the timeline, in the readout and in a one-line summary. The picture on the globe and the seam test are next. One finding needs a decision: the maps hold no ice, so the readout cannot say “ice”. See the [Phase 2 report](phase-2-report.md).
+Phase 2 began on 24 December 2026, while Phase 1’s gate was still open. Its first part is built: a pin’s history of land, sea and ice, shown as a strip under the timeline, in the readout and in a one-line summary. The elevation maps hold no ice, so ice sheets are read from the painted maps of the same atlas. The picture on the globe and the seam test are next. See the [Phase 2 report](phase-2-report.md).
 
 ### Risks
 
@@ -488,13 +488,13 @@ Phase 2 began on 24 December 2026, while Phase 1’s gate was still open. Its fi
 - **Open source.** Decided on 24 December 2026. The code and the data pipeline will be published, which backs the sourcing promise. The future scenario files keep their non-commercial terms whatever license the code takes.
 - **Languages.** English only at launch. Decided on 24 December 2026.
 - **First run.** Decided on 24 December 2026: a new pin’s first trip back 250 million years keeps its 8 seconds. A visitor has an answer on screen in about 5 seconds and sees it come to rest at about 14.
+- **Ice.** Decided on 24 December 2026: ice sheets are read by color from the PALEOMAP atlas maps, which share the elevation maps’ author, plate model and license. Mountain glaciers and small ice caps are left out. The two other sources looked at, Cao and others (2017) and the model inputs of Valdes and others (2021), are set out in the Phase 2 report.
 - **Plates that lurch.** Decided on 24 December 2026: smooth and say so. Phase 1 then measured each plate by how far its own ground moves, and found one such step, on one small plate. The earlier count of 61 was mostly small plates turning in place. Nothing is eased yet. If playback shows a jump, the site eases it and the methods page says so. The accuracy checks still run on the model’s own motion.
 
 ### Open decisions
 
 1. **Australia and East Africa before the fork.** The scenarios already disagree on these two blocks before +25 Myr, by up to 1,070 km. The shared track needs one rule for drawing them.
 2. **Code license.** Which open license the code and the data pipeline take. To choose before the repo is made public.
-3. **Ice in the readout.** The feature list has the readout say land, shallow sea, deep ocean or ice. The PaleoDEMs hold height and depth only, so Phase 2 found no ice reading. Either a separate ice dataset is added or “ice” comes out of the list.
 
 ## Sources
 

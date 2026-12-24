@@ -438,11 +438,13 @@ function drawSea() {
   el.sea.hidden = !reads;
   el.seaLegend.hidden = !reads;
   if (!reads) return;
+  // the key lists only what this place has been
+  for (const item of el.seaLegend.children) item.hidden = !reads.includes(Number(item.dataset.code));
   const { ages } = sea.meta;
   const left = ageToX(ages[ages.length - 1]);
   el.sea.style.left = `${(left * 100).toFixed(2)}%`;
   el.sea.style.right = '0';
-  const kind = ['sea-none', 'sea-land', 'sea-shore', 'sea-shallow', 'sea-deep'];
+  const kind = ['sea-none', 'sea-land', 'sea-shore', 'sea-shallow', 'sea-deep', 'sea-ice'];
   const within = (age) => ((ageToX(age) - left) / (1 - left)) * 100;
   el.sea.innerHTML = spans(reads, ages).map((p) => {
     const x0 = within(p.to);
@@ -789,7 +791,7 @@ function buildSources(sources) {
   const more = document.createElement('span');
   more.className = 'credit-more';
   more.textContent = '. The land and sea floor are drawn as they are today and carried back on the plates';
-  el.credit.replaceChildren('Plate motion from ', link(byKey('motion')), '. Land, sea floor and sea history from ', link(byKey('relief')), more, '.');
+  el.credit.replaceChildren('Plate motion from ', link(byKey('motion')), '. Land, sea floor, sea and ice history from ', link(byKey('relief')), more, '.');
   el.sourceList.replaceChildren(...sources.map((s) => {
     const div = document.createElement('div');
     div.className = 'source';

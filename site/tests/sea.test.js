@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DEEP, LAND, NONE, SHALLOW, SHORE, Sea, readingAt, seaSummary, seaThen, spans, unpack } from '../src/sea.js';
+import { DEEP, ICE, LAND, NONE, SHALLOW, SHORE, Sea, readingAt, seaSummary, seaThen, spans, unpack } from '../src/sea.js';
 import { readout } from '../src/readout.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -12,7 +12,7 @@ const skip = fs.existsSync(path.join(bundle, 'sea.bin')) ? false : 'the data bun
 
 // maps every 5 million years from today to 40 million years ago
 const ages = [0, 5, 10, 15, 20, 25, 30, 35, 40];
-const reads = (text) => Uint8Array.from(text, (c) => ({ '.': NONE, L: LAND, n: SHORE, s: SHALLOW, D: DEEP })[c]);
+const reads = (text) => Uint8Array.from(text, (c) => ({ '.': NONE, L: LAND, n: SHORE, s: SHALLOW, D: DEEP, I: ICE })[c]);
 
 test('a history reads as stretches, each map standing for half a step either side', () => {
   assert.deepEqual(spans(reads('LLnssssLL'), ages), [
@@ -42,6 +42,14 @@ test('the summary line is worked out from the readings', () => {
     'Under the sea for about 20 million of the 30 million years on record. It is under water today.');
   assert.equal(seaSummary(reads('D........'), ages), '', 'most of the sea floor has no older record');
   assert.equal(seaSummary(reads('.........'), ages), '');
+});
+
+test('the summary line counts time under an ice sheet', () => {
+  assert.equal(seaSummary(reads('LLLIIILLL'), ages), 'Never under the sea in the last 40 million years. An ice sheet covered it for about 15 million of those years.');
+  assert.equal(seaSummary(reads('IIIILLLLL'), ages), 'Never under the sea in the last 40 million years. It lies under an ice sheet today.');
+  assert.equal(seaSummary(reads('LLssIIILL'), ages),
+    'Under the sea for about 10 million of the last 40 million years. It was last under the sea about 10 million years ago. An ice sheet covered it for about 15 million of those years.');
+  assert.equal(seaThen(ICE), 'It lay under an ice sheet.');
 });
 
 test('the readout says what a place was, where the maps say', () => {
@@ -93,4 +101,30 @@ test('the bundle gives each of 400 cities the history the pipeline read for it',
   assert.equal(readingAt(sea.history(39.74, -104.99), meta.ages, 80), SHALLOW, 'Denver under the same seaway');
   assert.equal(readingAt(sea.history(29.65, 91.1), meta.ages, 100), SHALLOW, 'Lhasa under the Tethys');
   assert.equal(readingAt(sea.history(29.65, 91.1), meta.ages, 0), LAND);
+});
+
+test('the bundle puts ice where the atlas draws ice sheets, and nowhere else it should not', { skip }, async () => {
+  const meta = JSON.parse(fs.readFileSync(path.join(bundle, 'sea.json'), 'utf8'));
+  const sea = new Sea('').use(meta, await unpack(fs.readFileSync(path.join(bundle, 'sea.bin'))));
+  const at = (lat, lon, age) => readingAt(sea.history(lat, lon), meta.ages, age);
+  const everIce = (lat, lon) => sea.history(lat, lon).includes(ICE);
+  // today's two ice sheets
+  assert.equal(at(-89.9, 0, 0), ICE, 'the South Pole today');
+  assert.equal(at(-78.46, 106.84, 0), ICE, 'Vostok, East Antarctica, today');
+  assert.equal(at(72.58, -38.46, 0), ICE, 'the summit of Greenland today');
+  // the great southern ice sheet of 300 million years ago
+  for (const [name, lat, lon] of [['Cape Town', -33.92, 18.42], ['Johannesburg', -26.2, 28.05], ['Adelaide', -34.93, 138.6], ['Nagpur', 21.15, 79.09], ['Sao Paulo', -23.55, -46.63]]) {
+    assert.equal(at(lat, lon, 300), ICE, `${name} at 300 million years ago`);
+  }
+  // the Saharan ice sheet at the end of the Ordovician
+  for (const [name, lat, lon] of [['Tamanrasset', 22.79, 5.53], ['Niamey', 13.51, 2.11], ['Lagos', 6.52, 3.38]]) {
+    assert.equal(at(lat, lon, 445), ICE, `${name} at 445 million years ago`);
+  }
+  // white on the atlas that is not an ice sheet: Tibet's plateau, Arctic sea ice over coasts, mountain crests
+  for (const [name, lat, lon] of [['Lhasa', 29.65, 91.1], ['Tiksi', 71.64, 128.87], ['Murmansk', 68.97, 33.09], ['Reykjavik', 64.15, -21.94], ['Chicago', 41.88, -87.63], ['San Antonio', 29.42, -98.49]]) {
+    assert.equal(everIce(lat, lon), false, `${name} never reads as ice`);
+  }
+  // an ice sheet is never read over deep ocean, and most of the record has no ice at all
+  const icy = meta.ages.filter((age, a) => sea.bytes.subarray(a * meta.rows * meta.cols, (a + 1) * meta.rows * meta.cols).includes(ICE));
+  assert.deepEqual(icy, [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 290, 295, 300, 305, 310, 315, 320, 325, 330, 335, 350, 355, 360, 365, 440, 445, 450, 455, 465]);
 });

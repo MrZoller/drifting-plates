@@ -6,7 +6,7 @@ Drifting Plates is a planned 3D globe for driftingplates.com. Pick a place and w
 
 ## Status
 
-Phase 2 is under way. Its first part is built: with a pin placed, the site shows when that place was land, shallow sea or deep ocean over the last 540 million years. The second part, the same history drawn on the globe, is next and holds the phase's gate. See the [Phase 2 report](docs/phase-2-report.md).
+Phase 2 is under way. Its first part is built: with a pin placed, the site shows when that place was land, shallow sea, deep ocean or under an ice sheet over the last 540 million years. The second part, the same history drawn on the globe, is next and holds the phase's gate. See the [Phase 2 report](docs/phase-2-report.md).
 
 Phase 1, the core globe, is built and waiting at its gate. The globe moves every plate through the last billion years, a pin follows any place, and the layout is phone-first. The automated checks pass. The gate itself needs people: a newcomer trying it on a phone, and the no-logo test of the look. See the [Phase 1 report](docs/phase-1-report.md).
 
@@ -28,7 +28,7 @@ npm run build                    # the static site, in site/dist
 
 The pipeline needs Python with pygplates, numpy, shapely, mapbox_earcut, opencv, netCDF4 and Pillow. To keep the datasets somewhere else, set `DRIFTING_PLATES_DATA`.
 
-Every pull request, and every push to `main`, runs the site's tests and build on GitHub (`.github/workflows/ci.yml`). The three tests that read the data bundle, two against pyGPlates and one of the sea history, run only on a machine that has built it.
+Every pull request, and every push to `main`, runs the site's tests and build on GitHub (`.github/workflows/ci.yml`). The four tests that read the data bundle, two against pyGPlates and two of the sea and ice history, run only on a machine that has built it.
 
 ## Read first
 
@@ -81,7 +81,8 @@ pipeline/                    builds the data bundle the site loads
   motion.py                  keyframes, and the plate speed check
   relief.py                  the present-day relief picture
   places.py                  the bundled place list, and a pyGPlates test fixture
-  sea.py                     every place's history of land and sea, 540 Ma to today
+  sea.py                     every place's history of land, sea and ice, 540 Ma to today
+  ice.py                     ice sheets, read off the painted PaleoAtlas maps
   measure.py                 what a first visit downloads
   sources.json               what each layer is made from
   results/                   numbers from the last build
