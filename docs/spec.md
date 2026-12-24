@@ -237,7 +237,7 @@ Every factual sentence in an explainer, story or card carries a reference. Candi
 
 ## Data and science
 
-v1 can be built from open, citable datasets. The future scenarios are licensed for non-commercial use, which matches the site, and four smaller datasets are still to choose.
+v1 can be built from open, citable datasets. The future scenarios are licensed for non-commercial use, which matches the site, and three smaller datasets are still to choose.
 
 | Layer | Dataset | Coverage | License | Get the data |
 | --- | --- | --- | --- | --- |
@@ -248,7 +248,7 @@ v1 can be built from open, citable datasets. The future scenarios are licensed f
 | Seafloor age through time | Age grids released with Müller et al. 2022 | To inspect | To confirm | [Zenodo](https://zenodo.org/records/13636799) |
 | Fossil finds | Paleobiology Database | Global | CC BY 4.0 | [paleobiodb.org](https://paleobiodb.org) |
 
-Licenses were read on 21 December 2026 from each dataset’s own record, except the Paleobiology Database’s, which comes from its GBIF listing. Phase 0 recommended sources for the four smaller datasets, which are still to confirm: a GPS station velocity set, a city gazetteer, modern coastlines and borders, and a present-day sea floor depth grid.
+Licenses were read on 21 December 2026 from each dataset’s own record, except the Paleobiology Database’s, which comes from its GBIF listing. The city list is GeoNames, places of 15,000 people or more, under CC BY 4.0; that license was read from the readme in its download folder on 24 December 2026. Phase 0 recommended sources for three more small datasets, which are still to confirm: a GPS station velocity set, modern coastlines and borders, and a present-day sea floor depth grid.
 
 Reconstruction runs offline with the [GPlates](https://gplates.org/) tools. The public [GPlates Web Service](https://gws.gplates.org/) is an independent check: on 21 December 2026 it returned reconstructed points and listed 15 models, the Cao 2024 model among them.
 
@@ -456,6 +456,8 @@ Gates in full: Phase 0 ends when the site’s own math matches pyGPlates. Phase 
 
 Phase 0 finished on 23 December 2026 and its gate passed. Its measurements, and the reasons for the changes it led to, are in the [Phase 0 report](phase-0-report.md).
 
+Phase 1 was built on 24 December 2026 and waits at its gate, which needs a newcomer on a real phone and the no-logo test. What was built and measured is in the [Phase 1 report](phase-1-report.md).
+
 ### Risks
 
 | Risk | Effect | Response |
@@ -483,7 +485,7 @@ Phase 0 finished on 23 December 2026 and its gate passed. Its measurements, and 
 - **Time span.** v1 reaches back to 1,000 Ma. Decided on 24 December 2026.
 - **Open source.** Decided on 24 December 2026. The code and the data pipeline will be published, which backs the sourcing promise. The future scenario files keep their non-commercial terms whatever license the code takes.
 - **Languages.** English only at launch. Decided on 24 December 2026.
-- **Plates that lurch.** Decided on 24 December 2026: smooth and say so. Where the spine model moves a small plate faster than 400 km per million years for a moment, the site eases the jump, and the methods page says which plates and by how much. The accuracy checks still run on the model’s own motion.
+- **Plates that lurch.** Decided on 24 December 2026: smooth and say so. Phase 1 then measured each plate by how far its own ground moves, and found one such step, on one small plate. The earlier count of 61 was mostly small plates turning in place. Nothing is eased yet. If playback shows a jump, the site eases it and the methods page says so. The accuracy checks still run on the model’s own motion.
 
 ### Open decisions
 
