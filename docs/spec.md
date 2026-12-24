@@ -1,8 +1,8 @@
 # Drifting Plates: product spec
 
-23 December 2026 · Chris Zoller
+24 December 2026 · Chris Zoller
 
-> Exported on 23 December 2026 from the [working doc](https://claude.ai/artifact/RFPGhy4KrVAuWaSzKoCz1j). Re-export this file when the doc changes.
+> Exported on 24 December 2026 from the [working doc](https://claude.ai/artifact/RFPGhy4KrVAuWaSzKoCz1j). Re-export this file when the doc changes.
 
 ## Summary
 
@@ -29,7 +29,7 @@ No current site lets you follow a place of your choosing smoothly through time, 
 | Time span | 1,000 Ma | 300 Ma | 4,500 Ma (plate model to 1,800 Ma) | 1,000 Ma |
 | Overall feel | Best-looking globe, older interface | Clean interface, soft globe | Most complete, dense like a dashboard | Calm, one action at a time, phone-first |
 
-Tested on 21 December 2026. The “feel” row is a judgement from screenshots, not from long use.
+Tested on 21 December 2026. The “feel” row is a judgment from screenshots, not from long use.
 
 World Evolution is the benchmark on substance. It already has smooth motion, ancient terrain and honest notes, and it calls itself Phase 1. Drifting Plates cannot win on a feature list alone.
 
@@ -67,7 +67,7 @@ Seven rules settle most design arguments before they start.
 2. **One planet, one timeline, one obvious next step.** Few controls. Extra layers stay out of sight until asked for.
 3. **Never look more certain than the science.** Drawing style gets plainer as confidence drops, in the deep past and in the future.
 4. **Every layer names its source.** If something is on screen, one tap shows who published it, and a link leads to the data.
-5. **Replay, do not invent.** Nothing is drawn without a published dataset behind it. Anything stylised or extrapolated is labelled as such.
+5. **Replay, do not invent.** Nothing is drawn without a published dataset behind it. Anything stylized or extrapolated is labeled as such.
 6. **Fast on a phone.** A visitor on a mid-range phone and mobile data gets the full experience.
 7. **Unmistakably itself.** The site has its own look, its own voice and a few small surprises. A screen that could belong to any other site is not finished.
 
@@ -119,17 +119,17 @@ v1 is five groups of features. Must items define the launch, Should items follow
 | Globe and time | Play, scrub and step controls, plus jump buttons for about 8 named moments | Must |
 | Globe and time | Faint modern coastlines and borders, on by default, to keep visitors oriented | Must |
 | Globe and time | Plates view: one toggle fades the terrain and shows each plate, its boundaries by type, and streaks for direction and speed. Outlines, pins, trails and labels stay | Must |
-| Globe and time | Sea floor coloured by age in the plates view | Should |
-| Globe and time | Cross-section cards: tapping a boundary shows a labelled diagram of what happens beneath that kind of boundary | Should |
+| Globe and time | Sea floor colored by age in the plates view | Should |
+| Globe and time | Cross-section cards: tapping a boundary shows a labeled diagram of what happens beneath that kind of boundary | Should |
 | Globe and time | Why cards: about 20 short cards, each opened from the thing it explains, saying what it is, why it happens and how we know | Should |
 | Globe and time | Lens: a draggable circle that reveals the plates view inside it | Later |
 | Follow a place | Add a pin by city search, tap or device location. Search uses a bundled list, so nothing typed leaves the device | Must |
-| Follow a place | Trail showing the pin’s whole path, coloured by age | Must |
+| Follow a place | Trail showing the pin’s whole path, colored by age | Must |
 | Follow a place | Readout at any time: latitude, and whether the spot was land, shallow sea, deep ocean or ice | Must |
 | Follow a place | Sea history strip: a band for the pin showing dry land, shallow sea or deep ocean from 540 Ma to today, with a “near the shoreline” state where the data cannot decide | Must |
 | Follow a place | Sea summary: one line computed from the data, giving how long the spot spent under water and when it last surfaced | Must |
 | Follow a place | “This ground did not exist yet” state for young crust, such as volcanic islands | Must |
-| Follow a place | Speed and total distance travelled | Should |
+| Follow a place | Speed and total distance traveled | Should |
 | Follow a place | Distance between two pins through time, past and future, such as Florida and West Africa | Should |
 | Follow a place | Up to three pins at once, to compare places | Should |
 | Follow a place | Place story: a 5 to 7 line history of the pin, assembled from the data by fixed templates | Should |
@@ -158,7 +158,7 @@ A strip under the timeline shows how well each period is known. Tapping it expla
 
 | Period | Main evidence | What it pins down | Shown as |
 | --- | --- | --- | --- |
-| Today | Satellite positioning (GPS) | Plate speeds and directions, [to a fraction of a millimetre per year](https://www.usgs.gov/faqs/how-fast-do-tectonic-plates-move) | Highest |
+| Today | Satellite positioning (GPS) | Plate speeds and directions, [to a fraction of a millimeter per year](https://www.usgs.gov/faqs/how-fast-do-tectonic-plates-move) | Highest |
 | Back to roughly 180 Ma | Magnetic stripes in the ocean floor that still exists | How plates moved relative to each other, east-west included | High |
 | Roughly 180 to 540 Ma | Magnetism frozen in continental rocks; matching rocks and fossils | Latitude and orientation. East-west position is inferred | Medium |
 | 540 to 1,000 Ma | Sparse rock magnetism; ages of old mountain belts | The broad arrangement. Published models differ | Low |
@@ -173,7 +173,7 @@ Each evidence layer is real data tied to one claim, shown on the globe at the mo
 
 | Layer | What the visitor sees | Claim it supports | Priority |
 | --- | --- | --- | --- |
-| Seafloor age | Ocean floor coloured by age, youngest at the ridges | Oceans grow outward from ridges, and the floor records it | Should |
+| Seafloor age | Ocean floor colored by age, youngest at the ridges | Oceans grow outward from ridges, and the floor records it | Should |
 | Matching fossils | Finds of a few land species that sit an ocean apart today and join up as time runs back | The continents were once joined | Should |
 | Today’s motion | Arrows from GPS stations | Plates are moving now, about as fast as fingernails grow | Should |
 | Hotspot trails | Island chains with their ages, such as Hawaii | Plates slide over long-lived sources of heat | Later |
@@ -185,7 +185,7 @@ Fossil candidates are the classic set: Mesosaurus, Glossopteris, Lystrosaurus an
 
 A one-line credit is always on screen and changes with the view. Example: “Plate motion: Cao et al. 2024 · Coastlines: Scotese & Wright 2018.”
 
-Tapping it opens a drawer. For each dataset in view it lists the authors, year and licence, what the site did to the data, and two links: the paper and the data download.
+Tapping it opens a drawer. For each dataset in view it lists the authors, year and license, what the site did to the data, and two links: the paper and the data download.
 
 ### 4. A methods page
 
@@ -228,7 +228,7 @@ With the four scenario cards, that makes 20.
 - **Attached, not separate.** A card opens from a boundary, a feature, a period on the timeline or a scenario. There is no separate learning section.
 - **Periods and features, not places.** The data says when a pin was under water, not why. A pin’s readout links to the card for that period or feature.
 - **Diagrams are shared.** A boundary’s card carries its cross-section diagram.
-- **Unsettled science is labelled.** Where researchers still disagree, such as on how much each force contributes to moving the plates, the card says so.
+- **Unsettled science is labeled.** Where researchers still disagree, such as on how much each force contributes to moving the plates, the card says so.
 - **Same checks as all explainer text.** Every factual sentence has a reference, and a person checks it.
 
 ### Rule for explainer text
@@ -239,16 +239,16 @@ Every factual sentence in an explainer, story or card carries a reference. Candi
 
 v1 can be built from open, citable datasets. The future scenarios are licensed for non-commercial use, which matches the site, and four smaller datasets are still to choose.
 
-| Layer | Dataset | Coverage | Licence | Get the data |
+| Layer | Dataset | Coverage | License | Get the data |
 | --- | --- | --- | --- | --- |
 | Plate motion and plate boundaries (the spine) | Cao et al. 2024, full-plate model | 1,800 Ma to today | CC BY 4.0 | [Zenodo](https://zenodo.org/records/13628813) |
-| Cross-check model | Müller et al. 2022 | 1,000 Ma to today | Paper is CC BY 4.0; data licence to confirm | [Zenodo](https://zenodo.org/records/13636799) |
+| Cross-check model | Müller et al. 2022 | 1,000 Ma to today | Paper is CC BY 4.0; data license to confirm | [Zenodo](https://zenodo.org/records/13636799) |
 | Ancient land, sea and ocean depth | Scotese & Wright 2018, PaleoDEMs | 540 Ma to today, every 5 Myr, 1° grid | CC BY 4.0 | [Zenodo](https://zenodo.org/records/5460860), [EarthByte](https://www.earthbyte.org/paleodem-resource-scotese-and-wright-2018/) |
 | Future scenarios | Davies, Green & Duarte 2018 | Four scenarios; time steps to inspect | CC BY-NC 3.0 | [Mendeley Data](https://data.mendeley.com/datasets/342zcbtvw9/1) |
 | Seafloor age through time | Age grids released with Müller et al. 2022 | To inspect | To confirm | [Zenodo](https://zenodo.org/records/13636799) |
 | Fossil finds | Paleobiology Database | Global | CC BY 4.0 | [paleobiodb.org](https://paleobiodb.org) |
 
-Licences were read on 21 December 2026 from each dataset’s own record, except the Paleobiology Database’s, which comes from its GBIF listing. Phase 0 recommended sources for the four smaller datasets, which are still to confirm: a GPS station velocity set, a city gazetteer, modern coastlines and borders, and a present-day sea floor depth grid.
+Licenses were read on 21 December 2026 from each dataset’s own record, except the Paleobiology Database’s, which comes from its GBIF listing. Phase 0 recommended sources for the four smaller datasets, which are still to confirm: a GPS station velocity set, a city gazetteer, modern coastlines and borders, and a present-day sea floor depth grid.
 
 Reconstruction runs offline with the [GPlates](https://gplates.org/) tools. The public [GPlates Web Service](https://gws.gplates.org/) is an independent check: on 21 December 2026 it returned reconstructed points and listed 15 models, the Cao 2024 model among them.
 
@@ -257,7 +257,7 @@ Reconstruction runs offline with the [GPlates](https://gplates.org/) tools. The 
 Cao et al. 2024 is the recommended spine, the single model that moves every layer.
 
 - It is the newest full-plate model, with plate boundaries as well as continents.
-- Its licence allows reuse with credit.
+- Its license allows reuse with credit.
 - It is given in a paleomagnetic reference frame, so positions are relative to Earth’s spin axis. That is what a latitude readout means.
 - It reaches 1,800 Ma, so the time span can grow later without a change of model.
 
@@ -267,7 +267,7 @@ Müller et al. 2022 uses a mantle reference frame, built for studying the deep E
 
 The PaleoDEMs were made with Scotese’s own plate model. Drawn unchanged beside another model’s motion, coastlines and continents disagree, which is the mismatch Pangea Earth and World Evolution both note.
 
-For the picture on the globe, the build step moves each PaleoDEM slice back to present-day coordinates using Scotese’s published rotations. The site then moves every layer with the spine model, so coastlines and motion cannot disagree. Phase 0 measured how far the two models differ: before 100 Ma they place the same spots hundreds of kilometres apart. This step is therefore its own Phase 2 task, with a seam test. A pin’s sea history does not wait on it, because it is read in the maps’ own frame.
+For the picture on the globe, the build step moves each PaleoDEM slice back to present-day coordinates using Scotese’s published rotations. The site then moves every layer with the spine model, so coastlines and motion cannot disagree. Phase 0 measured how far the two models differ: before 100 Ma they place the same spots hundreds of kilometers apart. This step is therefore its own Phase 2 task, with a seam test. A pin’s sea history does not wait on it, because it is read in the maps’ own frame.
 
 - **Limit:** ocean floor that has since sunk into the mantle has no present-day position. Ancient deep oceans are drawn from the spine model’s own plates, in a plainer style.
 - **Fallback:** if seams at plate edges look poor, v1 blends PaleoDEM snapshots as World Evolution does and says so.
@@ -278,7 +278,7 @@ The strip is built by moving the pin back with Scotese’s plate model, the one 
 
 - **Reach.** It covers 540 Ma to today. Before that there is no coastline data and the strip is blank.
 - **Precision.** Slices are 5 Myr apart on a grid of about 110 km. The answer is sound for a region and uncertain for one town near an old shoreline.
-- **Near the shoreline.** Where neighbouring grid cells disagree, the strip shows a third state instead of choosing land or sea.
+- **Near the shoreline.** Where neighboring grid cells disagree, the strip shows a third state instead of choosing land or sea.
 - **Short floodings.** Sea-level swings shorter than the 5 Myr step are not recorded.
 - **The future.** The scenarios describe where continents go, not where shorelines sit, so the strip ends at today. Phase 0 confirmed it: the scenario files hold outlines but no elevation.
 - **Deep ocean.** Deep ocean starts at 1,000 m of water. In the maps, flooded continents and shelves are shallower than that.
@@ -291,32 +291,32 @@ The strip is built by moving the pin back with Scotese’s plate model, the one 
 - **The sea floor today is measured.** Ridges, trenches and seamount chains come from a present-day depth grid.
 - **The sea floor of the past is partly real.** Floor that still exists is carried back on its plate. Floor that has since sunk into the mantle is an estimate from the PaleoDEMs, drawn smoother. Before roughly 180 Ma all of it is an estimate.
 - **Relief is exaggerated.** At true scale even the deepest trench would be invisible on a globe, so heights are stretched and the methods page says by how much.
-- **Cross-sections are diagrams.** A cross-section card is a labelled illustration of a boundary type, not data.
+- **Cross-sections are diagrams.** A cross-section card is a labeled illustration of a boundary type, not data.
 - **The interior is not shown.** Sinking slabs and mantle flow are observed only for today, so a cutaway of the past would be invention.
 - **The future has sketches only.** The scenario files hold schematic ridges and subduction zones for each time slice. They do not move with the plates, so future boundaries are drawn as sketches that change from slice to slice.
 
 ### Honesty rules
 
-1. **One sources manifest.** A single file lists each dataset’s citation, licence, version, retrieval date and processing steps. The sources drawer and methods page are generated from it, so credits cannot drift from the data.
-2. **Labelled invention.** Anything interpolated, extrapolated or stylised, such as land colour or lighting, is labelled in the interface.
+1. **One sources manifest.** A single file lists each dataset’s citation, license, version, retrieval date and processing steps. The sources drawer and methods page are generated from it, so credits cannot drift from the data.
+2. **Labeled invention.** Anything interpolated, extrapolated or stylized, such as land color or lighting, is labeled in the interface.
 3. **Honest precision.** Latitude is shown to the nearest degree at most. No east-west number is shown where only latitude is constrained. Zoom stops where a 1° grid, about 110 km, stops holding up.
 4. **No machine-written facts at run time.** Place stories are fixed templates filled from data. Explainers and narration scripts are checked by a person against their references.
 5. **Corrections in public.** A change log and a “report an error” link are on the methods page.
 
 ## Design direction
 
-The globe is the product and the interface recedes. The look is stylised and confident, not fake-photographic.
+The globe is the product and the interface recedes. The look is stylized and confident, not fake-photographic.
 
-- **Stylised, not photographic.** The data is about 100 km coarse, so satellite-style detail would be invented. Relief shading, soft colour and a thin atmosphere carry the look. Oceans are see-through: the sea floor is drawn in shaded relief under a thin water tint.
-- **Style carries confidence.** Three drawing levels: full relief and colour from 540 Ma to today, flat tones from 1,000 to 540 Ma, and a pencil-like sketch for the future.
-- **A look of its own.** Pangea Earth, World Evolution and Chrono·Earth all use dark navy panels with teal or blue accents. A Drifting Plates screenshot should be recognisable without its logo.
+- **Stylized, not photographic.** The data is about 100 km coarse, so satellite-style detail would be invented. Relief shading, soft color and a thin atmosphere carry the look. Oceans are see-through: the sea floor is drawn in shaded relief under a thin water tint.
+- **Style carries confidence.** Three drawing levels: full relief and color from 540 Ma to today, flat tones from 1,000 to 540 Ma, and a pencil-like sketch for the future.
+- **A look of its own.** Pangea Earth, World Evolution and Chrono·Earth all use dark navy panels with teal or blue accents. A Drifting Plates screenshot should be recognizable without its logo.
 - **Phone-first layout.** The globe fills the screen, the timeline sits within thumb reach, and one bottom sheet holds everything else.
 - **Plain words.** “250 million years ago”, not “250 Ma”. Period names are secondary labels.
 - **Gentle motion.** The camera follows the pin smoothly. A reduced-motion setting replaces camera flights with cuts.
 
 ### A character of its own
 
-Drifting Plates should be recognisable from a cropped screenshot and from a single sentence of its text. Its character comes from the subject’s own materials, not from current web fashion.
+Drifting Plates should be recognizable from a cropped screenshot and from a single sentence of its text. Its character comes from the subject’s own materials, not from current web fashion.
 
 **What it must not be**
 
@@ -331,9 +331,9 @@ Drifting Plates should be recognisable from a cropped screenshot and from a sing
 
 1. **One bold thing.** The globe is the only loud element. Everything around it stays quiet.
 2. **Certainty has a drawn language.** Geologic maps already have one: a solid line where a boundary is known, dashed where approximate, dotted where hidden, a question mark where doubtful. The site uses it everywhere, so confidence is seen, not read.
-3. **Colour comes from the science.** Period colours follow the international geologic time scale, and land and sea take map tints. There is no brand gradient.
+3. **Color comes from the science.** Period colors follow the international geologic time scale, and land and sea take map tints. There is no brand gradient.
 4. **Time is set in words.** “250 million years ago” is the largest type on screen.
-5. **A plain-spoken guide’s voice.** Short sentences. It says “nobody knows” outright. Dry humour appears only where nothing is at stake.
+5. **A plain-spoken guide’s voice.** Short sentences. It says “nobody knows” outright. Dry humor appears only where nothing is at stake.
 6. **Motion has weight.** Nothing moves unless the visitor moves it. Time has inertia and nothing bounces.
 7. **A few small rewards.** The loading mark is a tiny ridge laying down magnetic stripes. The plates lens is a geologist’s hand lens. A shared link arrives as a postcard from deep time.
 
@@ -349,16 +349,16 @@ Drifting Plates should be recognisable from a cropped screenshot and from a sing
 
 | Direction | The idea | How it shows confidence | Main risk |
 | --- | --- | --- | --- |
-| Map sheet | A living geologic map: flat, strong map colours, black linework, a legend box for layers, sources in the margin | Solid, dashed, dotted and queried lines | Can feel technical without a warm voice |
+| Map sheet | A living geologic map: flat, strong map colors, black linework, a legend box for layers, sources in the margin | Solid, dashed, dotted and queried lines | Can feel technical without a warm voice |
 | Relief model | A raised-relief globe on a table: matte surface, studio light, oceans like tinted resin, plates that lift out like puzzle pieces | Finished relief, then smooth clay, then a bare frame | Heavier to render, and toy-like if the lighting is wrong |
 | Painted panorama | A hand-painted ocean-floor map in the mid-century tradition: brushwork, deep blues, warm land | Paint where known, pencil where inferred, blank paper beyond | Brushwork is hard to drive from data, and it must not imitate any one artist |
 
 **How the choice is made**
 
-- Each direction first gets a one-page plan: four to six named colours, the typefaces and their jobs, a layout sketch and its principles. A plan that matches the “must not be” list is revised before any mock-up.
+- Each direction first gets a one-page plan: four to six named colors, the typefaces and their jobs, a layout sketch and its principles. A plan that matches the “must not be” list is revised before any mock-up.
 - Each is then mocked up on the same four frames, at phone and desktop size: the first view, a pin with its readout and sea history strip, the plates view, and a postcard.
-- Three tests decide. No-logo: is a cropped screenshot recognisable? Swap: could this interface wrap any other globe site unchanged? Read-aloud: does every sentence sound like one person talking?
-- The chosen direction becomes a short design system file in the repo: colour, type, line language, motion and voice, with example sentences.
+- Three tests decide. No-logo: is a cropped screenshot recognizable? Swap: could this interface wrap any other globe site unchanged? Read-aloud: does every sentence sound like one person talking?
+- The chosen direction becomes a short design system file in the repo: color, type, line language, motion and voice, with example sentences.
 
 **Chosen: Relief model.** Decided on 22 December 2026, after all three were mocked up on the same four screens ([mock-ups](https://claude.ai/artifact/8Chimwqi4xXc3sfntCUgxC)). It suits the see-through oceans and the plates view best. One thing is taken from Map sheet: lines on the timeline, on plate boundaries and on trails are solid where known, dashed where approximate and dotted where inferred. The globe’s surface still steps from finished relief to smooth clay to a bare frame. The three tests are still to run on the built site.
 
@@ -379,9 +379,9 @@ Drifting Plates is a static site. All science is computed offline, and the brows
 ### In the browser
 
 - **A custom Three.js globe.** Every point of the surface knows its plate. For each frame the site blends every plate’s keyframes to the chosen time, about 500 small sums, and hands the graphics chip one rotation per plate.
-- **Pins share the maths.** A pin uses the same rotations as its continent, so the two cannot drift apart.
+- **Pins share the math.** A pin uses the same rotations as its continent, so the two cannot drift apart.
 - **No backend.** Nothing calls an outside science service while the site runs, and place search uses a bundled city list.
-- **Why not Cesium.** Pangea Earth is built on it. A custom globe gives full control of the stylised shading and a smaller download.
+- **Why not Cesium.** Pangea Earth is built on it. A custom globe gives full control of the stylized shading and a smaller download.
 
 ### Hosting
 
@@ -402,7 +402,7 @@ Drifting Plates is one responsive web app for phones, tablets and computers. Pho
 | --- | --- | --- |
 | Phone, upright | Globe fills the screen, timeline at the bottom, one bottom sheet | Drag to turn, pinch to zoom, two fingers to tilt |
 | Tablet, or phone on its side | The same, with the sheet docked at the side | The same touch gestures |
-| Laptop or desktop | Globe centred, a side panel for readouts and sources, timeline across the bottom | Mouse drag and wheel. Arrow keys move through time and space plays or pauses |
+| Laptop or desktop | Globe centered, a side panel for readouts and sources, timeline across the bottom | Mouse drag and wheel. Arrow keys move through time and space plays or pauses |
 
 - **Touch alone, or mouse and keyboard alone.** Every feature works either way, and nothing depends on hover.
 - **Browsers.** The current and previous major versions of Safari, Chrome, Firefox and Edge.
@@ -427,7 +427,7 @@ Drifting Plates is one responsive web app for phones, tablets and computers. Pho
 
 ### Access and privacy
 
-- Keyboard control, screen-reader text for readouts and stories, and colour-blind-safe palettes.
+- Keyboard control, screen-reader text for readouts and stories, and color-blind-safe palettes.
 - No accounts. Device location never leaves the device. Analytics run without cookies.
 
 ## Out of scope for v1
@@ -452,7 +452,7 @@ The work runs in five phases, and each ends at a gate that must pass before the 
 
 ![Roadmap: five phases, each closed by a gate](img/roadmap.svg)
 
-Gates in full: Phase 0 ends when the site’s own maths matches pyGPlates. Phase 1 ends when a newcomer gets a personal answer within 10 seconds on a phone, and the chosen look passes the no-logo test. Phase 2 ends when coastlines and motion show no seams. Phase 3 ends when test readers describe the future as scenarios, not a forecast. Phase 4 ends when every accuracy and performance check passes. The plates view and the see-through oceans are built in Phase 2.
+Gates in full: Phase 0 ends when the site’s own math matches pyGPlates. Phase 1 ends when a newcomer gets a personal answer within 10 seconds on a phone, and the chosen look passes the no-logo test. Phase 2 ends when coastlines and motion show no seams. Phase 3 ends when test readers describe the future as scenarios, not a forecast. Phase 4 ends when every accuracy and performance check passes. The plates view and the see-through oceans are built in Phase 2.
 
 Phase 0 finished on 23 December 2026 and its gate passed. Its measurements, and the reasons for the changes it led to, are in the [Phase 0 report](phase-0-report.md).
 
@@ -462,7 +462,7 @@ Phase 0 finished on 23 December 2026 and its gate passed. Its measurements, and 
 | --- | --- | --- |
 | A later wish to earn money from the site | The future scenario data is licensed for non-commercial use only | Ask the authors for permission before any such change, or replace the scenario layer |
 | The future scenarios are coarse: ten rigid blocks with a stored position every 50 Myr | Future motion looks stiff beside the past | Sketch style for every future view, and scenario cards that say how the scenarios were made |
-| Moving PaleoDEMs into the spine model’s frame leaves seams | Gaps and overlaps between plates. Phase 0 measured mismatches of hundreds of kilometres before 100 Ma | A Phase 2 seam test decides between filling and blending or the snapshot fallback. Pin sea histories do not depend on it |
+| Moving PaleoDEMs into the spine model’s frame leaves seams | Gaps and overlaps between plates. Phase 0 measured mismatches of hundreds of kilometers before 100 Ma | A Phase 2 seam test decides between filling and blending or the snapshot fallback. Pin sea histories do not depend on it |
 | A future view is taken for a forecast | Lost trust and criticism from scientists | Sketch style, scenario names, scenario cards and the forked timeline |
 | World Evolution adds pins or futures | The feature gap narrows | Compete on design, the place hook, sourcing and speed |
 | Poor frame rates on phones | The main audience gets a weak experience | Targets enforced in the build, plus a low-detail mode |
@@ -473,21 +473,22 @@ Phase 0 finished on 23 December 2026 and its gate passed. Its measurements, and 
 
 ### Decisions made
 
-- **Non-commercial.** Decided on 21 December 2026. The site is free, with no ads, sponsors, paid tier or donation button. The future scenario data can therefore be used under its licence, with credit.
+- **Non-commercial.** Decided on 21 December 2026. The site is free, with no ads, sponsors, paid tier or donation button. The future scenario data can therefore be used under its license, with credit.
 - **Name.** Drifting Plates. A trademark search is still to do before launch.
 - **Visual direction.** Relief model, decided on 22 December 2026. Lines keep the map convention of solid, dashed and dotted.
 - **Narration.** Decided on 22 December 2026. Guided stories get optional recorded narration as a Should. Video versions may follow later.
-- **Spine model.** Cao et al. 2024, in its palaeomagnetic frame. Confirmed by Phase 0 on 22 December 2026.
+- **Spine model.** Cao et al. 2024, in its paleomagnetic frame. Confirmed by Phase 0 on 22 December 2026.
 - **Fork.** The timeline forks 25 million years ahead. Decided on 23 December 2026, because the four scenarios share one path to that point.
 - **Phase 0.** Finished on 23 December 2026, and its gate passed. Plate motion is stored as keyframes, sea history is read in the maps’ own frame, and deep ocean starts at 1,000 m.
+- **Time span.** v1 reaches back to 1,000 Ma. Decided on 24 December 2026.
+- **Open source.** Decided on 24 December 2026. The code and the data pipeline will be published, which backs the sourcing promise. The future scenario files keep their non-commercial terms whatever license the code takes.
+- **Languages.** English only at launch. Decided on 24 December 2026.
+- **Plates that lurch.** Decided on 24 December 2026: smooth and say so. Where the spine model moves a small plate faster than 400 km per million years for a moment, the site eases the jump, and the methods page says which plates and by how much. The accuracy checks still run on the model’s own motion.
 
 ### Open decisions
 
-1. **Time span for v1.** Recommended: 1,000 Ma. Alternatives: 540 Ma, where every view has real coastlines, or 1,800 Ma.
-2. **Plates that lurch.** On 61 small plates the spine model moves a plate faster than 400 km per million years for a moment. The choices are to show them as the model has them, to smooth them and say so, or to hide them.
-3. **Australia and East Africa before the fork.** The scenarios already disagree on these two blocks before +25 Myr, by up to 1,070 km. The shared track needs one rule for drawing them.
-4. **Open source.** Recommended: publish the code and the data pipeline, which backs the sourcing promise. The future scenario files keep their non-commercial terms whatever licence the code takes.
-5. **Languages.** Recommended: English only at launch.
+1. **Australia and East Africa before the fork.** The scenarios already disagree on these two blocks before +25 Myr, by up to 1,070 km. The shared track needs one rule for drawing them.
+2. **Code license.** Which open license the code and the data pipeline take. To choose before the repo is made public.
 
 ## Sources
 

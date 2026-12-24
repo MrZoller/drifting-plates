@@ -64,7 +64,7 @@ def main():
         for t in range(n_t):
             cur = np.array(quaternion(rm.get_rotation(float(t), pid)))
             if prev is not None and float(np.dot(prev, cur)) < 0:
-                cur = -cur          # keep neighbours on the same side, so blending takes the short way
+                cur = -cur          # keep neighbors on the same side, so blending takes the short way
             q[i, t] = cur
             prev = cur
     out = BUILD / MODEL

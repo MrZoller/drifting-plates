@@ -4,7 +4,7 @@ Scripts that answer the spec's Phase 0 questions. The findings are in
 [`docs/phase-0-report.md`](../docs/phase-0-report.md). Result files are in `results/`.
 
 Nothing here is the site. `site/rotate.mjs` is the one file meant to carry forward: it is the
-plate-motion maths the site will run in the browser.
+plate-motion math the site will run in the browser.
 
 ## Run it
 
@@ -15,7 +15,7 @@ python3 fetch.py                 # download datasets, verify checksums, unpack (
 python3 export_rotations.py      # one rotation per plate per Myr, plus pyGPlates answers for 500 places
 python3 blend_error.py           # scan every plate every 0.25 Myr (about 8 minutes)
 python3 keyframes.py             # keep only the rotations each plate needs
-node point_test.mjs              # the gate: site maths against pyGPlates
+node point_test.mjs              # the gate: site math against pyGPlates
 python3 compare_models.py        # spine comparison, known events, web service cross-check
 python3 sea_history.py           # sea history from the PaleoDEMs, and the figure in docs/img
 python3 seafloor_age.py          # how old is the oldest surviving sea floor
@@ -24,7 +24,7 @@ python3 scenarios.py             # the four future scenarios (needs the hand-dow
 ```
 
 Datasets go to `./data`, which git ignores. Set `DRIFTING_PLATES_DATA` to put them elsewhere.
-`sources.json` lists each dataset with its record, licence and checksum.
+`sources.json` lists each dataset with its record, license and checksum.
 
 Two datasets are fetched by hand:
 

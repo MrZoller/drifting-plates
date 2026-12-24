@@ -1,5 +1,5 @@
 {
- "note": "Datasets used by the Phase 0 spike. Licences and checksums were read from each record on 22 December 2026.",
+ "note": "Datasets used by the Phase 0 spike. Licenses and checksums were read from each record on 22 December 2026.",
  "datasets": [
   {
    "key": "cao2024",
@@ -8,7 +8,7 @@
    "record": "https://zenodo.org/records/13628813",
    "doi": "10.5281/zenodo.13628813",
    "version": "2.4",
-   "licence": "CC BY 4.0",
+   "license": "CC BY 4.0",
    "files": [
     {
      "name": "1.8Ga_model_GSF.zip",
@@ -26,7 +26,7 @@
    "record": "https://zenodo.org/records/13636799",
    "doi": "10.5281/zenodo.13636799",
    "version": "1.2.4",
-   "licence": "CC BY 4.0",
+   "license": "CC BY 4.0",
    "files": [
     {
      "name": "Muller_etal_2022_SE_v1.2.4.zip",
@@ -43,7 +43,7 @@
    "authors": "Scotese, C. R., Wright, N.",
    "record": "https://zenodo.org/records/5460860",
    "doi": "10.5281/zenodo.5460860",
-   "licence": "CC BY 4.0",
+   "license": "CC BY 4.0",
    "files": [
     {
      "name": "Scotese_Wright_2018_Maps_1-88_1degX1deg_PaleoDEMS_nc.zip",
@@ -72,7 +72,7 @@
    "authors": "Davies, H. S., Green, J. A. M., Duarte, J. C.",
    "record": "https://data.mendeley.com/datasets/342zcbtvw9/1",
    "doi": "10.17632/342zcbtvw9.1",
-   "licence": "CC BY-NC 3.0",
+   "license": "CC BY-NC 3.0",
    "files": [],
    "manual": "The file downloads sit behind a browser check that a script cannot pass. Press \"Download All\" on the record page and unpack the zip to work/davies2018.",
    "files_sha256": {

@@ -1,4 +1,4 @@
-// The site's own plate-motion maths. No pyGPlates, no network: stored quaternions, blended.
+// The site's own plate-motion math. No pyGPlates, no network: stored quaternions, blended.
 //
 // A plate's position at any age is one rotation of the present-day globe. The build stores that
 // rotation as a quaternion for every whole million years. Between two stored steps the site
@@ -105,7 +105,7 @@ export function reconstruct(table, plateId, age, lon, lat, { float32 = false } =
 }
 
 // Keyframes: each plate keeps only the rotations it needs, as rows of [age, x, y, z, w] with
-// ages increasing. The build picks them so a blend between neighbours stays within tolerance.
+// ages increasing. The build picks them so a blend between neighbors stays within tolerance.
 export function loadKeyframes(meta, buffer) {
   const data = new Float32Array(buffer.buffer, buffer.byteOffset, buffer.byteLength / 4);
   const plates = new Map(Object.entries(meta.plates).map(([id, p]) => [Number(id), p]));
