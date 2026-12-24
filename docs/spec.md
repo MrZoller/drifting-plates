@@ -1,8 +1,8 @@
 # Drifting Plates: product spec
 
-23 December 2026 · Chris Zoller
+24 December 2026 · Chris Zoller
 
-> Exported on 23 December 2026 from the [working doc](https://claude.ai/artifact/RFPGhy4KrVAuWaSzKoCz1j). Re-export this file when the doc changes.
+> Exported on 24 December 2026 from the [working doc](https://claude.ai/artifact/RFPGhy4KrVAuWaSzKoCz1j). Re-export this file when the doc changes.
 
 ## Summary
 
@@ -480,14 +480,15 @@ Phase 0 finished on 23 December 2026 and its gate passed. Its measurements, and 
 - **Spine model.** Cao et al. 2024, in its palaeomagnetic frame. Confirmed by Phase 0 on 22 December 2026.
 - **Fork.** The timeline forks 25 million years ahead. Decided on 23 December 2026, because the four scenarios share one path to that point.
 - **Phase 0.** Finished on 23 December 2026, and its gate passed. Plate motion is stored as keyframes, sea history is read in the maps’ own frame, and deep ocean starts at 1,000 m.
+- **Time span.** v1 reaches back to 1,000 Ma. Decided on 24 December 2026.
+- **Open source.** Decided on 24 December 2026. The code and the data pipeline will be published, which backs the sourcing promise. The future scenario files keep their non-commercial terms whatever licence the code takes.
+- **Languages.** English only at launch. Decided on 24 December 2026.
 
 ### Open decisions
 
-1. **Time span for v1.** Recommended: 1,000 Ma. Alternatives: 540 Ma, where every view has real coastlines, or 1,800 Ma.
-2. **Plates that lurch.** On 61 small plates the spine model moves a plate faster than 400 km per million years for a moment. The choices are to show them as the model has them, to smooth them and say so, or to hide them.
-3. **Australia and East Africa before the fork.** The scenarios already disagree on these two blocks before +25 Myr, by up to 1,070 km. The shared track needs one rule for drawing them.
-4. **Open source.** Recommended: publish the code and the data pipeline, which backs the sourcing promise. The future scenario files keep their non-commercial terms whatever licence the code takes.
-5. **Languages.** Recommended: English only at launch.
+1. **Plates that lurch.** On 61 small plates the spine model moves a plate faster than 400 km per million years for a moment. The choices are to show them as the model has them, to smooth them and say so, or to hide them.
+2. **Australia and East Africa before the fork.** The scenarios already disagree on these two blocks before +25 Myr, by up to 1,070 km. The shared track needs one rule for drawing them.
+3. **Code licence.** Which open licence the code and the data pipeline take. To choose before the repo is made public.
 
 ## Sources
 

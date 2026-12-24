@@ -52,4 +52,4 @@ phase0/                      scripts and results of the data spike
 
 ## Licence
 
-No licence has been chosen. Whether to open-source the code and data pipeline is open decision 4 in the spec.
+The code and the data pipeline will be published under an open licence. Which licence is open decision 3 in the spec, to settle before this repo is made public. The datasets keep their own licences, which the spec lists.
