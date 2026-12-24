@@ -471,6 +471,7 @@ function bindUi() {
   let current = [];
   const refresh = async () => {
     await places.load().catch(() => {});
+    if (el.pick.hidden) return;                   // a place was picked while the list was loading
     current = places.search(el.input.value);
     active = -1;
     showMatches(current, (r) => choose(r));
@@ -502,16 +503,18 @@ function bindUi() {
       el.formNote.textContent = 'Type the name of a city or town.';
       return;
     }
+    // Each wait below can outlast the visitor: they may type on, or pick a place another way.
     const asked = placeChoice;
+    const stale = () => asked !== placeChoice || el.input.value !== typed;
     await places.load().catch(() => {});
+    if (stale()) return;
     let pick = active >= 0 && current[active] ? current[active] : places.search(typed)[0];
     if (!pick && !places.complete) {              // the name may be among the smaller places still on their way
       el.formNote.textContent = 'Looking through the smaller towns.';
       await places.whenComplete();
-      if (el.input.value !== typed) return;       // they kept typing; the list under the box is already fresh
+      if (stale()) return;
       pick = places.search(typed)[0];
     }
-    if (asked !== placeChoice) return;            // a place was picked another way while this was waiting
     if (pick) choose(pick);
     else el.formNote.textContent = places.complete ? 'No place by that name is in the list. Try a larger town nearby, or tap the globe.' : 'The place list did not load. Check the connection, or tap the globe.';
   });
