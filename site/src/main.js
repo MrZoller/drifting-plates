@@ -7,11 +7,12 @@ import './styles.css';
 import { Globe, webglAvailable } from './globe/renderer.js';
 import { Controls } from './globe/controls.js';
 import { Overlay } from './globe/overlay.js';
-import { fillRotations, loadMotion, lonLatToVec, plateRotation, rotate, vecToLonLat } from './geo/rotate.js';
+import { fillRotations, loadMotion, lonLatToVec, vecToLonLat } from './geo/rotate.js';
 import { findCrust, loadMesh } from './geo/mesh.js';
 import { CERTAINTY, PERIODS, SPAN, ageToX, ageWords, periodAt, snapAge, xToAge } from './time.js';
 import { coordinateName, readout } from './readout.js';
 import { Places, placeLabel } from './places.js';
+import { crustToday, makePin, pinPosition } from './pin.js';
 
 const DATA = new URL('data/v1/', document.baseURI).href;
 const FIRST_STOP = 250;        // the first run rests here, at Pangaea
@@ -264,26 +265,15 @@ function setPlayButtons() {
 // ---------- the pin ----------
 
 function pinNow() {
-  const pin = state.pin;
-  if (!pin || state.age > pin.until + 1e-6) return null;
-  const q = plateRotation(motion, pin.plateId, state.age);
-  return q ? rotate(q, pin.present) : null;
+  return state.pin ? pinPosition(motion, state.pin, state.age) : null;
 }
 
-// present: unit vector of the place today. Returns false where no crust is found (never today).
-function dropPin(present, name, { run = true, personal = false, subject } = {}) {
-  const today = fillRotations(motion, 0, new Float32Array(motion.ids.length * 4));
-  const hit = findCrust(mesh, today, 0, present);
-  if (!hit) return false;
-  const [lon, lat] = vecToLonLat(present);
-  const plateId = motion.ids[hit.plate];
-  const trail = [];
-  for (let a = 0; a <= Math.floor(Math.min(hit.until, SPAN)); a += 1) {
-    const q = plateRotation(motion, plateId, a);
-    if (!q) break;
-    trail.push(rotate(q, present));
-  }
-  state.pin = { name, subject, lon, lat, present, plateId, until: Math.min(hit.until, SPAN), since: hit.since, trail, personal };
+// Drop a pin on a piece of crust: what findCrust returned for a tap, or crustToday for a place
+// picked by name. Returns false when there is no crust to pin.
+function dropPin(crust, name, { run = true, personal = false, subject } = {}) {
+  if (!crust) return false;
+  state.pin = makePin(motion, crust, { name, subject, personal });
+  const { lon, lat } = state.pin;
   el.pick.hidden = true;
   el.pinned.hidden = false;
   el.pinName.textContent = name;
@@ -301,6 +291,8 @@ function dropPin(present, name, { run = true, personal = false, subject } = {}) 
   requestFrame();
   return true;
 }
+
+const pinToday = (lon, lat, name, options) => dropPin(crustToday(mesh, motion, lonLatToVec(lon, lat)), name, options);
 
 function clearPin() {
   state.pin = null;
@@ -339,9 +331,14 @@ function onTap(x, y) {
     toast('That sea floor has since sunk into the mantle. Tap ground that still exists today.');
     return;
   }
+  if (hit.since > 0) {
+    toast('That piece of crust is gone today. Tap ground that still exists.');
+    return;
+  }
   const [lon, lat] = vecToLonLat(hit.present);
   const near = places.rows.length ? places.nearest(lat, lon) : null;
-  dropPin(hit.present, ...spotName(near, lat, lon), { run: state.age < 0.5 });
+  const [name, options] = spotName(near, lat, lon, { run: state.age < 0.5 });
+  dropPin(hit, name, options);       // the crust that was tapped, not a second lookup at today's positions
 }
 
 // A tag for a pin that was not picked by name, and how a sentence should refer to it.
@@ -457,11 +454,15 @@ function bindUi() {
     active = -1;
     showMatches(current, (r) => choose(r));
   };
+  // The smaller places arrive after the larger ones. If someone is mid-search then, search again.
+  places.onMore = () => {
+    if (!el.pick.hidden && document.activeElement === el.input && el.input.value.trim().length >= 2) refresh();
+  };
   const choose = (r) => {
     el.input.value = r.name;
     showMatches([]);
     el.input.blur();
-    dropPin(lonLatToVec(r.lon, r.lat), r.name);
+    pinToday(r.lon, r.lat, r.name);
   };
   el.input.addEventListener('focus', () => { touched(); places.load().catch(() => {}); });
   el.input.addEventListener('input', refresh);
@@ -475,11 +476,21 @@ function bindUi() {
   });
   el.form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const typed = el.input.value;
+    if (typed.trim().length < 2) {
+      el.formNote.textContent = 'Type the name of a city or town.';
+      return;
+    }
     await places.load().catch(() => {});
-    const list = places.search(el.input.value);
-    const pick = active >= 0 && current[active] ? current[active] : list[0];
+    let pick = active >= 0 && current[active] ? current[active] : places.search(typed)[0];
+    if (!pick && !places.complete) {              // the name may be among the smaller places still on their way
+      el.formNote.textContent = 'Looking through the smaller towns.';
+      await places.whenComplete();
+      if (el.input.value !== typed) return;       // they kept typing; the list under the box is already fresh
+      pick = places.search(typed)[0];
+    }
     if (pick) choose(pick);
-    else el.formNote.textContent = el.input.value.trim().length < 2 ? 'Type the name of a city or town.' : 'No place by that name is in the list. Try a larger town nearby, or tap the globe.';
+    else el.formNote.textContent = places.complete ? 'No place by that name is in the list. Try a larger town nearby, or tap the globe.' : 'The place list did not load. Check the connection, or tap the globe.';
   });
 
   $('locate').addEventListener('click', () => {
@@ -494,7 +505,7 @@ function bindUi() {
       const near = places.nearest(latitude, longitude, 60);
       // The location stays on this device: it is not put in the page address or sent anywhere.
       const [name, options] = spotName(near, latitude, longitude, { personal: true });
-      dropPin(lonLatToVec(longitude, latitude), near ? name : 'Where you are', options);
+      pinToday(longitude, latitude, near ? name : 'Where you are', options);
     }, () => {
       el.formNote.textContent = 'Location is off for this page. Type a place instead.';
     }, { maximumAge: 600000, timeout: 10000 });
@@ -598,7 +609,7 @@ function restoreFromLink() {
   if (p.length === 2 && p.every(Number.isFinite) && Math.abs(p[0]) <= 90 && Math.abs(p[1]) <= 180) {
     const name = (q.get('n') ?? '').slice(0, 60) || coordinateName(p[0], p[1]);
     const subject = name.startsWith('Near ') ? `this spot near ${name.slice(5)}` : (q.get('n') ? undefined : 'this spot');
-    if (dropPin(lonLatToVec(p[1], p[0]), name, { run: false, subject })) {
+    if (pinToday(p[1], p[0], name, { run: false, subject })) {
       const now = pinNow() ?? state.pin.present;
       const [lon, lat] = vecToLonLat(now);
       Object.assign(globe.view, { lon, lat: lat * 0.85 });

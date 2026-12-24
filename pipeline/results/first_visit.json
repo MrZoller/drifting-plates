@@ -2,13 +2,13 @@
  "note": "Headless Chromium at 390 x 844, software rendering, site served from this machine with no network delay.",
  "city": "San Antonio",
  "seconds_from_page_load": {
-  "globe_on_screen": 1.16,
-  "city_typed": 4.93,
-  "pin_dropped_with_first_readout": 5.31,
-  "moving_back_in_time": 5.95,
-  "resting_250_million_years_back": 14.0
+  "globe_on_screen": 1.32,
+  "city_typed": 4.7,
+  "pin_dropped_with_first_readout": 5.09,
+  "moving_back_in_time": 5.74,
+  "resting_250_million_years_back": 13.77
  },
- "first_run_seconds": 8.05,
+ "first_run_seconds": 8.03,
  "first_readout": "San Antonio today, about 29\u00b0 north of the equator.",
  "resting_readout": "250 million years ago, San Antonio sat about 4\u00b0 north of the equator, in the tropics."
 }

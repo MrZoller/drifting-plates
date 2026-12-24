@@ -39,3 +39,45 @@ test('nearest names a tapped spot by a listed place close by', () => {
   assert.equal(p.nearest(29.6, -98.4).place.region, 'Texas');
   assert.equal(p.nearest(0, 0), null);
 });
+
+test('search covers the smaller places once they arrive, and says when they have', async () => {
+  let release;
+  const second = new Promise((resolve) => { release = resolve; });
+  const first = { countries: ['United States'], regions: ['Texas'], rows: [['San Antonio', 0, 0, 0, 29.424, -98.494, 1434]] };
+  const more = { rows: [['Helotes', 0, 0, 0, 29.578, -98.69, 9]] };
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => ({ ok: true, json: async () => (String(url).endsWith('places-1.json') ? first : (await second, more)) });
+  try {
+    const p = new Places('data/');
+    let told = 0;
+    p.onMore = () => { told += 1; };
+    await p.load();
+    assert.equal(p.complete, false);
+    assert.equal(p.search('helotes').length, 0, 'the small town is not in yet');
+    assert.equal(p.search('san antonio').length, 1);
+    const waiting = p.whenComplete();
+    release();
+    await waiting;
+    assert.equal(p.complete, true);
+    assert.equal(told, 1);
+    assert.equal(p.search('helotes')[0].name, 'Helotes');
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('a place list that fails to load can be tried again', async () => {
+  const realFetch = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async () => { calls += 1; return { ok: false, status: 503, json: async () => ({}) }; };
+  try {
+    const p = new Places('data/');
+    await assert.rejects(p.load());
+    await p.whenComplete();
+    assert.equal(p.complete, false);
+    await assert.rejects(p.load());
+    assert.equal(calls, 3);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});

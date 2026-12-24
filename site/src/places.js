@@ -11,19 +11,41 @@ export class Places {
     this.countries = [];
     this.regions = [];
     this.loading = null;
+    this.rest = null;
+    this.complete = false;      // true once the smaller places are in too
+    this.onMore = null;         // called when they arrive
   }
 
   // Starts loading if it has not begun. Resolves when the first file is in; the second follows.
   load() {
     if (!this.loading) {
-      this.loading = fetch(`${this.base}places-1.json`).then((r) => r.json()).then((first) => {
+      const get = (name) => fetch(`${this.base}${name}`).then((r) => {
+        if (!r.ok) throw new Error(`${name}: ${r.status}`);
+        return r.json();
+      });
+      this.loading = get('places-1.json').then((first) => {
         this.countries = first.countries;
         this.regions = first.regions;
         this.add(first.rows);
-        this.rest = fetch(`${this.base}places-2.json`).then((r) => r.json()).then((more) => this.add(more.rows)).catch(() => {});
+        this.rest = get('places-2.json').then((more) => {
+          this.add(more.rows);
+          this.complete = true;
+          this.onMore?.();
+        }).catch(() => {});
       });
+      this.loading.catch(() => { this.loading = null; });      // a failed start can be tried again
     }
     return this.loading;
+  }
+
+  // Resolves when loading has finished, whether or not the smaller places arrived.
+  async whenComplete() {
+    try {
+      await this.load();
+      await this.rest;
+    } catch {
+      // nothing loaded; `complete` stays false
+    }
   }
 
   add(rows) {

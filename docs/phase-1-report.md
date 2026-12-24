@@ -76,7 +76,7 @@ Not measured: frame rate on real devices, and load time over a mobile connection
 
 ### Tests
 
-`npm test` in `site/` runs 13 tests: the plate-motion math, the crust lookup against pyGPlates, the timeline's scale, the readout sentences and place search. All pass.
+`npm test` in `site/` runs 17 tests: the plate-motion math, the crust lookup against pyGPlates, pins, the timeline's scale, the readout sentences and place search. All pass.
 
 ## What the build found
 
@@ -109,7 +109,7 @@ Before about 180 million years ago almost no present-day sea floor exists, so th
 1. **The timeline is not to scale.** Recent periods get more room than their length in years, as in the mock-ups. The Quaternary's 2.6 million years take 2% of the width.
 2. **Playback runs at about 31 million years per second.** That is the pace of the first run. A billion years takes 32 seconds.
 3. **An upright tablet keeps the card below the globe.** The spec docks the card at the side on tablets. At 834 px wide that halves the globe, so docking starts at 860 px and on any phone turned sideways.
-4. **The place list is GeoNames, places of 15,000 people or more.** Its license, CC BY 4.0, was read from the readme in its download folder on 24 December 2026.
+4. **The place list is GeoNames, places of 15,000 people or more.** Its license, CC BY 4.0, was read from the readme in its download folder on 24 December 2026. Smaller towns are not in it; the page says to try a larger town nearby or tap the globe. GeoNames also publishes a list down to 5,000 people, at about twice the size.
 5. **Period boundaries follow the 2024/12 chart** of the International Commission on Stratigraphy, which moved the start of the Cretaceous to 143.1 million years ago.
 6. **The mesh is the model's present-day plate polygons, slightly simplified.** Outlines move by up to 2 km and are then grown by 3 km so that neighbors overlap by a hair. Without that, hairline gaps show between pieces of the same continent.
 
