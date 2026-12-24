@@ -1,0 +1,47 @@
+# Runs on every pull request and on every push to main: the site's tests, then its build.
+#
+# Two of the site's tests compare the data bundle with pyGPlates. The bundle is built by the
+# pipeline from datasets that are not in the repository, so those two are skipped here and run
+# locally after `python3 pipeline/build.py`. When the bundle has a home this job can fetch it
+# from, they should run here too.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    name: Site tests and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Test
+        run: npm test
+      - name: Say what was not tested
+        run: echo "::notice title=Two tests skipped::The two tests that compare the data bundle with pyGPlates need the bundle, which is not in the repository. Run them locally after python3 pipeline/build.py."
+      - name: Build
+        run: npm run build
+      - name: Check that the Python scripts compile
+        working-directory: .
+        run: python3 -m compileall -q pipeline phase0
