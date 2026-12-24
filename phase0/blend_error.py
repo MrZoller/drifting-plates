@@ -103,6 +103,8 @@ def main():
         }
     # A mixed scheme: finer steps only where plates are fast and tie points fall between whole ages.
     for split in (150, 200, 250):
+        if split >= MAX_AGE:
+            continue  # nothing older than the split to store more coarsely
         err = np.zeros((len(plate_ids), n))
         for stride, lo_age, hi_age in ((per // 2, 0, split), (per, split, MAX_AGE)):
             for off in range(1, stride):

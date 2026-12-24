@@ -63,7 +63,8 @@ for (const [placeIndex, age, lon, lat] of cases) {
 }
 for (const c of hard) {
   const r = reconstructKeyed(keys, c.plate, c.age, c.lon, c.lat);
-  if (r !== null) keyed.keyframes_hard_cases.push(km(r[0], r[1], c.pygplates[0], c.pygplates[1]));
+  if (r === null) noRotation += 1;
+  else keyed.keyframes_hard_cases.push(km(r[0], r[1], c.pygplates[0], c.pygplates[1]));
   const u = reconstruct(table, c.plate, c.age, c.lon, c.lat);
   uniformHard.push(km(u[0], u[1], c.pygplates[0], c.pygplates[1]));
 }
@@ -82,7 +83,8 @@ if (keys) {
   for (const [k, v] of Object.entries(keyed)) result[k] = summarise(v);
   result.one_rotation_per_myr_hard_cases = summarise(uniformHard);
   result.pairs_with_no_rotation_in_the_model = noRotation;
-  result.pass = Object.keys(keyed).every((k) => result[k].max_km <= LIMIT_KM);
+  // Every case has a pyGPlates answer, so a case the keyframes cannot place is missing data, not a skip.
+  result.pass = noRotation === 0 && Object.keys(keyed).every((k) => result[k].max_km <= LIMIT_KM);
 } else {
   result.pass = result.one_rotation_per_myr_pass;
 }
