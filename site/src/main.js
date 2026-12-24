@@ -9,7 +9,7 @@ import { Controls } from './globe/controls.js';
 import { Overlay } from './globe/overlay.js';
 import { fillRotations, loadMotion, lonLatToVec, vecToLonLat } from './geo/rotate.js';
 import { findCrust, loadMesh } from './geo/mesh.js';
-import { CERTAINTY, PERIODS, SPAN, ageToX, ageWords, periodAt, snapAge, xToAge } from './time.js';
+import { CERTAINTY, PERIODS, SPAN, ageToX, ageWords, letteringOn, periodAt, periodAtX, periodSpan, snapAge, xToAge } from './time.js';
 import { coordinateName, readout } from './readout.js';
 import { Places, placeLabel } from './places.js';
 import { crustToday, makePin, pinPosition } from './pin.js';
@@ -30,7 +30,8 @@ const el = {
   pick: $('pick'), pinned: $('pinned'), form: $('place-form'), input: $('place'), matches: $('matches'),
   pinName: $('pin-name'), pinWhere: $('pin-where'), speed: $('speed'),
   formNote: $('form-note'), main: $('readout-main'), note: $('readout-note'), status: $('status'),
-  track: $('track'), periods: $('periods'), sure: $('sure'), handle: $('handle'),
+  track: $('track'), periods: $('periods'), sure: $('sure'), handle: $('handle'), periodChip: $('period-chip'),
+  tag: $('period-tag'), tagChip: $('period-tag-chip'), tagName: $('period-tag-name'), tagSpan: $('period-tag-span'),
   playPast: $('play-past'), playToday: $('play-today'), credit: $('credit'),
   sources: $('sources'), sourceList: $('source-list'), loadingWords: $('loading-words'),
 };
@@ -218,21 +219,43 @@ function layoutBackdrop() {
 // ---------- time ----------
 
 function buildTimeline() {
-  el.periods.innerHTML = PERIODS.map((p) => `<i style="flex:${p.weight} 0 0;background:${p.color}" title="${p.name}"></i>`).join('');
+  el.periods.innerHTML = PERIODS.map((p) => `<i style="flex:${p.weight} 0 0;background:${p.color};color:${letteringOn(p.color)}"><span>${p.name}</span></i>`).join('');
   el.sure.innerHTML = CERTAINTY.map((c) => {
     const left = ageToX(c.to) * 100;
     const right = ageToX(c.from) * 100;
     return `<i class="${c.line}" style="left:${left.toFixed(2)}%;width:${(right - left - 0.8).toFixed(2)}%"></i>`;
   }).join('');
   el.handle.style.left = '100%';
+  new ResizeObserver(fitNames).observe(el.track);
+  document.fonts?.ready.then(fitNames);
+}
+
+// The periods' names are written in the bar only where all of them fit but the Quaternary's, whose
+// stretch is too short for any name: a bar with two or three names on it would read as a mistake.
+// A narrower bar gets slightly smaller lettering before it gets none.
+function fitNames() {
+  const items = [...el.periods.children];
+  let fits = [];
+  let named = false;
+  for (const [size, room] of [[11, 8], [10, 6]]) {
+    el.periods.style.setProperty('--name-size', `${size}px`);
+    fits = items.map((i) => i.firstElementChild.offsetWidth + room <= i.clientWidth);
+    named = fits.filter(Boolean).length >= items.length - 1;
+    if (named) break;
+  }
+  el.periods.classList.toggle('named', named);
+  items.forEach((i, k) => i.classList.toggle('fits', named && fits[k]));
 }
 
 function setAgeUi(age) {
   const shown = snapAge(age);
   const words = ageWords(shown);
   if (el.when.textContent !== words) el.when.textContent = words;
-  const period = periodAt(shown).name;
-  if (el.period.textContent !== period) el.period.textContent = period;
+  const { name: period, color } = periodAt(shown);
+  if (el.period.textContent !== period) {
+    el.period.textContent = period;
+    el.periodChip.style.background = color;
+  }
   el.handle.style.left = `${(ageToX(age) * 100).toFixed(3)}%`;
   el.track.setAttribute('aria-valuenow', String(-Math.round(shown)));
   el.track.setAttribute('aria-valuetext', `${words}, ${period}`);
@@ -438,6 +461,31 @@ function bindUi() {
     const r = el.track.getBoundingClientRect();
     return snapAge(xToAge((e.clientX - r.left) / r.width));
   };
+  // A tag names the period under a mouse pointer, or under a finger while it is down. It stands
+  // clear of a fingertip, and stays on the screen at either end of the timeline.
+  let tagTimer = 0;
+  const showTag = (e) => {
+    clearTimeout(tagTimer);
+    const r = el.track.getBoundingClientRect();
+    const x = Math.max(0, Math.min(r.width, e.clientX - r.left));
+    const p = periodAtX(x / r.width);
+    if (el.tagName.textContent !== p.name) {
+      el.tagName.textContent = p.name;
+      el.tagSpan.textContent = periodSpan(p);
+      el.tagChip.style.background = p.color;
+    }
+    el.tag.hidden = false;
+    el.tag.classList.toggle('lifted', e.pointerType !== 'mouse');
+    const half = el.tag.offsetWidth / 2;
+    const least = half + 8 - r.left;
+    const most = r.width + (document.documentElement.clientWidth - r.right) - half - 8;
+    el.tag.style.left = `${Math.max(least, Math.min(most, x))}px`;
+  };
+  const hideTag = (after = 0) => {
+    clearTimeout(tagTimer);
+    if (after) tagTimer = setTimeout(() => { el.tag.hidden = true; }, after);
+    else el.tag.hidden = true;
+  };
   el.track.addEventListener('pointerdown', (e) => {
     dragging = true;
     el.track.setPointerCapture(e.pointerId);
@@ -446,11 +494,25 @@ function bindUi() {
     if (state.playing) stopPlaying();
     if (state.pin) state.follow = true;
     setTarget(fromPointer(e));
+    showTag(e);
   });
-  el.track.addEventListener('pointermove', (e) => { if (dragging) setTarget(fromPointer(e)); });
-  const release = () => { if (dragging) { dragging = false; announce(); } };
+  el.track.addEventListener('pointermove', (e) => {
+    if (dragging) setTarget(fromPointer(e));
+    if (dragging || e.pointerType === 'mouse') showTag(e);
+  });
+  const release = (e) => {
+    if (!dragging) return;
+    dragging = false;
+    announce();
+    const r = el.track.getBoundingClientRect();
+    const over = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    if (e.pointerType !== 'mouse') hideTag(900);        // long enough to read once the finger is out of the way
+    else if (!over) hideTag();
+  };
   el.track.addEventListener('pointerup', release);
   el.track.addEventListener('pointercancel', release);
+  // a finger lifting also counts as leaving; its tag is already set to linger
+  el.track.addEventListener('pointerleave', (e) => { if (!dragging && e.pointerType === 'mouse') hideTag(); });
 
   const stepTime = (delta) => {
     touched();

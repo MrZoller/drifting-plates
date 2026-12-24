@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PERIODS, SPAN, ageToX, xToAge, periodAt, ageWords, snapAge, certaintyAt } from '../src/time.js';
+import { PERIODS, SPAN, ageToX, xToAge, periodAt, periodAtX, periodSpan, letteringOn, contrast, ageWords, snapAge, certaintyAt } from '../src/time.js';
 import { readout, coordinateName } from '../src/readout.js';
 
 test('periods tile the whole span with no gaps', () => {
@@ -32,6 +32,28 @@ test('period lookup at boundaries and inside', () => {
   assert.equal(certaintyAt(100).line, 'solid');
   assert.equal(certaintyAt(300).line, 'dashed');
   assert.equal(certaintyAt(700).line, 'dotted');
+});
+
+test('a position on the timeline names its period, and a period says when it ran', () => {
+  assert.equal(periodAtX(0).name, 'Tonian');
+  assert.equal(periodAtX(1).name, 'Quaternary');
+  assert.equal(periodAtX(-3).name, 'Tonian');
+  assert.equal(periodAtX(7).name, 'Quaternary');
+  for (const p of PERIODS) assert.equal(periodAtX((p.x0 + p.x1) / 2).name, p.name);
+  const span = (name) => periodSpan(PERIODS.find((p) => p.name === name));
+  assert.equal(span('Tonian'), '1 billion to 720 million years ago');
+  assert.equal(span('Cambrian'), '539 to 487 million years ago');
+  assert.equal(span('Jurassic'), '201 to 143 million years ago');
+  assert.equal(span('Neogene'), '23 to 2.6 million years ago');
+  assert.equal(span('Quaternary'), '2.6 million years ago to today');
+});
+
+test('a period name can be read on its own color', () => {
+  for (const p of PERIODS) {
+    assert.ok(contrast(p.color, letteringOn(p.color)) >= 4.5, `${p.name} lettering has too little contrast`);
+  }
+  assert.equal(letteringOn('#812B92'), '#fbfaf7', 'light lettering on the dark Triassic');
+  assert.equal(letteringOn('#F9F97F'), '#1b1d1e', 'ink on the pale Quaternary');
 });
 
 test('time is written in words', () => {

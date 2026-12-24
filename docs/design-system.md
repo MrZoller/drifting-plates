@@ -67,7 +67,9 @@ A pin's trail is a pale cord with an ink edge. The part between today and the sh
 - **Card.** Paper, a 1 px ink border, corners of 3 px, and a hard shadow 3 px straight down. No soft shadows.
 - **Buttons.** The same border and hard shadow. One primary button per view, in the pin's color. A pressed button drops 2 px onto its shadow.
 - **Tags.** Small paper labels on the globe, tilted a few degrees, as on a museum model.
-- **Timeline.** A pill of period colors, the certainty line under it, and a handle that looks like the pin.
+- **Timeline.** A bar of period colors, the certainty line under it, and a handle that looks like the pin. Where the bar is about 860 px wide or more, each period's name is written on its own color, in ink or paper, whichever reads better. The Quaternary's stretch is too short for a name. A narrower bar is a slim pill with no names, because a bar with only two or three names on it would read as a mistake.
+- **Period tag.** A small paper tag names the period under a mouse pointer, or under a finger while it is on the timeline, with the years it ran. It appears at once and stands clear of a fingertip.
+- **Period chip.** A square chip in the period's color sits beside the period's name under the time, so the name and its stretch of the timeline are tied together on any screen.
 - **Notices.** A paper strip at the foot of the globe, tilted one degree.
 
 ## Layout

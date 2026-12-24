@@ -17,7 +17,7 @@
 
   <div class="when">
     <p class="when-words" id="when">Today</p>
-    <p class="when-period" id="period">Quaternary</p>
+    <p class="when-period"><i class="chip" id="period-chip" style="background:#F9F97F" aria-hidden="true"></i><span id="period">Quaternary</span></p>
   </div>
 
   <div class="stage" id="stage">
@@ -69,6 +69,10 @@
         <div class="periods" id="periods"></div>
         <div class="sure" id="sure" aria-hidden="true"></div>
         <div class="handle" id="handle"></div>
+        <div class="period-tag" id="period-tag" aria-hidden="true" hidden>
+          <b><i class="chip" id="period-tag-chip"></i><span id="period-tag-name"></span></b>
+          <span id="period-tag-span"></span>
+        </div>
       </div>
       <button type="button" class="round" id="play-today" aria-label="Play toward today" aria-pressed="false">
         <svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M6 4v12l9-6z"/><path class="i-pause" d="M5 4h4v12H5zM11 4h4v12h-4z"/></svg>

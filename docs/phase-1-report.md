@@ -9,7 +9,7 @@ Phase 1 is built and its automated checks pass. Its gate is not passed yet, beca
 | Part | What it does |
 | --- | --- |
 | Globe | Every plate in the model moves through the last billion years, in the Relief model look. One draw call, with one rotation per plate handed to the graphics chip each frame |
-| Time | A timeline with the geologic periods and the certainty line. Drag or tap to set the time, play in either direction at three speeds, arrow keys to step, space to play or pause |
+| Time | A timeline with the geologic periods and the certainty line. Drag or tap to set the time, play in either direction at three speeds, arrow keys to step, space to play or pause. Period names are written in the bar on screens about 1,024 px wide or more, and a tag names the period under a pointer or finger on any screen |
 | Pin | Pick a place by typing a city, town or country, by tapping the globe at any age, or by device location. A country offers its capital, and a state or region its largest city. The card shows the state or country beside the pin's name. The pin rides its plate |
 | Orientation | The equator, latitude circles every 30° and both poles are always drawn |
 | Trail | The pin's whole path, drawn solid, dashed or dotted by how well that stretch is known, with a bead where each geologic period begins |
@@ -77,7 +77,7 @@ Not measured: frame rate on real devices, and load time over a mobile connection
 
 ### Tests
 
-`npm test` in `site/` runs 27 tests: the plate-motion math, the crust lookup against pyGPlates, pins, links, the timeline's scale, the readout sentences, place search and touch handling. All pass.
+`npm test` in `site/` runs 29 tests: the plate-motion math, the crust lookup against pyGPlates, pins, links, the timeline's scale, the readout sentences, place search and touch handling. All pass.
 
 ## What the build found
 
