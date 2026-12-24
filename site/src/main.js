@@ -11,6 +11,7 @@ import { fillRotations, loadMotion, lonLatToVec, vecToLonLat } from './geo/rotat
 import { findCrust, loadMesh } from './geo/mesh.js';
 import { CERTAINTY, PERIODS, SPAN, ageToX, ageWords, letteringOn, periodAt, periodAtX, periodSpan, snapAge, xToAge } from './time.js';
 import { coordinateName, readout } from './readout.js';
+import { PERIOD_NOTES } from './period-notes.js';
 import { Places, placeLabel } from './places.js';
 import { crustToday, makePin, pinPosition } from './pin.js';
 import { decodeLink, encodeLink } from './link.js';
@@ -31,6 +32,7 @@ const el = {
   pinName: $('pin-name'), pinWhere: $('pin-where'), speed: $('speed'),
   formNote: $('form-note'), main: $('readout-main'), note: $('readout-note'), status: $('status'),
   track: $('track'), periods: $('periods'), sure: $('sure'), handle: $('handle'), periodChip: $('period-chip'),
+  whenPeriod: $('when-period'), periodButton: $('period-button'), periodNote: $('period-note-text'), periodMore: $('period-note-more'),
   tag: $('period-tag'), tagChip: $('period-tag-chip'), tagName: $('period-tag-name'), tagSpan: $('period-tag-span'),
   playPast: $('play-past'), playToday: $('play-today'), credit: $('credit'),
   sources: $('sources'), sourceList: $('source-list'), loadingWords: $('loading-words'),
@@ -134,6 +136,8 @@ function requestFrame() {
   }
 }
 
+let timeWasMoving = false;
+
 function frame(time) {
   frameRequested = false;
   const dt = Math.min(0.25, lastTime ? (time - lastTime) / 1000 : 0.016);     // on a slow device time keeps its pace and the picture steps
@@ -158,6 +162,13 @@ function frame(time) {
     moving = true;
   } else {
     state.age = state.target;
+  }
+
+  // the period's note steps back while time itself is moving, and returns when it rests
+  const timeMoving = state.playing !== 0 || state.age !== state.target;
+  if (timeMoving !== timeWasMoving) {
+    timeWasMoving = timeMoving;
+    el.whenPeriod.classList.toggle('moving', timeMoving);
   }
 
   if (controls.step(dt)) moving = true;
@@ -252,9 +263,13 @@ function setAgeUi(age) {
   const words = ageWords(shown);
   if (el.when.textContent !== words) el.when.textContent = words;
   const { name: period, color } = periodAt(shown);
-  if (el.period.textContent !== period) {
+  if (el.period.textContent !== period || !el.periodNote.textContent) {
     el.period.textContent = period;
     el.periodChip.style.background = color;
+    const { note, more } = PERIOD_NOTES[period];
+    el.periodNote.textContent = note;
+    el.periodMore.textContent = more[0];
+    el.periodMore.href = more[1];
   }
   el.handle.style.left = `${(ageToX(age) * 100).toFixed(3)}%`;
   el.track.setAttribute('aria-valuenow', String(-Math.round(shown)));
@@ -521,6 +536,30 @@ function bindUi() {
   el.track.addEventListener('pointercancel', release);
   // a finger lifting also counts as leaving; its tag is already set to linger
   el.track.addEventListener('pointerleave', (e) => { if (!dragging && e.pointerType === 'mouse') hideTag(); });
+
+  // The period's name opens and closes its note. On a screen with room the note is always shown,
+  // and the name is plain text.
+  const roomy = window.matchMedia('(min-width: 860px) and (min-height: 760px)');
+  const setNoteOpen = (open) => {
+    el.whenPeriod.classList.toggle('open', open);
+    el.periodButton.setAttribute('aria-expanded', String(open));
+  };
+  const fitNote = () => {
+    setNoteOpen(false);
+    el.periodButton.disabled = roomy.matches;
+    if (roomy.matches) el.periodButton.removeAttribute('aria-expanded');
+  };
+  roomy.addEventListener('change', fitNote);
+  fitNote();
+  el.periodButton.addEventListener('click', () => setNoteOpen(!el.whenPeriod.classList.contains('open')));
+  document.addEventListener('pointerdown', (e) => {
+    if (el.whenPeriod.classList.contains('open') && !el.whenPeriod.contains(e.target)) setNoteOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !el.whenPeriod.classList.contains('open')) return;
+    setNoteOpen(false);
+    el.periodButton.focus();
+  });
 
   const stepTime = (delta) => {
     touched();

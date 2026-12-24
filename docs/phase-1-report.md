@@ -12,6 +12,7 @@ Phase 1 is built and its automated checks pass. Its gate is not passed yet, beca
 | Time | A timeline with the geologic periods and the certainty line. Drag or tap to set the time, play in either direction at three speeds, arrow keys to step, space to play or pause. Period names are written in the bar on screens about 1,024 px wide or more, and a tag names the period under a pointer or finger on any screen |
 | Pin | Pick a place by typing a city, town or country, by tapping the globe at any age, or by device location. A country offers its capital, and a state or region its largest city. The card shows the state or country beside the pin's name. The pin rides its plate |
 | Orientation | The equator, latitude circles every 30° and both poles are always drawn |
+| Period notes | Each period has a short note on what lived then and what the world was like, with a link to read more. On a wide, tall screen it sits under the period's name. Elsewhere the name opens it |
 | Trail | The pin's whole path, drawn solid, dashed or dotted by how well that stretch is known, with a bead where each geologic period begins |
 | Readout | Fixed sentences filled from the data: latitude then, and how far north or south the place has moved since. No east-west number is given for the past |
 | First run | A new pin is carried back 250 million years in 8 seconds while the camera follows |
@@ -71,13 +72,13 @@ Measured in a headless browser at phone size, with the site served from the same
 | Place moving back through time, readout updating | 5.5 |
 | At rest 250 million years back | 13.6 |
 
-So a visitor has a personal answer on screen about 5 seconds in and watches it change from about 6 seconds. The resting answer at 250 million years arrives at about 14 seconds, because the first run itself takes 8. If the gate is read as "at rest within 10 seconds", the run would have to be cut to about 4 seconds. That is a choice about feel, and it is open.
+So a visitor has a personal answer on screen about 5 seconds in and watches it change from about 6 seconds. The resting answer at 250 million years arrives at about 14 seconds, because the first run itself takes 8. If the gate is read as "at rest within 10 seconds", the run would have to be cut to about 4 seconds. That is a choice about feel. Decided on 24 December 2026: the run stays at 8 seconds.
 
 Not measured: frame rate on real devices, and load time over a mobile connection. The headless browser draws in software, so its frame rate means nothing. The site does drop to a lower resolution by itself if frames run slow.
 
 ### Tests
 
-`npm test` in `site/` runs 29 tests: the plate-motion math, the crust lookup against pyGPlates, pins, links, the timeline's scale, the readout sentences, place search and touch handling. All pass.
+`npm test` in `site/` runs 30 tests: the plate-motion math, the crust lookup against pyGPlates, pins, links, the timeline's scale, the readout sentences, place search, touch handling and the period notes. All pass.
 
 ## What the build found
 
@@ -116,6 +117,9 @@ Before about 180 million years ago almost no present-day sea floor exists, so th
 
 7. **Latitude lines are drawn and longitude lines are not.** Latitude is the one coordinate the model pins down through deep time. Before about 180 million years ago east-west position is inferred, and a full grid would suggest it is known.
 8. **Three playback speeds:** 8, 31 and 125 million years per second. The first run keeps its own pace whatever the setting.
+
+9. **Period notes are written for the site, not quoted.** Each of the 15 was checked against the page it links to: the National Park Service's page for that period from the Cambrian on, the UC Museum of Paleontology for the Tonian and Ediacaran, and Hoffman and others (2017) for the Cryogenian. What the continents were doing in each note comes from the plate model. No geoscientist has read them yet.
+10. **A period's note steps back while time is moving.** At normal speed a period passes in a second or two, and text that changes that fast cannot be read. The note returns when time rests.
 
 ## What the gate needs
 
