@@ -6,6 +6,8 @@ Drifting Plates is a planned 3D globe for driftingplates.com. Pick a place and w
 
 ## Status
 
+Phase 2 is under way. Its first part is built: with a pin placed, the site shows when that place was land, shallow sea or deep ocean over the last 540 million years. The second part, the same history drawn on the globe, is next and holds the phase's gate. See the [Phase 2 report](docs/phase-2-report.md).
+
 Phase 1, the core globe, is built and waiting at its gate. The globe moves every plate through the last billion years, a pin follows any place, and the layout is phone-first. The automated checks pass. The gate itself needs people: a newcomer trying it on a phone, and the no-logo test of the look. See the [Phase 1 report](docs/phase-1-report.md).
 
 Phase 0, the data spike, is done and its gate passed. See the [Phase 0 report](docs/phase-0-report.md).
@@ -26,11 +28,12 @@ npm run build                    # the static site, in site/dist
 
 The pipeline needs Python with pygplates, numpy, shapely, mapbox_earcut, opencv, netCDF4 and Pillow. To keep the datasets somewhere else, set `DRIFTING_PLATES_DATA`.
 
-Every pull request, and every push to `main`, runs the site's tests and build on GitHub (`.github/workflows/ci.yml`). The two tests that compare the data bundle with pyGPlates need the bundle, so they run only on a machine that has built it.
+Every pull request, and every push to `main`, runs the site's tests and build on GitHub (`.github/workflows/ci.yml`). The three tests that read the data bundle, two against pyGPlates and one of the sea history, run only on a machine that has built it.
 
 ## Read first
 
 - [Product spec](docs/spec.md): what the site is, why it can beat the existing options, the v1 features, data sources, phases and open decisions.
+- [Phase 2 report](docs/phase-2-report.md): the sea history, how it is made and what it cannot say.
 - [Phase 1 report](docs/phase-1-report.md): what was built, what was measured, and what the gate still needs.
 - [Design system](docs/design-system.md): the look and the voice, written down so new screens match.
 - [Phase 0 report](docs/phase-0-report.md): what the real data showed, the gate result, and the changes it led to.
@@ -67,6 +70,7 @@ docs/
   design-system.md           color, type, line language, motion and voice
   phase-0-report.md          findings of the data spike
   phase-1-report.md          the core globe: what was built and measured
+  phase-2-report.md          coastlines and sea history: in progress
   img/                       diagrams used by the spec and this README
   research/
     existing-sites.md        survey notes
@@ -77,13 +81,14 @@ pipeline/                    builds the data bundle the site loads
   motion.py                  keyframes, and the plate speed check
   relief.py                  the present-day relief picture
   places.py                  the bundled place list, and a pyGPlates test fixture
+  sea.py                     every place's history of land and sea, 540 Ma to today
   measure.py                 what a first visit downloads
   sources.json               what each layer is made from
   results/                   numbers from the last build
 site/                        the site: plain JavaScript modules, Three.js, built with Vite
   src/geo/                   plate-motion math and the crust lookup
   src/globe/                 renderer, controls, the pin and trail overlay
-  src/                       time, readout sentences, place search, the page itself
+  src/                       time, readout sentences, place search, sea history, the page itself
   tests/                     run with npm test
 ```
 

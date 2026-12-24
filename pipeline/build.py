@@ -6,7 +6,8 @@ Steps, in order:
   3. motion.py   the keyframes, packed, and the plate speed check;
   4. relief.py   the present-day relief picture;
   5. places.py   the bundled place list and the pyGPlates test fixture;
-  6. manifest.json: every file with its size and checksum, and the sources behind each layer.
+  6. sea.py      every place's history of land and sea, 540 Ma to today;
+  7. manifest.json: every file with its size and checksum, and the sources behind each layer.
 
 Datasets must already be in $DRIFTING_PLATES_DATA (python3 phase0/fetch.py).
 Usage: python3 pipeline/build.py
@@ -51,7 +52,7 @@ def main():
         run('phase0/blend_error.py', MODEL)
     if not (BUILD / MODEL / 'keyframes.bin').exists():
         run('phase0/keyframes.py', MODEL)
-    for step in ('mesh.py', 'motion.py', 'relief.py', 'places.py'):
+    for step in ('mesh.py', 'motion.py', 'relief.py', 'places.py', 'sea.py'):
         run(f'pipeline/{step}')
     manifest()
 
