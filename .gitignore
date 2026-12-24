@@ -8,3 +8,8 @@ __pycache__/
 # Phase 0 datasets and build outputs
 phase0/data/
 __pycache__/
+
+# Site: installed packages, the built site, and the data bundle (python3 pipeline/build.py makes it)
+site/node_modules/
+site/dist/
+site/public/data/

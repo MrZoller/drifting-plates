@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drifting Plates: follow any place through a billion years</title>
+<meta name="description" content="A globe of the moving plates. Pick a place and see where it has been over the last billion years, with the sources behind every layer.">
+<meta name="theme-color" content="#DDE2E3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231A6074' stroke='%231B1D1E' stroke-width='2'/%3E%3Cpath d='M9 9c4 1 6 4 5 8s2 6 6 7' fill='none' stroke='%23E6DFCF' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<div id="app" data-state="loading">
+  <header class="bar">
+    <h1 class="wordmark">Drifting Plates</h1>
+    <button type="button" class="link" id="open-sources">Sources</button>
+  </header>
+
+  <div class="when">
+    <p class="when-words" id="when">Today</p>
+    <p class="when-period" id="period">Quaternary</p>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="shadow" id="shadow" aria-hidden="true"></div>
+    <canvas id="globe" aria-hidden="true"></canvas>
+    <canvas id="overlay" tabindex="0" role="img" aria-label="The globe. Drag to turn it, pinch or scroll to zoom, tap to drop a pin."></canvas>
+    <div class="loading" id="loading"><span class="ridge" aria-hidden="true"></span><span id="loading-words">Loading the plates</span></div>
+    <p class="toast" id="toast" role="status" hidden></p>
+  </div>
+
+  <section class="card" id="card" aria-label="Place">
+    <div id="pick">
+      <h2>Pick a place</h2>
+      <p class="lede">See where it has been over the last billion years.</p>
+      <form id="place-form" autocomplete="off">
+        <label for="place">City or town</label>
+        <div class="field">
+          <input id="place" type="text" enterkeyhint="go" spellcheck="false" autocapitalize="words" placeholder="San Antonio, Texas"
+                 role="combobox" aria-expanded="false" aria-controls="matches" aria-autocomplete="list">
+          <button type="submit" class="primary">Drop a pin</button>
+        </div>
+        <ul id="matches" role="listbox" aria-label="Matching places" hidden></ul>
+      </form>
+      <p class="or"><button type="button" class="link" id="locate">Use where I am now</button> or tap the globe.</p>
+      <p class="form-note" id="form-note" role="status"></p>
+    </div>
+    <div id="pinned" hidden>
+      <div class="pin-head">
+        <h2 class="pin-name" id="pin-name"></h2>
+        <button type="button" class="link" id="change-place">Change place</button>
+      </div>
+      <p class="readout-main" id="readout-main"></p>
+      <p class="readout-note" id="readout-note"></p>
+      <div class="actions">
+        <button type="button" class="quiet" id="go-back">Go further back</button>
+        <button type="button" class="quiet" id="go-today">Back to today</button>
+      </div>
+    </div>
+    <p class="visually-hidden" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <div class="timeline" id="timeline">
+    <div class="transport">
+      <button type="button" class="round" id="play-past" aria-label="Play back in time" aria-pressed="false">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M14 4v12L5 10z"/><path class="i-pause" d="M5 4h4v12H5zM11 4h4v12h-4z"/></svg>
+      </button>
+      <div class="track" id="track" role="slider" tabindex="0" aria-label="Time, in millions of years before today"
+           aria-valuemin="-1000" aria-valuemax="0" aria-valuenow="0" aria-valuetext="Today">
+        <div class="periods" id="periods"></div>
+        <div class="sure" id="sure" aria-hidden="true"></div>
+        <div class="handle" id="handle"></div>
+      </div>
+      <button type="button" class="round" id="play-today" aria-label="Play toward today" aria-pressed="false">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M6 4v12l9-6z"/><path class="i-pause" d="M5 4h4v12H5zM11 4h4v12h-4z"/></svg>
+      </button>
+    </div>
+    <div class="legend">
+      <span><i class="line dotted"></i>Inferred</span>
+      <span><i class="line dashed"></i>Approximate</span>
+      <span><i class="line solid"></i>Known</span>
+    </div>
+  </div>
+
+  <p class="credit" id="credit"></p>
+</div>
+
+<dialog id="sources" aria-labelledby="sources-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="sources-title">Sources</h2>
+      <button type="button" class="link" id="close-sources">Close</button>
+    </div>
+    <p>Nothing on this globe is drawn without a published dataset behind it. This is what each layer is made from and what was done to it.</p>
+    <div id="source-list"></div>
+    <h3>What to keep in mind</h3>
+    <ul class="limits">
+      <li>The land and sea floor are today's, carried back on the plates. Ancient shorelines are not drawn yet.</li>
+      <li>Nearly all sea floor older than about 180 million years has since sunk into the mantle. Where lost sea floor was, the globe shows one plain tone.</li>
+      <li>Only latitude is given as a number. Before about 180 million years ago, how far east or west a place sat is inferred.</li>
+      <li>Before about 540 million years ago the evidence is sparse, and published models differ. The globe turns to flat tones there.</li>
+      <li>Relief is stretched so that mountains and trenches show. At true scale the globe would look smooth.</li>
+    </ul>
+  </div>
+</dialog>
+
+<noscript><p class="plain-note">Drifting Plates needs JavaScript to draw the globe.</p></noscript>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+"""Build the data bundle the site loads, then write its manifest.
+
+Steps, in order:
+  1. the sampled rotations and keyframes from Phase 0 (run here if they are missing);
+  2. mesh.py     the plate mesh;
+  3. motion.py   the keyframes, packed, and the plate speed check;
+  4. relief.py   the present-day relief picture;
+  5. places.py   the bundled place list and the pyGPlates test fixture;
+  6. manifest.json: every file with its size and checksum, and the sources behind each layer.
+
+Datasets must already be in $DRIFTING_PLATES_DATA (python3 phase0/fetch.py).
+Usage: python3 pipeline/build.py
+"""
+import datetime
+import json
+import subprocess
+import sys
+
+sys.path.insert(0, __file__.rsplit('/', 1)[0])
+from lib import BUILD, MODEL, OUT, REPO, VERSION, gzip_size, sha256, write_json  # noqa: E402
+
+
+def run(*args):
+    print('\n==', ' '.join(args))
+    subprocess.run([sys.executable, *args], check=True, cwd=REPO)
+
+
+def manifest():
+    mine = json.loads((REPO / 'pipeline' / 'sources.json').read_text())
+    datasets = {d['key']: d for d in json.loads((REPO / 'phase0' / 'sources.json').read_text())['datasets']}
+    datasets.update({d['key']: d for d in mine['datasets']})
+    layers = []
+    for layer in mine['layers']:
+        d = datasets[layer['dataset']]
+        layers.append({'key': layer['key'], 'label': layer['label'], 'short': layer['short'], 'title': d['title'],
+                       'authors': d['authors'], 'license': d['license'], 'record': d['record'],
+                       'version': d.get('version', ''), 'processing': layer['processing']})
+    files = {}
+    for p in sorted(OUT.iterdir()):
+        if p.name != 'manifest.json':
+            files[p.name] = {'bytes': p.stat().st_size, 'gzip_bytes': gzip_size(p), 'sha256': sha256(p)}
+    write_json(OUT / 'manifest.json', {'version': VERSION, 'built': datetime.date.today().isoformat(), 'model': MODEL,
+                                       'files': files, 'sources': layers})
+    first = ['mesh.bin', 'mesh.json', 'motion.bin', 'motion.json', 'relief.webp', 'water.webp', 'manifest.json']
+    total = sum(files[f]['gzip_bytes'] for f in first if f in files)
+    print(f'\nbundle {VERSION}: {len(files)} files, first load about {total / 1e6:.2f} MB compressed')
+
+
+def main():
+    if not (BUILD / MODEL / 'fine_samples.npz').exists():
+        run('phase0/blend_error.py', MODEL)
+    if not (BUILD / MODEL / 'keyframes.bin').exists():
+        run('phase0/keyframes.py', MODEL)
+    for step in ('mesh.py', 'motion.py', 'relief.py', 'places.py'):
+        run(f'pipeline/{step}')
+    manifest()
+
+
+if __name__ == '__main__':
+    main()

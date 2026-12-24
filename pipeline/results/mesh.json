@@ -1,0 +1,14 @@
+{
+ "polygons": 2422,
+ "skipped": {
+  "no_rotation": 0,
+  "never_within_span": 0
+ },
+ "vertices": 86282,
+ "triangles": 84465,
+ "cell_deg": 4.0,
+ "simplify_deg": 0.02,
+ "grow_deg": 0.03,
+ "flat_area_over_true_area": 1.03984,
+ "bytes": 2048964
+}

@@ -1,0 +1,44 @@
+{
+ "note": "What each layer of the site is made from. The site's sources list is generated from this file and phase0/sources.json, so credits cannot drift from the data.",
+ "datasets": [
+  {
+   "key": "geonames",
+   "title": "GeoNames cities15000",
+   "authors": "GeoNames",
+   "record": "https://download.geonames.org/export/dump/",
+   "license": "CC BY 4.0",
+   "license_read_from": "readme.txt in the download folder",
+   "retrieved": "2026-12-24"
+  }
+ ],
+ "layers": [
+  {
+   "key": "motion",
+   "label": "Plate motion",
+   "dataset": "cao2024",
+   "short": "Cao and others, 2024",
+   "processing": "Each plate's rotation was sampled every 0.25 million years with pyGPlates. The site stores the fewest of those that keep every blend within 1 km of the model."
+  },
+  {
+   "key": "plates",
+   "label": "Plate shapes",
+   "dataset": "cao2024",
+   "short": "Cao and others, 2024",
+   "processing": "The model's present-day plate polygons, with outlines simplified by up to 2 km and grown by 3 km so no gaps open between neighbors. Each piece of crust is drawn only for the ages at which the model says it exists."
+  },
+  {
+   "key": "relief",
+   "label": "Land and sea floor",
+   "dataset": "scotese2018",
+   "short": "Scotese and Wright, 2018",
+   "processing": "The present-day map from the set, tinted by height and depth and shaded as if lit from the north-west. It rides on the plates, so before today it shows today's shapes in older positions, not ancient shorelines."
+  },
+  {
+   "key": "places",
+   "label": "Place names",
+   "dataset": "geonames",
+   "short": "GeoNames",
+   "processing": "Every place with at least 15,000 people. The list ships with the site, so nothing typed into search leaves the device."
+  }
+ ]
+}
