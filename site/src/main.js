@@ -369,9 +369,17 @@ function setReadout(now) {
 }
 
 // Screen readers hear the result when time comes to rest, not every step along the way.
+// The sentence is worked out for the time that was set, not read off the card: the card is only
+// brought up to date on the next frame, and would still describe the time before.
 function announce() {
-  const words = `${ageWords(snapAge(state.target))}, ${periodAt(state.target).name}.`;
-  el.status.textContent = state.pin ? `${words} ${el.main.textContent}` : words;
+  const age = snapAge(state.target);
+  const words = `${ageWords(age)}, ${periodAt(age).name}.`;
+  if (!state.pin) {
+    el.status.textContent = words;
+    return;
+  }
+  const there = pinPosition(motion, state.pin, age);
+  el.status.textContent = `${words} ${readout(state.pin, age, there ? vecToLonLat(there)[1] : null).main}`;
 }
 
 function onTap(x, y) {
