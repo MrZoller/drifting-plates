@@ -95,3 +95,30 @@ test('a place list that fails to load can be tried again', async () => {
     globalThis.fetch = realFetch;
   }
 });
+
+test('smaller places that fail to arrive are fetched again on a later search, without doubling the rest', async () => {
+  const first = { countries: ['United States'], regions: ['Texas'], rows: [['San Antonio', 0, 0, 0, 29.424, -98.494, 1434]] };
+  const more = { rows: [['Seguin', 0, 0, 0, 29.569, -97.965, 28]] };
+  const realFetch = globalThis.fetch;
+  let secondCalls = 0;
+  globalThis.fetch = async (url) => {
+    if (String(url).endsWith('places-1.json')) return { ok: true, json: async () => first };
+    secondCalls += 1;
+    return secondCalls === 1 ? { ok: false, status: 503, json: async () => ({}) } : { ok: true, json: async () => more };
+  };
+  try {
+    const p = new Places('data/');
+    await p.whenComplete();
+    assert.equal(p.complete, false, 'the first try for the smaller places failed');
+    assert.equal(p.search('seguin').length, 0);
+    await p.whenComplete();
+    assert.equal(p.complete, true);
+    assert.equal(secondCalls, 2);
+    assert.equal(p.search('seguin')[0].name, 'Seguin');
+    assert.equal(p.rows.length, 2, 'the larger places were not added twice');
+    await p.load();
+    assert.equal(secondCalls, 2, 'nothing more is fetched once everything is in');
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});

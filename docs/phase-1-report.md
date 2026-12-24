@@ -76,7 +76,7 @@ Not measured: frame rate on real devices, and load time over a mobile connection
 
 ### Tests
 
-`npm test` in `site/` runs 20 tests: the plate-motion math, the crust lookup against pyGPlates, pins, links, the timeline's scale, the readout sentences and place search. All pass.
+`npm test` in `site/` runs 21 tests: the plate-motion math, the crust lookup against pyGPlates, pins, links, the timeline's scale, the readout sentences and place search. All pass.
 
 ## What the build found
 

@@ -21,38 +21,56 @@ export class Places {
     this.countries = [];
     this.regions = [];
     this.loading = null;
+    this.firstIn = false;
     this.rest = null;
     this.complete = false;      // true once the smaller places are in too
     this.onMore = null;         // called when they arrive
   }
 
   // Starts loading if it has not begun. Resolves when the first file is in; the second follows.
+  // If the second file failed earlier, calling this again tries it again.
   load() {
     if (!this.loading) {
-      const get = (name) => fetch(`${this.base}${name}`).then((r) => {
-        if (!r.ok) throw new Error(`${name}: ${r.status}`);
-        return r.json();
-      });
-      this.loading = get('places-1.json').then((first) => {
+      this.loading = this.get('places-1.json').then((first) => {
         this.countries = first.countries;
         this.regions = first.regions;
         this.add(first.rows);
-        this.rest = get('places-2.json').then((more) => {
-          this.add(more.rows);
-          this.complete = true;
-          this.onMore?.();
-        }).catch(() => {});
+        this.firstIn = true;
+        this.more();
       });
       this.loading.catch(() => { this.loading = null; });      // a failed start can be tried again
+    } else if (this.firstIn) {
+      this.more();
     }
     return this.loading;
+  }
+
+  // Fetch the smaller places, once. A failure is forgotten, so that a later call can try again.
+  more() {
+    if (!this.complete && !this.rest) {
+      this.rest = this.get('places-2.json').then((more) => {
+        this.add(more.rows);
+        this.complete = true;
+        this.onMore?.();
+      }).catch(() => {
+        this.rest = null;
+      });
+    }
+    return this.rest;
+  }
+
+  get(name) {
+    return fetch(`${this.base}${name}`).then((r) => {
+      if (!r.ok) throw new Error(`${name}: ${r.status}`);
+      return r.json();
+    });
   }
 
   // Resolves when loading has finished, whether or not the smaller places arrived.
   async whenComplete() {
     try {
       await this.load();
-      await this.rest;
+      await this.more();
     } catch {
       // nothing loaded; `complete` stays false
     }
