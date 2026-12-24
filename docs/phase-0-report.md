@@ -2,7 +2,7 @@
 
 22 December 2026, updated 23 December 2026
 
-The gate passes, with one change to the plan. The site's own maths matches pyGPlates to within 4 km at 500 places and 60 ages, against a limit of 10 km. It does so only if each plate stores the rotations it needs, not one rotation per million years as the spec planned.
+The gate passes, with one change to the plan. The site's own math matches pyGPlates to within 4 km at 500 places and 60 ages, against a limit of 10 km. It does so only if each plate stores the rotations it needs, not one rotation per million years as the spec planned.
 
 The four future scenarios were read on 23 December from a copy downloaded by hand (section 8). They are the same up to 25 million years ahead, so that is where the fork belongs.
 
@@ -12,8 +12,8 @@ Every number below comes from a script in [`phase0/`](../phase0/) and a result f
 
 | Question from the spec | Answer |
 | --- | --- |
-| Does the site's maths match pyGPlates? | Yes, with stored keyframes: worst case 3.8 km. One rotation per million years fails: worst case 20 km at the test places, 66 km at the hardest plate-moments |
-| Which spine model? | Cao et al. 2024, in its palaeomagnetic frame. From today to 540 Ma it places all 20 test cities exactly where the Müller et al. 2022 palaeomagnetic rotations do. The Müller mantle frame puts Britain at 15° north at 400 Ma, where the rock record puts it south of the equator |
+| Does the site's math match pyGPlates? | Yes, with stored keyframes: worst case 3.8 km. One rotation per million years fails: worst case 20 km at the test places, 66 km at the hardest plate-moments |
+| Which spine model? | Cao et al. 2024, in its paleomagnetic frame. From today to 540 Ma it places all 20 test cities exactly where the Müller et al. 2022 paleomagnetic rotations do. The Müller mantle frame puts Britain at 15° north at 400 Ma, where the rock record puts it south of the equator |
 | Is 180 Ma the right edge for "known"? | Yes. 99% of surviving sea floor is younger than 172 Ma, and 0.6% is older than 180 Ma |
 | Can the data say when a place was under the sea? | Yes. San Antonio reads as shallow sea from about 105 to 80 Ma and from about 505 to 345 Ma, and as land since about 75 Ma |
 | What are the future scenarios' time steps? | Stored positions at +25 and +50 Myr, then every 50 Myr, for ten rigid blocks. Two scenarios end at +200 Myr and two at +250 Myr |
@@ -24,12 +24,12 @@ Every number below comes from a script in [`phase0/`](../phase0/) and a result f
 
 ## 1. Datasets
 
-Licences and checksums were read from each record on 22 December 2026. Checksums are verified by `fetch.py`.
+Licenses and checksums were read from each record on 22 December 2026. Checksums are verified by `fetch.py`.
 
-| Dataset | Version | Licence | Size | What is in it |
+| Dataset | Version | License | Size | What is in it |
 | --- | --- | --- | --- | --- |
 | [Cao et al. 2024](https://zenodo.org/records/13628813) | 2.4 | CC BY 4.0 | 20.7 MB | Rotations for 0 to 1,000 Ma and 1,000 to 1,800 Ma, plate polygons under 497 plate ids, coastlines, continents, plate boundaries |
-| [Müller et al. 2022](https://zenodo.org/records/13636799) | 1.2.4 | CC BY 4.0 | 11.6 MB | The same kind of model for 0 to 1,000 Ma, with both a mantle-frame and a palaeomagnetic-frame rotation file |
+| [Müller et al. 2022](https://zenodo.org/records/13636799) | 1.2.4 | CC BY 4.0 | 11.6 MB | The same kind of model for 0 to 1,000 Ma, with both a mantle-frame and a paleomagnetic-frame rotation file |
 | [Scotese & Wright 2018 PaleoDEMs](https://zenodo.org/records/5460860) | 2018 | CC BY 4.0 | 9.3 MB and 207 MB | 109 maps of land height and sea depth from 0 to 540 Ma, about every 5 Myr, on 1° and 6 arc-minute grids, in 40 m steps |
 | PALEOMAP PaleoAtlas v3 (same record) | 3 | CC BY 4.0 | 58 MB | The plate model the PaleoDEMs were drawn with: 471 plate polygons, rotations to 1,100 Ma |
 | [Davies, Green & Duarte 2018](https://data.mendeley.com/datasets/342zcbtvw9/1) | 1 | CC BY-NC 3.0 | 7.5 MB | Four future scenarios: per scenario a rotation file, ridges, subduction zones and a movie; plus continent outlines and a ReadMe. Downloaded by hand; all 19 files match the record's checksums |
@@ -40,7 +40,7 @@ Two things to know when using them:
 - The 6 arc-minute PaleoDEM grids run north to south. The 1° grids run south to north. The first sea history run read the wrong hemisphere until this was fixed.
 - Some plates have polygons that claim to exist at ages where the rotation file has no rotation for them. The export now stops each plate where its rotations stop.
 
-## 2. The gate: site maths against pyGPlates
+## 2. The gate: site math against pyGPlates
 
 The spec's point test: 500 places at 20 ages, by the site's code and by pyGPlates, failing on any pair more than 10 km apart. `site/rotate.mjs` is the site's code: plain JavaScript, no pyGPlates, no network. The 500 places are 20 named cities, 380 random points on old crust and 100 on young crust. A place is not tested at ages before its crust exists.
 
@@ -72,17 +72,17 @@ In 32-bit arithmetic, as a graphics chip would compute it, the worst case at who
 
 Positions of the 20 test cities, every 10 Myr, Cao 2024 against Müller 2022.
 
-| Age band | Against Müller palaeomagnetic frame | Against Müller mantle frame |
+| Age band | Against Müller paleomagnetic frame | Against Müller mantle frame |
 | --- | --- | --- |
 | 0 to 100 Ma | identical | median 4° of latitude, up to 9° |
 | 110 to 250 Ma | identical | median 7°, up to 18° |
 | 260 to 540 Ma | identical | median 33°, up to 86° |
 | 550 to 1,000 Ma | median 0°, up to 24° | median 53°, up to 108° |
 
-- From today to 540 Ma, Cao 2024 and the Müller palaeomagnetic rotations are the same model for these places. Before 540 Ma they still agree for most of them.
+- From today to 540 Ma, Cao 2024 and the Müller paleomagnetic rotations are the same model for these places. Before 540 Ma they still agree for most of them.
 - The two models agree on how far apart places are at every age, in either frame. The mantle frame turns the whole globe, which changes every latitude.
 - Before 540 Ma some plates have no rotation in the files. A place is compared only at ages where both models have one, which leaves 14 to 20 of the cities in the oldest band. An earlier run counted the missing ones as "has not moved", which the review of this pull request caught.
-- A site about where a place was needs latitudes that match the rock record. That is the palaeomagnetic frame.
+- A site about where a place was needs latitudes that match the rock record. That is the paleomagnetic frame.
 
 **Recommendation: Cao et al. 2024, as the spec proposed.** It also reaches 1,800 Ma if the time span is ever extended.
 
@@ -142,7 +142,7 @@ The catch is the reference frame. PALEOMAP and Cao 2024 do not put places in the
 | 260 to 400 Ma | 4° | 380 km | over 1,960 km |
 | 410 to 540 Ma | 11° | 539 km | over 2,090 km |
 
-So the spec's risk is real: redrawing PALEOMAP's maps on Cao's plates will leave gaps and overlaps of hundreds of kilometres between plates before 100 Ma.
+So the spec's risk is real: redrawing PALEOMAP's maps on Cao's plates will leave gaps and overlaps of hundreds of kilometers between plates before 100 Ma.
 
 **Recommendation.** Read each pin's sea history in PALEOMAP's own frame, as done here. That answer is exact for the data and needs no redrawing. Treat the picture on the globe as a separate Phase 2 problem with its own seam test.
 
@@ -196,14 +196,14 @@ Florida and West Africa come together only in Aurica, and only near its end.
 
 ## 9. The four smaller datasets
 
-| Need | Recommended | Licence as stated by the source | Note |
+| Need | Recommended | License as stated by the source | Note |
 | --- | --- | --- | --- |
 | City list for search | [GeoNames](https://www.geonames.org/export/) `cities15000`, about 25,000 places | Creative Commons Attribution; credit required | A smaller cut can ship first |
 | Modern coastlines and borders | [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) | Public domain | 1:50m is enough for faint outlines |
 | Present-day sea floor depth | [GEBCO grid](https://www.gebco.net/data-products/gridded-bathymetry/terms-of-use) | Public domain; the source must be acknowledged | 15 arc-second grid, far finer than needed |
-| GPS station velocities | [Nevada Geodetic Laboratory MIDAS](https://geodesy.unr.edu/velocities/midas.readme.txt) | No licence found in its readme, which asks users to cite Blewitt et al. | Ask the lab before shipping it |
+| GPS station velocities | [Nevada Geodetic Laboratory MIDAS](https://geodesy.unr.edu/velocities/midas.readme.txt) | No license found in its readme, which asks users to cite Blewitt et al. | Ask the lab before shipping it |
 
-None of these was downloaded. The licence lines were read from search results of the sources' own pages on 22 December 2026 and should be re-read on the pages themselves before use.
+None of these was downloaded. The license lines were read from search results of the sources' own pages on 22 December 2026 and should be re-read on the pages themselves before use.
 
 ## 10. Changes to the spec
 
@@ -211,7 +211,7 @@ These were approved and applied to the spec on 23 December 2026. Item 7 is recor
 
 1. **Store keyframes, not one rotation per million years.** Blend on the processor and send one rotation per plate to the graphics chip.
 2. **Make the point test harder.** Add half-way ages, awkward ages and the hardest plate-moments, as in section 2.
-3. **Confirm Cao et al. 2024 as the spine**, in its palaeomagnetic frame.
+3. **Confirm Cao et al. 2024 as the spine**, in its paleomagnetic frame.
 4. **Read sea history in PALEOMAP's frame**, and split the globe picture into its own Phase 2 task with a seam test.
 5. **Set "deep ocean" at 1,000 m.**
 6. **Adopt the twelve known events**, subject to a geoscientist's check.
@@ -222,6 +222,6 @@ These were approved and applied to the spec on 23 December 2026. Item 7 is recor
 
 ## Not done
 
-- The sea floor age grid's licence, and the four smaller datasets' licences on their own pages.
+- The sea floor age grid's license, and the four smaller datasets' licenses on their own pages.
 - Cutting the PaleoDEM pictures to plates. That is Phase 2.
 - The Paleobiology Database and the two explainer pages the spec listed as "to open in Phase 0" were not opened.

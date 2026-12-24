@@ -103,7 +103,7 @@ def main():
             if isinstance(g, pygplates.PolygonOnSphere) and g.get_area() > biggest.get(pid, (0, None, 0))[0]:
                 biggest[pid] = (g.get_area(), g.get_interior_centroid(), begin)
 
-    # make neighbours point the same way, so a blend never takes the long way round
+    # make neighbors point the same way, so a blend never takes the long way round
     for i in range(len(plate_ids)):
         flip = np.sum(q[i, 1:] * q[i, :-1], axis=1) < 0
         sign = np.where(np.cumsum(flip) % 2 == 1, -1.0, 1.0)

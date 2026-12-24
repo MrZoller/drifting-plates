@@ -5,7 +5,7 @@ Tested on 21 December 2026. These notes back the comparison table in the [spec](
 ## How the sites were tested
 
 - Each site was loaded in headless Chrome with software-rendered WebGL at 1280×800, and Pangea Earth also at 390×844.
-- Judgements about looks come from still screenshots. Smoothness, frame rate and touch behaviour were not judged.
+- Judgments about looks come from still screenshots. Smoothness, frame rate and touch behavior were not judged.
 - Page text and credits were read from each site. World Evolution's page code was also searched for future views and place search.
 - The GitHub pages for these projects could not be read that day, so nothing here comes from their READMEs unless marked "from a search listing".
 
@@ -28,7 +28,7 @@ World Evolution is the benchmark on substance. Ancient Earth has the best-lookin
 - **Places:** a "Find a continent" list with 7 entries. No place search and no pins.
 - **Engine:** Cesium.
 - **Data credited:** Scotese & Wright 2018 PaleoDEMs for ancient geography, Müller et al. 2022 for the motion, NASA Blue Marble for the satellite view.
-- **Limits it states itself:** the snapshot and motion views use different reference frames, so positions shift between them. Motion is rigid, simplified pieces sampled every 5 Myr. The future is recent motion continued at constant rates with no collisions, labelled "an illustration, not a prediction".
+- **Limits it states itself:** the snapshot and motion views use different reference frames, so positions shift between them. Motion is rigid, simplified pieces sampled every 5 Myr. The future is recent motion continued at constant rates with no collisions, labeled "an illustration, not a prediction".
 - **Looks:** clean, calm interface. The globe is small in the frame, with a soft texture and flat lighting.
 
 Worth copying: the plain statement of limits, and past and future on one slider.
@@ -36,7 +36,7 @@ Worth copying: the plain statement of limits, and past and future on one slider.
 ## Ancient Earth
 
 - **Span:** 1,000 Ma to today, as snapshots. Steps are 50 Myr in the early part and 5 Myr in the recent part.
-- **Controls:** a timeline bar coloured by geologic period, arrow keys, and a "Jump to…" list of events.
+- **Controls:** a timeline bar colored by geologic period, arrow keys, and a "Jump to…" list of events.
 - **Places:** a city search that marks the city on the current snapshot.
 - **Options:** rotation, clouds, equator, country borders, country names, lighting.
 - **Engine:** three.js.
@@ -44,7 +44,7 @@ Worth copying: the plain statement of limits, and past and future on one slider.
 - **Limits it states itself:** locations are accurate to about 100 km. Clouds and stars are decoration.
 - **Looks:** the best globe of the group: shaded relief, pale shelf seas, clouds. The surrounding interface is older.
 
-Worth copying: the hometown hook, the relief shading, and the period-coloured timeline.
+Worth copying: the hometown hook, the relief shading, and the period-colored timeline.
 
 Gaps: no continuous motion, no trail, no future.
 
@@ -54,7 +54,7 @@ Gaps: no continuous motion, no trail, no future.
 - **Span:** a zoomable timeline from today to 4.5 Ga. The plate model reaches 1.8 Ga. Older crust is parked in place and marked as hypothesis.
 - **Motion:** rotations sampled every 1 Myr and interpolated on the GPU (from a search listing). Engine is three.js.
 - **Ancient terrain:** PaleoDEMs for 0 to 540 Ma, 109 snapshots blended while scrubbing. Its notes say the PaleoDEMs come from a slightly different plate model, so edges can disagree.
-- **Stylised parts it declares:** land colour follows paleolatitude. Ice follows the LR04 record for the last 5.3 Myr and approximate dates before that.
+- **Stylized parts it declares:** land color follows paleolatitude. Ice follows the LR04 record for the last 5.3 Myr and approximate dates before that.
 - **Places:** preset cities and landmarks carried on their plates. No free place search was found in the page code.
 - **Other layers:** fossils by group with counts, today's coastlines, a latitude and longitude grid.
 - **Timeline:** geologic time scale bands, key events, "Pause at events", and presets such as "Pangaea → today" and "Ice ages".

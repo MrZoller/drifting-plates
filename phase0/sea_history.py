@@ -59,7 +59,7 @@ def main():
     for age, path in dem_files():
         ages.append(age)
         ds = netCDF4.Dataset(path)
-        z = np.asarray(ds.variables['z'][:], dtype=np.float32)     # [latitude 1801][longitude 3601], metres
+        z = np.asarray(ds.variables['z'][:], dtype=np.float32)     # [latitude 1801][longitude 3601], meters
         if float(ds.variables['latitude'][0]) > 0:                # these grids run north to south
             z = z[::-1]
         assert abs(float(ds.variables['longitude'][0]) + 180) < 1e-6
@@ -135,7 +135,7 @@ def main():
 
 def draw(out):
     """One strip per place: land, near shore, shallow sea, deep ocean, 540 Ma to today."""
-    colour = {'land': '#E6DFCF', 'near shore': 'url(#shore)', 'shallow sea': '#8FCFC2', 'deep ocean': '#1A6074',
+    color = {'land': '#E6DFCF', 'near shore': 'url(#shore)', 'shallow sea': '#8FCFC2', 'deep ocean': '#1A6074',
               'not yet formed': '#FFFFFF'}
     ages = out['ages']
     x0, w, row_h, top = 150, 760, 26, 64
@@ -162,7 +162,7 @@ def draw(out):
         for i, r in enumerate(rows):
             older = (ages[i] + ages[i + 1]) / 2 if i + 1 < len(ages) else 540
             younger = (ages[i] + ages[i - 1]) / 2 if i else 0
-            s.append(f'<rect x="{x(older):.1f}" y="{y + 3}" width="{x(younger) - x(older) + 0.3:.1f}" height="{row_h - 7}" fill="{colour[r[4]]}"/>')
+            s.append(f'<rect x="{x(older):.1f}" y="{y + 3}" width="{x(younger) - x(older) + 0.3:.1f}" height="{row_h - 7}" fill="{color[r[4]]}"/>')
         s.append(f'<rect x="{x0}" y="{y + 3}" width="{w}" height="{row_h - 7}" fill="none" stroke="#1B1D1E" stroke-width="0.8"/>')
     yb = top + row_h * len(SHOW) + 14
     for a in (500, 400, 300, 200, 100, 0):
@@ -170,7 +170,7 @@ def draw(out):
     s.append(f'<text x="{x0 + w / 2}" y="{yb + 16}" text-anchor="middle" fill="#2E3437">million years ago</text>')
     lx = x0
     for label, key in (('Land', 'land'), ('Near the shoreline', 'near shore'), ('Shallow sea', 'shallow sea'), ('Deep ocean', 'deep ocean')):
-        s.append(f'<rect x="{lx}" y="{yb + 30}" width="16" height="12" fill="{colour[key]}" stroke="#1B1D1E" stroke-width="0.6"/>')
+        s.append(f'<rect x="{lx}" y="{yb + 30}" width="16" height="12" fill="{color[key]}" stroke="#1B1D1E" stroke-width="0.6"/>')
         s.append(f'<text x="{lx + 22}" y="{yb + 40}" fill="#1B1D1E">{label}</text>')
         lx += 60 + 7 * len(label)
     s.append('</svg>')

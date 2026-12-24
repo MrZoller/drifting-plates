@@ -35,7 +35,7 @@ The spec gives each gate in full.
 
 ## Data
 
-The site replays reconstructions published by geoscientists. It does not run its own simulation. The spec's "Data and science" section lists each dataset with its licence and a link to the source. No dataset is committed to this repo; `phase0/fetch.py` downloads them.
+The site replays reconstructions published by geoscientists. It does not run its own simulation. The spec's "Data and science" section lists each dataset with its license and a link to the source. No dataset is committed to this repo; `phase0/fetch.py` downloads them.
 
 ## Layout
 
@@ -50,6 +50,6 @@ docs/
 phase0/                      scripts and results of the data spike
 ```
 
-## Licence
+## License
 
-The code and the data pipeline will be published under an open licence. Which licence is open decision 2 in the spec, to settle before this repo is made public. The datasets keep their own licences, which the spec lists.
+The code and the data pipeline will be published under an open license. Which license is open decision 2 in the spec, to settle before this repo is made public. The datasets keep their own licenses, which the spec lists.

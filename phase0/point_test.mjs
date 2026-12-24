@@ -1,4 +1,4 @@
-// Phase 0 gate: does the site's own maths match pyGPlates?
+// Phase 0 gate: does the site's own math match pyGPlates?
 //
 // The spec's point test: 500 places at 20 ages, reconstructed by the site's code and by
 // pyGPlates. Any pair more than 10 km apart fails. This also runs the same places halfway
@@ -33,7 +33,7 @@ function km(lon1, lat1, lon2, lat2) {
   return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
 }
 
-function summarise(errors) {
+function summarize(errors) {
   const sorted = [...errors].sort((a, b) => a - b);
   const at = (p) => sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))];
   return { pairs: sorted.length, median_km: at(0.5), p99_km: at(0.99), max_km: sorted[sorted.length - 1] };
@@ -75,13 +75,13 @@ const result = {
   places: places.length,
   ages_tested: { whole: wholeAges.length, half: wholeAges.length, odd: oddAges.length },
   skipped_note: 'A place is not tested at ages before its crust exists.',
-  ...Object.fromEntries(Object.entries(groups).map(([k, v]) => [k, summarise(v)])),
+  ...Object.fromEntries(Object.entries(groups).map(([k, v]) => [k, summarize(v)])),
   worst_pair: worst,
 };
 result.one_rotation_per_myr_pass = Object.keys(groups).every((k) => result[k].max_km <= LIMIT_KM);
 if (keys) {
-  for (const [k, v] of Object.entries(keyed)) result[k] = summarise(v);
-  result.one_rotation_per_myr_hard_cases = summarise(uniformHard);
+  for (const [k, v] of Object.entries(keyed)) result[k] = summarize(v);
+  result.one_rotation_per_myr_hard_cases = summarize(uniformHard);
   result.pairs_with_no_rotation_in_the_model = noRotation;
   // Every case has a pyGPlates answer, so a case the keyframes cannot place is missing data, not a skip.
   result.pass = noRotation === 0 && Object.keys(keyed).every((k) => result[k].max_km <= LIMIT_KM);
