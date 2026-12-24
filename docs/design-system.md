@@ -70,12 +70,13 @@ A pin's trail is a pale cord with an ink edge. The part between today and the sh
 - **Timeline.** A bar of period colors, the certainty line under it, and a handle that looks like the pin. Where the bar is about 860 px wide or more, each period's name is written on its own color, in ink or paper, whichever reads better. The Quaternary's stretch is too short for a name. A narrower bar is a slim pill with no names, because a bar with only two or three names on it would read as a mistake.
 - **Period tag.** A small paper tag names the period under a mouse pointer, or under a finger while it is on the timeline, with the years it ran. It appears at once and stands clear of a fingertip.
 - **Period chip.** A square chip in the period's color sits beside the period's name under the time, so the name and its stretch of the timeline are tied together on any screen.
+- **Period note.** Two or three plain sentences on what lived in the period and what the world was like, with one link to read more. On a screen at least 860 px wide and 760 px tall it sits under the period's name, like the label beside a museum case, and the name is plain text. On any other screen the name is a link that opens the note as a paper card. The note fades out while time is moving and returns when time rests.
 - **Notices.** A paper strip at the foot of the globe, tilted one degree.
 
 ## Layout
 
 - **Phone, upright.** Header, time, globe, card, timeline, credit, in one column. The globe takes whatever height is left.
-- **Phone on its side, and screens 860 px or wider.** The card docks at the left and the globe takes the rest. The timeline runs across the bottom.
+- **Phone on its side, and screens 860 px or wider.** The card docks at the left and the globe takes the rest. The timeline runs across the bottom. The card takes the height it needs and scrolls inside itself before it would push the timeline off the screen.
 - Touch targets are at least 40 px. Every control works by touch alone or by keyboard alone.
 
 ## Motion

@@ -208,7 +208,7 @@ Those authors consider Novopangaea the most likely, because it only extends pres
 
 ### Why it happens
 
-The four parts of this section cover the evidence. Why cards cover the cause, and they are a Should for v1. Each card opens from the thing it explains and gives three short answers.
+The four parts of this section cover the evidence. Why cards cover the cause, and they are a Should for v1. Each card opens from the thing it explains and gives three short answers. Each period also has a short note beside its name, saying what lived then and what the world was like, with a link to read more. The notes were added in Phase 1 and need the same expert read as the cards.
 
 - **What is this?** One or two sentences.
 - **Why does it happen?** Three or four sentences, with a small diagram where it helps.
@@ -423,7 +423,7 @@ Drifting Plates is one responsive web app for phones, tablets and computers. Pho
 - **Independent check.** A sample of those points is compared with the GPlates Web Service.
 - **Known events.** Twelve textbook facts must hold, for example that South America and Africa fit together at 150 Ma. The list is in the Phase 0 report and awaits a geoscientist’s check.
 - **Picture test.** Screenshots at 12 key ages are compared with the previous build.
-- **Expert read.** One working geoscientist reviews the methods page, scenario cards, why cards and stories before launch.
+- **Expert read.** One working geoscientist reviews the methods page, scenario cards, why cards, period notes and stories before launch.
 
 ### Access and privacy
 
@@ -485,6 +485,7 @@ Phase 1 was built on 24 December 2026 and waits at its gate, which needs a newco
 - **Time span.** v1 reaches back to 1,000 Ma. Decided on 24 December 2026.
 - **Open source.** Decided on 24 December 2026. The code and the data pipeline will be published, which backs the sourcing promise. The future scenario files keep their non-commercial terms whatever license the code takes.
 - **Languages.** English only at launch. Decided on 24 December 2026.
+- **First run.** Decided on 24 December 2026: a new pin’s first trip back 250 million years keeps its 8 seconds. A visitor has an answer on screen in about 5 seconds and sees it come to rest at about 14.
 - **Plates that lurch.** Decided on 24 December 2026: smooth and say so. Phase 1 then measured each plate by how far its own ground moves, and found one such step, on one small plate. The earlier count of 61 was mostly small plates turning in place. Nothing is eased yet. If playback shows a jump, the site eases it and the methods page says so. The accuracy checks still run on the model’s own motion.
 
 ### Open decisions
