@@ -10,7 +10,9 @@ export function encodeLink({ age, pin }) {
   const parts = [];
   if (age > 0) parts.push(`t=${snapAge(age)}`);
   if (pin && !pin.personal) {
-    parts.push(`p=${pin.lat.toFixed(3)},${pin.lon.toFixed(3)}`, `c=${pin.plateId}`, `n=${encodeURIComponent(pin.name)}`);
+    parts.push(`p=${pin.lat.toFixed(3)},${pin.lon.toFixed(3)}`, `c=${pin.plateId}`);
+    // a pin known only by its coordinates carries no name: the coordinates are already in the link
+    if (pin.name && pin.subject !== 'this spot') parts.push(`n=${encodeURIComponent(pin.name)}`);
   }
   return parts.length ? `#${parts.join('&')}` : '';
 }

@@ -42,7 +42,13 @@ export class Controls {
     this.velocity.lon = 0;
     this.velocity.lat = 0;
     this.moved = false;
-    if (this.pointers.size === 2) this.pinch = this.spread();
+    if (this.pointers.size === 2) {
+      // Two fingers are never a tap, and the visitor now has hold of the globe: say so here, because
+      // a finger left down after the pinch carries on as a drag without passing the tap threshold.
+      this.pinch = this.spread();
+      this.moved = true;
+      this.on.grab?.();
+    }
   }
 
   spread() {

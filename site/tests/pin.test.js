@@ -69,6 +69,13 @@ test('links leave out a pin placed by device location, and drop anything malform
   assert.deepEqual(decodeLink(''), { age: null, pin: null });
 });
 
+test('a pin known only by its coordinates carries no name in its link', () => {
+  const pin = { lat: 19.7, lon: -99.6, name: '19.7° N, 99.6° W', subject: 'this spot', plateId: 101 };
+  const hash = encodeLink({ age: 0, pin });
+  assert.equal(hash, '#p=19.700,-99.600&c=101');
+  assert.equal(decodeLink(hash).pin.name, '', 'so the restored pin is named and spoken of as it was');
+});
+
 test('a pin has no position before its ground existed', () => {
   const { mesh, motion } = overlapping();
   const pin = makePin(motion, { ...crustToday(mesh, motion, lonLatToVec(1, 1)), until: 40 }, { name: 'Young' });

@@ -155,13 +155,15 @@ export class Places {
   }
 
   // The nearest listed place within maxKm of a point, for naming a tapped spot.
-  nearest(lat, lon, maxKm = 80) {
+  // The closest listed place within maxKm, or the closest one that passes `only` when it is given.
+  nearest(lat, lon, maxKm = 80, only = null) {
     let best = null;
     let bestKm = maxKm;
     const cosLat = Math.cos((lat * Math.PI) / 180);
     for (const r of this.rows) {
       const dLat = r.lat - lat;
       if (Math.abs(dLat) > 1.5) continue;
+      if (only && !only(r)) continue;
       const dLon = (((r.lon - lon + 540) % 360) - 180) * cosLat;
       const km = 111.2 * Math.hypot(dLat, dLon);
       if (km < bestKm) {

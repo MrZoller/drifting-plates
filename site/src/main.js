@@ -107,8 +107,10 @@ async function start() {
   restoreFromLink();
   setAgeUi(state.age);
   requestFrame();
-  // The place list is not needed for the first picture; fetch it once that is up.
-  (window.requestIdleCallback ?? ((f) => setTimeout(f, 300)))(() => places.load().then(fillContext).catch(() => {}));
+  // The place list is not needed for the first picture; fetch it once that is up. The time limit
+  // matters on a slow device, where drawing the globe can leave no idle moment at all.
+  const whenIdle = window.requestIdleCallback ? (f) => window.requestIdleCallback(f, { timeout: 1500 }) : (f) => setTimeout(f, 300);
+  whenIdle(() => places.load().then(fillContext).catch(() => {}));
 }
 
 // No blank screens: a device that cannot draw the globe gets a still picture of it and a plain reason.
@@ -377,12 +379,14 @@ function spotName(near, lat, lon, options = {}) {
   return [`Near ${near.place.name}`, { ...options, context, subject: `this spot near ${near.place.name}` }];
 }
 
-// A pin restored from a link, or dropped before the place list arrived, has no state or country
-// yet. Once the list is in, take it from the nearest listed place.
+// A pin restored from a link has no state or country yet. Once the place list is in, take it from
+// the place the pin is named after. A pin named only by its coordinates gets none: the nearest
+// town can be across a border, and its state would then be a wrong claim about the spot.
 function fillContext() {
   const pin = state.pin;
-  if (!pin || pin.context || !places.rows.length) return;
-  const near = places.nearest(pin.lat, pin.lon, 80);
+  if (!pin || pin.context || !pin.name || !places.rows.length) return;
+  const named = pin.name.replace(/^Near /, '');
+  const near = places.nearest(pin.lat, pin.lon, 80, (r) => r.name === named);
   if (!near) return;
   pin.context = placeLabel(near.place);
   el.pinWhere.textContent = pin.context;

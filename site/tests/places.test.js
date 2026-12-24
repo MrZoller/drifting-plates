@@ -54,6 +54,15 @@ test('nearest names a tapped spot by a listed place close by', () => {
   assert.equal(p.nearest(0, 0), null);
 });
 
+test('nearest can be asked for one place by name, so a pin never borrows a neighbor\'s state', () => {
+  const p = sample();
+  // a spot beside West San Antonio Heights that is named after San Antonio
+  const byName = p.nearest(29.5, -98.61, 80, (r) => r.name === 'San Antonio');
+  assert.equal(byName.place.thousands, 1434);
+  assert.equal(p.nearest(29.5, -98.61).place.name, 'West San Antonio Heights');
+  assert.equal(p.nearest(29.5, -98.61, 80, (r) => r.name === 'Santa Ana'), null, 'no place of that name is near');
+});
+
 test('search covers the smaller places once they arrive, and says when they have', async () => {
   let release;
   const second = new Promise((resolve) => { release = resolve; });
