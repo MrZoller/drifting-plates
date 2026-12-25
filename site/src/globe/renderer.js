@@ -48,11 +48,15 @@ const SHARED = /* glsl */ `
     float d = abs(lat - at) / max(fwidth(lat), 1e-5);
     return 1.0 - smoothstep(width - 0.5, width + 0.5, d);
   }
+  // They are drawn in the sea's blue over light ground and in paper over dark, never in ink: ink is
+  // for today's borders and coasts, and a circle of latitude must not pass for a border.
   vec3 latitudeLines(vec3 c, vec3 world) {
     float lat = degrees(asin(clamp(world.z, -1.0, 1.0)));
     float minor = max(max(lineAt(lat, 30.0, 0.55), lineAt(lat, -30.0, 0.55)), max(lineAt(lat, 60.0, 0.55), lineAt(lat, -60.0, 0.55)));
-    c = mix(c, vec3(0.106, 0.114, 0.118), minor * 0.26);
-    return mix(c, vec3(0.106, 0.114, 0.118), lineAt(lat, 0.0, 0.8) * 0.6);
+    float light = smoothstep(0.36, 0.5, dot(c, vec3(0.299, 0.587, 0.114)));
+    vec3 tone = mix(vec3(0.984, 0.980, 0.969), vec3(0.078, 0.345, 0.420), light);
+    c = mix(c, tone, minor * mix(0.30, 0.55, light));
+    return mix(c, tone, lineAt(lat, 0.0, 0.8) * mix(0.55, 0.85, light));
   }
 `;
 
