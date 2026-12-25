@@ -4,7 +4,8 @@
 // places: one reading per place for each of the 109 maps, about 5 million years apart. A pin's
 // history is the history of the grid cell the pin sits in today. The answer is sound for a
 // region and uncertain for one town near an old shoreline, which is what "near the shoreline"
-// is for.
+// is for. Ice sheets are not in those maps: the pipeline reads them off the painted atlas maps
+// of the same reconstructions, and a place under one reads as ice whatever lies beneath.
 
 import { ageWords } from './time.js';
 
@@ -13,7 +14,8 @@ export const LAND = 1;
 export const SHORE = 2;
 export const SHALLOW = 3;
 export const DEEP = 4;
-export const SEA_WORDS = ['no record', 'dry land', 'near the shoreline', 'shallow sea', 'deep ocean'];
+export const ICE = 5;
+export const SEA_WORDS = ['no record', 'dry land', 'near the shoreline', 'shallow sea', 'deep ocean', 'under an ice sheet'];
 
 const wet = (code) => code === SHALLOW || code === DEEP;
 
@@ -103,13 +105,15 @@ export function seaThen(code) {
   if (code === SHORE) return 'It was near the shoreline.';
   if (code === SHALLOW) return 'It lay under a shallow sea.';
   if (code === DEEP) return 'It lay under deep ocean.';
+  if (code === ICE) return 'It lay under an ice sheet.';
   return '';
 }
 
 const nearest5 = (years) => Math.round(years / 5) * 5;
 
-// One line on the whole record: how long under the sea, and when last. Empty when the maps hold
-// nothing older than today for this place, as for most of the present-day sea floor.
+// A line or two on the whole record: how long under the sea and when last, and how long under
+// ice. Empty when the maps hold nothing older than today for this place, as for most of the
+// present-day sea floor.
 export function seaSummary(reads, ages) {
   const parts = spans(reads, ages);
   const years = (test) => parts.filter((p) => test(p.code)).reduce((sum, p) => sum + (p.to - p.from), 0);
@@ -118,17 +122,25 @@ export function seaSummary(reads, ages) {
   const whole = onRecord >= ages[ages.length - 1];
   const under = nearest5(years(wet));
   const shore = nearest5(years((c) => c === SHORE));
+  const ice = nearest5(years((c) => c === ICE));
   const record = whole ? `the last ${onRecord} million years` : `the ${onRecord} million years on record`;
+  let line;
   if (under === 0) {
-    if (shore === 0) return `Dry land for all of ${record}.`;
-    return `Never clearly under the sea in ${record}, though near the shoreline for about ${shore} million of them.`;
+    if (shore > 0) line = `Never clearly under the sea in ${record}, though near the shoreline for about ${shore} million of them.`;
+    else line = ice > 0 ? `Never under the sea in ${record}.` : `Dry land for all of ${record}.`;
+  } else {
+    line = `Under the sea for about ${under} million of ${record}`;
+    if (shore > 0) line += `, and near the shoreline for about ${shore} million more`;
+    line += '.';
+    const youngestWet = parts.find((p) => wet(p.code));
+    if (youngestWet.from <= ages[0]) line += ' It is under water today.';
+    else {
+      // the map that last shows it under the sea, not the edge of the stretch that map stands for
+      const lastMap = youngestWet.from + (ages[1] - ages[0]) / 2;
+      line += ` It was last under the sea about ${ageWords(lastMap)}.`;
+    }
   }
-  let line = `Under the sea for about ${under} million of ${record}`;
-  if (shore > 0) line += `, and near the shoreline for about ${shore} million more`;
-  line += '.';
-  const youngestWet = parts.find((p) => wet(p.code));
-  if (youngestWet.from <= ages[0]) return `${line} It is under water today.`;
-  // the map that last shows it under the sea, not the edge of the stretch that map stands for
-  const lastMap = youngestWet.from + (ages[1] - ages[0]) / 2;
-  return `${line} It was last under the sea about ${ageWords(lastMap)}.`;
+  if (reads[0] === ICE) line += ' It lies under an ice sheet today.';
+  else if (ice > 0) line += ` An ice sheet covered it for about ${ice} million of those years.`;
+  return line;
 }

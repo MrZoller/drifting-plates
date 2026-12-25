@@ -9,32 +9,187 @@
  "spots_on_no_plate": 801,
  "share_by_class_today": {
   "no record": 0.0031,
-  "land": 0.2342,
-  "near the shoreline": 0.1296,
-  "shallow sea": 0.0839,
-  "deep ocean": 0.5492
+  "land": 0.1898,
+  "near the shoreline": 0.0864,
+  "shallow sea": 0.0548,
+  "deep ocean": 0.5492,
+  "ice sheet": 0.1167
  },
  "share_by_class_all_ages": {
   "no record": 0.6002,
-  "land": 0.2206,
-  "near the shoreline": 0.0681,
-  "shallow sea": 0.0882,
-  "deep ocean": 0.0229
+  "land": 0.207,
+  "near the shoreline": 0.0641,
+  "shallow sea": 0.0847,
+  "deep ocean": 0.0229,
+  "ice sheet": 0.0211
+ },
+ "ice": {
+  "note": "Ages at which ice.py finds an ice sheet, the atlas map each was read from, and its share of the globe.",
+  "ages_with_ice": 29,
+  "atlas_maps": 89,
+  "rows": [
+   {
+    "age_ma": 0.0,
+    "atlas_map_ma": 0,
+    "share_of_globe": 0.034
+   },
+   {
+    "age_ma": 5.0,
+    "atlas_map_ma": 4,
+    "share_of_globe": 0.0341
+   },
+   {
+    "age_ma": 10.0,
+    "atlas_map_ma": 10,
+    "share_of_globe": 0.0314
+   },
+   {
+    "age_ma": 15.0,
+    "atlas_map_ma": 15,
+    "share_of_globe": 0.0314
+   },
+   {
+    "age_ma": 20.0,
+    "atlas_map_ma": 20,
+    "share_of_globe": 0.0312
+   },
+   {
+    "age_ma": 25.0,
+    "atlas_map_ma": 25,
+    "share_of_globe": 0.0316
+   },
+   {
+    "age_ma": 30.0,
+    "atlas_map_ma": 30,
+    "share_of_globe": 0.0314
+   },
+   {
+    "age_ma": 35.0,
+    "atlas_map_ma": 35,
+    "share_of_globe": 0.0195
+   },
+   {
+    "age_ma": 40.0,
+    "atlas_map_ma": 40,
+    "share_of_globe": 0.0179
+   },
+   {
+    "age_ma": 45.0,
+    "atlas_map_ma": 45,
+    "share_of_globe": 0.0073
+   },
+   {
+    "age_ma": 290.0,
+    "atlas_map_ma": 290,
+    "share_of_globe": 0.0728
+   },
+   {
+    "age_ma": 295.0,
+    "atlas_map_ma": 295,
+    "share_of_globe": 0.1116
+   },
+   {
+    "age_ma": 300.0,
+    "atlas_map_ma": 300,
+    "share_of_globe": 0.0907
+   },
+   {
+    "age_ma": 305.0,
+    "atlas_map_ma": 305,
+    "share_of_globe": 0.0918
+   },
+   {
+    "age_ma": 310.0,
+    "atlas_map_ma": 310,
+    "share_of_globe": 0.0778
+   },
+   {
+    "age_ma": 315.0,
+    "atlas_map_ma": 315,
+    "share_of_globe": 0.0938
+   },
+   {
+    "age_ma": 320.0,
+    "atlas_map_ma": 320,
+    "share_of_globe": 0.0705
+   },
+   {
+    "age_ma": 325.0,
+    "atlas_map_ma": 320,
+    "share_of_globe": 0.0705
+   },
+   {
+    "age_ma": 330.0,
+    "atlas_map_ma": 330,
+    "share_of_globe": 0.0494
+   },
+   {
+    "age_ma": 335.0,
+    "atlas_map_ma": 330,
+    "share_of_globe": 0.0494
+   },
+   {
+    "age_ma": 350.0,
+    "atlas_map_ma": 350,
+    "share_of_globe": 0.0029
+   },
+   {
+    "age_ma": 355.0,
+    "atlas_map_ma": 350,
+    "share_of_globe": 0.0029
+   },
+   {
+    "age_ma": 360.0,
+    "atlas_map_ma": 360,
+    "share_of_globe": 0.0139
+   },
+   {
+    "age_ma": 365.0,
+    "atlas_map_ma": 360,
+    "share_of_globe": 0.0139
+   },
+   {
+    "age_ma": 440.0,
+    "atlas_map_ma": 440,
+    "share_of_globe": 0.0062
+   },
+   {
+    "age_ma": 445.0,
+    "atlas_map_ma": 445,
+    "share_of_globe": 0.0957
+   },
+   {
+    "age_ma": 450.0,
+    "atlas_map_ma": 450,
+    "share_of_globe": 0.1002
+   },
+   {
+    "age_ma": 455.0,
+    "atlas_map_ma": 450,
+    "share_of_globe": 0.098
+   },
+   {
+    "age_ma": 465.0,
+    "atlas_map_ma": 461,
+    "share_of_globe": 0.0143
+   }
+  ]
  },
  "bytes": {
   "raw": 28252800,
-  "gzip_maps_in_turn": 899132,
-  "gzip_cell_histories_together": 879399
+  "gzip_maps_in_turn": 889209,
+  "gzip_cell_histories_together": 879562
  },
  "cities_exact_spot_against_grid_cell": {
   "cities": 400,
   "readings_compared": 38566,
-  "same": 0.9628,
-  "land_and_sea_swapped": 0.0001,
+  "same": 0.9632,
+  "land_and_sea_swapped": 0.0002,
   "note": "A reading differs when the city and the center of its cell fall on different sides of an old shoreline."
  },
  "phase0_cities": {
-  "readings": 2180,
-  "same": 0.9537
+  "readings": 2123,
+  "same": 0.9538,
+  "now_read_as_ice": 57
  }
 }

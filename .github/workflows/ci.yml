@@ -1,7 +1,7 @@
 # Runs on every pull request and on every push to main: the site's tests, then its build.
 #
-# Three of the site's tests read the data bundle: two compare it with pyGPlates and one checks
-# the sea history. The bundle is built by the pipeline from datasets that are not in the
+# Four of the site's tests read the data bundle: two compare it with pyGPlates and two check
+# the sea and ice history. The bundle is built by the pipeline from datasets that are not in the
 # repository, so those tests are skipped here and run locally after `python3 pipeline/build.py`.
 # When the bundle has a home this job can fetch it from, they should run here too.
 
@@ -39,7 +39,7 @@ jobs:
       - name: Test
         run: npm test
       - name: Say what was not tested
-        run: echo "::notice title=Tests that need the data bundle were skipped::The tests that read the data bundle (two against pyGPlates, one of the sea history) need the bundle, which is not in the repository. Run them locally after python3 pipeline/build.py."
+        run: echo "::notice title=Tests that need the data bundle were skipped::The tests that read the data bundle (two against pyGPlates, two of the sea and ice history) need the bundle, which is not in the repository. Run them locally after python3 pipeline/build.py."
       - name: Build
         run: npm run build
       - name: Check that the Python scripts compile
