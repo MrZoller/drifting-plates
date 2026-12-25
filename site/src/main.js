@@ -605,7 +605,9 @@ function chooseScenario(key, { setOff = true } = {}) {
   touched();
   if (!storyCall) {
     cancelFlight();
-    if (state.story) state.story.scenarioWas = key;      // the visitor's own pick outlasts the story's
+    // The visitor's own pick outlasts the story's, and takes time over from it: a run the story had
+    // under way is theirs from here, on the branch they picked, and nothing the story had queued follows.
+    if (state.story) Object.assign(state.story, { scenarioWas: key, running: false, legs: [] });
   }
   const atFork = Math.abs(state.target + FORK) < 0.5;
   const limit = aheadLimit(key);
