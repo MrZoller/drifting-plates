@@ -505,7 +505,8 @@ function askScenario() {
   askedAt = now;
 }
 
-function chooseScenario(key) {
+// setOff: at the fork, set time running along the picked branch.
+function chooseScenario(key, { setOff = true } = {}) {
   if (!ahead.data || !scenarioNamed(key)) return;
   touched();
   cancelFlight();
@@ -529,7 +530,9 @@ function chooseScenario(key) {
   setScenarioUi();
   refreshPinAhead();
   drawnAge = NaN;
-  if (atFork && !state.playing) play(-1);       // a tap on a branch at the fork sets off along it, the one already picked or another
+  // A tap on a branch at the fork sets off along it, the one already picked or another. The run has its
+  // end named, so with reduced motion set it is a cut to that end, as a first run is.
+  if (setOff && atFork && !state.playing) play(-1, { stopAt: -limit });
   else announce();
   saveLink();                                   // the address names the scenario at once, not when the globe comes to rest
   requestFrame();
@@ -541,13 +544,13 @@ function chooseScenario(key) {
 function showScenario(key) {
   el.futures.close();
   if (!ahead.data || !scenarioNamed(key)) return;
-  const short = state.target > -FORK + 0.5;
+  const short = state.target > -FORK - 0.5;       // short of the fork, or at it
   if (state.playing) stopPlaying();
   if (state.target > 0) {
     state.target = 0;
     state.age = 0;
   }
-  chooseScenario(key);
+  chooseScenario(key, { setOff: false });         // the run below is this pick's run, from the fork too
   const limit = aheadLimit(key);
   if (short && !state.playing) play(-1, { stopAt: -limit, rate: Math.max(4, limit / FIRST_RUN_SECONDS), through: true });
 }

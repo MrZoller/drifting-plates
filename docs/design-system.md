@@ -108,7 +108,7 @@ The three line styles are for the past. A scenario is not a degree of knowing, s
 - From today to the fork a run goes no faster than 10 million years a second, so the change from model to sketch can be seen.
 - A change of scenario is a glide of 0.45 seconds, each block from its old place to its new one.
 - On a run ahead of today with no pin, the globe comes round, slowly, to face the land once it has drifted out of sight.
-- With reduced motion set, camera moves, the first run and a change of scenario become cuts, and the globe does not turn by itself.
+- With reduced motion set, camera moves, the first run, a run set off by picking a scenario and a change of scenario become cuts, and the globe does not turn by itself.
 
 ## Voice
 
