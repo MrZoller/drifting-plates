@@ -52,28 +52,46 @@ export class Overlay {
     return { pinVisible: Boolean(here && here.front) };
   }
 
-  // The axis the globe turns on, as the pin of a desk globe: a short rod out of each pole. It shows
-  // which way is up even when a pole is round the back, where its rod still stands clear of the edge.
-  // In this model the axis is the one thing that never moves; the continents move past it.
-  axis(v) {
+  // The axis the globe turns on, as the pin of a desk globe: a short stem out of each pole with a small
+  // ball on its end. The ball is what makes it read as a thing and not a drawn line: seen end on,
+  // the stem shortens to nothing but the ball stays, sitting on the pole. In this model the axis is
+  // the one thing that never moves; the continents move past it.
+  // part: 'stem' or 'knob'. They are drawn apart so that the pole's own dot can sit between them.
+  axis(v, part) {
     const from = this.globe.toScreen(v);
     const to = this.globe.toScreen(v.map((x) => x * (1 + AXIS_LENGTH)));
     const c = this.ctx;
     c.save();
     if (!from.front) {
-      // behind the globe: only the part that clears the globe's edge can be seen
+      // round the back: only what clears the globe's edge can be seen
       c.beginPath();
       c.rect(0, 0, this.width, this.height);
       c.arc(this.width / 2, this.height / 2, this.globe.size.radius, 0, Math.PI * 2);
       c.clip('evenodd');
     }
-    c.lineCap = 'round';
-    for (const [width, color] of [[5, 'rgba(251, 250, 247, 0.8)'], [2.6, INK]]) {
+    if (part === 'stem') {
+      c.lineCap = 'round';
+      for (const [width, color] of [[4.6, 'rgba(251, 250, 247, 0.8)'], [2.2, INK]]) {
+        c.beginPath();
+        c.moveTo(from.x, from.y);
+        c.lineTo(to.x, to.y);
+        c.lineWidth = width;
+        c.strokeStyle = color;
+        c.stroke();
+      }
+    } else {
+      // lit from the upper left, like the globe and the pin
+      const r = Math.max(3.6, Math.min(6, this.globe.size.radius * 0.016));
+      const g = c.createRadialGradient(to.x - r * 0.35, to.y - r * 0.4, r * 0.1, to.x, to.y, r);
+      g.addColorStop(0, '#C3C9CA');
+      g.addColorStop(0.45, '#4A5052');
+      g.addColorStop(1, INK);
       c.beginPath();
-      c.moveTo(from.x, from.y);
-      c.lineTo(to.x, to.y);
-      c.lineWidth = width;
-      c.strokeStyle = color;
+      c.arc(to.x, to.y, r, 0, Math.PI * 2);
+      c.fillStyle = g;
+      c.fill();
+      c.lineWidth = 1.2;
+      c.strokeStyle = 'rgba(251, 250, 247, 0.85)';
       c.stroke();
     }
     c.restore();
@@ -81,9 +99,13 @@ export class Overlay {
 
   // The poles are always marked, so that north and south can be told at any age.
   pole(v, label) {
-    this.axis(v);
+    this.axis(v, 'stem');
     const p = this.globe.toScreen(v);
-    if (!p.front) return;
+    if (p.front) this.poleMark(p, label);
+    this.axis(v, 'knob');
+  }
+
+  poleMark(p, label) {
     const c = this.ctx;
     c.beginPath();
     c.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
