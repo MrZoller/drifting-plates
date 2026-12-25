@@ -103,6 +103,11 @@ site/                        the site: plain JavaScript modules, Three.js, built
   tests/                     run with npm test
 ```
 
-## License
+## Licenses
 
-The code and the data pipeline will be published under an open license. Which license is open decision 2 in the spec, to settle before this repo is made public. The datasets keep their own licenses, which the spec lists.
+- **Code and pipeline:** [MIT](LICENSE).
+- **Writing:** the documents here and the site's own words are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Data:** each dataset keeps its own license. Most ask only for credit. The future scenarios are CC BY-NC 3.0, so anything built from them stays non-commercial whatever the code's license allows.
+- **Name:** "Drifting Plates" is not licensed by any of these.
+
+[NOTICE.md](NOTICE.md) lists every dataset, its license and the files here that are derived from it.

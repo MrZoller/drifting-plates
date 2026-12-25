@@ -487,7 +487,7 @@ Phase 3 began on 25 December 2026. Four parts are built. The four scenarios are 
 - **Fork.** The timeline forks 25 million years ahead. Decided on 23 December 2026, because the scenarios share one path to that point. A block-by-block check on 25 December 2026 found that three of the four do; Novopangaea already moves Australia and Antarctica differently: by +25 Myr it has Australia 1,080 km, and East and West Antarctica 1,570 and 1,580 km, from where the other three put them. Decided the same day: each scenario is drawn as published, so the shared track is what three scenarios share, and Novopangaea, when chosen, moves those blocks its own way from today. The other choice, holding all four together to the fork and easing Novopangaea onto its published path by +50 Myr, would have put three continents where no published scenario has them.
 - **Phase 0.** Finished on 23 December 2026, and its gate passed. Plate motion is stored as keyframes, sea history is read in the maps’ own frame, and deep ocean starts at 1,000 m.
 - **Time span.** v1 reaches back to 1,000 Ma. Decided on 24 December 2026.
-- **Open source.** Decided on 24 December 2026. The code and the data pipeline will be published, which backs the sourcing promise. The future scenario files keep their non-commercial terms whatever license the code takes.
+- **Open source.** Decided on 24 December 2026. The code and the data pipeline will be published, which backs the sourcing promise. The future scenario files keep their non-commercial terms whatever license the code takes. The licenses were decided on 25 December 2026: MIT for the code and the pipeline, CC BY 4.0 for the site’s own writing and documents, each dataset under its own license, and no license on the name.
 - **Languages.** English only at launch. Decided on 24 December 2026.
 - **First run.** Decided on 24 December 2026: a new pin’s first trip back 250 million years keeps its 8 seconds. A visitor has an answer on screen in about 5 seconds and sees it come to rest at about 14.
 - **Ice.** Decided on 24 December 2026: ice sheets are read by color from the PALEOMAP atlas maps, which share the elevation maps’ author, plate model and license. Mountain glaciers and small ice caps are left out. The two other sources looked at, Cao and others (2017) and the model inputs of Valdes and others (2021), are set out in the Phase 2 report.
@@ -496,7 +496,7 @@ Phase 3 began on 25 December 2026. Four parts are built. The four scenarios are 
 
 ### Open decisions
 
-1. **Code license.** Which open license the code and the data pipeline take. To choose before the repo is made public.
+1. **Code license.** Decided on 25 December 2026: MIT. See “Open source” under Decisions made. Nothing else is open at present.
 
 ## Sources
 
