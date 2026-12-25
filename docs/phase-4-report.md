@@ -54,7 +54,11 @@ A pin placed by "Use where I am now" was never written to the address. The globe
 - 80 tests pass with the data bundle, five of them new. Four cover the moments list, the facing in links, and the words that go with a link. One reads the bundle and checks each moment's sentence against the plate model and the sea history, so a change of model or maps that made a sentence untrue of this globe would fail it. Twenty tests now read the bundle.
 - In a headless browser at 390×844, 360×740 and 1280×800: a jump from today to each end of the list; from 900 million years ago through today to the fork; from 63 million years ahead in a scenario back to 66 million years ago; with a pin, to Pangaea and on past it to Gondwana; by keyboard; with reduced motion. Links with a facing open on it, with and without a pin. A link from before this change opens as before.
 - With device location granted: after the first run the address was `#t=250`, with no pin and no facing. It stayed so after the pin was cleared and after a drag. Share copied the same address and said the location was not in it.
-- A first view downloads 1,942,982 bytes of its 2,500,000.
+- A first view downloads 1,943,055 bytes of its 2,500,000.
+
+### A change after a look at the preview
+
+On a computer the moment's line lay across the two links at the foot of the globe. A notice now never covers those controls. With room to spare, every notice stands above them. On a small screen a passing notice lies low and the two links step aside until it has gone or is tapped away, which costs the globe less than raising the notice would. The globe itself does not move to make room: it would shift each time a notice came and went.
 
 ### Not checked
 

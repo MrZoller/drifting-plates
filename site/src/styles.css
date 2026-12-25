@@ -195,8 +195,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: var(--paper); border: 1px solid var(--ink); border-radius: 2px; box-shadow: 0 2px 0 rgba(27, 29, 30, 0.5);
   cursor: pointer;
 }
-/* a notice that stays up stands clear of the controls at the foot of the globe */
+/* A notice never lies across the controls at the foot of the globe. One that stays up stands above
+   them. One that passes lies low, to cover as little of the globe as it can, and on a small screen
+   the two links under it step aside until it has gone or is tapped away. */
 .toast.standing { bottom: 38px; }
+@media not all and (min-width: 860px) and (min-height: 520px) {
+  .stage:has(> .toast:not([hidden]):not(.standing)) .stage-controls { visibility: hidden; }
+}
 
 /* The card */
 .card {
@@ -445,6 +450,8 @@ dialog::backdrop { background: rgba(27, 29, 30, 0.45); }
   /* the stage is wide here and its left corner is clear, so the two sit together */
   .stage-controls { left: 112px; right: auto; justify-content: flex-start; }
   .stage-switch { top: auto; bottom: 3px; }
+  /* here the button and the links share the foot of the stage, and there is room to stand every notice above them */
+  .toast, .toast.standing { bottom: 54px; }
   .track { --ahead: 17%; }
   .scenario { font-size: 13px; padding: 0 12px; }
   #app {
