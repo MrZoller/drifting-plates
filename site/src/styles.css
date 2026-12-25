@@ -114,10 +114,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* The globe */
 .stage { grid-area: stage; position: relative; min-height: 190px; touch-action: none; }
-.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* Zoomed in, the globe is larger than its place on the page. It fades out at the edges of that place
+   instead of being cut in a straight line. At its resting size the globe does not reach the fade. */
+.stage canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  --edge: linear-gradient(to right, transparent, #000 var(--fade, 14px), #000 calc(100% - var(--fade, 14px)), transparent);
+  --ends: linear-gradient(to bottom, transparent, #000 var(--fade, 14px), #000 calc(100% - var(--fade, 14px)), transparent);
+  -webkit-mask-image: var(--edge), var(--ends); -webkit-mask-composite: source-in;
+  mask-image: var(--edge), var(--ends); mask-composite: intersect;
+}
 #overlay { cursor: grab; touch-action: none; }
 #overlay:active { cursor: grabbing; }
-#overlay:focus-visible { outline-offset: -3px; }
+/* the fade would take the focus ring with it, so the ring is drawn on the stage */
+#overlay:focus-visible { outline: none; }
+.stage:has(#overlay:focus-visible) { outline: 2px solid var(--link); outline-offset: -3px; }
 .shadow {
   position: absolute;
   background: radial-gradient(ellipse at center, rgba(20, 30, 34, 0.34), rgba(20, 30, 34, 0) 68%);
