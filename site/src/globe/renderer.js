@@ -191,9 +191,14 @@ const PLATE_FRAGMENT = /* glsl */ `
       // and in paper on dark. Borders are drawn on today's land only, and stop short of the coast.
       vec3 km = (texture(uOutlines, uv).rgb * 255.0 - 128.0) / 127.0 * uOutline.z;
       float perPixel = max(length(dFdx(vWorld)), length(dFdy(vWorld))) * 6371.0;
-      float coast = 1.0 - smoothstep(0.3, 1.1, abs(km.r) / perPixel);
-      float inland = smoothstep(1.2, 2.6, -km.r / perPixel);
-      float border = (1.0 - smoothstep(0.15, 0.85, min(abs(km.g), abs(km.b)) / perPixel)) * inland;
+      // The picture stores no distance beyond a cap. On a small globe, or near the globe's edge, one
+      // pixel can span more ground than the cap, and a capped reading would pass for "a line is near".
+      // So a reading near the cap never draws a line, and "inland" is judged within what is stored.
+      float far = uOutline.z * 0.9;
+      float coast = (1.0 - smoothstep(0.3, 1.1, abs(km.r) / perPixel)) * (1.0 - smoothstep(0.8 * far, far, abs(km.r)));
+      float inland = smoothstep(min(1.2 * perPixel, 0.4 * far), min(2.6 * perPixel, 0.8 * far), -km.r);
+      float nearest = min(abs(km.g), abs(km.b));
+      float border = (1.0 - smoothstep(0.15, 0.85, nearest / perPixel)) * (1.0 - smoothstep(0.8 * far, far, nearest)) * inland;
       float bright = dot(color, vec3(0.299, 0.587, 0.114));
       vec3 tone = mix(vec3(0.984, 0.980, 0.969), vec3(0.106, 0.114, 0.118), smoothstep(0.36, 0.5, bright));
       color = mix(color, tone, max(coast * 0.5 * uOutline.x, border * 0.4 * uOutline.y));
