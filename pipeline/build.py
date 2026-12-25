@@ -52,7 +52,7 @@ def main():
         run('phase0/blend_error.py', MODEL)
     if not (BUILD / MODEL / 'keyframes.bin').exists():
         run('phase0/keyframes.py', MODEL)
-    for step in ('mesh.py', 'motion.py', 'relief.py', 'places.py', 'sea.py'):
+    for step in ('mesh.py', 'motion.py', 'relief.py', 'places.py', 'sea.py', 'paleo.py', 'base.py'):
         run(f'pipeline/{step}')
     manifest()
 

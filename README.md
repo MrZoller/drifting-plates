@@ -6,7 +6,7 @@ Drifting Plates is a planned 3D globe for driftingplates.com. Pick a place and w
 
 ## Status
 
-Phase 2 is under way. Its first part is built: with a pin placed, the site shows when that place was land, shallow sea, deep ocean or under an ice sheet over the last 540 million years. The second part, the same history drawn on the globe, is next and holds the phase's gate. See the [Phase 2 report](docs/phase-2-report.md).
+Phase 2 is under way. With a pin placed, the site shows when that place was land, shallow sea, deep ocean or under an ice sheet over the last 540 million years, and the globe itself now draws the land, sea and ice of each age on its moving plates. The seam test that gates the phase meets its rule at 108 of 109 map ages and misses by a point at one; it has not yet been watched in motion on a real device. See the [Phase 2 report](docs/phase-2-report.md).
 
 Phase 1, the core globe, is built and waiting at its gate. The globe moves every plate through the last billion years, a pin follows any place, and the layout is phone-first. The automated checks pass. The gate itself needs people: a newcomer trying it on a phone, and the no-logo test of the look. See the [Phase 1 report](docs/phase-1-report.md).
 
@@ -28,12 +28,12 @@ npm run build                    # the static site, in site/dist
 
 The pipeline needs Python with pygplates, numpy, shapely, mapbox_earcut, opencv, netCDF4 and Pillow. To keep the datasets somewhere else, set `DRIFTING_PLATES_DATA`.
 
-Every pull request, and every push to `main`, runs the site's tests and build on GitHub (`.github/workflows/ci.yml`). The four tests that read the data bundle, two against pyGPlates and two of the sea and ice history, run only on a machine that has built it.
+Every pull request, and every push to `main`, runs the site's tests and build on GitHub (`.github/workflows/ci.yml`). The five tests that read the data bundle, two against pyGPlates, two of the sea and ice history and one of the globe's pictures, run only on a machine that has built it.
 
 ## Read first
 
 - [Product spec](docs/spec.md): what the site is, why it can beat the existing options, the v1 features, data sources, phases and open decisions.
-- [Phase 2 report](docs/phase-2-report.md): the sea history, how it is made and what it cannot say.
+- [Phase 2 report](docs/phase-2-report.md): the sea history and the globe's picture of the past, how they are made, the seam test, and what they cannot say.
 - [Phase 1 report](docs/phase-1-report.md): what was built, what was measured, and what the gate still needs.
 - [Design system](docs/design-system.md): the look and the voice, written down so new screens match.
 - [Phase 0 report](docs/phase-0-report.md): what the real data showed, the gate result, and the changes it led to.
@@ -83,6 +83,8 @@ pipeline/                    builds the data bundle the site loads
   places.py                  the bundled place list, and a pyGPlates test fixture
   sea.py                     every place's history of land, sea and ice, 540 Ma to today
   ice.py                     ice sheets, read off the painted PaleoAtlas maps
+  paleo.py                   every old map brought back to today's coordinates, for the globe to carry
+  base.py                    the fill between plates, and the seam test
   measure.py                 what a first visit downloads
   sources.json               what each layer is made from
   results/                   numbers from the last build

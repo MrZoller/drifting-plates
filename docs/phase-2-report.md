@@ -1,6 +1,6 @@
 # Phase 2 report
 
-Status on 24 December 2026: in progress. Part 1, a pin's history of land, sea and ice, is built. Part 2, the same history drawn on the globe, is not started, and it holds the phase's gate: coastlines and motion that show no seams.
+Status on 24 December 2026: the gate is close and not yet called. Part 1, a pin's history of land, sea and ice, is built. Part 2, the same history drawn on the globe, is built. Its seam test meets the rule at 108 of the 109 map ages and misses by one point at the other, and stills show no seam at any age looked at. Nobody has yet watched it play on a real device, which the gate also asks for. The plates view and the see-through sea floor, which the spec also places in this phase, are not started.
 
 Phase 2 began while Phase 1's gate was still open. That gate needs a newcomer on a real phone and the no-logo test, and it stays open.
 
@@ -48,7 +48,7 @@ The site looks up the grid cell a pin sits in today. Because the answer is store
 - **Short floodings.** The maps are 5 million years apart.
 - **Before 540 million years ago.** There are no maps.
 - **Mountain glaciers and small ice caps.** The ice reading is for ice sheets only. See the next section.
-- **The same picture as the globe.** Until Part 2, the globe still draws today's land and sea. A pin can sit on what looks like land while its history says it was under a sea then.
+- **Exactly the globe's picture.** The strip is read at the pin's own spot on the 6 arc-minute maps. The globe's picture (Part 2) is coarser, so right at an old shoreline the two can differ.
 
 ### Ice sheets
 
@@ -105,11 +105,92 @@ What it cannot say:
 2. **The summary shows at today.** It does not change with time, and at today the card had only a prompt to move the timeline.
 3. **A grid for the whole globe, not a file per place.** Part 2 needs the same grid to draw shorelines, so one file serves both.
 4. **Half a degree.** Finer cells would not add detail the maps do not have.
-5. **The site holds the grid unpacked, 28 MB.** That is acceptable on current phones and worth revisiting if Part 2 adds more.
+5. **The site holds the grid unpacked, 28 MB.** That is acceptable on current phones. Part 2 adds 25 MB of pictures; see there.
 6. **Phone layout.** The strip and its key cost height on a phone, so the two keys were tightened, the playback speed moved onto the certainty key's row, and the credit line was shortened. On phones under 780 px tall the credit line is dropped; the Sources sheet still holds it.
+
+## Part 2: the globe drawn as it was
+
+### What was built
+
+| Piece | What it does |
+| --- | --- |
+| Old shores on the globe | Back to 540 million years ago the globe draws land, shallow sea, deep ocean and ice sheets as the maps of each age have them. San Antonio sits in the seaway that split North America at 95 million years ago; Cape Town sits under the Gondwana ice sheet at 300 |
+| Shores that move | For a moment between two maps the heights of both are blended and the shore is drawn where the blend crosses sea level, so a shoreline slides instead of fading from one map to the next |
+| Shores that ride | The picture is carried on the globe's own plates, so a pin stays on its own ground and the strip, the sentence and the globe agree |
+| No cracks | Bare slivers between plates are filled from the same maps |
+| Arrival | The pictures load after the first view, the sheet for the age on screen first, and fade in over half a second. Until then the globe shows what it showed in Phase 1 |
+
+### How it is made
+
+1. **Each map is brought back to today** (`pipeline/paleo.py`). The maps were drawn with the PALEOMAP plate model, not the Cao model that moves the globe, and Phase 0 found the two put the same spot hundreds of kilometers apart before 100 million years ago. So every pixel of a present-day picture, 512 by 256, is moved back with the PALEOMAP model and the map's height is read there. The result is one picture per map age that says how high or deep each piece of today's ground was then.
+2. **The globe carries that picture on its plates.** It is looked up from where each piece of crust sits today, exactly as the present-day relief is, so shores cannot drift off the plates that carry them.
+3. **Readings are continued across the edge of a continent.** The two models end a continent in different places: Cao's crust runs to the foot of the continental slope, PALEOMAP stops nearer the shore. Left alone, that strip showed today's sea along every old suture, a blue line through the middle of Pangaea. A spot with no reading takes the nearest reading within 400 km, measured on the sphere.
+4. **Where the maps say nothing, today's surface stays.** A second, half-size picture per age marks where the maps are used and where ice lay. Elsewhere, such as the old Pacific floor, the globe keeps the present-day relief carried back.
+5. **Cracks are filled** (`pipeline/base.py`). Each bare spot within 300 km of crust borrows that crust's frame and reads the old map as if it rode on the same plate. The fill holds for 100 km and gives way to the plain deep sea by 300 km. It is one small picture per age, 256 by 128, in the globe's own frame.
+6. **The site tints and shades in the graphics chip.** Heights are stored in one byte, fine near sea level and coarse far from it. The shader reads the two ages either side of the moment on screen, blends them, tints by height with the same colors as the painted relief, and shades the slopes. Today itself is still the painted relief, which is sharper; the old heights take over within the first 3 million years.
+
+### The seam test
+
+The gate reads "coastlines and motion show no seams". `pipeline/base.py` measures it at every map age on a half-degree grid of the globe. It measures what ships: the plates' pictures are read back from the packed sheets, and the fill is packed, saved and read back before it is measured. Results are in `pipeline/results/seams.json`.
+
+| Measure | Result |
+| --- | --- |
+| Shore that runs exactly where two plates meet, land on one and sea on the other, as a share of all drawn shore | Today 10.3%, which is the floor: some straits and island arcs do sit on plate boundaries. Across the past: median 10.1%, worst 16.3% at 250 million years ago |
+| Land drawn against land in the source map | Median 99%. Never under 93% or over 106% |
+| Shore the plates alone would show at cracks and cut edges, before the fill | Median 29% of their shore, worst 49%. The fill closes it |
+| Coastline length drawn against the map's | Today 0.85, because the site's picture is smoother than the map. Across the past: median 1.06, worst 1.50 at 340 million years ago |
+| Drawn shore that lies off the plates, in the fill | Median 28% |
+
+**The rule,** set before the shipped pictures were measured: at every age, no more than 5 points above today's share of shore on plate boundaries, and land within 10% of the map's.
+
+**The result:** 108 of 109 ages meet it. 250 million years ago is 6.0 points above today, one point past the rule. The land rule holds at every age. The rule has not been loosened to fit. Leaving out the rows within 5° of the poles, where a half-degree cell is a few kilometers wide, brings 250 million years ago to 4.9 points, which is too close to call a pass.
+
+**What is at 250 million years ago.** Pangaea is breaking at its eastern edge into small blocks, each a plate of its own with narrow seas between, so more real shore sits on plate edges than at any other age. One stretch is a true disagreement: a seaway whose shore follows a plate boundary for about 8°, where one plate has a reading of shallow sea and its neighbor a continued reading of land. On the globe it reads as a coastline.
+
+**By eye:** 19 globes at 15 ages from 2 to 545 million years ago, three of them at moments between maps. No crack or cut shore was seen, at 250 million years ago included. Before the fill and the continuation, the same views showed dark lines through Pangaea and through both ice sheets.
+
+**What the numbers also say.** About 28% of the drawn shoreline lies off the plates, drawn by the fill. Where the Cao model leaves a gap wider than the fill between two blocks that the old map draws as one land, the globe shows a strait that is not in the map. That is the two models disagreeing, shown plainly, not a seam; but it is a difference from the source and the Sources sheet says so.
+
+### What it cannot show
+
+- **Fine detail.** The maps hold about 100 km of detail and the picture is 0.7° a pixel, so the past is softer than today's relief.
+- **What happened between two maps.** The blend is smooth by construction. Real shorelines moved in fits.
+- **Vanished ocean floor.** The spec called for an estimate from the old maps, drawn smoother. That was tried and dropped: far from any plate a borrowed frame is meaningless, and open ocean was being read off continents. The vanished floor stays one plain tone, as in Phase 1. The spec is changed to match.
+- **Crust the maps say nothing about.** It keeps today's surface, in today's sharper style. At 300 million years ago the tip of South America is drawn that way beside the ice sheet.
+- **Wide gaps.** See the last paragraph of the seam test.
+- **Overlaps.** Where two plates overlap, the one drawn last shows. The grid cannot measure overlap finer than the reach it uses to decide cover, so no figure is given.
+- **Before 540 million years ago.** There are no maps. The globe still turns to flat tones, with today's outlines on the blocks.
+- **Ice between maps.** An ice sheet fades in or out whole across the 5 million years between two maps.
+
+### Choices made while building
+
+1. **Heights, not colors.** A stack of colored pictures would have cross-faded. Heights let the shoreline move, cost one byte a pixel instead of three, and reuse the relief's tints.
+2. **Packing.** Lossy WebP at quality 90, four sheets. Near sea level the typical error is 15 m, and 0.16% of pixels land on the wrong side of it. Lossless came to about 2.7 times the size.
+3. **The fill carries no relief shading.** It is in the globe's frame and rides nothing. A shaded ridge that stood still while plates moved past would look like a fault.
+4. **Shading near the poles of the picture.** A pixel there covers a sliver of ground, and the shading picked out ripples. The pipeline smooths those rows east to west and the shader widens its step to span the same ground at any latitude.
+5. **Overlapping plates in the test.** The test first took the nearest crust as the plate on top and reported seams that were its own hatching. It now takes the plate the site draws last.
+6. **Blending in meters.** Heights are stored on a square-root scale. The shader turns each age's byte into meters and blends the meters, so a shore crosses a spot when the blended height does. A first version blended the stored bytes. For a spot going from +105 m to −900 m, that put the shore's crossing a quarter of the way from one map to the next, where the meters put it a tenth of the way.
+7. **An age with no reading does not pull the blend.** Where the maps have a reading at one age and none at the next, the picture stores a placeholder depth for the second. Blending toward it drew a sea that was never mapped. The height now comes from the age that has a reading, and the old-map picture fades toward today's surface across the gap.
+8. **The test measures what ships.** A first version measured the pictures before packing and the fill before shrinking. Measured as shipped, the worst age went from 14.2% to 16.3%, which is how the miss at 250 million years ago came to light.
+
+### What was measured
+
+| Measure | Result |
+| --- | --- |
+| First view | 1.75 MB of a 2.5 MB budget, unchanged but for 4 KB of code |
+| Loaded after the first view | 1.86 MB in 8 files: heights 1.30 MB, fill 0.45 MB, fill ice 53 KB, known-and-ice 49 KB |
+| Held in memory | 25 MB of pictures, and the same again on the graphics chip |
+| Time to build | Pictures about 1.5 minutes, fill and seam test about 3 minutes, after a first run that places a million spots on both models' plates (about 8 minutes, kept between runs) |
+
+`npm test` now runs 44 tests. One new test holds the seam measurements from the committed results, the single miss included, so it runs on GitHub and fails if a second age slips or any age gets worse. One reads the bundle and is skipped there.
+
+### Not checked
+
+- **Motion, by eye.** Everything above is stills from a headless browser.
+- **Speed on a phone.** The shader now reads about 14 texture samples a pixel. A headless browser cannot say how that runs on a phone.
+- **Safari.** The pictures are stacked textures, which need WebGL 2. The site already required it.
 
 ## Not done
 
-- **Part 2:** land, shallow sea and deep ocean drawn on the moving globe, and the seam test that is the gate.
 - **The plates view,** the see-through sea floor of the past, and modern coastlines and borders, which the spec also places in Phase 2.
-- **A real phone.** Everything here was checked in a headless browser.
+- **A real phone,** for speed and for watching the shores move.
