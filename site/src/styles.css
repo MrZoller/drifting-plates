@@ -281,7 +281,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sea-legend span { gap: 5px; }
 /* the credit's last clause is kept for screens with room for it */
 .credit-more { display: none; }
-.sea-legend[hidden] { display: none; }
+/* a legend sets its own display, which would otherwise win over the hidden attribute */
+.legend[hidden] { display: none; }
 .sea-legend span[hidden] { display: none; }
 .handle {
   position: absolute; top: 6px; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%;
