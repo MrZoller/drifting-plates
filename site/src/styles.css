@@ -113,7 +113,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .chip { flex: 0 0 auto; width: 11px; height: 11px; border: 1px solid var(--ink); border-radius: 2px; }
 
 /* The globe */
-.stage { grid-area: stage; position: relative; min-height: 190px; touch-action: none; }
+.stage { grid-area: stage; position: relative; min-height: 190px; touch-action: none; -webkit-user-select: none; user-select: none; }
 /* Zoomed in, the globe is larger than its place on the page. It fades out at the edges of that place
    instead of being cut in a straight line. At its resting size the globe does not reach the fade. */
 .stage canvas {
@@ -221,7 +221,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .round .i-pause { display: none; }
 .round[aria-pressed='true'] .i-pause { display: inline; }
 .round[aria-pressed='true'] .i-play { display: none; }
-.track { position: relative; flex: 1 1 0; height: 52px; margin: 0 12px; cursor: pointer; touch-action: none; }
+/* The period names in the bar are real text. A drag along the bar is a drag through time, so it must
+   not select them. */
+.track { position: relative; flex: 1 1 0; height: 52px; margin: 0 12px; cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; }
 /* With a pin placed, the track grows a strip for that place's history of land and sea. */
 .track.has-pin { height: 66px; }
 .periods {
