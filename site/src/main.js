@@ -784,7 +784,8 @@ function showCard() {
 
 function startStory(story) {
   if (state.playing) stopPlaying();
-  state.story = { story, index: 0, running: false, away: false };
+  // platesWas: how the visitor had the plates view, to go back to after a step that shows it
+  state.story = { story, index: 0, running: false, away: false, platesWas: state.plates };
   showCard();
   goToStep(0);
   el.storyNext.focus({ preventScroll: true });
@@ -806,7 +807,8 @@ function goToStep(index) {
     s.running = state.playing !== 0;
   }
   renderStory();
-  const facing = placeThen(step.at, step.age);
+  setPlatesView(Boolean(step.plates) || s.platesWas);
+  const facing = step.look ?? placeThen(step.at, step.age);
   if (facing) flyTo(facing[0], Math.max(-70, Math.min(70, facing[1])), undefined, { clears: true, slow: true });
   requestFrame();
 }
@@ -819,6 +821,8 @@ function renderStory() {
   el.storyCount.textContent = `Step ${index + 1} of ${story.steps.length}`;
   el.storyText.textContent = step.text;
   el.storyFrom.replaceChildren('Source: ', Object.assign(document.createElement('a'), { href: step.from[1], textContent: step.from[0], target: '_blank', rel: 'noopener' }), '.');
+  // Back has nowhere to go on the first step. If the keyboard was on it, Next takes the focus before it greys out.
+  if (index === 0 && document.activeElement === el.storyBack) el.storyNext.focus({ preventScroll: true });
   el.storyBack.disabled = index === 0;
   el.storyNext.textContent = last ? story.after.label : 'Next';
   el.storyAwayText.textContent = `You have moved away from step ${index + 1}.`;
@@ -845,12 +849,20 @@ function leaveStory() {
   if (!state.story) return;
   if (state.story.running && state.playing) stopPlaying();
   cancelFlight();
+  setPlatesView(state.story.platesWas);
   state.story = null;
   state.follow = false;
   showCard();
   drawnAge = NaN;       // the place card comes back up to date
   requestFrame();
   el.card.focus({ preventScroll: true });
+}
+
+// Turns the plates view on or off, as a press on its button would.
+function setPlatesView(on) {
+  if (state.plates === on) return;
+  state.plates = on;
+  showPlatesView();
 }
 
 function storyNext() {
@@ -1320,6 +1332,7 @@ function bindUi() {
   // The plates view: the terrain steps back, and plates, their boundaries and their motion show.
   el.plates.addEventListener('click', () => {
     state.plates = !state.plates;
+    if (state.story) state.story.platesWas = state.plates;      // the visitor's own choice outlasts the story's
     showPlatesView();
   });
   // The latitude lines: on until turned off, for anyone who wants the globe bare.
@@ -1413,8 +1426,8 @@ function bindUi() {
   // Stories: a way in from the card when no place is picked, and from the top of the moments sheet.
   const countWords = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
   const stepsOf = (story) => `${countWords[story.steps.length] ?? story.steps.length} steps`;
-  // With one story the link starts it. With more it opens the sheet, where they are listed first.
-  el.storyOffer.addEventListener('click', () => (STORIES.length === 1 ? startStory(STORIES[0]) : $('open-moments').click()));
+  // With one story the link starts it. With more it opens the sheet with only the stories in it.
+  el.storyOffer.addEventListener('click', () => (STORIES.length === 1 ? startStory(STORIES[0]) : openMoments(true)));
   el.storyBack.addEventListener('click', () => { if (state.story.index > 0) goToStep(state.story.index - 1); });
   el.storyNext.addEventListener('click', storyNext);
   el.storyReturn.addEventListener('click', () => goToStep(state.story.index));
@@ -1451,17 +1464,21 @@ function bindUi() {
     el.momentList.append(item);
     rows.set(m.key, row);
   }
-  $('open-moments').addEventListener('click', () => {
+  // storiesOnly: the sheet as a short list to pick a story from, without the moments.
+  const openMoments = (storiesOnly = false) => {
     setNoteOpen(false);
-    const here = momentAt(state.target);
+    const here = storiesOnly ? null : momentAt(state.target);
     for (const [key, row] of rows) {
       if (key === here?.key) row.setAttribute('aria-current', 'true');
       else row.removeAttribute('aria-current');
     }
+    el.moments.classList.toggle('stories-only', storiesOnly);
+    $('moments-title').textContent = storiesOnly ? 'Pick a story' : 'Jump to a moment';
     el.moments.showModal();
     el.moments.scrollTop = 0;
     if (here) rows.get(here.key).scrollIntoView({ block: 'nearest' });
-  });
+  };
+  $('open-moments').addEventListener('click', () => openMoments());
   // The Sources sheet says where each moment's date comes from.
   const cited = MOMENTS.filter((m) => m.more);
   const sourced = document.createElement('li');
