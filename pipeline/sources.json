@@ -1,82 +1,89 @@
 {
- "note": "What each layer of the site is made from. The site's sources list is generated from this file and phase0/sources.json, so credits cannot drift from the data.",
- "datasets": [
-  {
-   "key": "geonames",
-   "title": "GeoNames cities15000",
-   "authors": "GeoNames",
-   "record": "https://download.geonames.org/export/dump/",
-   "license": "CC BY 4.0",
-   "license_read_from": "readme.txt in the download folder",
-   "retrieved": "2026-12-24"
-  },
-  {
-   "key": "naturalearth",
-   "title": "Natural Earth 1:50m countries, version 4.1.0",
-   "authors": "Natural Earth",
-   "record": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/",
-   "license": "Public domain",
-   "license_read_from": "Natural Earth's Terms of Use page, https://www.naturalearthdata.com/about/terms-of-use/",
-   "version": "4.1.0, as packed in world-atlas 2.0.2",
-   "retrieved": "2026-12-24"
-  }
- ],
- "layers": [
-  {
-   "key": "motion",
-   "label": "Plate motion",
-   "dataset": "cao2024",
-   "short": "Cao and others, 2024",
-   "processing": "Each plate's rotation was sampled every 0.25 million years with pyGPlates. The site stores the fewest of those that keep every blend within 1 km of the model."
-  },
-  {
-   "key": "plates",
-   "label": "Plate shapes",
-   "dataset": "cao2024",
-   "short": "Cao and others, 2024",
-   "processing": "The model's present-day plate polygons, with outlines simplified by up to 2 km and grown by 3 km so no gaps open between neighbors. Each piece of crust is drawn only for the ages at which the model says it exists."
-  },
-  {
-   "key": "relief",
-   "label": "Today's land and sea floor",
-   "dataset": "scotese2018",
-   "short": "Scotese and Wright, 2018",
-   "processing": "The present-day map from the set, tinted by height and depth and shaded as if lit from the north-west. The sea floor is tinted lighter where it stands above the floor around it and darker where it lies below, so that ridges, seamount chains and trenches show through the water. It is what the globe shows today, and what it keeps wherever the older maps say nothing."
-  },
-  {
-   "key": "past",
-   "label": "Ancient land, sea and ice",
-   "dataset": "scotese2018",
-   "short": "Scotese and Wright, 2018",
-   "processing": "All 109 maps in the set, back to 540 million years ago. These maps were drawn with the PALEOMAP plate model, not the one that moves this globe, so each was first brought back to where its ground is today: every spot of a present-day grid was moved back with the PALEOMAP model and the map's height read there. The globe then carries that picture on its own plates, and blends the heights of the two nearest maps for any moment in between. Where the two models disagree about a continent's edge, the nearest reading within 400 km is continued. Cracks between plates are filled from the same maps for up to 300 km. Ice sheets come from the painted PALEOMAP PaleoAtlas maps in the same record."
-  },
-  {
-   "key": "boundaries",
-   "label": "Plates and their boundaries",
-   "dataset": "cao2024",
-   "short": "Cao and others, 2024",
-   "processing": "The model describes each plate as a loop of boundary lines: ridges, trenches and faults. pyGPlates worked out, at every million years, which stretch of which line bounds which plates. The site stores each line once and moves it as the model does: a trench or a fault with the plate it belongs to, a ridge halfway between the two plates it parts. Checked against pyGPlates at 25 ages, at least 97% of the model's boundary length lies within 25 km of where the site draws it."
-  },
-  {
-   "key": "outlines",
-   "label": "Today's coastlines and borders",
-   "dataset": "naturalearth",
-   "short": "Natural Earth",
-   "processing": "The outlines of today's land and the borders between countries, turned into a picture that says how far each spot is from the nearest line. The globe draws a thin line where that distance is small and carries it on the plates with the land. Coasts finer than about 20 km are smoothed. Borders are as Natural Earth draws them."
-  },
-  {
-   "key": "sea",
-   "label": "Sea and ice history",
-   "dataset": "scotese2018",
-   "short": "Scotese and Wright, 2018",
-   "processing": "All 109 maps in the set, one about every 5 million years back to 540 million years ago. Each place on a half-degree grid of today's Earth was moved back with the PALEOMAP plate model, the one the maps were drawn with, and the map was read at that spot: land above sea level, shallow sea down to 1,000 m, deep ocean below. Where land and sea both fall within about 100 km, the reading is \"near the shoreline\". Ice sheets are not in these maps. They were read by color from the painted PALEOMAP PaleoAtlas maps that come in the same record, and counted only where the white area is not over deep ocean, reaches within 15 degrees of a pole and covers at least 0.2% of the globe."
-  },
-  {
-   "key": "places",
-   "label": "Place names",
-   "dataset": "geonames",
-   "short": "GeoNames",
-   "processing": "Every place with at least 15,000 people. The list ships with the site, so nothing typed into search leaves the device."
-  }
- ]
+  "note": "What each layer of the site is made from. The site's sources list is generated from this file and phase0/sources.json, so credits cannot drift from the data.",
+  "datasets": [
+    {
+      "key": "geonames",
+      "title": "GeoNames cities15000",
+      "authors": "GeoNames",
+      "record": "https://download.geonames.org/export/dump/",
+      "license": "CC BY 4.0",
+      "license_read_from": "readme.txt in the download folder",
+      "retrieved": "2026-12-24"
+    },
+    {
+      "key": "naturalearth",
+      "title": "Natural Earth 1:50m countries, version 4.1.0",
+      "authors": "Natural Earth",
+      "record": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/",
+      "license": "Public domain",
+      "license_read_from": "Natural Earth's Terms of Use page, https://www.naturalearthdata.com/about/terms-of-use/",
+      "version": "4.1.0, as packed in world-atlas 2.0.2",
+      "retrieved": "2026-12-24"
+    }
+  ],
+  "layers": [
+    {
+      "key": "motion",
+      "label": "Plate motion",
+      "dataset": "cao2024",
+      "short": "Cao and others, 2024",
+      "processing": "Each plate's rotation was sampled every 0.25 million years with pyGPlates. The site stores the fewest of those that keep every blend within 1 km of the model."
+    },
+    {
+      "key": "plates",
+      "label": "Plate shapes",
+      "dataset": "cao2024",
+      "short": "Cao and others, 2024",
+      "processing": "The model's present-day plate polygons, with outlines simplified by up to 2 km and grown by 3 km so no gaps open between neighbors. Each piece of crust is drawn only for the ages at which the model says it exists."
+    },
+    {
+      "key": "relief",
+      "label": "Today's land and sea floor",
+      "dataset": "scotese2018",
+      "short": "Scotese and Wright, 2018",
+      "processing": "The present-day map from the set, tinted by height and depth and shaded as if lit from the north-west. The sea floor is tinted lighter where it stands above the floor around it and darker where it lies below, so that ridges, seamount chains and trenches show through the water. It is what the globe shows today, and what it keeps wherever the older maps say nothing."
+    },
+    {
+      "key": "past",
+      "label": "Ancient land, sea and ice",
+      "dataset": "scotese2018",
+      "short": "Scotese and Wright, 2018",
+      "processing": "All 109 maps in the set, back to 540 million years ago. These maps were drawn with the PALEOMAP plate model, not the one that moves this globe, so each was first brought back to where its ground is today: every spot of a present-day grid was moved back with the PALEOMAP model and the map's height read there. The globe then carries that picture on its own plates, and blends the heights of the two nearest maps for any moment in between. Where the two models disagree about a continent's edge, the nearest reading within 400 km is continued. Cracks between plates are filled from the same maps for up to 300 km. Ice sheets come from the painted PALEOMAP PaleoAtlas maps in the same record."
+    },
+    {
+      "key": "boundaries",
+      "label": "Plates and their boundaries",
+      "dataset": "cao2024",
+      "short": "Cao and others, 2024",
+      "processing": "The model describes each plate as a loop of boundary lines: ridges, trenches and faults. pyGPlates worked out, at every million years, which stretch of which line bounds which plates. The site stores each line once and moves it as the model does: a trench or a fault with the plate it belongs to, a ridge halfway between the two plates it parts. Checked against pyGPlates at 25 ages, at least 97% of the model's boundary length lies within 25 km of where the site draws it."
+    },
+    {
+      "key": "outlines",
+      "label": "Today's coastlines and borders",
+      "dataset": "naturalearth",
+      "short": "Natural Earth",
+      "processing": "The outlines of today's land and the borders between countries, turned into a picture that says how far each spot is from the nearest line. The globe draws a thin line where that distance is small and carries it on the plates with the land. Coasts finer than about 20 km are smoothed. Borders are as Natural Earth draws them."
+    },
+    {
+      "key": "future",
+      "label": "Future scenarios",
+      "dataset": "davies2018",
+      "short": "Davies, Green and Duarte, 2018",
+      "processing": "Four published scenarios for the next supercontinent, each drawn as its authors published it. Their files move ten rigid blocks of continent and give each block's position 25 and 50 million years ahead and then every 50, to 200 or 250. pyGPlates read those positions; the small offset each block has at the present in the files was removed, so every place starts where it is today. Between two stored positions the site turns a block steadily from one to the other. Which block each spot rides was read from the scenarios' own block outlines onto a half-degree grid, and ground within 300 km of an outline counts as that block's. The site's reading of its own bundle matches pyGPlates within 0.01 km. Licensed for non-commercial use, which this site is."
+    },
+    {
+      "key": "sea",
+      "label": "Sea and ice history",
+      "dataset": "scotese2018",
+      "short": "Scotese and Wright, 2018",
+      "processing": "All 109 maps in the set, one about every 5 million years back to 540 million years ago. Each place on a half-degree grid of today's Earth was moved back with the PALEOMAP plate model, the one the maps were drawn with, and the map was read at that spot: land above sea level, shallow sea down to 1,000 m, deep ocean below. Where land and sea both fall within about 100 km, the reading is \"near the shoreline\". Ice sheets are not in these maps. They were read by color from the painted PALEOMAP PaleoAtlas maps that come in the same record, and counted only where the white area is not over deep ocean, reaches within 15 degrees of a pole and covers at least 0.2% of the globe."
+    },
+    {
+      "key": "places",
+      "label": "Place names",
+      "dataset": "geonames",
+      "short": "GeoNames",
+      "processing": "Every place with at least 15,000 people. The list ships with the site, so nothing typed into search leaves the device."
+    }
+  ]
 }

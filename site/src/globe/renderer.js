@@ -18,7 +18,7 @@ import {
   BufferAttribute, BufferGeometry, DataTexture, FloatType, FrontSide, GLSL3, LinearFilter,
   LinearMipmapLinearFilter, LinearSRGBColorSpace, Mesh, NearestFilter, NoColorSpace, PerspectiveCamera,
   RGBAFormat, RepeatWrapping, ClampToEdgeWrapping, Scene, ShaderMaterial, SphereGeometry, TextureLoader,
-  Vector2, Vector3, WebGLRenderer,
+  DataArrayTexture, RedFormat, UnsignedByteType, Vector2, Vector3, WebGLRenderer,
 } from 'three';
 
 const FOV = 26;
@@ -27,6 +27,9 @@ const FADE_MYR = 1.5;                 // new crust fades in over this long, so s
 const MAPS_IN_S = 0.5;                // the old maps fade in over this long when they arrive
 const PLATES_IN_S = 0.35;             // the plates view comes and goes over this long
 const PAST_BY_MYR = 3;                // by this age the picture is built from the old heights alone
+const FUTURE_BY_MYR = 3;              // by this far ahead the sketch has taken over from today's globe
+const BLOCKS = 10;                    // the scenarios move this many blocks of continent
+const STROKE_PX = 6;                  // screen pixels between pencil strokes, at the least
 
 // Studio light from the upper left, a little in front. Given in view space, so it stays put as the globe turns.
 const LIGHT = new Vector3(-0.52, 0.58, 0.63).normalize();
@@ -282,6 +285,128 @@ const BASE_FRAGMENT = /* glsl */ `
   }
 `;
 
+// The future: a pencil sketch on paper, not a relief model. The scenarios say where ten blocks of
+// continent go, and nothing about shores, mountains or sea floor, so the globe stops showing any.
+//
+// There is no mesh for it. For every pixel the shader asks each block "is your ground here?": it
+// turns the pixel back by that block's rotation and looks up whether today's ground at that spot
+// rides the block. Land is today's land, carried along; strokes of hatching are fixed to each block
+// and turn with it. Where two blocks answer yes the strokes cross: the published blocks are rigid
+// and run into each other, and the drawing shows that instead of hiding it.
+const FUTURE_VERTEX = /* glsl */ `
+  out vec3 vNormal;
+  out vec3 vWorld;
+  out vec3 vView;
+  void main() {
+    vWorld = normalize(position);
+    vNormal = mat3(viewMatrix) * normalize(position);
+    vec4 seen = viewMatrix * vec4(position, 1.0);
+    vView = seen.xyz;
+    gl_Position = projectionMatrix * seen;
+  }
+`;
+
+const FUTURE_FRAGMENT = /* glsl */ `
+  precision highp float;
+  precision highp sampler2DArray;
+  uniform sampler2DArray uBlocks;            // one picture per block: full where today's ground rides it
+  uniform vec4 uBlockTurn[${BLOCKS}];        // where each block has been turned to
+  uniform vec3 uBlockGrain[${BLOCKS}];       // the direction of each block's pencil strokes
+  uniform vec4 uBlockCap[${BLOCKS}];         // a circle that holds all of each block's ground: its middle, and the cosine of its reach
+  uniform float uFuture;                     // 0: today's globe shows. 1: the sketch
+  uniform vec2 uStrokes;                     // strokes to one radius of the globe, and how far the finer set between them has come in
+  uniform float uRim;                        // how near the edge of the ball the pencil ring is drawn
+  uniform float uHasOutlines;
+  uniform sampler2D uWater;
+  uniform sampler2D uOutlines;
+  uniform vec3 uOutline;
+  uniform float uLod;
+  in vec3 vNormal;
+  in vec3 vWorld;
+  in vec3 vView;
+  out vec4 fragColor;
+  ${SHARED}
+  const vec3 PAPER = vec3(0.984, 0.980, 0.969);
+  const vec3 PENCIL = vec3(0.165, 0.176, 0.184);
+  const vec3 WASH = vec3(0.792, 0.857, 0.875);
+  // Undo a turn: where on today's globe is the ground that q carries to v?
+  vec3 turnBack(vec4 q, vec3 v) {
+    vec3 t = 2.0 * cross(v, q.xyz);
+    return v + q.w * t + cross(t, q.xyz);
+  }
+  // Pencil strokes: thin lines at even steps of s, and a finer set between them that comes in as
+  // the globe is enlarged, so the hatching is about as dense on the screen at any zoom.
+  // perPixel: how much s changes across one pixel.
+  float strokesAt(float s, float perPixel) {
+    float u = s * uStrokes.x;
+    float px = max(perPixel * uStrokes.x, 1e-4);
+    float off = abs(fract(u) - 0.5);
+    float reach = 0.3 * uDensity;
+    float coarse = 1.0 - smoothstep(reach - 0.45, reach + 0.45, off / px);
+    float fine = 1.0 - smoothstep(reach - 0.45, reach + 0.45, (0.5 - off) / px);
+    // toward the edge of the ball the strokes close up; there they become an even tone
+    return mix(max(coarse, fine * uStrokes.y), 0.42, smoothstep(0.16, 0.4, px * uDensity));
+  }
+  void main() {
+    vec3 w = normalize(vWorld);
+    vec3 n = normalize(vNormal);
+    float perPixel = max(length(dFdx(vWorld)), length(dFdy(vWorld)));
+    float km = perPixel * 6371.0;                               // the ground across one pixel
+    float soft = clamp(perPixel / 0.0087 * 0.3, 0.05, 0.45);   // a block's picture has half-degree cells
+    float far = uOutline.z * 0.9;
+    float edge = min(km, 0.45 * far);
+    float lineReach = 0.5 * uDensity;
+    float ground = 0.0;
+    float hatch = 0.0;
+    float coast = 0.0;
+    float cut = 0.0;
+    float border = 0.0;
+    for (int k = 0; k < ${BLOCKS}; k += 1) {
+      vec3 p = turnBack(uBlockTurn[k], w);
+      if (dot(p, uBlockCap[k].xyz) < uBlockCap[k].w) continue;      // nowhere near this block: most pixels, for most blocks
+      float lat = asin(clamp(p.z, -1.0, 1.0));
+      vec2 uv = vec2(atan(p.y, p.x) / 6.28318530718 + 0.5, 0.5 - lat / 3.14159265359);
+      float stored = textureLod(uBlocks, vec3(uv, float(k)), 0.0).r;
+      float rides = smoothstep(0.5 - soft, 0.5 + soft, stored);
+      if (rides <= 0.0) continue;
+      float dry;
+      float shore = 0.0;
+      float line = 0.0;
+      if (uHasOutlines > 0.5) {
+        // today's coasts and borders, as distances: the same picture the past draws them from
+        vec3 d = (textureLod(uOutlines, uv, 0.0).rgb * 255.0 - 128.0) / 127.0 * uOutline.z;
+        dry = clamp(0.5 - d.r / edge, 0.0, 1.0);
+        shore = (1.0 - smoothstep(lineReach - 0.5, lineReach + 0.5, abs(d.r) / km)) * (1.0 - smoothstep(0.8 * far, far, abs(d.r)));
+        float inland = smoothstep(min(1.2 * km, 0.4 * far), min(2.6 * km, 0.8 * far), -d.r);
+        float nearest = min(abs(d.g), abs(d.b));
+        line = (1.0 - smoothstep(0.15, 0.85, nearest / km)) * (1.0 - smoothstep(0.8 * far, far, nearest)) * inland;
+      } else {
+        dry = 1.0 - smoothstep(0.02, 0.06, textureLod(uWater, uv, uLod).r);
+      }
+      float land = rides * dry;
+      // straight, even strokes: a waver put in by formula reads as wood grain, not as a hand
+      float s = dot(p, uBlockGrain[k]);
+      float stroke = strokesAt(s, perPixel * sqrt(max(1.0 - s * s, 0.04)));
+      ground += land;
+      hatch = hatch + land * stroke - hatch * land * stroke;
+      coast = max(coast, rides * shore);
+      // where a block ends on land, it was cut from a neighbor: a lighter line marks the cut
+      cut = max(cut, dry * (1.0 - smoothstep(0.0, 1.0, abs(stored - 0.5) / (soft * 1.3))));
+      border = max(border, land * line);
+    }
+    vec3 c = mix(WASH, PAPER, clamp(ground, 0.0, 1.0));
+    c = mix(c, PAPER * 0.93, clamp(ground - 1.0, 0.0, 1.0) * 0.7);        // two blocks deep
+    c = mix(c, PENCIL, hatch * 0.24);
+    c = mix(c, PENCIL, border * 0.34 * uOutline.y);
+    c = mix(c, PENCIL, max(coast * 0.86, cut * 0.42));
+    c = light(latitudeLines(c, w), n, 0.0);
+    // a pencil ring round the ball, as a drawing of a globe has
+    float facing = dot(n, normalize(-vView));
+    c = mix(c, PENCIL, (1.0 - smoothstep(0.55 * uRim, uRim, facing)) * 0.85);
+    fragColor = vec4(c, uFuture);
+  }
+`;
+
 export function webglAvailable() {
   try {
     return Boolean(document.createElement('canvas').getContext('webgl2'));
@@ -314,6 +439,9 @@ export class Globe {
       uPixel: { value: new Vector2(1 / 512, 1 / 256) }, uMaps: { value: 0 }, uPast: { value: 0 }, uZMax: { value: 7500 },
       uLight: { value: LIGHT }, uShine: { value: 1 }, uDensity: { value: 1 }, uLatitude: { value: 1 },
       uPlateMap: { value: null }, uPlates: { value: 0 },
+      uBlocks: { value: null }, uBlockTurn: { value: new Float32Array(BLOCKS * 4).map((_, i) => (i % 4 === 3 ? 1 : 0)) },
+      uBlockGrain: { value: new Float32Array(BLOCKS * 3) }, uBlockCap: { value: new Float32Array(BLOCKS * 4) }, uFuture: { value: 0 }, uStrokes: { value: new Vector2(16, 0) },
+      uRim: { value: 0.14 }, uHasOutlines: { value: 0 },
     };
     const base = new Mesh(new SphereGeometry(0.9985, 96, 64), new ShaderMaterial({
       glslVersion: GLSL3, vertexShader: BASE_VERTEX, fragmentShader: BASE_FRAGMENT, uniforms: this.uniforms,
@@ -321,6 +449,15 @@ export class Globe {
     }));
     base.renderOrder = 0;
     this.scene.add(base);
+    this.base = base;
+    // The future's sketch, drawn over everything else once time passes today. It waits for its data.
+    this.sketch = new Mesh(new SphereGeometry(1, 96, 64), new ShaderMaterial({
+      glslVersion: GLSL3, vertexShader: FUTURE_VERTEX, fragmentShader: FUTURE_FRAGMENT, uniforms: this.uniforms,
+      side: FrontSide, transparent: true, depthTest: false, depthWrite: false,
+    }));
+    this.sketch.renderOrder = 2;
+    this.sketch.visible = false;
+    this.scene.add(this.sketch);
     this.scratch = new Vector3();
     this.mapsWanted = 0;
     this.platesWanted = 0;
@@ -344,6 +481,7 @@ export class Globe {
     plates.frustumCulled = false;       // vertices move in the shader, so the stored bounds mean nothing
     plates.renderOrder = 1;
     this.scene.add(plates);
+    this.plates = plates;
   }
 
   async loadPictures(reliefUrl, waterUrl) {
@@ -371,7 +509,10 @@ export class Globe {
 
   // outlines: from loadOutlines, or null until it arrives. on: whether the visitor wants them drawn.
   setOutlines(outlines, on) {
-    if (outlines) this.outlines = outlines;
+    if (outlines) {
+      this.outlines = outlines;
+      this.uniforms.uHasOutlines.value = 1;
+    }
     this.outlinesOn = on;
     this.drawOutlines(this.uniforms.uAge.value);
   }
@@ -414,8 +555,37 @@ export class Globe {
     u.uPast.value = smoothstep(0, PAST_BY_MYR, age);
   }
 
-  // The old maps arrive after the first view. They are brought in over a moment, not switched on.
-  // Returns true while there is more to do.
+  // The blocks the future scenarios move. masks: from blockMasks, one picture per block.
+  // grains: from strokeGrains. caps: from blockCaps.
+  setBlocks(masks, width, height, grains, caps) {
+    const texture = new DataArrayTexture(masks, width, height, BLOCKS);
+    texture.format = RedFormat;
+    texture.type = UnsignedByteType;
+    texture.colorSpace = NoColorSpace;
+    texture.minFilter = LinearFilter;
+    texture.magFilter = LinearFilter;
+    texture.wrapS = RepeatWrapping;
+    texture.wrapT = ClampToEdgeWrapping;
+    texture.generateMipmaps = false;
+    texture.unpackAlignment = 1;
+    texture.needsUpdate = true;
+    this.uniforms.uBlocks.value = texture;
+    this.uniforms.uBlockGrain.value.set(grains);
+    this.uniforms.uBlockCap.value.set(caps);
+  }
+
+  // ahead: million years from today, 0 or more. turns: each block's rotation then, [x, y, z, w] each.
+  // Just past today the sketch comes in over today's globe; a few million years on it stands alone.
+  setFuture(ahead, turns) {
+    const u = this.uniforms;
+    const strength = u.uBlocks.value ? smoothstep(0, FUTURE_BY_MYR, ahead) : 0;
+    u.uFuture.value = strength;
+    if (turns) turns.forEach((q, b) => u.uBlockTurn.value.set(q, b * 4));
+    this.sketch.visible = strength > 0;
+    this.base.visible = strength < 1;
+    if (this.plates) this.plates.visible = strength < 1;
+  }
+
   // The plates view comes and goes over a third of a second. map: the PlateMap's texture.
   setPlates(map, on) {
     if (map) this.uniforms.uPlateMap.value = map;
@@ -430,6 +600,8 @@ export class Globe {
     return u.value !== this.platesWanted;
   }
 
+  // The old maps arrive after the first view. They are brought in over a moment, not switched on.
+  // Returns true while there is more to do.
   easeMaps(dt) {
     const u = this.uniforms.uMaps;
     if (u.value === this.mapsWanted) return false;
@@ -462,6 +634,10 @@ export class Globe {
     this.camera.updateMatrixWorld();
     this.size.radius = radius;
     this.distance = distance;
+    // pencil strokes: a power of two of them to the radius, and the next finer set part of the way in
+    const level = Math.log2(Math.max(radius / STROKE_PX, 1));
+    this.uniforms.uStrokes.value.set(2 ** Math.floor(level), smoothstep(0.15, 0.85, level - Math.floor(level)));
+    this.uniforms.uRim.value = Math.sqrt(3.4 / Math.max(radius, 1));
     if (this.reliefWidth) this.uniforms.uLod.value = Math.max(0, Math.min(4, Math.log2(this.reliefWidth / (2 * Math.PI * radius * this.size.ratio))));
   }
 

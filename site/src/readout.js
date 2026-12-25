@@ -53,6 +53,20 @@ export function readout(pin, age, latThen, sea = null) {
   return { main, note };
 }
 
+// The same for a time ahead of today. latThen: the pin's latitude then, or null if no block of the
+// scenarios carries it. scenario: the chosen scenario's name, or null on the path three of them share.
+// The wording is conditional throughout: a scenario says where a place would be, not where it will be.
+export function readoutAhead(pin, ahead, latThen, scenario) {
+  const name = pin.subject ?? pin.name;
+  if (latThen === null) {
+    return { main: `The scenarios do not say where ${name} goes.`, note: 'They move ten blocks of continent. Open ocean and islands far from a continent ride none of them.', missing: true };
+  }
+  const path = scenario ? `in the ${scenario} scenario` : 'on the path three of the four scenarios share';
+  const d = Math.round(latThen) - Math.round(pin.lat);
+  const shift = d === 0 ? 'The same latitude as today.' : `That is ${Math.abs(d)}° ${d > 0 ? 'north' : 'south'} of where it is today.`;
+  return { main: `${ageWords(-ahead)}, ${path}, ${name} would sit ${where(latThen)}${zone(latThen)}.`, note: `${shift} A published scenario, not a forecast.` };
+}
+
 // A name for a pin dropped by a tap: the nearest listed place if one is close, else coordinates.
 export function coordinateName(lat, lon) {
   const f = (v, pos, neg) => `${Math.abs(v).toFixed(1)}° ${v >= 0 ? pos : neg}`;

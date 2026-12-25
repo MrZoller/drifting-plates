@@ -1,6 +1,6 @@
 # Phase 3 report: the futures
 
-Status on 25 December 2026: begun. The four scenarios' motion is read from the published files, stored for the site and checked. Nothing of the future shows on the site yet.
+Status on 25 December 2026: two parts built. The four scenarios' motion is read from the published files, stored for the site and checked. The future shows on the site: the timeline forks, the globe draws a scenario as a sketch, and a pin follows its block. Scenario cards and the scenarios' schematic boundaries are still to build, and the phase's gate, test readers describing the future as scenarios and not a forecast, is still open.
 
 Phase 3 began while the Phase 1 gate was still open; that gate needs a newcomer on a real phone.
 
@@ -75,6 +75,92 @@ Each globe faces the land. The dots are Miami and Dakar. Three things it showed:
 
 ### Not done in this part
 
-- The timeline's future and its fork, the scenario picker and the future view on the globe.
+- The timeline's future and its fork, the scenario picker and the future view on the globe. Built in Part 2.
 - Scenario cards.
-- Pins that follow a place into the future, and the link that restores a scenario.
+- Pins that follow a place into the future, and the link that restores a scenario. Built in Part 2.
+
+## Part 2: the future on the site
+
+![Three phone views of the future: the fork with no scenario picked, Miami in Aurica 250 million years ahead, and San Antonio in Amasia 200 million years ahead](img/future-view.webp)
+
+The fork before a pick; Miami beside West Africa in Aurica, 250 million years ahead; San Antonio in Amasia, 200 million years ahead. From a headless browser at phone size.
+
+### What was built
+
+- **The timeline runs on past today.** The past keeps about four fifths of the bar. The rest is the future: one line from today to the fork, 25 million years ahead, then a branch for each scenario, each as long as its scenario runs (two end 200 million years ahead, two 250). The picked branch is drawn in ink and the handle rides it.
+- **The visitor picks.** Time stops at the fork until one of four buttons under the timeline is pressed. Picking at the fork sets time running along that branch. The site has no default scenario: a default would be a ranking.
+- **Before a pick, the shared path.** To the fork the globe moves the blocks the way three scenarios do. The site uses Pangaea Ultima's numbers for it; Aurica's and Amasia's put no ground more than 12.5 km from there, and a test holds that.
+- **The globe becomes a sketch.** Just past today the relief model gives way, over three million years, to a pencil drawing on paper: today's land carried on the ten blocks, a pencil coast, light hatching, today's borders, a plain sea and a pencil ring round the ball.
+- **A pin follows its block.** Its path through the scenario is a thin dashed pencil line, and the readout says where the place would sit: "250 million years ahead, in the Aurica scenario, Miami would sit about 8° north of the equator, in the tropics." A place no block carries says so.
+- **A tap ahead of today** finds the block under the finger, turns it back to today and pins that place.
+- **The link** keeps the time and the scenario: `#t=-150&s=aurica`.
+- **Next steps on the card:** "Into the future" at today, "Go further ahead" and "Back to today" ahead of it.
+- **Sources.** The scenarios have their entry on the Sources sheet and six notes under "What to keep in mind". Ahead of today the credit line under the page names the scenarios' authors.
+
+### How the sketch is drawn
+
+As the drawing test proposed, with no new mesh. For every pixel of the globe the shader asks each of the ten blocks "is your ground here?": it turns the pixel back by that block's rotation and looks up a small picture of the block (720 by 360, one per block, built on the device from the bundle's grid). Where the answer is yes it reads today's coast and borders at that spot from the same picture of distances the past uses for its outlines.
+
+- **Most blocks are dropped early.** Each block has a circle that holds all its ground. A pixel outside it costs one multiplication, no lookup. A circle covers 12% of the globe on average, so a pixel is looked up in 1.2 of the ten blocks on average.
+- **Strokes belong to the block.** Each block's hatching is fixed to it and turns with it, so a continent that has swung round shows it. The strokes keep about the same spacing on the screen at any zoom: a finer set comes in between them as the globe is enlarged.
+- **Overlaps are drawn, not hidden.** Where two blocks answer yes the paper is a shade darker, both sets of strokes show, crossed, and both coasts are drawn. Miami, 250 million years ahead in Aurica, is drawn inside West Africa: that is what the published blocks do.
+- **A lighter line marks a cut.** Where a block ends on land, such as between the two halves of Eurasia, it was cut from its neighbor.
+
+A first version gave the strokes a waver by formula. It read as wood grain, not as a hand, and was taken out.
+
+### Three things the drawing test asked for
+
+| Finding in Part 1 | What Part 2 does |
+| --- | --- |
+| The blocks overlap | Crossed strokes, darker paper and both coasts, and a note on the Sources sheet |
+| A fixed view misses the story | With a pin, the globe follows the pin. With none, a run ahead of today comes round, slowly, to where it will see the most land when the run ends, once the land has drifted out of sight. A "Face the land" control does the same at any time, and turns ink while the land is out of sight |
+| Some places ride no block | The sketch leaves them out. A pin there reads "The scenarios do not say where Honolulu goes." |
+
+"Out of sight" is measured roughly, from ten points: each block counts by its area and by how squarely its middle faces the viewer. From over the Americas, where the site opens, the measure is 0.19 today and 0.07 at the end of Novopangaea; the globe comes round below 0.12.
+
+### A change of scenario
+
+Picking another scenario at the same moment does not jump. Each block glides, over 0.45 seconds, from where one scenario has it to where the other does, so the eye can follow which continent went where. With reduced motion set it is a cut. If the new scenario ends sooner than the time shown, time comes back to its end.
+
+### Words
+
+- Time ahead reads "150 million years ahead", beside "150 million years ago". "In 150 million years" and "from now" were tried first; both took a third line on a phone.
+- Every sentence about a place ahead of today says "would sit", names the scenario, and ends "A published scenario, not a forecast."
+- Beside the time, where the past names the geologic period, the future names the scenario, and its note restates the authors' own summary in two sentences with a link to it. Before a pick it reads "Before the fork".
+
+### What was checked
+
+| Check | Result |
+| --- | --- |
+| The page's scenario names and lengths against the bundle's | the same |
+| The shared path: Pangaea Ultima against Aurica and Amasia, all ground, every 5 million years to the fork | within 12.5 km |
+| A spot of the future globe, turned back, is its own place today | within 1 km (Miami and Dakar in Aurica, 250 million years ahead) |
+| Each block's picture against the grid | at least 99.97% of a block's cells full, and at most 0.13% as many beyond it; the difference is the softened edge |
+| Each block's circle | holds every cell of the block |
+| The best view of the land at each scenario's end | measures 0.44 to 0.62, and no other view tried measures more |
+| Links | a time ahead keeps its scenario; without one it stops at the fork; past a scenario's end it stops at the end |
+| `npm test` | 69 tests, 18 of which read the bundle |
+
+Looked at in a headless browser at phone and desktop sizes: the fork with no pick, each scenario at its end, a pin placed by link and by tap, the first three million years, a change of scenario, the zoomed-in sketch, and today and the past unchanged.
+
+### Sizes
+
+Nothing new in the first view's data: `future.json`, 53 KB, is fetched once the first picture is up, or first if the link is to a time ahead. The site's script grew from 161.6 to 167.6 KB compressed. The ten block pictures are built on the device, 2.6 MB of graphics memory.
+
+### Not checked
+
+- **Speed on a real phone.** The sketch asks ten blocks about every pixel. The early drop keeps the lookups to about one a pixel, but it has only run in a headless browser here. If frames run slow the site already halves its resolution.
+- **Safari.**
+- **The gate.** Nobody outside the project has yet said in their own words what the future view shows.
+
+### Known limits
+
+- Hawaii, Iceland, New Zealand and other land more than 300 km from a continent's edge is not drawn ahead of today, because no block carries it.
+- The plates view is switched off ahead of today: the scenarios have no moving boundaries. Their schematic ridges and trenches are for Part 3.
+- A place's history of land and sea stops at today, as the spec decided: the scenarios hold no shorelines.
+- A cut line shows between two blocks even while they are still together, so Eurasia has a pencil line through it from the first million years.
+
+### Still to build in Phase 3
+
+- Scenario cards: the assumption, the reference, and what would have to happen.
+- The scenarios' schematic ridges and trenches, drawn as sketches that change by time slice.

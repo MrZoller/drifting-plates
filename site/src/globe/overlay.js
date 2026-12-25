@@ -31,7 +31,9 @@ export class Overlay {
   // pin: null or { name, trail: [[x,y,z] per million years from today], until }
   // now: the pin's position at the shown age (unit vector) or null if its ground did not exist yet
   // plates: null, or { stretches, streaks, strength } while the plates view shows
-  draw(pin, age, now, plates = null) {
+  // ahead: null, or the pin's path through the chosen future: { pts: unit vectors from today on,
+  // step: million years between them }
+  draw(pin, age, now, plates = null, ahead = null) {
     const c = this.ctx;
     c.setTransform(this.ratio, 0, 0, this.ratio, 0, 0);
     c.clearRect(0, 0, this.width, this.height);
@@ -43,8 +45,14 @@ export class Overlay {
     this.pole([0, 0, -1], 'South Pole');
     if (!pin) return { pinVisible: false };
     const pts = pin.trail.map((v) => this.globe.toScreen(v));
-    this.cord(pts, age);
-    this.beads(pin, pts);
+    // Ahead of today the trail through the past steps back: it would lie across land that has moved
+    // on, and the path ahead takes its place.
+    this.fade = age >= 0 ? 1 : Math.max(0, 1 + age / 3);
+    if (this.fade > 0) {
+      this.cord(pts, age);
+      this.beads(pin, pts);
+    }
+    if (ahead && age < 0) this.sketchCord(ahead.pts.map((v) => this.globe.toScreen(v)), -age / ahead.step);
     const start = pts[0];
     const here = now ? this.globe.toScreen(now) : null;
     const apart = here && start ? Math.hypot(here.x - start.x, here.y - start.y) : 0;
@@ -258,7 +266,7 @@ export class Overlay {
           c.lineCap = style === 'dotted' ? 'round' : 'butt';
           c.lineWidth = style === 'dotted' ? width - 0.5 : width;
           c.strokeStyle = color;
-          c.globalAlpha = walked ? 1 : 0.5;
+          c.globalAlpha = (walked ? 1 : 0.5) * this.fade;
           c.stroke();
         }
       }
@@ -281,12 +289,42 @@ export class Overlay {
     c.globalAlpha = 1;
   }
 
+  // The pin's path through a future scenario: a thin dashed pencil line, not the past's cord. The
+  // part already traveled is drawn stronger. walked: how many of the points lie behind the shown time.
+  sketchCord(pts, walked) {
+    const c = this.ctx;
+    c.lineJoin = 'round';
+    c.lineCap = 'butt';
+    for (const [from, to, alpha] of [[0, Math.min(pts.length - 1, Math.ceil(walked)), 1], [Math.floor(walked), pts.length - 1, 0.45]]) {
+      for (const [width, color, dash] of [[4, PAPER, []], [1.7, INK, [5, 4]]]) {
+        c.beginPath();
+        let down = false;
+        for (let i = from; i <= to; i += 1) {
+          const p = pts[i];
+          if (!p.front) { down = false; continue; }
+          if (down) c.lineTo(p.x, p.y);
+          else c.moveTo(p.x, p.y);
+          down = true;
+        }
+        c.setLineDash(dash);
+        c.lineWidth = width;
+        c.strokeStyle = color;
+        c.globalAlpha = alpha * (color === PAPER ? 0.8 : 1);
+        c.stroke();
+      }
+    }
+    c.setLineDash([]);
+    c.globalAlpha = 1;
+  }
+
   beads(pin, pts) {
     for (const period of PERIODS) {
       const a = Math.round(period.top);
       if (a <= 0 || a >= pts.length || !pts[a].front) continue;
+      this.ctx.globalAlpha = this.fade;
       this.dot(pts[a].x, pts[a].y, 3.6, period.color);
     }
+    this.ctx.globalAlpha = 1;
   }
 
   dot(x, y, r, fill) {

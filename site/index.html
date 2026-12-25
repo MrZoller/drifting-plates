@@ -35,6 +35,7 @@
     <div class="loading" id="loading"><span class="ridge" aria-hidden="true"></span><span id="loading-words">Loading the plates</span></div>
     <p class="toast" id="toast" role="status" hidden></p>
     <button type="button" class="quiet stage-switch" id="plates" aria-pressed="false">Plates view</button>
+    <button type="button" class="quiet stage-switch" id="face-land" hidden>Face the land</button>
     <div class="stage-controls">
       <button type="button" class="link stage-control" id="outlines" aria-pressed="true">Outlines: on</button>
       <button type="button" class="link stage-control" id="latitude" aria-pressed="true">Latitude lines: on</button>
@@ -67,6 +68,7 @@
       <div class="actions">
         <button type="button" class="quiet" id="go-back">Go further back</button>
         <button type="button" class="quiet" id="go-today">Back to today</button>
+        <button type="button" class="quiet" id="go-ahead">Into the future</button>
       </div>
     </div>
     <p class="visually-hidden" id="status" role="status" aria-live="polite"></p>
@@ -77,11 +79,17 @@
       <button type="button" class="round" id="play-past" aria-label="Play back in time" aria-pressed="false">
         <svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M14 4v12L5 10z"/><path class="i-pause" d="M5 4h4v12H5zM11 4h4v12h-4z"/></svg>
       </button>
-      <div class="track" id="track" role="slider" tabindex="0" aria-label="Time, in millions of years before today"
-           aria-valuemin="-1000" aria-valuemax="0" aria-valuenow="0" aria-valuetext="Today">
-        <div class="periods" id="periods"></div>
-        <div class="sure" id="sure" aria-hidden="true"></div>
-        <div class="sea" id="sea" aria-hidden="true" hidden></div>
+      <div class="track" id="track" role="slider" tabindex="0" aria-label="Time, in millions of years from today"
+           aria-valuemin="-1000" aria-valuemax="25" aria-valuenow="0" aria-valuetext="Today">
+        <div class="past" id="past">
+          <div class="periods" id="periods"></div>
+          <div class="sure" id="sure" aria-hidden="true"></div>
+          <div class="sea" id="sea" aria-hidden="true" hidden></div>
+        </div>
+        <div class="ahead" id="ahead" aria-hidden="true">
+          <svg class="fork" id="fork" viewBox="0 0 250 40" preserveAspectRatio="none"></svg>
+          <span class="ahead-word">Future</span>
+        </div>
         <div class="handle" id="handle"></div>
         <div class="period-tag" id="period-tag" aria-hidden="true" hidden>
           <b><i class="chip" id="period-tag-chip"></i><span id="period-tag-name"></span></b>
@@ -89,9 +97,15 @@
           <span id="period-tag-sea" hidden></span>
         </div>
       </div>
-      <button type="button" class="round" id="play-today" aria-label="Play toward today" aria-pressed="false">
+      <button type="button" class="round" id="play-today" aria-label="Play forward in time" aria-pressed="false">
         <svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M6 4v12l9-6z"/><path class="i-pause" d="M5 4h4v12H5zM11 4h4v12h-4z"/></svg>
       </button>
+    </div>
+    <div class="scenarios" id="scenarios" role="group" aria-label="Future scenario" hidden>
+      <button type="button" class="quiet scenario" data-key="novopangaea" aria-pressed="false">Novopangaea</button>
+      <button type="button" class="quiet scenario" data-key="pangaea-ultima" aria-pressed="false">Pangaea Ultima</button>
+      <button type="button" class="quiet scenario" data-key="aurica" aria-pressed="false">Aurica</button>
+      <button type="button" class="quiet scenario" data-key="amasia" aria-pressed="false">Amasia</button>
     </div>
     <div class="legends">
     <div class="legend sea-legend" id="sea-legend" hidden>
@@ -107,7 +121,7 @@
       <span><svg class="sign" viewBox="0 0 26 10" aria-hidden="true"><path d="M1 5h24" /></svg>Fault</span>
       <span><svg class="sign" viewBox="0 0 26 10" aria-hidden="true"><path class="faint" d="M2 5h17" /><circle class="solid" cx="21.5" cy="5" r="2.1" /></svg>Path over 10 million years</span>
     </div>
-    <div class="legend">
+    <div class="legend" id="sure-legend">
       <span><i class="line dotted"></i>Inferred</span>
       <span><i class="line dashed"></i>Approximate</span>
       <span><i class="line solid"></i>Known</span>
@@ -138,6 +152,12 @@
       <li>Plate outlines are today's shapes, and crust has been squeezed and stretched since, so moved back they leave cracks. Cracks are filled from the same maps for up to 300 km. Where the old maps say nothing about a piece of crust, the globe keeps today's surface there.</li>
       <li>Nearly all sea floor older than about 180 million years has since sunk into the mantle. Where lost sea floor was, the globe shows one plain tone.</li>
       <li>Sea floor that still exists is drawn with the shapes it has today, carried back on its plate. A chain of seamounts that grew later rides back with it as if it had always been there. Its colors exaggerate, too: a rise is tinted shallower than it is and a trench deeper, so that their shapes show through the water.</li>
+      <li>Ahead of today the globe shows published scenarios, not a forecast. Davies, Green and Duarte worked out four ways the next supercontinent could form, each from a different assumption about which oceans close. The globe draws each as published, and the site ranks none of them: the timeline forks, and the visitor picks.</li>
+      <li>To 25 million years ahead three of the four scenarios move the continents the same way, within about 13 km, so the timeline shows one line that far. Novopangaea already moves Australia and Antarctica its own way, by up to about 1,600 km at the fork, and the globe shows that once Novopangaea is picked.</li>
+      <li>The scenarios move ten rigid blocks of continent. Rigid blocks cannot crumple, so where continents collide the blocks overlap. The sketch crosses its pencil strokes there and draws both coasts; it does not hide the overlap or invent mountains for it.</li>
+      <li>The land in the sketch is today's land, with today's coasts and borders, carried on the blocks. The scenarios say nothing about future shores, mountains or sea level. That is why the future is a pencil sketch with no relief, and why a place's history of land and sea stops at today. A lighter line marks where a block was cut from its neighbor.</li>
+      <li>Open ocean rides none of the ten blocks, and neither does an island more than 300 km from a continent's edge: Hawaii, Iceland and New Zealand among them. The sketch leaves those out, and a pin there has no place in the future.</li>
+      <li>A latitude ahead of today is where a scenario's authors put that ground. It is no surer than the scenario.</li>
       <li>Only latitude is given as a number. Before about 180 million years ago, how far east or west a place sat is inferred.</li>
       <li>Before about 540 million years ago the evidence is sparse, and published models differ. The globe turns to flat tones there.</li>
       <li>Relief is stretched so that mountains and trenches show. At true scale the globe would look smooth.</li>
@@ -145,7 +165,7 @@
       <li>Ice sheets are read by color from the painted maps of the PALEOMAP atlas, because the elevation maps hold no ice. They are the atlas author's estimate of where land ice lay. Mountain glaciers and small ice caps are left out, and an ice age shorter than the gap between maps can be missed or stretched.</li>
       <li>Floating sea ice is not counted. The North Pole today reads as deep ocean, because the ice there is a few meters of frozen sea over about 4 km of water. A place reads as ice only where an ice sheet rested on the ground.</li>
       <li>The strip under the timeline is read at the pin's exact spot, and the globe's picture is coarser, so right at an old shoreline the two can differ. Before 100 million years ago the maps' own plate model also puts places hundreds of kilometers from where this globe does; the picture rides on this globe's plates, so a pin stays on its own ground.</li>
-      <li>The short note on each period was written for this site and checked against the page it links to. The notes have not yet been reviewed by a geoscientist.</li>
+      <li>The short note on each period was written for this site and checked against the page it links to. The note on each scenario restates its authors' own summary, which it links to. The notes have not yet been reviewed by a geoscientist.</li>
     </ul>
   </div>
 </dialog>
