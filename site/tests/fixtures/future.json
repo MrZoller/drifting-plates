@@ -1,0 +1,1021 @@
+{
+ "note": "From pipeline/future.py: where pyGPlates puts each place under each scenario, read straight from the published files.",
+ "cases": [
+  {
+   "scenario": "novopangaea",
+   "place": "San Antonio",
+   "lon": -98.49,
+   "lat": 29.42,
+   "block": 101,
+   "ahead": 25.0,
+   "lonlat": [
+    -101.5475,
+    26.4935
+   ]
+  },
+  {
+   "scenario": "novopangaea",
+   "place": "San Antonio",
+   "lon": -98.49,
+   "lat": 29.42,
+   "block": 101,
+   "ahead": 37.5,
+   "lonlat": [
+    -113.8941,
+    26.6348
+   ]
+  },
+  {
+   "scenario": "novopangaea",
+   "place": "San Antonio",
+   "lon": -98.49,
+   "lat": 29.42,
+   "block": 101,
+   "ahead": 125.0,
+   "lonlat": [
+    -149.88,
+    13.9699
+   ]
+  },
+  {
+   "scenario": "novopangaea",
+   "place": "San Antonio",
+   "lon": -98.49,
+   "lat": 29.42,
+   "block": 101,
+   "ahead": 200.0,
+   "lonlat": [
+    -149.88,
+    13.9699
+   ]
+  },
+  {
+   "scenario": "novopangaea",
+   "place": "Miami",
+   "lon": -80.19,
+   "lat": 25.76,
+   "block": 101,
+   "ahead": 25.0,
+   "lonlat": [
+    -83.5012,
+    23.5217
+   ]
+  },
+  {
+   "scenario": "novopangaea",
+   "place": "Miami",
+   "lon": -80.19,
+   "lat": 25.76,
+   "block": 101,
+   "ahead": 37.5,
+   "lonlat": [
+    -95.3523,
+    26.0952
+   ]
+  },
+  {
+   "scenario": "novopangaea",
+   "place": "Miami",
+   "lon": -80.19,
+   "lat": 25.76,
+   "block": 101,
+   "ahead": 125.0,
+   "lonlat": [
+    -133.4637,
+    19.3379
+   ]
+  },
+  {
+   "scenario": "novopangaea",
+   "place": "Miami",
+   "lon": -80.19,
+   "lat": 25.76,
+   "block": 101,
+   "ahead": 200.0,
+   "lonlat": [
+    -133.4637,
+    19.3379
+   ]
+  },
+  {
+   "scenario": "novopangaea",
+   "place": "Dakar",
+   "lon": -17.47,
+   "lat": 14.72,
+   "block": 701,
+   "ahead": 25.0,
+   "lonlat": [
+    -13.4146,
+    18.9967
+   ]
+  },
+  {
+   "scenario": "novopangaea",
+   "place": "Dakar",
+   "lon": -17.47,
+   "lat": 14.72,
+   "block": 701,
+   "ahead": 37.5,
+   "lonlat": [
+    -3.1136,
+    21.9102
+   ]
+  },
+  {
+   "scenario": "novopangaea",
+   "place": "Dakar",
+   "lon": -17.47,
+   "lat": 14.72,
+   "block": 701,
+   "ahead": 125.0,
+   "lonlat": [
+    26.1375,
+    54.0361
+   ]
+  },
+  {
+   "scenario": "novopangaea",
+   "place": "Dakar",
+   "lon": -17.47,
+   "lat": 14.72,
+   "block": 701,
+   "ahead": 200.0,
+   "lonlat": [
+    26.1375,
+    54.0361
+   ]
+  },
+  {
+   "scenario": "novopangaea",
+   "place": "Sydney",
+   "lon": 151.21,
+   "lat": -33.87,
+   "block": 801,
+   "ahead": 25.0,
+   "lonlat": [
+    164.9245,
+    -22.7363
+   ]
+  },
+  {
+   "scenario": "novopangaea",
+   "place": "Sydney",
+   "lon": 151.21,
+   "lat": -33.87,
+   "block": 801,
+   "ahead": 37.5,
+   "lonlat": [
+    -177.8293,
+    -10.681
+   ]
+  },
+  {
+   "scenario": "novopangaea",
+   "place": "Sydney",
+   "lon": 151.21,
+   "lat": -33.87,
+   "block": 801,
+   "ahead": 125.0,
+   "lonlat": [
+    -157.7414,
+    -3.7307
+   ]
+  },
+  {
+   "scenario": "novopangaea",
+   "place": "Sydney",
+   "lon": 151.21,
+   "lat": -33.87,
+   "block": 801,
+   "ahead": 200.0,
+   "lonlat": [
+    -159.1433,
+    -2.0195
+   ]
+  },
+  {
+   "scenario": "novopangaea",
+   "place": "Vostok Station",
+   "lon": 106.84,
+   "lat": -78.46,
+   "block": 802,
+   "ahead": 25.0,
+   "lonlat": [
+    150.1532,
+    -65.5804
+   ]
+  },
+  {
+   "scenario": "novopangaea",
+   "place": "Vostok Station",
+   "lon": 106.84,
+   "lat": -78.46,
+   "block": 802,
+   "ahead": 37.5,
+   "lonlat": [
+    160.5483,
+    -57.334
+   ]
+  },
+  {
+   "scenario": "novopangaea",
+   "place": "Vostok Station",
+   "lon": 106.84,
+   "lat": -78.46,
+   "block": 802,
+   "ahead": 125.0,
+   "lonlat": [
+    163.9185,
+    -21.4089
+   ]
+  },
+  {
+   "scenario": "novopangaea",
+   "place": "Vostok Station",
+   "lon": 106.84,
+   "lat": -78.46,
+   "block": 802,
+   "ahead": 200.0,
+   "lonlat": [
+    163.6107,
+    -16.757
+   ]
+  },
+  {
+   "scenario": "pangaea-ultima",
+   "place": "San Antonio",
+   "lon": -98.49,
+   "lat": 29.42,
+   "block": 101,
+   "ahead": 25.0,
+   "lonlat": [
+    -101.5475,
+    26.4935
+   ]
+  },
+  {
+   "scenario": "pangaea-ultima",
+   "place": "San Antonio",
+   "lon": -98.49,
+   "lat": 29.42,
+   "block": 101,
+   "ahead": 37.5,
+   "lonlat": [
+    -109.3042,
+    25.9647
+   ]
+  },
+  {
+   "scenario": "pangaea-ultima",
+   "place": "San Antonio",
+   "lon": -98.49,
+   "lat": 29.42,
+   "block": 101,
+   "ahead": 125.0,
+   "lonlat": [
+    -136.0705,
+    24.7834
+   ]
+  },
+  {
+   "scenario": "pangaea-ultima",
+   "place": "San Antonio",
+   "lon": -98.49,
+   "lat": 29.42,
+   "block": 101,
+   "ahead": 250.0,
+   "lonlat": [
+    -85.9359,
+    2.8126
+   ]
+  },
+  {
+   "scenario": "pangaea-ultima",
+   "place": "Miami",
+   "lon": -80.19,
+   "lat": 25.76,
+   "block": 101,
+   "ahead": 25.0,
+   "lonlat": [
+    -83.5012,
+    23.5217
+   ]
+  },
+  {
+   "scenario": "pangaea-ultima",
+   "place": "Miami",
+   "lon": -80.19,
+   "lat": 25.76,
+   "block": 101,
+   "ahead": 37.5,
+   "lonlat": [
+    -91.0452,
+    24.2583
+   ]
+  },
+  {
+   "scenario": "pangaea-ultima",
+   "place": "Miami",
+   "lon": -80.19,
+   "lat": 25.76,
+   "block": 101,
+   "ahead": 125.0,
+   "lonlat": [
+    -118.3456,
+    30.2
+   ]
+  },
+  {
+   "scenario": "pangaea-ultima",
+   "place": "Miami",
+   "lon": -80.19,
+   "lat": 25.76,
+   "block": 101,
+   "ahead": 250.0,
+   "lonlat": [
+    -69.4056,
+    4.7564
+   ]
+  },
+  {
+   "scenario": "pangaea-ultima",
+   "place": "Dakar",
+   "lon": -17.47,
+   "lat": 14.72,
+   "block": 701,
+   "ahead": 25.0,
+   "lonlat": [
+    -13.4146,
+    18.9967
+   ]
+  },
+  {
+   "scenario": "pangaea-ultima",
+   "place": "Dakar",
+   "lon": -17.47,
+   "lat": 14.72,
+   "block": 701,
+   "ahead": 37.5,
+   "lonlat": [
+    -30.0429,
+    31.8084
+   ]
+  },
+  {
+   "scenario": "pangaea-ultima",
+   "place": "Dakar",
+   "lon": -17.47,
+   "lat": 14.72,
+   "block": 701,
+   "ahead": 125.0,
+   "lonlat": [
+    -57.2055,
+    49.509
+   ]
+  },
+  {
+   "scenario": "pangaea-ultima",
+   "place": "Dakar",
+   "lon": -17.47,
+   "lat": 14.72,
+   "block": 701,
+   "ahead": 250.0,
+   "lonlat": [
+    -93.797,
+    47.8914
+   ]
+  },
+  {
+   "scenario": "pangaea-ultima",
+   "place": "Sydney",
+   "lon": 151.21,
+   "lat": -33.87,
+   "block": 801,
+   "ahead": 25.0,
+   "lonlat": [
+    154.714,
+    -21.0605
+   ]
+  },
+  {
+   "scenario": "pangaea-ultima",
+   "place": "Sydney",
+   "lon": 151.21,
+   "lat": -33.87,
+   "block": 801,
+   "ahead": 37.5,
+   "lonlat": [
+    129.6588,
+    -15.8741
+   ]
+  },
+  {
+   "scenario": "pangaea-ultima",
+   "place": "Sydney",
+   "lon": 151.21,
+   "lat": -33.87,
+   "block": 801,
+   "ahead": 125.0,
+   "lonlat": [
+    98.7242,
+    -5.1566
+   ]
+  },
+  {
+   "scenario": "pangaea-ultima",
+   "place": "Sydney",
+   "lon": 151.21,
+   "lat": -33.87,
+   "block": 801,
+   "ahead": 250.0,
+   "lonlat": [
+    55.0425,
+    -13.0877
+   ]
+  },
+  {
+   "scenario": "pangaea-ultima",
+   "place": "Vostok Station",
+   "lon": 106.84,
+   "lat": -78.46,
+   "block": 802,
+   "ahead": 25.0,
+   "lonlat": [
+    122.1023,
+    -76.9485
+   ]
+  },
+  {
+   "scenario": "pangaea-ultima",
+   "place": "Vostok Station",
+   "lon": 106.84,
+   "lat": -78.46,
+   "block": 802,
+   "ahead": 37.5,
+   "lonlat": [
+    102.4938,
+    -75.3895
+   ]
+  },
+  {
+   "scenario": "pangaea-ultima",
+   "place": "Vostok Station",
+   "lon": 106.84,
+   "lat": -78.46,
+   "block": 802,
+   "ahead": 125.0,
+   "lonlat": [
+    34.8293,
+    -35.0299
+   ]
+  },
+  {
+   "scenario": "pangaea-ultima",
+   "place": "Vostok Station",
+   "lon": 106.84,
+   "lat": -78.46,
+   "block": 802,
+   "ahead": 250.0,
+   "lonlat": [
+    -3.2975,
+    -47.6297
+   ]
+  },
+  {
+   "scenario": "aurica",
+   "place": "San Antonio",
+   "lon": -98.49,
+   "lat": 29.42,
+   "block": 101,
+   "ahead": 25.0,
+   "lonlat": [
+    -101.5475,
+    26.4935
+   ]
+  },
+  {
+   "scenario": "aurica",
+   "place": "San Antonio",
+   "lon": -98.49,
+   "lat": 29.42,
+   "block": 101,
+   "ahead": 37.5,
+   "lonlat": [
+    -104.2429,
+    27.9286
+   ]
+  },
+  {
+   "scenario": "aurica",
+   "place": "San Antonio",
+   "lon": -98.49,
+   "lat": 29.42,
+   "block": 101,
+   "ahead": 125.0,
+   "lonlat": [
+    -145.1441,
+    17.9276
+   ]
+  },
+  {
+   "scenario": "aurica",
+   "place": "San Antonio",
+   "lon": -98.49,
+   "lat": 29.42,
+   "block": 101,
+   "ahead": 250.0,
+   "lonlat": [
+    178.073,
+    13.2608
+   ]
+  },
+  {
+   "scenario": "aurica",
+   "place": "Miami",
+   "lon": -80.19,
+   "lat": 25.76,
+   "block": 101,
+   "ahead": 25.0,
+   "lonlat": [
+    -83.5012,
+    23.5217
+   ]
+  },
+  {
+   "scenario": "aurica",
+   "place": "Miami",
+   "lon": -80.19,
+   "lat": 25.76,
+   "block": 101,
+   "ahead": 37.5,
+   "lonlat": [
+    -85.838,
+    25.4771
+   ]
+  },
+  {
+   "scenario": "aurica",
+   "place": "Miami",
+   "lon": -80.19,
+   "lat": 25.76,
+   "block": 101,
+   "ahead": 125.0,
+   "lonlat": [
+    -129.2771,
+    11.5458
+   ]
+  },
+  {
+   "scenario": "aurica",
+   "place": "Miami",
+   "lon": -80.19,
+   "lat": 25.76,
+   "block": 101,
+   "ahead": 250.0,
+   "lonlat": [
+    -165.8729,
+    8.052
+   ]
+  },
+  {
+   "scenario": "aurica",
+   "place": "Dakar",
+   "lon": -17.47,
+   "lat": 14.72,
+   "block": 701,
+   "ahead": 25.0,
+   "lonlat": [
+    -13.4146,
+    18.9967
+   ]
+  },
+  {
+   "scenario": "aurica",
+   "place": "Dakar",
+   "lon": -17.47,
+   "lat": 14.72,
+   "block": 701,
+   "ahead": 37.5,
+   "lonlat": [
+    -23.591,
+    15.7004
+   ]
+  },
+  {
+   "scenario": "aurica",
+   "place": "Dakar",
+   "lon": -17.47,
+   "lat": 14.72,
+   "block": 701,
+   "ahead": 125.0,
+   "lonlat": [
+    -83.9956,
+    1.5976
+   ]
+  },
+  {
+   "scenario": "aurica",
+   "place": "Dakar",
+   "lon": -17.47,
+   "lat": 14.72,
+   "block": 701,
+   "ahead": 250.0,
+   "lonlat": [
+    -173.1582,
+    11.1622
+   ]
+  },
+  {
+   "scenario": "aurica",
+   "place": "Sydney",
+   "lon": 151.21,
+   "lat": -33.87,
+   "block": 801,
+   "ahead": 25.0,
+   "lonlat": [
+    154.714,
+    -21.0605
+   ]
+  },
+  {
+   "scenario": "aurica",
+   "place": "Sydney",
+   "lon": 151.21,
+   "lat": -33.87,
+   "block": 801,
+   "ahead": 37.5,
+   "lonlat": [
+    156.9077,
+    -7.0738
+   ]
+  },
+  {
+   "scenario": "aurica",
+   "place": "Sydney",
+   "lon": 151.21,
+   "lat": -33.87,
+   "block": 801,
+   "ahead": 125.0,
+   "lonlat": [
+    164.2766,
+    2.8458
+   ]
+  },
+  {
+   "scenario": "aurica",
+   "place": "Sydney",
+   "lon": 151.21,
+   "lat": -33.87,
+   "block": 801,
+   "ahead": 250.0,
+   "lonlat": [
+    164.2766,
+    2.8458
+   ]
+  },
+  {
+   "scenario": "aurica",
+   "place": "Vostok Station",
+   "lon": 106.84,
+   "lat": -78.46,
+   "block": 802,
+   "ahead": 25.0,
+   "lonlat": [
+    122.1023,
+    -76.9485
+   ]
+  },
+  {
+   "scenario": "aurica",
+   "place": "Vostok Station",
+   "lon": 106.84,
+   "lat": -78.46,
+   "block": 802,
+   "ahead": 37.5,
+   "lonlat": [
+    149.3896,
+    -68.8788
+   ]
+  },
+  {
+   "scenario": "aurica",
+   "place": "Vostok Station",
+   "lon": 106.84,
+   "lat": -78.46,
+   "block": 802,
+   "ahead": 125.0,
+   "lonlat": [
+    145.4611,
+    -24.3837
+   ]
+  },
+  {
+   "scenario": "aurica",
+   "place": "Vostok Station",
+   "lon": 106.84,
+   "lat": -78.46,
+   "block": 802,
+   "ahead": 250.0,
+   "lonlat": [
+    143.2337,
+    -7.6245
+   ]
+  },
+  {
+   "scenario": "amasia",
+   "place": "San Antonio",
+   "lon": -98.49,
+   "lat": 29.42,
+   "block": 101,
+   "ahead": 25.0,
+   "lonlat": [
+    -101.5475,
+    26.4935
+   ]
+  },
+  {
+   "scenario": "amasia",
+   "place": "San Antonio",
+   "lon": -98.49,
+   "lat": 29.42,
+   "block": 101,
+   "ahead": 37.5,
+   "lonlat": [
+    -103.9171,
+    30.5146
+   ]
+  },
+  {
+   "scenario": "amasia",
+   "place": "San Antonio",
+   "lon": -98.49,
+   "lat": 29.42,
+   "block": 101,
+   "ahead": 125.0,
+   "lonlat": [
+    -108.5509,
+    43.5985
+   ]
+  },
+  {
+   "scenario": "amasia",
+   "place": "San Antonio",
+   "lon": -98.49,
+   "lat": 29.42,
+   "block": 101,
+   "ahead": 200.0,
+   "lonlat": [
+    -108.0337,
+    48.4177
+   ]
+  },
+  {
+   "scenario": "amasia",
+   "place": "Miami",
+   "lon": -80.19,
+   "lat": 25.76,
+   "block": 101,
+   "ahead": 25.0,
+   "lonlat": [
+    -83.5012,
+    23.5217
+   ]
+  },
+  {
+   "scenario": "amasia",
+   "place": "Miami",
+   "lon": -80.19,
+   "lat": 25.76,
+   "block": 101,
+   "ahead": 37.5,
+   "lonlat": [
+    -85.3522,
+    27.0777
+   ]
+  },
+  {
+   "scenario": "amasia",
+   "place": "Miami",
+   "lon": -80.19,
+   "lat": 25.76,
+   "block": 101,
+   "ahead": 125.0,
+   "lonlat": [
+    -86.7761,
+    39.9054
+   ]
+  },
+  {
+   "scenario": "amasia",
+   "place": "Miami",
+   "lon": -80.19,
+   "lat": 25.76,
+   "block": 101,
+   "ahead": 200.0,
+   "lonlat": [
+    -84.6191,
+    44.2906
+   ]
+  },
+  {
+   "scenario": "amasia",
+   "place": "Dakar",
+   "lon": -17.47,
+   "lat": 14.72,
+   "block": 701,
+   "ahead": 25.0,
+   "lonlat": [
+    -13.4146,
+    18.9967
+   ]
+  },
+  {
+   "scenario": "amasia",
+   "place": "Dakar",
+   "lon": -17.47,
+   "lat": 14.72,
+   "block": 701,
+   "ahead": 37.5,
+   "lonlat": [
+    -15.978,
+    20.7085
+   ]
+  },
+  {
+   "scenario": "amasia",
+   "place": "Dakar",
+   "lon": -17.47,
+   "lat": 14.72,
+   "block": 701,
+   "ahead": 125.0,
+   "lonlat": [
+    -14.8951,
+    28.8234
+   ]
+  },
+  {
+   "scenario": "amasia",
+   "place": "Dakar",
+   "lon": -17.47,
+   "lat": 14.72,
+   "block": 701,
+   "ahead": 200.0,
+   "lonlat": [
+    -15.5711,
+    30.5467
+   ]
+  },
+  {
+   "scenario": "amasia",
+   "place": "Sydney",
+   "lon": 151.21,
+   "lat": -33.87,
+   "block": 801,
+   "ahead": 25.0,
+   "lonlat": [
+    154.714,
+    -21.0605
+   ]
+  },
+  {
+   "scenario": "amasia",
+   "place": "Sydney",
+   "lon": 151.21,
+   "lat": -33.87,
+   "block": 801,
+   "ahead": 37.5,
+   "lonlat": [
+    161.6867,
+    -7.9556
+   ]
+  },
+  {
+   "scenario": "amasia",
+   "place": "Sydney",
+   "lon": 151.21,
+   "lat": -33.87,
+   "block": 801,
+   "ahead": 125.0,
+   "lonlat": [
+    -165.1195,
+    25.2179
+   ]
+  },
+  {
+   "scenario": "amasia",
+   "place": "Sydney",
+   "lon": 151.21,
+   "lat": -33.87,
+   "block": 801,
+   "ahead": 200.0,
+   "lonlat": [
+    -156.2603,
+    41.1725
+   ]
+  },
+  {
+   "scenario": "amasia",
+   "place": "Vostok Station",
+   "lon": 106.84,
+   "lat": -78.46,
+   "block": 802,
+   "ahead": 25.0,
+   "lonlat": [
+    122.1023,
+    -76.9485
+   ]
+  },
+  {
+   "scenario": "amasia",
+   "place": "Vostok Station",
+   "lon": 106.84,
+   "lat": -78.46,
+   "block": 802,
+   "ahead": 37.5,
+   "lonlat": [
+    122.1023,
+    -76.9485
+   ]
+  },
+  {
+   "scenario": "amasia",
+   "place": "Vostok Station",
+   "lon": 106.84,
+   "lat": -78.46,
+   "block": 802,
+   "ahead": 125.0,
+   "lonlat": [
+    122.1023,
+    -76.9485
+   ]
+  },
+  {
+   "scenario": "amasia",
+   "place": "Vostok Station",
+   "lon": 106.84,
+   "lat": -78.46,
+   "block": 802,
+   "ahead": 200.0,
+   "lonlat": [
+    122.1023,
+    -76.9485
+   ]
+  }
+ ],
+ "no_block": [
+  [
+   "Honolulu",
+   -157.86,
+   21.31
+  ],
+  [
+   "Reykjavik",
+   -21.94,
+   64.15
+  ],
+  [
+   "Auckland",
+   174.76,
+   -36.85
+  ],
+  [
+   "Suva",
+   178.44,
+   -18.14
+  ]
+ ],
+ "miami_to_dakar_km": {
+  "Novopangaea": {
+   "25": 7209,
+   "50": 10991,
+   "100": 11626,
+   "150": 11626,
+   "200": 11626
+  },
+  "Pangaea Ultima": {
+   "25": 7209,
+   "50": 5057,
+   "75": 6016,
+   "85": 6425,
+   "100": 7053,
+   "150": 3866,
+   "200": 4202,
+   "250": 5329
+  },
+  "Aurica": {
+   "25": 7209,
+   "50": 5887,
+   "100": 4700,
+   "150": 5527,
+   "200": 3229,
+   "250": 870
+  },
+  "Amasia": {
+   "25": 7209,
+   "50": 6776,
+   "100": 6956,
+   "150": 6102,
+   "200": 6102
+  }
+ }
+}

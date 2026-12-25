@@ -201,6 +201,8 @@ export function unrotate(q, v) {
 
 // Great-circle distance in kilometers between two unit vectors.
 export function kmBetween(a, b) {
-  const dot = Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]));
-  return 6371 * Math.acos(dot);
+  // By the cross product as well as the dot. An arc cosine alone turns a rounding error of one part in
+  // a million into several kilometers when two points nearly coincide.
+  const cross = Math.hypot(a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]);
+  return 6371 * Math.atan2(cross, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]);
 }

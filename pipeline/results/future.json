@@ -1,0 +1,272 @@
+{
+ "source": "Davies, Green & Duarte 2018, Mendeley Data 342zcbtvw9 v1, CC BY-NC 3.0",
+ "blocks": [
+  "North America",
+  "Greenland",
+  "South America",
+  "Western Eurasia",
+  "Eastern Eurasia",
+  "Africa",
+  "Somalia and Madagascar",
+  "Australia",
+  "East Antarctica",
+  "West Antarctica"
+ ],
+ "scenarios": {
+  "Novopangaea": {
+   "stored_at_myr_ahead": [
+    0.0,
+    25.0,
+    50.0,
+    100.0,
+    150.0,
+    200.0
+   ],
+   "ends_myr_ahead": 200.0
+  },
+  "Pangaea Ultima": {
+   "stored_at_myr_ahead": [
+    0.0,
+    25.0,
+    50.0,
+    75.0,
+    85.0,
+    100.0,
+    150.0,
+    200.0,
+    250.0
+   ],
+   "ends_myr_ahead": 250.0
+  },
+  "Aurica": {
+   "stored_at_myr_ahead": [
+    0.0,
+    25.0,
+    50.0,
+    100.0,
+    150.0,
+    200.0,
+    250.0
+   ],
+   "ends_myr_ahead": 250.0
+  },
+  "Amasia": {
+   "stored_at_myr_ahead": [
+    0.0,
+    25.0,
+    50.0,
+    100.0,
+    150.0,
+    200.0
+   ],
+   "ends_myr_ahead": 200.0
+  }
+ },
+ "worst_difference_from_pygplates_km": 0.0082,
+ "checked": {
+  "places": 25,
+  "times_ahead": [
+   10.0,
+   25.0,
+   37.5,
+   50.0,
+   80.0,
+   125.0,
+   175.0,
+   200.0,
+   225.0,
+   250.0
+  ]
+ },
+ "apart_before_the_fork": {
+  "North America": {
+   "+10": {
+    "novopangaea_from_the_other_three_km": 0,
+    "the_other_three_from_each_other_km": 0
+   },
+   "+25": {
+    "novopangaea_from_the_other_three_km": 0,
+    "the_other_three_from_each_other_km": 0
+   }
+  },
+  "South America": {
+   "+10": {
+    "novopangaea_from_the_other_three_km": 0,
+    "the_other_three_from_each_other_km": 0
+   },
+   "+25": {
+    "novopangaea_from_the_other_three_km": 0,
+    "the_other_three_from_each_other_km": 0
+   }
+  },
+  "Greenland": {
+   "+10": {
+    "novopangaea_from_the_other_three_km": 0,
+    "the_other_three_from_each_other_km": 0
+   },
+   "+25": {
+    "novopangaea_from_the_other_three_km": 0,
+    "the_other_three_from_each_other_km": 0
+   }
+  },
+  "Western Eurasia": {
+   "+10": {
+    "novopangaea_from_the_other_three_km": 0,
+    "the_other_three_from_each_other_km": 0
+   },
+   "+25": {
+    "novopangaea_from_the_other_three_km": 0,
+    "the_other_three_from_each_other_km": 0
+   }
+  },
+  "Eastern Eurasia": {
+   "+10": {
+    "novopangaea_from_the_other_three_km": 0,
+    "the_other_three_from_each_other_km": 0
+   },
+   "+25": {
+    "novopangaea_from_the_other_three_km": 0,
+    "the_other_three_from_each_other_km": 0
+   }
+  },
+  "Africa": {
+   "+10": {
+    "novopangaea_from_the_other_three_km": 0,
+    "the_other_three_from_each_other_km": 0
+   },
+   "+25": {
+    "novopangaea_from_the_other_three_km": 0,
+    "the_other_three_from_each_other_km": 0
+   }
+  },
+  "Somalia and Madagascar": {
+   "+10": {
+    "novopangaea_from_the_other_three_km": 12,
+    "the_other_three_from_each_other_km": 0
+   },
+   "+25": {
+    "novopangaea_from_the_other_three_km": 29,
+    "the_other_three_from_each_other_km": 0
+   }
+  },
+  "Madagascar": {
+   "+10": {
+    "novopangaea_from_the_other_three_km": 14,
+    "the_other_three_from_each_other_km": 0
+   },
+   "+25": {
+    "novopangaea_from_the_other_three_km": 34,
+    "the_other_three_from_each_other_km": 0
+   }
+  },
+  "Australia": {
+   "+10": {
+    "novopangaea_from_the_other_three_km": 431,
+    "the_other_three_from_each_other_km": 0
+   },
+   "+25": {
+    "novopangaea_from_the_other_three_km": 1082,
+    "the_other_three_from_each_other_km": 0
+   }
+  },
+  "East Antarctica": {
+   "+10": {
+    "novopangaea_from_the_other_three_km": 629,
+    "the_other_three_from_each_other_km": 0
+   },
+   "+25": {
+    "novopangaea_from_the_other_three_km": 1573,
+    "the_other_three_from_each_other_km": 0
+   }
+  },
+  "West Antarctica": {
+   "+10": {
+    "novopangaea_from_the_other_three_km": 633,
+    "the_other_three_from_each_other_km": 5
+   },
+   "+25": {
+    "novopangaea_from_the_other_three_km": 1581,
+    "the_other_three_from_each_other_km": 12
+   }
+  }
+ },
+ "miami_to_dakar_km": {
+  "today": 6600,
+  "ahead": {
+   "Novopangaea": {
+    "25": 7209,
+    "50": 10991,
+    "100": 11626,
+    "150": 11626,
+    "200": 11626
+   },
+   "Pangaea Ultima": {
+    "25": 7209,
+    "50": 5057,
+    "75": 6016,
+    "85": 6425,
+    "100": 7053,
+    "150": 3866,
+    "200": 4202,
+    "250": 5329
+   },
+   "Aurica": {
+    "25": 7209,
+    "50": 5887,
+    "100": 4700,
+    "150": 5527,
+    "200": 3229,
+    "250": 870
+   },
+   "Amasia": {
+    "25": 7209,
+    "50": 6776,
+    "100": 6956,
+    "150": 6102,
+    "200": 6102
+   }
+  }
+ },
+ "san_antonio_latitude": {
+  "Novopangaea": {
+   "100": 14.0,
+   "200": 14.0
+  },
+  "Pangaea Ultima": {
+   "100": 26.8,
+   "250": 2.8
+  },
+  "Aurica": {
+   "100": 20.4,
+   "250": 13.3
+  },
+  "Amasia": {
+   "100": 38.8,
+   "200": 48.4
+  }
+ },
+ "grid": {
+  "cells": [
+   720,
+   360
+  ],
+  "inside_an_outline": 0.4445,
+  "riding_a_block": 0.5496,
+  "numbers_stored": 4480
+ },
+ "places_that_ride_no_block": {
+  "Honolulu": null,
+  "Reykjavik": null,
+  "Auckland": null,
+  "Tokyo": "Eastern Eurasia",
+  "Manila": "Eastern Eurasia",
+  "Jakarta": "Eastern Eurasia",
+  "Havana": "North America",
+  "Colombo": "Eastern Eurasia",
+  "London": "Western Eurasia",
+  "Suva": null,
+  "Port Moresby": "Australia",
+  "Tehran": "Western Eurasia"
+ },
+ "bytes": 53327
+}
