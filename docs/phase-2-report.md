@@ -170,7 +170,8 @@ The gate reads "coastlines and motion show no seams". `pipeline/base.py` measure
 4. **Shading near the poles of the picture.** A pixel there covers a sliver of ground, and the shading picked out ripples. The pipeline smooths those rows east to west and the shader widens its step to span the same ground at any latitude.
 5. **Overlapping plates in the test.** The test first took the nearest crust as the plate on top and reported seams that were its own hatching. It now takes the plate the site draws last.
 6. **Blending in meters.** Heights are stored on a square-root scale. The shader turns each age's byte into meters and blends the meters, so a shore crosses a spot when the blended height does. A first version blended the stored bytes. For a spot going from +105 m to −900 m, that put the shore's crossing a quarter of the way from one map to the next, where the meters put it a tenth of the way.
-7. **The test measures what ships.** A first version measured the pictures before packing and the fill before shrinking. Measured as shipped, the worst age went from 14.2% to 16.3%, which is how the miss at 250 million years ago came to light.
+7. **An age with no reading does not pull the blend.** Where the maps have a reading at one age and none at the next, the picture stores a placeholder depth for the second. Blending toward it drew a sea that was never mapped. The height now comes from the age that has a reading, and the old-map picture fades toward today's surface across the gap.
+8. **The test measures what ships.** A first version measured the pictures before packing and the fill before shrinking. Measured as shipped, the worst age went from 14.2% to 16.3%, which is how the miss at 250 million years ago came to light.
 
 ### What was measured
 

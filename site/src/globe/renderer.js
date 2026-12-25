@@ -69,11 +69,11 @@ ${rampGlsl('seaTint', SEA_STOPS)}
     float s = (stored * 255.0 - 128.0) / 127.0;
     return sign(s) * s * s * uZMax;
   }
-  // Height in meters at a spot of a stack of pictures, for the moment on screen. Each age is turned
-  // into meters first and the meters are blended, so a shore crosses a spot when the blended height
-  // does, not when the stored bytes do.
-  float heightIn(sampler2DArray pictures, vec2 uv) {
-    return mix(meters(texture(pictures, vec3(uv, uLayers.x)).r), meters(texture(pictures, vec3(uv, uLayers.y)).r), uLayers.z);
+  // Height in meters at a spot of a stack of pictures, some part of the way from the earlier age to the
+  // later. Each age is turned into meters first and the meters are blended, so a shore crosses a
+  // spot when the blended height does, not when the stored bytes do.
+  float heightIn(sampler2DArray pictures, vec2 uv, float part) {
+    return mix(meters(texture(pictures, vec3(uv, uLayers.x)).r), meters(texture(pictures, vec3(uv, uLayers.y)).r), part);
   }
   // How brightly a slope is lit from the north-west of its own map, the way printed relief maps are.
   float shade(vec2 slope, float exaggeration) {
@@ -134,12 +134,18 @@ const PLATE_FRAGMENT = /* glsl */ `
   out vec4 fragColor;
   ${SHARED}
   ${PAST}
-  // x: whether the old maps have a reading here, 0 to 1. y: how much of an ice sheet lay here, 0 to 1.
-  vec2 knownAndIce(vec2 uv) {
+  // x: how far the old maps are used here, 0 to 1. y: how much of an ice sheet lay here, 0 to 1.
+  // z: how far toward the later age the height is taken.
+  // Where only one of the two ages has a reading, the other holds a placeholder depth. It must not
+  // pull the height toward itself and draw a sea that was never mapped: the height comes from the
+  // age that has a reading, and the old-map picture as a whole fades toward today's surface instead.
+  vec3 knownAndIce(vec2 uv) {
     float a = texture(uKnown, vec3(uv, uLayers.x)).r * 255.0;
     float b = texture(uKnown, vec3(uv, uLayers.y)).r * 255.0;
     float ice = mix(max(a - 1.0, 0.0), max(b - 1.0, 0.0), uLayers.z) / 254.0;
-    return vec2(mix(min(a, 1.0), min(b, 1.0), uLayers.z), smoothstep(0.3, 0.7, ice));
+    float early = smoothstep(0.25, 0.75, min(a, 1.0)) * (1.0 - uLayers.z);
+    float late = smoothstep(0.25, 0.75, min(b, 1.0)) * uLayers.z;
+    return vec3(early + late, smoothstep(0.3, 0.7, ice), late / max(early + late, 1e-4));
   }
   void main() {
     vec3 p = normalize(vPresent);
@@ -153,17 +159,17 @@ const PLATE_FRAGMENT = /* glsl */ `
     float ice = 0.0;
     vec2 slope = vec2(0.0);
     if (uMaps > 0.0) {
-      vec2 mask = knownAndIce(uv);
-      float past = uPast * uMaps * smoothstep(0.25, 0.75, mask.x);     // no reading: today's surface stays, carried back
-      float z = heightIn(uHeights, uv);
+      vec3 mask = knownAndIce(uv);
+      float past = uPast * uMaps * mask.x;                    // no reading: today's surface stays, carried back
+      float z = heightIn(uHeights, uv, mask.z);
       // Slopes, east and north, in meters per meter. Near the poles of the map a pixel covers little
       // ground east to west, so the step is widened there to span the same ground as anywhere else.
       float narrow = max(cos(lat), 0.08);
       vec2 east = vec2(uPixel.x / narrow, 0.0);
       vec2 north = vec2(0.0, -uPixel.y);
       slope = vec2(
-        (heightIn(uHeights, uv + east) - heightIn(uHeights, uv - east)) / (4.0 * 3.14159265359 * 6371000.0 * east.x * max(cos(lat), 0.02)),
-        (heightIn(uHeights, uv + north) - heightIn(uHeights, uv - north)) / (2.0 * 3.14159265359 * 6371000.0 * uPixel.y));
+        (heightIn(uHeights, uv + east, mask.z) - heightIn(uHeights, uv - east, mask.z)) / (4.0 * 3.14159265359 * 6371000.0 * east.x * max(cos(lat), 0.02)),
+        (heightIn(uHeights, uv + north, mask.z) - heightIn(uHeights, uv - north, mask.z)) / (2.0 * 3.14159265359 * 6371000.0 * uPixel.y));
       float land = clamp(z / max(fwidth(z), 1.0) + 0.5, 0.0, 1.0);        // a shoreline about a pixel soft
       vec3 dry = landTint(max(z, 0.0)) * (0.80 + 0.62 * shade(slope, ${(LAND_EXAGGERATION * 3).toFixed(1)}));
       vec3 sea = seaTint(max(-z, 0.0)) * (0.92 + 0.55 * shade(slope, ${(SEA_EXAGGERATION * 3).toFixed(1)}));
@@ -210,7 +216,7 @@ const BASE_FRAGMENT = /* glsl */ `
     float shine = 1.0;
     if (uMaps > 0.0) {
       vec2 uv = vec2(atan(w.y, w.x) / 6.28318530718 + 0.5, 0.5 - asin(clamp(w.z, -1.0, 1.0)) / 3.14159265359);
-      float z = heightIn(uFill, uv);
+      float z = heightIn(uFill, uv, uLayers.z);
       float land = clamp(z / max(fwidth(z), 1.0) + 0.5, 0.0, 1.0);
       float ice = smoothstep(0.3, 0.7, mix(texture(uFillIce, vec3(uv, uLayers.x)).r, texture(uFillIce, vec3(uv, uLayers.y)).r, uLayers.z));
       vec3 filled = mix(mix(seaTint(max(-z, 0.0)) * 0.92, landTint(max(z, 0.0)) * 0.80, land), ICE_TINT * 0.93, ice);
