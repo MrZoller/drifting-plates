@@ -72,6 +72,8 @@ The three line styles are for the past. A scenario is not a degree of knowing, s
 
 ![The mark: a teal globe parted by a stepped orange ridge, outlined in ink](img/mark.svg)
 
+![The header on a phone: on arrival with the line under the name, and 250 million years back with the line folded away](img/masthead.webp)
+
 - **Card.** Paper, a 1 px ink border, corners of 3 px, and a hard shadow 3 px straight down. No soft shadows.
 - **Buttons.** The same border and hard shadow. One primary button per view, in the pin's color. A pressed button drops 2 px onto its shadow.
 - **Tags.** Small paper labels on the globe, tilted a few degrees, as on a museum model.
