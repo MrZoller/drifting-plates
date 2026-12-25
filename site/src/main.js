@@ -11,10 +11,12 @@ import { Paleo, layersAt } from './globe/paleo.js';
 import { loadOutlines } from './globe/outlines.js';
 import { loadPlates, outlinesAt, streaksAt, stretchesAt } from './globe/plates.js';
 import { PlateMap } from './globe/platemap.js';
-import { fillRotations, loadMotion, lonLatToVec, vecToLonLat } from './geo/rotate.js';
+import { fillRotations, loadMotion, lonLatToVec, rotate, slerp, vecToLonLat } from './geo/rotate.js';
+import { aheadRotation, blockAt, blockCaps, blockMasks, blockUnder, landInView, landView, loadFuture, scenarioOf, strokeGrains, turnsAhead } from './geo/future.js';
 import { findCrust, loadMesh } from './geo/mesh.js';
-import { CERTAINTY, PERIODS, SPAN, ageToX, ageWords, letteringOn, periodAt, periodAtX, periodSpan, snapAge, xToAge } from './time.js';
-import { coordinateName, readout } from './readout.js';
+import { CERTAINTY, FORK, FUTURE, PERIODS, SPAN, ageToTrack, ageToX, ageWords, letteringOn, periodAt, periodAtX, periodSpan, snapAge, trackToAge } from './time.js';
+import { coordinateName, readout, readoutAhead } from './readout.js';
+import { NEAR_FUTURE, NOT_A_FORECAST, SCENARIOS, SCENARIO_MORE, SHARED, aheadLimit, branchOffset, scenarioNamed } from './scenarios.js';
 import { PERIOD_NOTES } from './period-notes.js';
 import { Places, placeLabel } from './places.js';
 import { NONE, SEA_WORDS, Sea, readingAt, seaSummary, spans } from './sea.js';
@@ -42,10 +44,11 @@ const el = {
   tagSea: $('period-tag-sea'), sea: $('sea'), seaLegend: $('sea-legend'),
   playPast: $('play-past'), playToday: $('play-today'), credit: $('credit'),
   sources: $('sources'), sourceList: $('source-list'), loadingWords: $('loading-words'),
+  past: $('past'), fork: $('fork'), scenarios: $('scenarios'), faceLand: $('face-land'), goAhead: $('go-ahead'),
 };
 
 const state = {
-  age: 0,              // shown age, million years before today
+  age: 0,              // shown age, million years before today; negative for a time ahead of today
   target: 0,           // the age the timeline was last set to; the shown age eases toward it
   playing: 0,          // +1 back in time, -1 toward today, 0 stopped
   rate: PLAY_RATE,
@@ -53,10 +56,13 @@ const state = {
   outlines: true,      // whether today's coasts and borders are drawn over the globe
   latitude: true,      // whether the equator and the other latitude lines are drawn
   plates: false,       // whether the plates view is on
+  scenario: null,      // the future scenario picked, by its key; none until the visitor picks at the fork
+  end: 0,              // where the current run stops if nothing else stops it
   ownPace: false,      // the current run set its own rate, such as the first run
   stopAt: null,        // where the current run ends
   pin: null,
   follow: false,       // the camera keeps the pin in view
+  landTarget: null,    // where the camera is heading to keep land in view on a run ahead of today: [longitude, latitude]
   idle: true,          // the globe turns slowly until someone touches anything
   flight: null,        // a camera move in progress
 };
@@ -64,12 +70,21 @@ const state = {
 let globe, overlay, controls, motion, mesh;
 // The plates view's data arrives the first time the view is opened. shown: what was worked out for the age last drawn.
 const plates = { data: null, map: null, loading: null, shown: { age: null, stretches: [], streaks: [] } };
+// The future scenarios: their data, each block's rotation as the globe shows it now, and a change
+// of scenario that is under way.
+const ahead = { data: null, loading: null, turns: null, swap: null };
+const NEAR_RATE = 10;            // million years per second, at most, on a run from today to the fork
+const SWAP_S = 0.45;           // the blocks take this long to move from one scenario's places to another's
+const LAND_AWAY = 0.12;         // with less of the land than this facing the viewer, the continents count as out of sight
+const TRAIL_STEP = 5;          // a pin's path ahead is worked out every this many million years
+let pastShare = 0.77;          // the past's share of the timeline's width; the stylesheet decides it
+let wasAhead = false;
 const places = new Places(DATA);
 const sea = new Sea(DATA);
 const paleo = new Paleo(DATA, () => { globe?.setAge(state.age); requestFrame(); });
 let frameRequested = false;
 let lastTime = 0;
-let drawnAge = -1;
+let drawnAge = NaN;
 let slowFrames = 0;
 let pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
 let placeChoice = 0;        // goes up whenever a place is chosen or cleared, so a slow answer can tell it is out of date
@@ -116,11 +131,17 @@ async function start() {
     },
     tap: onTap,
   });
+  // The address is read once, before anything can draw: a frame drawn while the scenarios are on
+  // their way must not find a view to save and write an empty address over the link.
+  const linked = decodeLink(location.hash);
   bindUi();
   new ResizeObserver(resize).observe(el.stage);
   resize();
+  // A link to a time ahead needs the scenarios before it can be shown.
+  if (linked.age !== null && linked.age < 0) await loadAhead().catch((error) => console.warn('The future scenarios did not load.', error));
   app.dataset.state = 'ready';
-  restoreFromLink();
+  restoreFromLink(linked);
+  linkRestored = true;
   setAgeUi(state.age);
   requestFrame();
   // The place list is not needed for the first picture; fetch it once that is up. The time limit
@@ -130,6 +151,8 @@ async function start() {
   // Nor are today's outlines, which only help once the globe has left today.
   whenIdle(() => loadOutlines(DATA).then((outlines) => { globe.setOutlines(outlines, state.outlines); requestFrame(); })
     .catch((error) => console.warn("Today's outlines did not load.", error)));
+  // Nor are the future scenarios, which nobody reaches in the first second.
+  whenIdle(() => loadAhead().catch((error) => console.warn('The future scenarios did not load.', error)));
   // Nor are the ancient shorelines: until they arrive the globe carries today's surface back.
   globe.setPaleo(paleo);
   whenIdle(() => paleo.load(() => layersAt(paleo.meta.ages, state.age).lower).catch((error) => console.warn('The ancient maps did not load.', error)));
@@ -163,6 +186,54 @@ function loadPlatesData() {
   return plates.loading;
 }
 
+// The future scenarios: where each of ten blocks is at each stored time, and which block each spot
+// of today's globe rides. Small, and fetched once the first picture is up.
+function loadAhead() {
+  ahead.loading ??= fetch(`${DATA}future.json`).then((r) => {
+    if (!r.ok) throw new Error(`future.json: ${r.status}`);
+    return r.json();
+  }).then((json) => {
+    ahead.data = loadFuture(json);
+    globe.setBlocks(blockMasks(ahead.data), ahead.data.width, ahead.data.height, strokeGrains(ahead.data), blockCaps(ahead.data));
+    refreshPinAhead();
+    setScenarioUi();
+    requestFrame();
+  }).catch((error) => {
+    ahead.loading = null;
+    throw error;
+  });
+  return ahead.loading;
+}
+
+// How far ahead time may go: nowhere until the scenarios have loaded, to the fork until one is
+// picked, then to where that one ends.
+const limitAhead = () => (ahead.data ? aheadLimit(state.scenario) : 0);
+
+// Each block's rotation at a time ahead, in the picked scenario or, before one is picked, on the
+// path three of the four share.
+const turnsAt = (far) => turnsAhead(ahead.data, scenarioOf(ahead.data, state.scenario ?? SHARED), far);
+
+// The future on the globe. A change of scenario is not a jump: each block glides from where one
+// scenario has it to where the other does, so the eye can follow which continent went where.
+function stepAhead(dt) {
+  if (!ahead.data) return false;
+  const far = Math.max(0, -state.age);
+  let turns = turnsAt(far);
+  let moving = false;
+  if (ahead.swap) {
+    ahead.swap.t = reducedMotion.matches ? 1 : Math.min(1, ahead.swap.t + dt / SWAP_S);
+    const t = ahead.swap.t;
+    if (t >= 1) ahead.swap = null;
+    else {
+      turns = turns.map((q, b) => slerp(ahead.swap.from[b], q, t * t * (3 - 2 * t)));
+      moving = true;
+    }
+  }
+  ahead.turns = turns;
+  globe.setFuture(far, turns);
+  return moving;
+}
+
 // ---------- frame loop ----------
 
 function requestFrame() {
@@ -182,8 +253,12 @@ function frame(time) {
   let moving = false;
 
   if (state.playing) {
-    let next = state.target + state.playing * state.rate * dt;
-    const end = state.stopAt ?? (state.playing > 0 ? SPAN : 0);
+    // From today to the fork is a short step on this timeline, and the globe changes from a model to a
+    // sketch on the way. A run ahead takes it at no more than NEAR_RATE, so both can be seen.
+    const rate = state.playing < 0 && state.target <= 0 && state.target > -FORK ? Math.min(state.rate, NEAR_RATE) : state.rate;
+    let next = state.target + state.playing * rate * dt;
+    // no run goes past what the picked scenario holds, whatever it set out for
+    const end = state.playing < 0 ? Math.max(state.end, -limitAhead()) : state.end;
     if ((state.playing > 0 && next >= end) || (state.playing < 0 && next <= end)) {
       next = end;
       state.target = next;
@@ -216,9 +291,21 @@ function frame(time) {
   if (state.flight && stepFlight(dt)) moving = true;
 
   if (state.age !== drawnAge) {
-    fillRotations(motion, state.age, globe.rotations);
-    globe.setAge(state.age);
+    const past = Math.max(0, state.age);        // ahead of today the plates stay where they are today, under the sketch
+    fillRotations(motion, past, globe.rotations);
+    globe.setAge(past);
     setAgeUi(state.age);
+  }
+  if (stepAhead(dt)) moving = true;
+  if ((state.age < 0) !== wasAhead) {
+    wasAhead = state.age < 0;
+    setAheadUi(wasAhead);
+  }
+  let landAway = false;
+  if (wasAhead && ahead.turns) {
+    // the control that turns the globe to the land stands out while most of the land is out of sight
+    landAway = landInView(ahead.data, ahead.turns, lonLatToVec(globe.view.lon, globe.view.lat)) < LAND_AWAY;
+    el.faceLand.classList.toggle('away', landAway);
   }
   if (globe.easeMaps(reducedMotion.matches ? 1 : dt)) moving = true;
   if (globe.easePlates(reducedMotion.matches ? 1 : dt)) moving = true;
@@ -234,14 +321,22 @@ function frame(time) {
   if (state.follow && now && !state.flight) {
     const [lon, lat] = vecToLonLat(now);
     if (easeView(lon, Math.max(-70, Math.min(70, lat * 0.85)), dt, 0.4)) moving = true;
-  }
+  } else if (state.follow && !state.pin && !state.flight && wasAhead && ahead.turns) {
+    // With no pin to follow, a run ahead of today keeps land in view. When the continents drift out
+    // of sight the globe comes round, slowly, to where it will see the most land when the run ends.
+    if (state.playing && landAway && !state.landTarget) state.landTarget = landView(ahead.data, turnsAt(Math.max(0, -state.end)));
+    if (state.landTarget) {
+      if (easeView(state.landTarget[0], state.landTarget[1], dt, 1.1, 0.5)) moving = true;       // near enough: this is a view, not a mark to hit
+      else state.landTarget = null;
+    }
+  } else state.landTarget = null;
   if ((globe.view.zoom > 1.001) !== zoomedIn) {
     zoomedIn = !zoomedIn;
     el.stage.classList.toggle('zoomed', zoomedIn);        // the marks over the globe fade at the edge only while zoomed in
   }
   globe.place();
   globe.render();
-  overlay.draw(state.pin, state.age, now, platesStrength > 0 ? { ...plates.shown, strength: platesStrength } : null);
+  overlay.draw(state.pin, state.age, now, platesStrength > 0 ? { ...plates.shown, strength: platesStrength } : null, state.pin?.ahead ?? null);
   if (state.age !== drawnAge) {
     drawnAge = state.age;
     setReadout(now);
@@ -289,8 +384,12 @@ function buildTimeline() {
     const right = ageToX(c.from) * 100;
     return `<i class="${c.line}" style="left:${left.toFixed(2)}%;width:${(right - left - 0.8).toFixed(2)}%"></i>`;
   }).join('');
-  el.handle.style.left = '100%';
-  new ResizeObserver(fitNames).observe(el.track);
+  drawFork();
+  new ResizeObserver(() => {
+    pastShare = el.past.offsetWidth / el.track.offsetWidth || pastShare;
+    fitNames();
+    setAgeUi(state.age);
+  }).observe(el.track);
   document.fonts?.ready.then(fitNames);
 }
 
@@ -311,27 +410,139 @@ function fitNames() {
   items.forEach((i, k) => i.classList.toggle('fits', named && fits[k]));
 }
 
+// The timeline's future: one line from today to the fork, then a branch for each scenario, each as
+// long as its scenario runs. The picked one is drawn in ink, over the others.
+function drawFork() {
+  const mid = 20;
+  const branch = (s) => {
+    let d = `M${FORK} ${mid}`;
+    for (let a = FORK + 5; a <= s.ends; a += 5) d += `L${a} ${(mid + branchOffset(s.key, a)).toFixed(2)}`;
+    const y = mid + branchOffset(s.key, s.ends);
+    const on = s.key === state.scenario ? ' class="chosen"' : '';
+    return `<path${on} d="${d}"/><path${on} d="M${s.ends} ${(y - 3.5).toFixed(2)}V${(y + 3.5).toFixed(2)}"/>`;
+  };
+  const order = [...SCENARIOS].sort((a, b) => (a.key === state.scenario) - (b.key === state.scenario));
+  el.fork.innerHTML = `${order.map(branch).join('')}<path class="stem" d="M0 ${mid}H${FORK}"/>`;
+}
+
+// What stands beside the time: the geologic period and its note or, ahead of today, the scenario.
+function besideTime(shown) {
+  if (shown >= 0) {
+    const { name, color } = periodAt(shown);
+    return { name, color, ...PERIOD_NOTES[name] };
+  }
+  const s = scenarioNamed(state.scenario);
+  if (!s) return { ...NEAR_FUTURE, color: null, more: SCENARIO_MORE };
+  return { name: s.name, color: null, note: `${s.note} ${NOT_A_FORECAST}`, more: SCENARIO_MORE };
+}
+
 function setAgeUi(age) {
   const shown = snapAge(age);
   const words = ageWords(shown);
   if (el.when.textContent !== words) el.when.textContent = words;
-  const { name: period, color } = periodAt(shown);
-  if (el.period.textContent !== period || !el.periodNote.textContent) {
-    el.period.textContent = period;
-    el.periodChip.style.background = color;
-    const { note, more } = PERIOD_NOTES[period];
-    el.periodNote.textContent = note;
-    el.periodMore.textContent = more[0];
-    el.periodMore.href = more[1];
+  const beside = besideTime(shown);
+  if (el.period.textContent !== beside.name || !el.periodNote.textContent) {
+    el.period.textContent = beside.name;
+    el.periodChip.style.background = beside.color ?? '';
+    el.periodChip.classList.toggle('sketch', !beside.color);       // no period has a color yet; the chip is hatched like the sketch
+    el.periodNote.textContent = beside.note;
+    el.periodMore.textContent = beside.more[0];
+    el.periodMore.href = beside.more[1];
   }
-  el.handle.style.left = `${(ageToX(age) * 100).toFixed(3)}%`;
+  el.handle.style.left = `${(ageToTrack(age, pastShare) * 100).toFixed(3)}%`;
+  // past the fork the handle rides the picked scenario's branch
+  el.handle.style.transform = age < 0 ? `translateY(${branchOffset(state.scenario, -age).toFixed(2)}px)` : '';
   el.track.setAttribute('aria-valuenow', String(-Math.round(shown)));
-  el.track.setAttribute('aria-valuetext', `${words}, ${period}`);
+  el.track.setAttribute('aria-valuetext', `${words}, ${beside.name}`);
 }
 
 function setTarget(age) {
-  state.target = Math.max(0, Math.min(SPAN, age));
+  state.target = Math.max(-limitAhead(), Math.min(SPAN, age));
   requestFrame();
+}
+
+// What changes on the page when time passes today, either way: the scenarios take the place of the
+// keys to the past, and the plates view, which has no future data, gives its corner to the control
+// that turns the globe to the land.
+function setAheadUi(on) {
+  app.classList.toggle('ahead-of-today', on);
+  el.scenarios.hidden = !on;
+  el.plates.hidden = on;
+  el.faceLand.hidden = !on;
+  globe.setPlates(plates.map?.texture ?? null, state.plates && !on);
+  resize();
+}
+
+function setScenarioUi() {
+  for (const b of el.scenarios.children) b.setAttribute('aria-pressed', String(b.dataset.key === state.scenario));
+  el.track.setAttribute('aria-valuemax', String(limitAhead()));
+  drawFork();
+}
+
+// The fork is where the visitor picks: the site does not pick a future for them.
+let askedAt = -1e9;
+let nudgedAt = -1e9;
+function askScenario() {
+  const now = performance.now();
+  if (now - nudgedAt > 1500) {                  // a drag asks on every move; the nudge runs once through
+    el.scenarios.classList.remove('ask');
+    void el.scenarios.offsetWidth;              // lets the nudge run again
+    el.scenarios.classList.add('ask');
+    nudgedAt = now;
+  }
+  const picked = scenarioNamed(state.scenario);
+  if (now - askedAt > 5000) {
+    toast(picked ? `Four published scenarios part here. Pick one, or play on with ${picked.name}.` : 'Four published scenarios part here. Pick one to go on.');
+  }
+  askedAt = now;
+}
+
+function chooseScenario(key) {
+  if (!ahead.data || !scenarioNamed(key)) return;
+  touched();
+  cancelFlight();
+  const atFork = Math.abs(state.target + FORK) < 0.5;
+  const limit = aheadLimit(key);
+  if (key !== state.scenario) {
+    if (ahead.turns && state.age < 0) ahead.swap = { from: ahead.turns, t: 0 };
+    state.scenario = key;
+    if (state.target < -limit) {                // the new scenario ends sooner than the time shown
+      if (state.playing) stopPlaying();
+      state.target = -limit;
+      state.age = -limit;
+    }
+  }
+  // A run headed ahead of today now ends where the picked scenario does. That holds for a pick made on
+  // the way to the fork too, the same one or another: it is a pick, and the run does not stop to ask again.
+  if (state.playing < 0 && state.end < 0) {
+    state.end = -limit;
+    if (state.stopAt !== null) state.stopAt = -limit;
+  }
+  setScenarioUi();
+  refreshPinAhead();
+  drawnAge = NaN;
+  if (atFork && !state.playing) play(-1);       // a tap on a branch at the fork sets off along it, the one already picked or another
+  else announce();
+  saveLink();                                   // the address names the scenario at once, not when the globe comes to rest
+  requestFrame();
+}
+
+// Into the future from wherever time stands: to the fork, or along the picked scenario to its end.
+async function intoFuture() {
+  if (!ahead.data) {
+    try {
+      await loadAhead();
+    } catch {
+      toast('The future scenarios did not load. Check the connection and try again.');
+      return;
+    }
+  }
+  const limit = limitAhead();
+  if (state.target <= -limit) {
+    if (!state.scenario) askScenario();
+    return;
+  }
+  play(-1, { stopAt: -limit, rate: Math.max(4, (limit + Math.max(0, state.target)) / FIRST_RUN_SECONDS) });
 }
 
 // A camera move that is under way, and whatever was to follow it, such as the first run.
@@ -343,12 +554,23 @@ function play(direction, { stopAt = null, rate = null } = {}) {
   touched();
   cancelFlight();
   if (direction > 0 && state.target >= SPAN) return;
-  if (direction < 0 && state.target <= 0) return;
+  if (direction < 0 && state.target <= -limitAhead()) {
+    if (!ahead.data) loadAhead().then(() => play(direction, { stopAt, rate })).catch(() => toast('The future scenarios did not load. Check the connection and try again.'));
+    else if (!state.scenario) askScenario();
+    return;
+  }
   state.playing = direction;
+  // Today is a place to rest whichever way time is running: a run stops there, and the next one goes on.
+  // So is the fork, for a run that comes to it from today's side, whether or not a scenario has been
+  // picked before: it is where one is picked, and the one place a pick can be changed before time runs on.
+  const nearSide = state.target > -FORK + 0.5;
+  if (direction < 0 && state.target <= 0 && nearSide && stopAt !== null && stopAt < -FORK) stopAt = -FORK;
   state.stopAt = stopAt;
+  state.end = stopAt ?? (direction > 0 ? (state.target < 0 ? 0 : SPAN) : (state.target > 0 ? 0 : (nearSide ? -FORK : -limitAhead())));
   state.ownPace = rate !== null;
   state.rate = rate ?? SPEEDS[state.speed].rate;
-  if (state.pin) state.follow = true;
+  state.follow = true;         // the pin, or ahead of today and with no pin, the land
+  state.landTarget = null;
   if (reducedMotion.matches && stopAt !== null) {        // no long animations: go straight there
     state.target = stopAt;
     state.age = stopAt;
@@ -359,12 +581,14 @@ function play(direction, { stopAt = null, rate = null } = {}) {
 }
 
 function stopPlaying(arrived = false) {
+  const forward = state.playing < 0;
   state.playing = 0;
   state.stopAt = null;
   state.target = snapAge(state.target);
   if (!arrived) state.age = state.target;
   setPlayButtons();
   announce();
+  if (arrived && forward && ahead.data && Math.abs(state.target + FORK) < 0.5) askScenario();      // a run has come to the fork
   requestFrame();
 }
 
@@ -372,13 +596,34 @@ function setPlayButtons() {
   el.playPast.setAttribute('aria-pressed', String(state.playing > 0));
   el.playToday.setAttribute('aria-pressed', String(state.playing < 0));
   el.playPast.setAttribute('aria-label', state.playing > 0 ? 'Pause' : 'Play back in time');
-  el.playToday.setAttribute('aria-label', state.playing < 0 ? 'Pause' : 'Play toward today');
+  el.playToday.setAttribute('aria-label', state.playing < 0 ? 'Pause' : 'Play forward in time');
 }
 
 // ---------- the pin ----------
 
 function pinNow() {
-  return state.pin ? pinPosition(motion, state.pin, state.age) : null;
+  if (!state.pin) return null;
+  return state.age < 0 ? pinAhead(state.pin, ahead.turns) : pinPosition(motion, state.pin, state.age);
+}
+
+// Where a pin is at a time ahead: carried by its block, or nowhere the scenarios say.
+// turns: each block's rotation then.
+function pinAhead(pin, turns) {
+  return turns && pin.block >= 0 ? rotate(turns[pin.block], pin.present) : null;
+}
+
+// Which block carries the pin, and its path through the picked scenario, or along the shared path to
+// the fork before one is picked. Worked out again when the pin, the scenario or the data changes.
+function refreshPinAhead() {
+  const pin = state.pin;
+  if (!pin || !ahead.data) return;
+  pin.block = blockAt(ahead.data, pin.lon, pin.lat);
+  pin.ahead = null;
+  if (pin.block < 0) return;
+  const scenario = scenarioOf(ahead.data, state.scenario ?? SHARED);
+  const pts = [];
+  for (let far = 0; far <= aheadLimit(state.scenario); far += TRAIL_STEP) pts.push(rotate(aheadRotation(scenario, pin.block, far), pin.present));
+  pin.ahead = { pts, step: TRAIL_STEP };
 }
 
 // Drop a pin on a piece of crust: what findCrust returned for a tap, or crustToday for a place
@@ -388,6 +633,7 @@ function dropPin(crust, name, { run = true, personal = false, subject, context =
   placeChoice += 1;
   state.pin = makePin(motion, crust, { name, subject, personal });
   state.pin.context = context;          // the state or country, shown beside the name
+  refreshPinAhead();
   const { lon, lat } = state.pin;
   el.pick.hidden = true;
   el.pinned.hidden = false;
@@ -397,8 +643,8 @@ function dropPin(crust, name, { run = true, personal = false, subject, context =
   el.formNote.textContent = '';
   attachSea();
   touched();
-  drawnAge = -1;
-  if (run && state.age < 0.5) {
+  drawnAge = NaN;
+  if (run && Math.abs(state.age) < 0.5) {
     const stop = Math.min(FIRST_STOP, Math.floor(state.pin.until));
     flyTo(lon, lat * 0.85, () => {
       if (stop >= 1) play(1, { stopAt: stop, rate: Math.max(4, stop / FIRST_RUN_SECONDS) });
@@ -423,19 +669,28 @@ function clearPin() {
   el.pick.hidden = false;
   el.input.value = '';
   showMatches([]);
-  drawnAge = -1;
+  drawnAge = NaN;
   requestFrame();
   el.input.focus({ preventScroll: true });
 }
 
 function setReadout(now) {
   if (!state.pin) return;
-  const lat = now ? vecToLonLat(now)[1] : null;
-  const r = readout(state.pin, snapAge(state.age), lat, seaFor(state.pin, snapAge(state.age)));
+  const shown = snapAge(state.age);
+  // Ahead of today the sentence is worked out from where the scenario puts the place, not from where
+  // the globe is drawing it: during a change of scenario the pin is still gliding from its old place,
+  // and the sentence names the new scenario from its first frame.
+  const there = state.age < 0 ? (ahead.data ? pinAhead(state.pin, turnsAt(-state.age)) : null) : now;
+  const lat = there ? vecToLonLat(there)[1] : null;
+  const r = shown < 0 ? readoutAhead(state.pin, -shown, lat, scenarioNamed(state.scenario)?.name ?? null)
+    : readout(state.pin, shown, lat, seaFor(state.pin, shown));
   if (el.main.textContent !== r.main) el.main.textContent = r.main;
   if (el.note.textContent !== r.note) el.note.textContent = r.note;
-  $('go-back').hidden = state.age >= Math.min(state.pin.until, SPAN) - 0.5;
-  $('go-today').hidden = state.age < 0.5;
+  // two next steps at most: further the way time last went, and back to today
+  $('go-back').hidden = state.age < -0.5 || state.age >= Math.min(state.pin.until, SPAN) - 0.5;
+  $('go-today').hidden = Math.abs(state.age) < 0.5;
+  el.goAhead.hidden = state.age > 0.5 || (ahead.data !== null && state.age <= -limitAhead() + 0.5);
+  el.goAhead.textContent = state.age < -0.5 ? 'Go further ahead' : 'Into the future';
 }
 
 // Screen readers hear the result when time comes to rest, not every step along the way.
@@ -443,6 +698,13 @@ function setReadout(now) {
 // brought up to date on the next frame, and would still describe the time before.
 function announce() {
   const age = snapAge(state.target);
+  if (age < 0) {
+    const s = scenarioNamed(state.scenario);
+    const words = `${ageWords(age)}, ${s ? `in the ${s.name} scenario` : 'before the scenarios part'}.`;
+    const there = state.pin && ahead.data ? pinAhead(state.pin, turnsAt(-age)) : null;
+    el.status.textContent = state.pin ? `${words} ${readoutAhead(state.pin, -age, there ? vecToLonLat(there)[1] : null, s?.name ?? null).main}` : words;
+    return;
+  }
   const words = `${ageWords(age)}, ${periodAt(age).name}.`;
   if (!state.pin) {
     el.status.textContent = words;
@@ -506,6 +768,14 @@ function onTap(x, y) {
   touched();
   const world = globe.fromScreen(x, y);
   if (!world) return;
+  if (state.age < 0) {
+    // ahead of today the ground under a finger is a block's: turn it back to find the place it is today
+    const under = ahead.turns ? blockUnder(ahead.data, ahead.turns, world) : null;
+    const [lon, lat] = under ? vecToLonLat(under.present) : [0, 0];
+    const near = under && places.rows.length ? places.nearest(lat, lon) : null;
+    if (!under || !pinToday(lon, lat, ...spotName(near, lat, lon, { run: false }))) toast('The scenarios move ten blocks of continent. Tap one of them.');
+    return;
+  }
   const hit = findCrust(mesh, globe.rotations, state.age, world);
   if (!hit) {
     toast('That sea floor has since sunk into the mantle. Tap ground that still exists today.');
@@ -549,11 +819,11 @@ function touched() {
   state.idle = false;
 }
 
-function easeView(lon, lat, dt, seconds) {
+function easeView(lon, lat, dt, seconds, near = 0.02) {
   const v = globe.view;
   const dLon = ((lon - v.lon + 540) % 360) - 180;
   const dLat = lat - v.lat;
-  if (Math.abs(dLon) < 0.02 && Math.abs(dLat) < 0.02) return false;
+  if (Math.abs(dLon) < near && Math.abs(dLat) < near) return false;
   const k = reducedMotion.matches ? 1 : 1 - Math.exp(-dt / seconds);
   v.lon = ((v.lon + dLon * k + 540) % 360) - 180;
   v.lat = Math.max(-85, Math.min(85, v.lat + dLat * k));
@@ -587,7 +857,10 @@ function bindUi() {
   let dragging = false;
   const fromPointer = (e) => {
     const r = el.track.getBoundingClientRect();
-    return snapAge(xToAge((e.clientX - r.left) / r.width));
+    const age = trackToAge((e.clientX - r.left) / r.width, pastShare);
+    // a pull past the fork with no scenario picked stops at the fork, and says why
+    if (ahead.data && !state.scenario && age < -FORK - 12) askScenario();
+    return snapAge(age);
   };
   // A tag names the period under a mouse pointer, or under a finger while it is down. It stands
   // clear of a fingertip, and stays on the screen at either end of the timeline.
@@ -596,15 +869,21 @@ function bindUi() {
     clearTimeout(tagTimer);
     const r = el.track.getBoundingClientRect();
     const x = Math.max(0, Math.min(r.width, e.clientX - r.left));
-    const p = periodAtX(x / r.width);
+    const at = trackToAge(x / r.width, pastShare);
+    const s = scenarioNamed(state.scenario);
+    // over the future the tag names the scenario, or says what the fork is
+    const p = at >= 0 ? periodAtX(x / r.width / pastShare)
+      : { name: s?.name ?? (-at <= FORK ? NEAR_FUTURE.name : 'Four scenarios'), color: null };
+    const span = at >= 0 ? periodSpan(p) : (s || -at <= FORK ? ageWords(snapAge(Math.max(at, -aheadLimit(state.scenario)))) : 'Pick one to go past the fork');
     if (el.tagName.textContent !== p.name) {
       el.tagName.textContent = p.name;
-      el.tagSpan.textContent = periodSpan(p);
-      el.tagChip.style.background = p.color;
+      el.tagChip.style.background = p.color ?? '';
+      el.tagChip.classList.toggle('sketch', !p.color);
     }
+    if (el.tagSpan.textContent !== span) el.tagSpan.textContent = span;
     // with a pin placed, the tag also says what that place was at the time under the pointer
-    const reads = state.pin?.sea;
-    const then = reads ? readingAt(reads, sea.meta.ages, xToAge(x / r.width)) : null;
+    const reads = at >= 0 ? state.pin?.sea : null;
+    const then = reads ? readingAt(reads, sea.meta.ages, at) : null;
     el.tagSea.hidden = !reads;
     if (reads) {
       el.tagSea.textContent = then === null ? 'The sea maps do not reach this far back'
@@ -679,7 +958,8 @@ function bindUi() {
     cancelFlight();
     if (state.playing) stopPlaying();
     if (state.pin) state.follow = true;
-    const fine = state.target < 10 && Math.abs(delta) === 1 ? delta * 0.5 : delta;
+    const fine = Math.abs(state.target) < 10 && Math.abs(delta) === 1 ? delta * 0.5 : delta;
+    if (delta < 0 && ahead.data && !state.scenario && state.target <= -FORK) askScenario();      // a step past the fork needs a pick first
     setTarget(snapAge(state.target + fine));
     announce();
   };
@@ -689,11 +969,11 @@ function bindUi() {
     const big = e.shiftKey ? 10 : 1;
     if (e.key === 'ArrowLeft') stepTime(big);
     else if (e.key === 'ArrowRight') stepTime(-big);
-    else if (e.key === 'Home' && e.target === el.track) { stepTime(SPAN); }
-    else if (e.key === 'End' && e.target === el.track) { stepTime(-SPAN); }
+    else if (e.key === 'Home' && e.target === el.track) { stepTime(SPAN - state.target); }       // to the oldest age, from either side of today
+    else if (e.key === 'End' && e.target === el.track) { stepTime(state.target > 0 ? -state.target : -FUTURE); }       // to today, then to the end of the future
     else if (e.key === ' ') {
       if (state.playing) stopPlaying();
-      else play(state.target <= 0 ? 1 : state.lastDirection ?? 1);
+      else play(state.target === 0 ? 1 : state.lastDirection ?? (state.target < 0 ? -1 : 1));
     } else return;
     e.preventDefault();
   };
@@ -710,7 +990,20 @@ function bindUi() {
   el.playToday.addEventListener('click', toggle(-1));
 
   $('go-back').addEventListener('click', () => play(1, { stopAt: Math.floor(Math.min(state.pin?.until ?? SPAN, SPAN)) }));
-  $('go-today').addEventListener('click', () => play(-1, { stopAt: 0, rate: Math.max(PLAY_RATE, state.target / 2.5) }));
+  $('go-today').addEventListener('click', () => play(state.target > 0 ? -1 : 1, { stopAt: 0, rate: Math.max(PLAY_RATE, Math.abs(state.target) / 2.5) }));
+  el.goAhead.addEventListener('click', intoFuture);
+  el.scenarios.addEventListener('click', (e) => {
+    const key = e.target.closest('.scenario')?.dataset.key;
+    if (key) chooseScenario(key);
+  });
+  // Two of the scenarios gather the continents on the far side of the globe from where they are now.
+  el.faceLand.addEventListener('click', () => {
+    if (!ahead.turns) return;
+    touched();
+    const [lon, lat] = landView(ahead.data, ahead.turns);
+    state.follow = false;
+    flyTo(lon, lat, () => { state.follow = false; });
+  });
   $('change-place').addEventListener('click', clearPin);
 
   // Place search
@@ -753,7 +1046,7 @@ function bindUi() {
     }
     el.plates.setAttribute('aria-pressed', String(state.plates));
     el.platesLegend.hidden = !state.plates;
-    globe.setPlates(plates.map?.texture ?? null, state.plates);
+    globe.setPlates(plates.map?.texture ?? null, state.plates && state.age >= 0);
     resize();
   });
   // The latitude lines: on until turned off, for anyone who wants the globe bare.
@@ -876,7 +1169,14 @@ function buildSources(sources) {
   const more = document.createElement('span');
   more.className = 'credit-more';
   more.textContent = '. Shores are drawn from maps of each age back to 540 million years ago';
-  el.credit.replaceChildren('Plate motion from ', link(byKey('motion')), '. Land, sea floor, sea and ice history from ', link(byKey('relief')), more, '.');
+  // the credit names what is on the screen: the past's sources or, ahead of today, the scenarios'
+  const past = document.createElement('span');
+  past.className = 'credit-past';
+  past.append('Plate motion from ', link(byKey('motion')), '. Land, sea floor, sea and ice history from ', link(byKey('relief')), more, '.');
+  const coming = document.createElement('span');
+  coming.className = 'credit-ahead';
+  if (byKey('future')) coming.append('Future scenarios from ', link(byKey('future')), ", drawn as published. Today's coasts and borders from ", link(byKey('outlines')), '.');
+  el.credit.replaceChildren(past, coming);
   el.sourceList.replaceChildren(...sources.map((s) => {
     const div = document.createElement('div');
     div.className = 'source';
@@ -900,9 +1200,10 @@ function buildSources(sources) {
 
 // ---------- a link that restores the view ----------
 
+let linkRestored = false;      // the address is not written until the view it arrived with has been restored
 function saveLink() {
-  if (!motion) return;
-  const hash = encodeLink({ age: state.target, pin: state.pin });
+  if (!motion || !linkRestored) return;
+  const hash = encodeLink({ age: state.target, pin: state.pin, scenario: state.scenario });
   if (hash === location.hash) return;
   try {
     history.replaceState(null, '', hash || location.pathname + location.search);
@@ -911,9 +1212,17 @@ function saveLink() {
   }
 }
 
-function restoreFromLink() {
-  const { age, pin } = decodeLink(location.hash);
-  if (age !== null) {
+function restoreFromLink({ age, scenario, pin }) {
+  // a time ahead of today is restored only if the scenarios loaded; without them the link opens at today
+  if (age !== null && (age >= 0 || ahead.data)) {
+    if (age < 0) {
+      state.scenario = scenario;
+      setScenarioUi();
+      ahead.turns = turnsAt(-age);
+      // with no pin to look at, the view opens on the land, wherever the scenario has taken it
+      const [lon, lat] = landView(ahead.data, ahead.turns);
+      Object.assign(globe.view, { lon, lat });
+    }
     state.target = age;
     state.age = age;
     touched();

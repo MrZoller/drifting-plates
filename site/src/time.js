@@ -6,6 +6,11 @@
 
 export const SPAN = 1000;
 
+// The future, in million years from today. A time ahead is a negative age wherever an age is passed
+// around. The published scenarios share a path to the fork; the longest of them ends at FUTURE.
+export const FORK = 25;
+export const FUTURE = 250;
+
 // name, base age, color, share of the timeline's width. The shares give recent periods more room
 // than their length in years would, and each period but the Quaternary enough for its own name
 // once the timeline is about 860 pixels wide.
@@ -102,21 +107,37 @@ export function certaintyAt(age) {
 
 const group = (n) => n.toLocaleString('en-US');
 
-// "250 million years ago". Time is always given in words, never as "250 Ma".
+// "250 million years ago", or "150 million years ahead". Time is always given in
+// words, never as "250 Ma".
 export function ageWords(age) {
-  if (age < 0.0005) return 'Today';
-  if (age < 0.9995) return `${group(Math.round(age * 1000) * 1000)} years ago`;
+  const a = Math.abs(age);
+  const say = (span) => `${span} ${age < 0 ? 'ahead' : 'ago'}`;
+  if (a < 0.0005) return 'Today';
+  if (a < 0.9995) return say(`${group(Math.round(a * 1000) * 1000)} years`);
   if (age >= 999.5) return '1 billion years ago';
-  if (age < 9.95) {
-    const v = Math.round(age * 10) / 10;
-    return `${Number.isInteger(v) ? v : v.toFixed(1)} million years ago`;
+  if (a < 9.95) {
+    const v = Math.round(a * 10) / 10;
+    return say(`${Number.isInteger(v) ? v : v.toFixed(1)} million years`);
   }
-  return `${Math.round(age)} million years ago`;
+  return say(`${Math.round(a)} million years`);
 }
 
 // The age a control should land on: finer steps near today, whole millions of years beyond.
 export function snapAge(age) {
-  const a = Math.max(0, Math.min(SPAN, age));
-  if (a < 0.05) return 0;
-  return a < 10 ? Math.round(a * 10) / 10 : Math.round(a);
+  const a = Math.max(-FUTURE, Math.min(SPAN, age));
+  if (Math.abs(a) < 0.05) return 0;
+  return Math.abs(a) < 10 ? Math.round(a * 10) / 10 : Math.round(a);
+}
+
+// The whole timeline, past and future. The past keeps `past` of the width, 0 to 1, laid out by
+// ageToX; the future has the rest, at an even scale from today to the end of the longest scenario.
+export function ageToTrack(age, past) {
+  if (age >= 0) return ageToX(age) * past;
+  return past + (Math.min(FUTURE, -age) / FUTURE) * (1 - past);
+}
+
+export function trackToAge(x, past) {
+  const u = Math.max(0, Math.min(1, x));
+  if (u <= past) return xToAge(u / past);
+  return -((u - past) / (1 - past)) * FUTURE;
 }

@@ -37,6 +37,7 @@ The backdrop is two flat tones that meet behind the globe, like a table's far ed
 - Relief is shaded as if lit from the north-west, the convention on printed relief maps, and stretched about 34 times on land so that it reads.
 - One studio light from the upper left gives the water a small highlight. The light stays put as the globe turns.
 - Before 540 million years ago the relief gives way to flat tones, because only the blocks are known.
+- Ahead of today the model gives way to a drawing. The scenarios say where continents go and nothing about shores or mountains, so the globe stops showing any: paper land `#FBFAF7`, pencil `#2A2D2F`, and a plain sea wash `#CADBDF`. The ball's own shading stays; the water's highlight goes.
 - The equator and latitude circles every 30° are drawn unless the visitor turns them off; both poles are always marked. Longitude lines are not drawn: before about 180 million years ago east-west position is inferred, and a grid would suggest it is known.
 
 ### Geologic periods
@@ -62,6 +63,8 @@ Both are open fonts, shipped with the site. Nothing is set in capitals, and no l
 
 A pin's trail is a pale cord with an ink edge. The part between today and the shown time is drawn at full strength and the rest at half. A bead in a period's color sits where the trail enters that period.
 
+The three line styles are for the past. A scenario is not a degree of knowing, so the future has its own mark: thin pencil. A pin's path ahead is a thin dashed ink line, not a cord, and the timeline's future is thin lines, with the picked branch in ink.
+
 ## Parts
 
 - **Card.** Paper, a 1 px ink border, corners of 3 px, and a hard shadow 3 px straight down. No soft shadows.
@@ -80,6 +83,11 @@ A pin's trail is a pale cord with an ink edge. The part between today and the sh
 - **Period chip.** A square chip in the period's color sits beside the period's name under the time, so the name and its stretch of the timeline are tied together on any screen.
 - **Period note.** Two or three plain sentences on what lived in the period and what the world was like, with one link to read more. On a screen at least 860 px wide and 760 px tall it sits under the period's name, like the label beside a museum case, and the name is plain text. On any other screen the name is a link that opens the note as a paper card. The note fades out while time is moving and returns when time rests.
 - **Notices.** A paper strip at the foot of the globe, tilted one degree.
+- **The fork.** The timeline's last stretch is the future: one ink line from today to the fork, then four thin branches, each as long as its scenario runs, ending in a tick. The picked branch is in ink and the handle rides it. The word "Future" sits under it where the certainty line would be. On a phone the future has 23% of the bar, on a wide screen 17%.
+- **Scenario buttons.** Four paper buttons under the timeline, shown only ahead of today, in the order the scenarios' authors list them. The picked one is ink. A run from today always stops at the fork, and the row nudges twice: the fork is where a scenario is picked and the one place a pick is changed before time runs on. A tap on any of the four there sets time off along it. No scenario is picked for the visitor.
+- **The future on the globe.** A pencil sketch: today's land on the scenarios' blocks, a pencil coast about a pixel wide, borders at a third strength, and straight, even hatching at about a quarter strength, a set of strokes per block that turns with it. Where blocks overlap the strokes cross and the paper darkens. A lighter line marks where a block was cut from its neighbor, and a pencil ring runs round the ball. The sketch comes in over the first three million years. No waver or texture is added by formula.
+- **Face the land.** Ahead of today the plates switch gives its corner to a button that turns the globe to the view with the most land in it. It turns ink while the land is out of sight.
+- **Scenario note.** Where the past shows the period's chip, name and note, the future shows the scenario's name, a hatched chip, and two sentences on what the scenario assumes, ending "One of four published scenarios, not a forecast." On a phone the chip is dropped and a long name takes two lines, so the time keeps to two.
 
 ## Layout
 
@@ -94,7 +102,11 @@ A pin's trail is a pale cord with an ink edge. The part between today and the sh
 - Time eases toward where the timeline was set, over about a tenth of a second.
 - The first run carries a new pin back 250 million years in 8 seconds, with the camera following.
 - Playback has three speeds, slow, normal and fast, on one button. Normal is the pace of the first run.
-- With reduced motion set, camera moves and the first run become cuts, and the globe does not turn by itself.
+- A run stops at today whichever way time is going, and a run from today stops at the fork, every time. A tap on a scenario at the fork sets time running along that branch; so does the play button, along the one already picked.
+- From today to the fork a run goes no faster than 10 million years a second, so the change from model to sketch can be seen.
+- A change of scenario is a glide of 0.45 seconds, each block from its old place to its new one.
+- On a run ahead of today with no pin, the globe comes round, slowly, to face the land once it has drifted out of sight.
+- With reduced motion set, camera moves, the first run and a change of scenario become cuts, and the globe does not turn by itself.
 
 ## Voice
 
@@ -107,11 +119,17 @@ Short sentences, plain words, one person talking. It says what it does not know.
 | Middle ages of the record | "Its latitude is known from rock magnetism; how far east or west it sat is inferred." |
 | The deep past | "Positions this old are inferred from sparse evidence." |
 | Young crust | "This ground did not exist yet." |
+| Ahead of today | "250 million years ahead, in the Aurica scenario, Miami would sit about 8° north of the equator, in the tropics." |
+| Ahead of today, under it | "That is 18° south of where it is today. A published scenario, not a forecast." |
+| Before a scenario is picked | "20 million years ahead, on the path three of the four scenarios share, ..." |
+| A place no block carries | "The scenarios do not say where Honolulu goes." |
+| At the fork | "Four published scenarios part here. Pick one to go on." |
+| At the fork, with one picked before | "Four published scenarios part here. Pick one, or play on with Aurica." |
 | A tap on lost sea floor | "That sea floor has since sunk into the mantle. Tap ground that still exists today." |
 | No match in search | "No place by that name is in the list. Try a larger town nearby, or tap the globe." |
 | Loading | "Loading the plates" |
 
-Never: exclamation marks, "explore the wonders of", emoji, "250 Ma" in place of "250 million years ago", or a number for east-west position in the past.
+Never: exclamation marks, "explore the wonders of", emoji, "250 Ma" in place of "250 million years ago", a number for east-west position in the past, or "will" about the future: a scenario says where a place would be.
 
 ## What it must not become
 
