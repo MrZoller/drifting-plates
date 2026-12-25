@@ -1,6 +1,6 @@
 # Drifting Plates
 
-Follow any place on Earth through deep time.
+How the continents moved, and where they may go next.
 
 Drifting Plates is a planned 3D globe for driftingplates.com. Pick a place and watch where it has been over the last billion years, when the sea covered it, and where it may go in four possible futures. Every layer names the published science behind it.
 
@@ -101,6 +101,7 @@ site/                        the site: plain JavaScript modules, Three.js, built
   src/globe/                 renderer, controls, the pin and trail overlay
   src/                       time, readout sentences, place search, sea history, the page itself
   tests/                     run with npm test
+  mark/make.py               draws the mark and the tab and home-screen icons made from it
 ```
 
 ## Licenses

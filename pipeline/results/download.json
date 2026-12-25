@@ -1,18 +1,18 @@
 {
- "first_view_bytes": 1940058,
+ "first_view_bytes": 1940202,
  "budget_bytes": 2500000,
  "within_budget": true,
  "first_view_files": {
-  "index.html": 5491,
-  "assets/index-CMj7iBg6.js": 169432,
-  "assets/index-Cy6p3Cy1.css": 5187,
+  "index.html": 5469,
+  "assets/index-BO8IRg8j.js": 169443,
+  "assets/index-y9mnWMlN.css": 5261,
   "assets/bricolage-grotesque-latin-wght-normal-CSj8YlpE.woff2": 41248,
   "assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2": 30092,
   "data/v1/mesh.bin": 793550,
   "data/v1/mesh.json": 2817,
   "data/v1/motion.bin": 398056,
   "data/v1/motion.json": 4211,
-  "data/v1/manifest.json": 3954,
+  "data/v1/manifest.json": 4035,
   "data/v1/relief.webp": 436994,
   "data/v1/water.webp": 49026
  },
