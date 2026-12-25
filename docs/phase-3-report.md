@@ -225,6 +225,10 @@ Checked in a headless browser at phone size: the play button from today with and
 
 ## Part 4: the scenarios' sketched boundaries
 
+![The plates view ahead of today on a phone: Novopangaea 200 million years ahead, facing the land and turned away from it](img/plates-view-ahead.webp)
+
+Novopangaea, 200 million years ahead, with the plates view on: facing the land, and turned away from it, where "Face the land" stands out. From a headless browser at phone size.
+
 ### What the files hold
 
 Beside each scenario's rotations are two files of lines: mid-ocean ridges and subduction zones. They are not moving boundaries.
