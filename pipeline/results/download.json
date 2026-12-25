@@ -1,18 +1,18 @@
 {
- "first_view_bytes": 1745539,
+ "first_view_bytes": 1749515,
  "budget_bytes": 2500000,
  "within_budget": true,
  "first_view_files": {
-  "index.html": 3148,
-  "assets/index-CqH37Jfg.js": 150527,
-  "assets/index-B6UOGkOO.css": 4179,
+  "index.html": 3460,
+  "assets/index-Vb8daPH5.js": 153362,
+  "assets/index-8W_DtHSU.css": 4302,
   "assets/bricolage-grotesque-latin-wght-normal-CSj8YlpE.woff2": 41248,
   "assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2": 30092,
   "data/v1/mesh.bin": 793550,
   "data/v1/mesh.json": 2817,
   "data/v1/motion.bin": 398056,
   "data/v1/motion.json": 4211,
-  "data/v1/manifest.json": 1897,
+  "data/v1/manifest.json": 2603,
   "data/v1/relief.webp": 266788,
   "data/v1/water.webp": 49026
  },
@@ -20,6 +20,14 @@
   "data/v1/places-1.json": 135366,
   "data/v1/places-2.json": 515640,
   "data/v1/sea.json": 523,
-  "data/v1/sea.bin": 889209
+  "data/v1/sea.bin": 889209,
+  "data/v1/paleo.json": 677,
+  "data/v1/paleo-0.webp": 436928,
+  "data/v1/paleo-1.webp": 362522,
+  "data/v1/paleo-2.webp": 278374,
+  "data/v1/paleo-3.webp": 223820,
+  "data/v1/paleo-base-ice.webp": 44426,
+  "data/v1/paleo-base.webp": 452824,
+  "data/v1/paleo-known.webp": 49230
  }
 }

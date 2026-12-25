@@ -28,10 +28,17 @@
   },
   {
    "key": "relief",
-   "label": "Land and sea floor",
+   "label": "Today's land and sea floor",
    "dataset": "scotese2018",
    "short": "Scotese and Wright, 2018",
-   "processing": "The present-day map from the set, tinted by height and depth and shaded as if lit from the north-west. It rides on the plates, so before today it shows today's shapes in older positions, not ancient shorelines."
+   "processing": "The present-day map from the set, tinted by height and depth and shaded as if lit from the north-west. It is what the globe shows today, and what it keeps wherever the older maps say nothing."
+  },
+  {
+   "key": "past",
+   "label": "Ancient land, sea and ice",
+   "dataset": "scotese2018",
+   "short": "Scotese and Wright, 2018",
+   "processing": "All 109 maps in the set, back to 540 million years ago. These maps were drawn with the PALEOMAP plate model, not the one that moves this globe, so each was first brought back to where its ground is today: every spot of a present-day grid was moved back with the PALEOMAP model and the map's height read there. The globe then carries that picture on its own plates, and blends the heights of the two nearest maps for any moment in between. Where the two models disagree about a continent's edge, the nearest reading within 400 km is continued. Cracks between plates are filled from the same maps for up to 300 km. Ice sheets come from the painted PALEOMAP PaleoAtlas maps in the same record."
   },
   {
    "key": "sea",

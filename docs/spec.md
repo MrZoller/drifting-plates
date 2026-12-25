@@ -269,8 +269,8 @@ The PaleoDEMs were made with Scotese’s own plate model. Drawn unchanged beside
 
 For the picture on the globe, the build step moves each PaleoDEM slice back to present-day coordinates using Scotese’s published rotations. The site then moves every layer with the spine model, so coastlines and motion cannot disagree. Phase 0 measured how far the two models differ: before 100 Ma they place the same spots hundreds of kilometers apart. This step is therefore its own Phase 2 task, with a seam test. A pin’s sea history does not wait on it, because it is read in the maps’ own frame.
 
-- **Limit:** ocean floor that has since sunk into the mantle has no present-day position. Ancient deep oceans are drawn from the spine model’s own plates, in a plainer style.
-- **Fallback:** if seams at plate edges look poor, v1 blends PaleoDEM snapshots as World Evolution does and says so.
+- **Limit:** ocean floor that has since sunk into the mantle has no present-day position. Where it was, the globe shows one plain tone.
+- **Fallback:** not needed. Phase 2 continues readings across the edge of a continent, where the two models disagree, and fills the cracks between plates from the same maps. The seam test passes at all 109 map ages.
 
 ### What the sea history can and cannot say
 
@@ -289,7 +289,7 @@ The strip is built by moving the pin back with Scotese’s plate model, the one 
 - **Plates and boundaries come from the spine model.** Nothing in the plates view is drawn by hand.
 - **Older boundaries are inferred.** Ocean plates older than the surviving sea floor, roughly 180 Ma, are reconstructed from indirect evidence. They are drawn fainter.
 - **The sea floor today is measured.** Ridges, trenches and seamount chains come from a present-day depth grid.
-- **The sea floor of the past is partly real.** Floor that still exists is carried back on its plate. Floor that has since sunk into the mantle is an estimate from the PaleoDEMs, drawn smoother. Before roughly 180 Ma all of it is an estimate.
+- **The sea floor of the past is partly real.** Floor that still exists is carried back on its plate. Floor that has since sunk into the mantle is one plain tone. An estimate from the PaleoDEMs was tried in Phase 2 and dropped: away from the plates, the maps’ plate model and the globe’s disagree too much to place it. Before roughly 180 Ma nearly all of the sea floor is that plain tone.
 - **Relief is exaggerated.** At true scale even the deepest trench would be invisible on a globe, so heights are stretched and the methods page says by how much.
 - **Cross-sections are diagrams.** A cross-section card is a labeled illustration of a boundary type, not data.
 - **The interior is not shown.** Sinking slabs and mantle flow are observed only for today, so a cutaway of the past would be invention.
@@ -458,7 +458,7 @@ Phase 0 finished on 23 December 2026 and its gate passed. Its measurements, and 
 
 Phase 1 was built on 24 December 2026 and waits at its gate, which needs a newcomer on a real phone and the no-logo test. What was built and measured is in the [Phase 1 report](phase-1-report.md).
 
-Phase 2 began on 24 December 2026, while Phase 1’s gate was still open. Its first part is built: a pin’s history of land, sea and ice, shown as a strip under the timeline, in the readout and in a one-line summary. The elevation maps hold no ice, so ice sheets are read from the painted maps of the same atlas. The picture on the globe and the seam test are next. See the [Phase 2 report](phase-2-report.md).
+Phase 2 began on 24 December 2026, while Phase 1’s gate was still open. Two parts are built. A pin has a history of land, sea and ice, shown as a strip under the timeline, in the readout and in a one-line summary. And the globe itself draws the land, sea and ice of each age on its moving plates, back to 540 million years ago. The seam test passes at all 109 map ages by measurement and in stills; nobody has yet watched it play on a real device. The plates view and the see-through sea floor are not started. See the [Phase 2 report](phase-2-report.md).
 
 ### Risks
 
@@ -466,7 +466,7 @@ Phase 2 began on 24 December 2026, while Phase 1’s gate was still open. Its fi
 | --- | --- | --- |
 | A later wish to earn money from the site | The future scenario data is licensed for non-commercial use only | Ask the authors for permission before any such change, or replace the scenario layer |
 | The future scenarios are coarse: ten rigid blocks with a stored position every 50 Myr | Future motion looks stiff beside the past | Sketch style for every future view, and scenario cards that say how the scenarios were made |
-| Moving PaleoDEMs into the spine model’s frame leaves seams | Gaps and overlaps between plates. Phase 0 measured mismatches of hundreds of kilometers before 100 Ma | A Phase 2 seam test decides between filling and blending or the snapshot fallback. Pin sea histories do not depend on it |
+| Moving PaleoDEMs into the spine model’s frame leaves seams | Gaps and overlaps between plates. Phase 0 measured mismatches of hundreds of kilometers before 100 Ma | Done in Phase 2: readings are continued across a continent’s edge and cracks are filled from the same maps. The seam test passes at all 109 map ages. Pin sea histories do not depend on it |
 | A future view is taken for a forecast | Lost trust and criticism from scientists | Sketch style, scenario names, scenario cards and the forked timeline |
 | World Evolution adds pins or futures | The feature gap narrows | Compete on design, the place hook, sourcing and speed |
 | Poor frame rates on phones | The main audience gets a weak experience | Targets enforced in the build, plus a low-detail mode |
@@ -489,6 +489,7 @@ Phase 2 began on 24 December 2026, while Phase 1’s gate was still open. Its fi
 - **Languages.** English only at launch. Decided on 24 December 2026.
 - **First run.** Decided on 24 December 2026: a new pin’s first trip back 250 million years keeps its 8 seconds. A visitor has an answer on screen in about 5 seconds and sees it come to rest at about 14.
 - **Ice.** Decided on 24 December 2026: ice sheets are read by color from the PALEOMAP atlas maps, which share the elevation maps’ author, plate model and license. Mountain glaciers and small ice caps are left out. The two other sources looked at, Cao and others (2017) and the model inputs of Valdes and others (2021), are set out in the Phase 2 report.
+- **Vanished sea floor.** Decided on 24 December 2026, while building: it stays one plain tone. The spec had called for an estimate from the old maps, drawn smoother. Away from the plates the two plate models put the same ground hundreds of kilometers apart, and open ocean was being read off continents.
 - **Plates that lurch.** Decided on 24 December 2026: smooth and say so. Phase 1 then measured each plate by how far its own ground moves, and found one such step, on one small plate. The earlier count of 61 was mostly small plates turning in place. Nothing is eased yet. If playback shows a jump, the site eases it and the methods page says so. The accuracy checks still run on the model’s own motion.
 
 ### Open decisions

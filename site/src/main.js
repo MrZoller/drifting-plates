@@ -7,6 +7,7 @@ import './styles.css';
 import { Globe, webglAvailable } from './globe/renderer.js';
 import { Controls } from './globe/controls.js';
 import { Overlay } from './globe/overlay.js';
+import { Paleo, layersAt } from './globe/paleo.js';
 import { fillRotations, loadMotion, lonLatToVec, vecToLonLat } from './geo/rotate.js';
 import { findCrust, loadMesh } from './geo/mesh.js';
 import { CERTAINTY, PERIODS, SPAN, ageToX, ageWords, letteringOn, periodAt, periodAtX, periodSpan, snapAge, xToAge } from './time.js';
@@ -57,6 +58,7 @@ const state = {
 let globe, overlay, controls, motion, mesh;
 const places = new Places(DATA);
 const sea = new Sea(DATA);
+const paleo = new Paleo(DATA, () => { globe?.setAge(state.age); requestFrame(); });
 let frameRequested = false;
 let lastTime = 0;
 let drawnAge = -1;
@@ -117,6 +119,9 @@ async function start() {
   // matters on a slow device, where drawing the globe can leave no idle moment at all.
   const whenIdle = window.requestIdleCallback ? (f) => window.requestIdleCallback(f, { timeout: 1500 }) : (f) => setTimeout(f, 300);
   whenIdle(() => places.load().then(fillContext).catch(() => {}));
+  // Nor are the ancient shorelines: until they arrive the globe carries today's surface back.
+  globe.setPaleo(paleo);
+  whenIdle(() => paleo.load(() => layersAt(paleo.meta.ages, state.age).lower).catch((error) => console.warn('The ancient maps did not load.', error)));
 }
 
 // No blank screens: a device that cannot draw the globe gets a still picture of it and a plain reason.
@@ -186,6 +191,7 @@ function frame(time) {
     globe.setAge(state.age);
     setAgeUi(state.age);
   }
+  if (globe.easeMaps(reducedMotion.matches ? 1 : dt)) moving = true;
   const now = pinNow();
   if (state.follow && now && !state.flight) {
     const [lon, lat] = vecToLonLat(now);
@@ -792,7 +798,7 @@ function buildSources(sources) {
   const byKey = (key) => sources.find((s) => s.key === key);
   const more = document.createElement('span');
   more.className = 'credit-more';
-  more.textContent = '. The land and sea floor are drawn as they are today and carried back on the plates';
+  more.textContent = '. Shores are drawn from maps of each age back to 540 million years ago';
   el.credit.replaceChildren('Plate motion from ', link(byKey('motion')), '. Land, sea floor, sea and ice history from ', link(byKey('relief')), more, '.');
   el.sourceList.replaceChildren(...sources.map((s) => {
     const div = document.createElement('div');

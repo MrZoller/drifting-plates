@@ -5,18 +5,26 @@
 // rotation. The picture on the surface is looked up from where each point sits today, so land and
 // sea floor ride with their plates.
 //
+// The picture has two sources. Today's surface is a painted relief picture. For the past, a stack of
+// small height pictures, one per map age, says how high or deep each piece of ground was then; the
+// shader reads the two ages either side of the moment on screen, blends the heights, and tints and
+// shades the result. Blending heights, not colors, is what makes a shoreline move instead of fade.
+//
 // Axes: x points at longitude 0 on the equator, y at 90 degrees east, z at the north pole.
 
+import { LAND_EXAGGERATION, LAND_STOPS, SEA_EXAGGERATION, SEA_STOPS, rampGlsl } from './tints.js';
 import {
   BufferAttribute, BufferGeometry, DataTexture, FloatType, FrontSide, GLSL3, LinearFilter,
   LinearMipmapLinearFilter, LinearSRGBColorSpace, Mesh, NearestFilter, NoColorSpace, PerspectiveCamera,
   RGBAFormat, RepeatWrapping, ClampToEdgeWrapping, Scene, ShaderMaterial, SphereGeometry, TextureLoader,
-  Vector3, WebGLRenderer,
+  Vector2, Vector3, WebGLRenderer,
 } from 'three';
 
 const FOV = 26;
 const MAX_PLATES = 512;
 const FADE_MYR = 1.5;                 // new crust fades in over this long, so strips do not pop
+const MAPS_IN_S = 0.5;                // the old maps fade in over this long when they arrive
+const PAST_BY_MYR = 3;                // by this age the picture is built from the old heights alone
 
 // Studio light from the upper left, a little in front. Given in view space, so it stays put as the globe turns.
 const LIGHT = new Vector3(-0.52, 0.58, 0.63).normalize();
@@ -45,6 +53,32 @@ const SHARED = /* glsl */ `
     c = mix(c, vec3(0.106, 0.114, 0.118), minor * 0.26);
     return mix(c, vec3(0.106, 0.114, 0.118), lineAt(lat, 0.0, 0.8) * 0.6);
   }
+`;
+
+// Reading the old height pictures: the tints, the byte-to-meters rule, and the relief shading.
+const PAST = /* glsl */ `
+  uniform vec3 uLayers;          // the pictures either side of this moment, and how far between them
+  uniform float uMaps;           // rises to 1 once the pictures for this moment have arrived
+  uniform float uPast;           // 0: today's painted relief. 1: the picture built from the old heights
+  uniform float uZMax;
+  uniform float uDetail;
+${rampGlsl('landTint', LAND_STOPS)}
+${rampGlsl('seaTint', SEA_STOPS)}
+  // Height in meters at a spot of a stack of pictures, for the moment on screen.
+  float heightIn(sampler2DArray pictures, vec2 uv) {
+    float e = mix(texture(pictures, vec3(uv, uLayers.x)).r, texture(pictures, vec3(uv, uLayers.y)).r, uLayers.z);
+    float s = (e * 255.0 - 128.0) / 127.0;
+    return sign(s) * s * s * uZMax;
+  }
+  // How brightly a slope is lit from the north-west of its own map, the way printed relief maps are.
+  float shade(vec2 slope, float exaggeration) {
+    vec3 n = normalize(vec3(-slope.x * exaggeration, -slope.y * exaggeration, 1.0));
+    return clamp(dot(n, vec3(-0.5, 0.5, 0.7071)), 0.0, 1.0) - 0.7071;
+  }
+  float seaShine(float z, float land) {
+    return (1.0 - land) * (0.25 + 0.75 * sqrt(clamp(-z / 6000.0, 0.0, 1.0)));
+  }
+  const vec3 ICE_TINT = vec3(0.957, 0.965, 0.961);
 `;
 
 const PLATE_VERTEX = /* glsl */ `
@@ -81,25 +115,63 @@ const PLATE_VERTEX = /* glsl */ `
 
 const PLATE_FRAGMENT = /* glsl */ `
   precision highp float;
+  precision highp sampler2DArray;
   uniform sampler2D uRelief;
   uniform sampler2D uWater;
+  uniform sampler2DArray uHeights;
+  uniform sampler2DArray uKnown;
+  uniform vec2 uPixel;           // one pixel of a height picture, as a share of the picture
   uniform float uLod;
-  uniform float uDetail;
   in vec3 vPresent;
   in vec3 vWorld;
   in vec3 vNormal;
   in float vAlpha;
   out vec4 fragColor;
   ${SHARED}
+  ${PAST}
+  // x: whether the old maps have a reading here, 0 to 1. y: how much of an ice sheet lay here, 0 to 1.
+  vec2 knownAndIce(vec2 uv) {
+    float a = texture(uKnown, vec3(uv, uLayers.x)).r * 255.0;
+    float b = texture(uKnown, vec3(uv, uLayers.y)).r * 255.0;
+    float ice = mix(max(a - 1.0, 0.0), max(b - 1.0, 0.0), uLayers.z) / 254.0;
+    return vec2(mix(min(a, 1.0), min(b, 1.0), uLayers.z), smoothstep(0.3, 0.7, ice));
+  }
   void main() {
     vec3 p = normalize(vPresent);
-    vec2 uv = vec2(atan(p.y, p.x) / 6.28318530718 + 0.5, 0.5 - asin(clamp(p.z, -1.0, 1.0)) / 3.14159265359);
-    vec3 relief = textureLod(uRelief, uv, uLod).rgb;
+    float lat = asin(clamp(p.z, -1.0, 1.0));
+    vec2 uv = vec2(atan(p.y, p.x) / 6.28318530718 + 0.5, 0.5 - lat / 3.14159265359);
+    vec3 color = textureLod(uRelief, uv, uLod).rgb;
     float wet = textureLod(uWater, uv, max(uLod - 1.0, 0.0)).r;
     // Before the record of ancient shorelines begins, only the blocks are known: flat tones, no relief.
     vec3 plain = mix(vec3(0.886, 0.855, 0.757), mix(vec3(0.60, 0.80, 0.78), vec3(0.24, 0.52, 0.59), smoothstep(0.25, 0.8, wet)), step(0.04, wet));
-    vec3 color = mix(plain, relief, uDetail);
-    fragColor = vec4(light(latitudeLines(color, normalize(vWorld)), normalize(vNormal), smoothstep(0.05, 0.3, wet)), vAlpha);
+    float shine = smoothstep(0.05, 0.3, wet);
+    float ice = 0.0;
+    vec2 slope = vec2(0.0);
+    if (uMaps > 0.0) {
+      vec2 mask = knownAndIce(uv);
+      float past = uPast * uMaps * smoothstep(0.25, 0.75, mask.x);     // no reading: today's surface stays, carried back
+      float z = heightIn(uHeights, uv);
+      // Slopes, east and north, in meters per meter. Near the poles of the map a pixel covers little
+      // ground east to west, so the step is widened there to span the same ground as anywhere else.
+      float narrow = max(cos(lat), 0.08);
+      vec2 east = vec2(uPixel.x / narrow, 0.0);
+      vec2 north = vec2(0.0, -uPixel.y);
+      slope = vec2(
+        (heightIn(uHeights, uv + east) - heightIn(uHeights, uv - east)) / (4.0 * 3.14159265359 * 6371000.0 * east.x * max(cos(lat), 0.02)),
+        (heightIn(uHeights, uv + north) - heightIn(uHeights, uv - north)) / (2.0 * 3.14159265359 * 6371000.0 * uPixel.y));
+      float land = clamp(z / max(fwidth(z), 1.0) + 0.5, 0.0, 1.0);        // a shoreline about a pixel soft
+      vec3 dry = landTint(max(z, 0.0)) * (0.80 + 0.62 * shade(slope, ${(LAND_EXAGGERATION * 3).toFixed(1)}));
+      vec3 sea = seaTint(max(-z, 0.0)) * (0.92 + 0.55 * shade(slope, ${(SEA_EXAGGERATION * 3).toFixed(1)}));
+      color = mix(color, mix(sea, dry, land), past);
+      shine = mix(shine, seaShine(z, land), past);
+      ice = mask.y * uMaps;
+    }
+    color = mix(plain, color, uDetail);
+    // An ice sheet: white, with a little of the ground's shape showing through.
+    vec3 frozen = ICE_TINT * (0.93 + 0.5 * shade(slope, ${(LAND_EXAGGERATION * 1.5).toFixed(1)}));
+    color = mix(color, frozen, ice * uDetail);
+    shine *= 1.0 - ice;
+    fragColor = vec4(light(latitudeLines(color, normalize(vWorld)), normalize(vNormal), shine), vAlpha);
   }
 `;
 
@@ -113,16 +185,35 @@ const BASE_VERTEX = /* glsl */ `
   }
 `;
 
-// Under the plates: sea floor that has since sunk into the mantle. Nothing is known of its shape,
-// so it is one plain tone.
+// Under the plates: the cracks between them, and sea floor that has since sunk into the mantle.
+// Both are filled from the old maps by the pipeline (base.py), smoother the farther from any plate.
+// This picture is in the globe's own frame and rides nothing, so it carries no relief shading: a
+// shaded ridge that stood still while the plates moved would look like a fault in the globe.
 const BASE_FRAGMENT = /* glsl */ `
   precision highp float;
+  precision highp sampler2DArray;
+  uniform sampler2DArray uFill;
+  uniform sampler2DArray uFillIce;
   in vec3 vNormal;
   in vec3 vWorld;
   out vec4 fragColor;
   ${SHARED}
+  ${PAST}
   void main() {
-    fragColor = vec4(light(latitudeLines(vec3(0.118, 0.392, 0.467), normalize(vWorld)), normalize(vNormal), 1.0), 1.0);
+    vec3 w = normalize(vWorld);
+    vec3 color = vec3(0.118, 0.392, 0.467);
+    float shine = 1.0;
+    if (uMaps > 0.0) {
+      vec2 uv = vec2(atan(w.y, w.x) / 6.28318530718 + 0.5, 0.5 - asin(clamp(w.z, -1.0, 1.0)) / 3.14159265359);
+      float z = heightIn(uFill, uv);
+      float land = clamp(z / max(fwidth(z), 1.0) + 0.5, 0.0, 1.0);
+      float ice = smoothstep(0.3, 0.7, mix(texture(uFillIce, vec3(uv, uLayers.x)).r, texture(uFillIce, vec3(uv, uLayers.y)).r, uLayers.z));
+      vec3 filled = mix(mix(seaTint(max(-z, 0.0)) * 0.92, landTint(max(z, 0.0)) * 0.80, land), ICE_TINT * 0.93, ice);
+      float on = uPast * uDetail * uMaps;
+      color = mix(color, filled, on);
+      shine = mix(shine, seaShine(z, land) * (1.0 - ice), on);
+    }
+    fragColor = vec4(light(latitudeLines(color, w), normalize(vNormal), shine), 1.0);
   }
 `;
 
@@ -152,6 +243,9 @@ export class Globe {
     this.uniforms = {
       uRotations: { value: this.rotationTexture }, uAge: { value: 0 }, uAgeScale: { value: 10 },
       uRelief: { value: null }, uWater: { value: null }, uLod: { value: 0 }, uDetail: { value: 1 },
+      uHeights: { value: null }, uKnown: { value: null }, uFill: { value: null }, uFillIce: { value: null },
+      uLayers: { value: new Vector3(0, 0, 0) },
+      uPixel: { value: new Vector2(1 / 512, 1 / 256) }, uMaps: { value: 0 }, uPast: { value: 0 }, uZMax: { value: 7500 },
       uLight: { value: LIGHT }, uShine: { value: 1 },
     };
     const base = new Mesh(new SphereGeometry(0.9985, 96, 64), new ShaderMaterial({
@@ -161,6 +255,7 @@ export class Globe {
     base.renderOrder = 0;
     this.scene.add(base);
     this.scratch = new Vector3();
+    this.mapsWanted = 0;
   }
 
   // mesh: from loadMesh. Builds the one draw call that is every plate.
@@ -199,11 +294,42 @@ export class Globe {
     this.reliefWidth = relief.image.width;
   }
 
+  // paleo: a Paleo (see paleo.js). Its pictures arrive later; until then the globe carries today's surface back.
+  setPaleo(paleo) {
+    this.paleo = paleo;
+  }
+
   // age in million years; rotations already filled by fillRotations for that age.
   setAge(age) {
-    this.uniforms.uAge.value = age;
-    this.uniforms.uDetail.value = 1 - smoothstep(500, 560, age);
+    const u = this.uniforms;
+    u.uAge.value = age;
+    u.uDetail.value = 1 - smoothstep(500, 560, age);
     this.rotationTexture.needsUpdate = true;
+    const past = this.paleo?.at(age);
+    this.mapsWanted = past ? 1 : 0;
+    if (!past) {
+      u.uMaps.value = 0;
+      return;
+    }
+    const [width, height] = this.paleo.meta.size;
+    u.uHeights.value = this.paleo.heights;
+    u.uKnown.value = this.paleo.known;
+    u.uFill.value = this.paleo.fill;
+    u.uFillIce.value = this.paleo.fillIce;
+    u.uPixel.value.set(1 / width, 1 / height);
+    u.uZMax.value = this.paleo.meta.z_max;
+    u.uLayers.value.set(past.lower, past.upper, past.between);
+    // Today is the painted relief, which is sharper. The old heights take over within the first few million years.
+    u.uPast.value = smoothstep(0, PAST_BY_MYR, age);
+  }
+
+  // The old maps arrive after the first view. They are brought in over a moment, not switched on.
+  // Returns true while there is more to do.
+  easeMaps(dt) {
+    const u = this.uniforms.uMaps;
+    if (u.value === this.mapsWanted) return false;
+    u.value = this.mapsWanted ? Math.min(1, u.value + dt / MAPS_IN_S) : 0;
+    return u.value !== this.mapsWanted;
   }
 
   resize(width, height, ratio) {
