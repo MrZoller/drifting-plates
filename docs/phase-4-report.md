@@ -47,7 +47,7 @@ The moment for India is set at 45 million years ago, not the 50 often quoted, be
 
 ### Device location stays out of links
 
-A pin placed by "Use where I am now" was never written to the address. The globe's facing could have given it away instead: the globe turns to a pin, and a facing together with a time can be worked back to a place. So once the globe has turned to such a pin, its facing is left out of links, and it stays out after the pin is cleared or the globe is dragged. It returns when the globe turns to some other place by name, to a named moment, or opens from a link. The words that go with a shared link leave the pin's sentence out as well, and the notice says "Link copied. Your location is not in it."
+A pin placed by "Use where I am now" was never written to the address. The globe's facing could have given it away instead: the globe turns to a pin, and a facing together with a time can be worked back to a place. So once the globe has turned to such a pin, its facing is left out of links, and it stays out after the pin is cleared or the globe is dragged. It returns only once the globe has come to rest somewhere else that was asked for by name: on a pin picked by name, or facing a named moment. A move that is taken hold of on the way does not count, so a half-finished turn cannot let it back in. The words that go with a shared link leave the pin's sentence out as well, and the notice says "Link copied. Your location is not in it."
 
 ### Checked
 

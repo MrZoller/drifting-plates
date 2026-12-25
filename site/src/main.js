@@ -343,6 +343,7 @@ function frame(time) {
   if (state.follow && now && !state.flight) {
     const [lon, lat] = vecToLonLat(now);
     if (easeView(lon, Math.max(-70, Math.min(70, lat * 0.85)), dt, 0.4)) moving = true;
+    else if (!state.pin.personal) state.viewPrivate = false;      // at rest on a place that was named: the facing says nothing private now
   } else if (state.follow && !state.pin && !state.flight && wasAhead && ahead.turns) {
     // With no pin to follow, a run ahead of today keeps land in view. When the continents drift out
     // of sight the globe comes round, slowly, to where it will see the most land when the run ends.
@@ -728,10 +729,7 @@ async function jumpTo(moment) {
     play(moment.age > from ? 1 : -1, { stopAt: moment.age, rate: Math.max(PLAY_RATE, Math.abs(moment.age - from) / JUMP_SECONDS), through: true, moment });
   }
   const facing = !state.pin && moment.at ? placeThen(moment.at, moment.age) : null;
-  if (facing) {
-    state.viewPrivate = false;
-    flyTo(facing[0], Math.max(-70, Math.min(70, facing[1])));
-  }
+  if (facing) flyTo(facing[0], Math.max(-70, Math.min(70, facing[1])), undefined, { clears: true });
 }
 
 function stopPlaying(arrived = false) {
@@ -796,9 +794,9 @@ function dropPin(crust, name, { run = true, stay = false, personal = false, subj
   placeChoice += 1;
   state.pin = makePin(motion, crust, { name, subject, personal });
   // The globe turns to a pin unless it was dropped by a tap. Turned to where the visitor is, its facing
-  // would give that away, so it stays out of links until the globe is turned to some other place by name.
+  // would give that away, so it stays out of links from here on. It is let back in only once the globe
+  // has come to rest somewhere else that was asked for by name: see the frame, and the end of a flight.
   if (personal) state.viewPrivate = true;
-  else if (!stay) state.viewPrivate = false;
   state.pin.context = context;          // the state or country, shown beside the name
   refreshPinAhead();
   const { lon, lat } = state.pin;
@@ -1006,9 +1004,11 @@ function easeView(lon, lat, dt, seconds, near = 0.02) {
   return true;
 }
 
-function flyTo(lon, lat, then) {
+// clears: this move ends on a place that was asked for by name and is not followed after, so arriving
+// lets the globe's facing back into links. A move that is taken hold of on the way does not arrive.
+function flyTo(lon, lat, then, { clears = false } = {}) {
   controls.stop();
-  state.flight = { lon, lat, then, left: reducedMotion.matches ? 0 : 0.9 };
+  state.flight = { lon, lat, then, clears, left: reducedMotion.matches ? 0 : 0.9 };
   requestFrame();
 }
 
@@ -1016,10 +1016,12 @@ function stepFlight(dt) {
   const f = state.flight;
   f.left -= dt;
   const moving = easeView(f.lon, f.lat, dt, 0.22);
-  if (f.left <= 0 || !moving) {
+  // A move that lets the facing back into links runs until it has truly arrived, not until its time is up.
+  if ((f.left <= 0 && !(f.clears && state.viewPrivate && !reducedMotion.matches)) || !moving) {
     if (reducedMotion.matches) Object.assign(globe.view, { lon: f.lon, lat: f.lat });
     state.flight = null;
     state.follow = Boolean(state.pin);
+    if (f.clears) state.viewPrivate = false;
     f.then?.();
     return false;
   }
