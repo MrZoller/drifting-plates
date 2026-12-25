@@ -1,6 +1,6 @@
 # Phase 3 report: the futures
 
-Status on 25 December 2026: three parts built. The four scenarios' motion is read from the published files, stored for the site and checked. The future shows on the site: the timeline forks, the globe draws a scenario as a sketch, and a pin follows its block. Each scenario has a card. The scenarios' schematic boundaries, a Should, are still to build, and the phase's gate, test readers describing the future as scenarios and not a forecast, is still open.
+Status on 25 December 2026: four parts built, which is everything the spec places in Phase 3. The four scenarios' motion is read from the published files, stored for the site and checked. The future shows on the site: the timeline forks, the globe draws a scenario as a sketch, and a pin follows its block. Each scenario has a card, and the plates view draws the scenarios' sketched ridges and trenches. The phase's gate, test readers describing the future as scenarios and not a forecast, is still open.
 
 Phase 3 began while the Phase 1 gate was still open; that gate needs a newcomer on a real phone.
 
@@ -222,3 +222,56 @@ Four things Chris noticed on his phone. Three are about the past as much as the 
 The spec's account of the first 30 seconds was changed to match the second and third.
 
 Checked in a headless browser at phone size: the play button from today with and without a pin, from 100 and from 250 million years ago; the card's two buttons; two taps in a row at today and one in the past; and a place picked by name at today, which still runs.
+
+## Part 4: the scenarios' sketched boundaries
+
+![The plates view ahead of today on a phone: Novopangaea 200 million years ahead, facing the land and turned away from it](img/plates-view-ahead.webp)
+
+Novopangaea, 200 million years ahead, with the plates view on: facing the land, and turned away from it, where "Face the land" stands out. From a headless browser at phone size.
+
+### What the files hold
+
+Beside each scenario's rotations are two files of lines: mid-ocean ridges and subduction zones. They are not moving boundaries.
+
+- **Each line stands for a stretch of time**: 25 million years for most of Pangaea Ultima's lines, and 25 or 50 in the other three, starting with today's ridges and trenches for the first 25.
+- **A line does not move.** Each carries a plate number the rotation file does not hold, so within its stretch it stays where it was drawn. pyGPlates moves the first point of none of the 462. The paper says the same: the ridges and subduction zones are schematic and are not animated.
+- **No trench has a side.** None of the 296 subduction zones says which plate sinks.
+
+### What was built
+
+- **`pipeline/future_lines.py`** stores the lines: 462 in all, thinned from 15,274 points to 7,438 and kept to a tenth of a degree. No published point is more than 19 km from its stored line.
+- **The plates view works ahead of today.** Its switch keeps its corner when time crosses today, and the view carries across. Ahead of today it draws the lines of the stretch the shown time falls in: a ridge as a double line, a trench as a single line with no teeth. One set gives way to the next over three million years, not in one frame.
+- **The sketch steps back under them.** With the view on, the sketch's own coasts, borders and hatching are drawn at two fifths strength, so an ink boundary cannot be taken for a pencil coast. The past does the same with its terrain.
+- **A key of its own:** Ridge, Trench, and "Sketched for each stretch of time".
+- **"Face the land" moved** from the corner of the globe to the links under the timeline, beside "About the scenarios". Ahead of today every corner of the globe is now taken: the plates switch, the two poles and the two controls at its foot.
+
+There are no plates to tint ahead of today and no streaks of motion: the files hold lines, not plates.
+
+### What it looks like, and what that means
+
+A line is right for the start of its stretch. The continents go on moving under it, so late in a stretch a trench can sit some way off the coast it belongs to, and then the next sketch puts it back. That is what the published files do, and the Sources sheet says so.
+
+### What was checked
+
+| Check | Result |
+| --- | --- |
+| Stored lines against the published ones, every published point | within 18.9 km |
+| The lines the site shows at each moment, every 5 million years in each scenario, against the files' own stretches | the same count of ridges and trenches at every one |
+| Every scenario has a sketch at every moment to its end | yes |
+| A line read back across the date line | exact |
+| `npm test` | 72 tests, 19 of which read the bundle |
+
+Looked at in a headless browser at phone and desktop sizes: three scenarios with the view on, the view carried from the future back into the past, and the land control standing out when the globe is turned away.
+
+### Sizes
+
+`future-lines.json` is 160 KB, 22 KB compressed, and is fetched only when the plates view is first opened ahead of today. Nothing is added to the first view.
+
+### Not checked
+
+- A real phone, and Safari.
+- Whether a reader takes the single line for a trench without the key. The past's trenches have teeth and these cannot.
+
+### Not built
+
+- Streaks of motion ahead of today. The ten blocks' paths could be drawn the way plates' paths are in the past; the spec does not ask for it.

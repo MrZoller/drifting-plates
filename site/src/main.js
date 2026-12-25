@@ -18,6 +18,7 @@ import { CERTAINTY, FORK, FUTURE, PERIODS, SPAN, ageToTrack, ageToX, ageWords, l
 import { coordinateName, readout, readoutAhead } from './readout.js';
 import { NEAR_FUTURE, NOT_A_FORECAST, SCENARIOS, SHARED, aheadLimit, branchOffset, scenarioNamed } from './scenarios.js';
 import { buildFutures } from './futures-sheet.js';
+import { linesAhead, loadFutureLines } from './globe/future-lines.js';
 import { PERIOD_NOTES } from './period-notes.js';
 import { Places, placeLabel } from './places.js';
 import { NONE, SEA_WORDS, Sea, readingAt, seaSummary, spans } from './sea.js';
@@ -46,7 +47,7 @@ const el = {
   playPast: $('play-past'), playToday: $('play-today'), credit: $('credit'),
   sources: $('sources'), sourceList: $('source-list'), loadingWords: $('loading-words'),
   past: $('past'), fork: $('fork'), scenarios: $('scenarios'), faceLand: $('face-land'), goAhead: $('go-ahead'),
-  futures: $('futures'), scenarioMore: $('scenario-more'),
+  futures: $('futures'), scenarioMore: $('scenario-more'), sketchLegend: $('sketch-legend'),
 };
 
 const state = {
@@ -76,6 +77,9 @@ const plates = { data: null, map: null, loading: null, shown: { age: null, stret
 // of scenario that is under way.
 const ahead = { data: null, loading: null, turns: null, swap: null };
 const NEAR_RATE = 10;            // million years per second, at most, on a run from today to the fork
+// The scenarios' sketched ridges and trenches, for the plates view ahead of today: fetched when that is
+// first asked for, and how strongly they are drawn now.
+const sketch = { data: null, loading: null, shown: 0 };
 const SWAP_S = 0.45;           // the blocks take this long to move from one scenario's places to another's
 const LAND_AWAY = 0.12;         // with less of the land than this facing the viewer, the continents count as out of sight
 const TRAIL_STEP = 5;          // a pin's path ahead is worked out every this many million years
@@ -315,7 +319,8 @@ function frame(time) {
   if (globe.easeMaps(reducedMotion.matches ? 1 : dt)) moving = true;
   if (globe.easePlates(reducedMotion.matches ? 1 : dt)) moving = true;
   const platesStrength = plates.data ? globe.uniforms.uPlates.value : 0;
-  if (plates.data && (state.plates || platesStrength > 0) && plates.shown.age !== state.age) {
+  // (not ahead of today: the plate model has no boundaries there, and the sketched ones are worked out below)
+  if (plates.data && ((state.plates && state.age >= 0) || platesStrength > 0) && plates.shown.age !== state.age) {
     const at = Math.max(0, state.age);
     const stretches = stretchesAt(plates.data, at);
     const outlines = outlinesAt(plates.data, stretches);
@@ -341,7 +346,19 @@ function frame(time) {
   }
   globe.place();
   globe.render();
-  overlay.draw(state.pin, state.age, now, platesStrength > 0 ? { ...plates.shown, strength: platesStrength } : null, state.pin?.ahead ?? null);
+  // Ahead of today the plates view is the scenario's sketched ridges and trenches. They come and go
+  // over a third of a second, as the view does in the past, and with the sketch itself just past today.
+  const wantSketch = state.plates && wasAhead && sketch.data ? 1 : 0;
+  if (sketch.shown !== wantSketch) {
+    const step = reducedMotion.matches ? 1 : dt / 0.35;
+    sketch.shown = wantSketch ? Math.min(1, sketch.shown + step) : Math.max(0, sketch.shown - step);
+    moving = true;
+  }
+  globe.uniforms.uStepBack.value = sketch.shown;
+  const sketched = sketch.shown > 0 && state.age < 0
+    ? { stretches: linesAhead(sketch.data, state.scenario ?? SHARED, -state.age), streaks: [], strength: sketch.shown * globe.uniforms.uFuture.value }
+    : null;
+  overlay.draw(state.pin, state.age, now, sketched ?? (platesStrength > 0 ? { ...plates.shown, strength: platesStrength } : null), state.pin?.ahead ?? null);
   if (state.age !== drawnAge) {
     drawnAge = state.age;
     setReadout(now);
@@ -478,10 +495,53 @@ function setTarget(age) {
 function setAheadUi(on) {
   app.classList.toggle('ahead-of-today', on);
   el.scenarios.hidden = !on;
-  el.plates.hidden = on;
   el.faceLand.hidden = !on;
-  globe.setPlates(plates.map?.texture ?? null, state.plates && !on);
-  resize();
+  showPlatesView();
+}
+
+// The plates view's data, for the side of today that time is on. Back to today it is the plate model's
+// boundaries; ahead it is the ridges and trenches the scenarios' authors sketched.
+function loadSketchLines() {
+  sketch.loading ??= fetch(`${DATA}future-lines.json`).then((r) => {
+    if (!r.ok) throw new Error(`future-lines.json: ${r.status}`);
+    return r.json();
+  }).then((json) => {
+    sketch.data = loadFutureLines(json);
+    requestFrame();
+  }).catch((error) => {
+    sketch.loading = null;
+    throw error;
+  });
+  return sketch.loading;
+}
+
+// Brings the plates view in line with its switch and with which side of today time is on: fetches
+// what that side needs if it is not here yet, and shows that side's key. The switch stays put when
+// time crosses today, so the view carries across.
+async function showPlatesView() {
+  const ahead = () => state.age < 0;
+  const apply = () => {
+    el.plates.setAttribute('aria-pressed', String(state.plates));
+    el.platesLegend.hidden = !state.plates;
+    el.sketchLegend.hidden = !(state.plates && ahead());
+    globe.setPlates(plates.map?.texture ?? null, state.plates && !ahead());
+    resize();
+    requestFrame();
+  };
+  apply();
+  if (!state.plates) return;
+  const need = ahead() ? (sketch.data ? null : loadSketchLines) : (plates.data ? null : loadPlatesData);
+  if (!need) return;
+  el.plates.setAttribute('aria-busy', 'true');
+  try {
+    await need();
+  } catch (error) {
+    console.warn('The plates view did not load.', error);
+    state.plates = false;
+    toast('The plates view did not load. Check the connection and try again.');
+  }
+  el.plates.removeAttribute('aria-busy');
+  apply();
 }
 
 function setScenarioUi() {
@@ -1089,23 +1149,9 @@ function bindUi() {
     requestFrame();
   });
   // The plates view: the terrain steps back, and plates, their boundaries and their motion show.
-  el.plates.addEventListener('click', async () => {
+  el.plates.addEventListener('click', () => {
     state.plates = !state.plates;
-    if (state.plates && !plates.data) {
-      el.plates.setAttribute('aria-busy', 'true');
-      try {
-        await loadPlatesData();
-      } catch (error) {
-        console.warn('The plates did not load.', error);
-        state.plates = false;
-        toast('The plates view did not load. Check the connection and try again.');
-      }
-      el.plates.removeAttribute('aria-busy');
-    }
-    el.plates.setAttribute('aria-pressed', String(state.plates));
-    el.platesLegend.hidden = !state.plates;
-    globe.setPlates(plates.map?.texture ?? null, state.plates && state.age >= 0);
-    resize();
+    showPlatesView();
   });
   // The latitude lines: on until turned off, for anyone who wants the globe bare.
   el.latitude.addEventListener('click', () => {

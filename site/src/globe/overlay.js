@@ -82,10 +82,12 @@ export class Overlay {
       c.setLineDash(dash);
       c.lineWidth = width * size;
       c.strokeStyle = color;
-      c.globalAlpha = alpha * strength;
+      c.globalAlpha = alpha * strength * fade;
       c.stroke();
     };
+    let fade = 1;
     for (const s of stretches) {
+      fade = s.alpha ?? 1;         // a line of a future sketch comes and goes with its stretch of time
       let run = [];
       const flush = () => {
         if (run.length > 1) {

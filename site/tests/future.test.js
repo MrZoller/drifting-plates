@@ -8,6 +8,7 @@ import { aheadRotation, blockAt, blockCaps, blockMasks, blockUnder, landInView, 
 import { FORK, FUTURE, NEAR_FUTURE, SCENARIOS, SHARED, aheadLimit, branchOffset } from '../src/scenarios.js';
 import { readoutAhead } from '../src/readout.js';
 import { SPAN, ageToTrack, ageWords, snapAge, trackToAge } from '../src/time.js';
+import { linesAhead, loadFutureLines, unpackLine } from '../src/globe/future-lines.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const bundle = path.join(here, '../public/data/v1/future.json');
@@ -234,4 +235,44 @@ test('a readout ahead of today says would, names the scenario, and owns up when 
   const none = readoutAhead({ name: 'Honolulu', lat: 21.3 }, 100, null, 'Amasia');
   assert.equal(none.main, 'The scenarios do not say where Honolulu goes.');
   assert.ok(none.missing);
+});
+
+test('a sketched line is read back from its steps, across the date line too, and comes and goes with its stretch of time', () => {
+  // 179.5 E, then a step east across the date line to 179.5 W, then north
+  assert.deepEqual(unpackLine([1795, 100, 10, 0, 0, 25], 0.1).map(([lon, lat]) => [Math.round(lon * 10) / 10, Math.round(lat * 10) / 10]),
+    [[179.5, 10], [-179.5, 10], [-179.5, 12.5]]);
+  const lines = loadFutureLines({
+    unit_degrees: 0.1, kinds: ['ridge', 'trench'],
+    scenarios: { one: [[0, 0, 25, [0, 0, 100, 0]], [1, 25, 50, [0, 100, 0, 100]], [0, 50, 100, [0, 0, 0, 300]]] },
+  });
+  assert.equal(lines.one.ends, 100);
+  // a long step is filled in, so no two points are more than two degrees apart
+  for (const line of lines.one.lines) {
+    for (let i = 1; i < line.points.length; i += 1) assert.ok(kmBetween(line.points[i - 1], line.points[i]) <= 2.001 * 111.2);
+    assert.ok(line.points.every((v) => Math.abs(Math.hypot(...v) - 1) < 1e-9));
+  }
+  const at = (ahead) => linesAhead(lines, 'one', ahead).map((l) => [l.kind, Math.round(l.alpha * 100) / 100]);
+  assert.deepEqual(at(0), [[0, 1]], 'today: the first sketch, at full strength, with no fade from before today');
+  assert.deepEqual(at(10), [[0, 1]]);
+  assert.deepEqual(at(25), [[0, 0.5], [3, 0.5]], 'at the change one sketch gives way to the next; a trench has no side');
+  assert.deepEqual(at(40), [[3, 1]]);
+  assert.deepEqual(at(100), [[0, 1]], "at the scenario's end the last sketch still stands");
+  assert.deepEqual(linesAhead(lines, 'none', 10), []);
+});
+
+test('the sketched ridges and trenches the site shows are the ones the files hold for that time', { skip }, () => {
+  const json = JSON.parse(fs.readFileSync(path.join(here, '../public/data/v1/future-lines.json'), 'utf8'));
+  const held = JSON.parse(fs.readFileSync(path.join(here, '../../pipeline/results/future-lines.json'), 'utf8')).scenarios;
+  const lines = loadFutureLines(json);
+  assert.deepEqual(Object.keys(lines).sort(), SCENARIOS.map((s) => s.key).sort());
+  for (const s of SCENARIOS) {
+    assert.equal(lines[s.key].ends, s.ends, `${s.name}'s sketches run as far as its motion does`);
+    for (const [ahead, [ridges, trenches]] of Object.entries(held[s.key].ridges_and_trenches_standing)) {
+      const t = Math.min(Number(ahead) + 0.001, s.ends - 0.001);
+      const shown = linesAhead(lines, s.key, t).filter((l) => l.alpha >= 0.5);
+      assert.deepEqual([shown.filter((l) => l.kind === 0).length, shown.filter((l) => l.kind === 3).length], [ridges, trenches], `${s.name}, ${ahead} million years ahead`);
+      assert.ok(ridges + trenches > 0, `${s.name} has a sketch ${ahead} million years ahead`);
+    }
+    assert.ok(held[s.key].worst_km_from_published < 20, `${s.name}: stored lines keep within ${held[s.key].worst_km_from_published} km of the published ones`);
+  }
 });

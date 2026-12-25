@@ -317,6 +317,7 @@ const FUTURE_FRAGMENT = /* glsl */ `
   uniform vec2 uStrokes;                     // strokes to one radius of the globe, and how far the finer set between them has come in
   uniform float uRim;                        // how near the edge of the ball the pencil ring is drawn
   uniform float uHasOutlines;
+  uniform float uStepBack;                   // 1 while the plates view draws over the sketch: its own lines step back
   uniform sampler2D uWater;
   uniform sampler2D uOutlines;
   uniform vec3 uOutline;
@@ -396,9 +397,12 @@ const FUTURE_FRAGMENT = /* glsl */ `
     }
     vec3 c = mix(WASH, PAPER, clamp(ground, 0.0, 1.0));
     c = mix(c, PAPER * 0.93, clamp(ground - 1.0, 0.0, 1.0) * 0.7);        // two blocks deep
-    c = mix(c, PENCIL, hatch * 0.24);
-    c = mix(c, PENCIL, border * 0.34 * uOutline.y);
-    c = mix(c, PENCIL, max(coast * 0.86, cut * 0.42));
+    // With the plates view on, the sketched ridges and trenches are drawn over this in ink. The sketch's
+    // own pencil steps back so they can be told from coasts, as the terrain does in the past.
+    float own = 1.0 - 0.6 * uStepBack;
+    c = mix(c, PENCIL, hatch * 0.24 * own);
+    c = mix(c, PENCIL, border * 0.34 * uOutline.y * own);
+    c = mix(c, PENCIL, max(coast * 0.86, cut * 0.42) * own);
     c = light(latitudeLines(c, w), n, 0.0);
     // a pencil ring round the ball, as a drawing of a globe has
     float facing = dot(n, normalize(-vView));
@@ -441,7 +445,7 @@ export class Globe {
       uPlateMap: { value: null }, uPlates: { value: 0 },
       uBlocks: { value: null }, uBlockTurn: { value: new Float32Array(BLOCKS * 4).map((_, i) => (i % 4 === 3 ? 1 : 0)) },
       uBlockGrain: { value: new Float32Array(BLOCKS * 3) }, uBlockCap: { value: new Float32Array(BLOCKS * 4) }, uFuture: { value: 0 }, uStrokes: { value: new Vector2(16, 0) },
-      uRim: { value: 0.14 }, uHasOutlines: { value: 0 },
+      uRim: { value: 0.14 }, uHasOutlines: { value: 0 }, uStepBack: { value: 0 },
     };
     const base = new Mesh(new SphereGeometry(0.9985, 96, 64), new ShaderMaterial({
       glslVersion: GLSL3, vertexShader: BASE_VERTEX, fragmentShader: BASE_FRAGMENT, uniforms: this.uniforms,

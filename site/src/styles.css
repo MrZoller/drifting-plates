@@ -318,8 +318,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 379px) { .scenario { font-size: 12px; padding: 0 6px; } }
 @keyframes ask { 50% { transform: translateY(-3px); box-shadow: 0 5px 0 var(--ink); } }
 .ahead-of-today #sure-legend span, .ahead-of-today .sea-legend, .ahead-of-today .plates-legend { display: none; }
-.stage-switch[hidden] { display: none; }
-#face-land.away { background: var(--ink); color: var(--paper); box-shadow: 0 2px 0 rgba(27, 29, 30, 0.35); }
+/* Ahead of today the control that turns the globe to the land stands with the links under the
+   timeline: every corner of the globe is taken, by the plates switch, the poles and the two controls
+   at its foot. It turns ink while the land is out of sight. */
+#face-land { min-width: 0; text-align: center; }
+#face-land[hidden] { display: none; }
+#face-land.away { background: var(--ink); color: var(--paper); text-decoration: none; padding: 0 9px; border-radius: 2px; min-height: 26px; }
 .chip.sketch { background: repeating-linear-gradient(135deg, var(--paper) 0 2px, #b9bcbc 2px 3px); }
 .legends { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 56px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
@@ -397,7 +401,6 @@ dialog::backdrop { background: rgba(27, 29, 30, 0.45); }
   .stage-controls { left: 112px; right: auto; justify-content: flex-start; }
   .stage-switch { top: auto; bottom: 3px; }
   .track { --ahead: 17%; }
-  .ahead-of-today .stage-controls { left: 138px; }       /* the control beside them is wider ahead of today */
   .scenario { font-size: 13px; padding: 0 12px; }
   #app {
     grid-template-columns: minmax(330px, 400px) minmax(0, 1fr);
