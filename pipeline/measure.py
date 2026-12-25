@@ -26,7 +26,7 @@ def main():
     first = [DIST / 'index.html', *sorted((DIST / 'assets').glob('index-*.js')), *sorted((DIST / 'assets').glob('index-*.css')),
              *sorted((DIST / 'assets').glob('*-latin-wght-normal-*.woff2')),
              *[data / n for n in ('mesh.bin', 'mesh.json', 'motion.bin', 'motion.json', 'manifest.json', 'relief.webp', 'water.webp')]]
-    later = [data / 'places-1.json', data / 'places-2.json', data / 'sea.json', data / 'sea.bin', data / 'outlines.json', data / 'outlines.webp', data / 'plates.json', data / 'plates.bin', data / 'future.json', data / 'paleo.json', *sorted(data.glob('paleo-*.webp'))]
+    later = [data / 'places-1.json', data / 'places-2.json', data / 'sea.json', data / 'sea.bin', data / 'outlines.json', data / 'outlines.webp', data / 'plates.json', data / 'plates.bin', data / 'future.json', data / 'future-lines.json', data / 'paleo.json', *sorted(data.glob('paleo-*.webp'))]
     rows = {str(p.relative_to(DIST)): sent(p) for p in first}
     total = sum(rows.values())
     out = {'first_view_bytes': total, 'budget_bytes': BUDGET, 'within_budget': total <= BUDGET, 'first_view_files': rows,

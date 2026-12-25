@@ -35,7 +35,6 @@
     <div class="loading" id="loading"><span class="ridge" aria-hidden="true"></span><span id="loading-words">Loading the plates</span></div>
     <p class="toast" id="toast" role="status" hidden></p>
     <button type="button" class="quiet stage-switch" id="plates" aria-pressed="false">Plates view</button>
-    <button type="button" class="quiet stage-switch" id="face-land" hidden>Face the land</button>
     <div class="stage-controls">
       <button type="button" class="link stage-control" id="outlines" aria-pressed="true">Outlines: on</button>
       <button type="button" class="link stage-control" id="latitude" aria-pressed="true">Latitude lines: on</button>
@@ -121,11 +120,17 @@
       <span><svg class="sign" viewBox="0 0 26 10" aria-hidden="true"><path d="M1 5h24" /></svg>Fault</span>
       <span><svg class="sign" viewBox="0 0 26 10" aria-hidden="true"><path class="faint" d="M2 5h17" /><circle class="solid" cx="21.5" cy="5" r="2.1" /></svg>Path over 10 million years</span>
     </div>
+    <div class="legend sketch-legend" id="sketch-legend" hidden>
+      <span><svg class="sign" viewBox="0 0 26 10" aria-hidden="true"><path d="M1 3.4h24M1 6.6h24" /></svg>Ridge</span>
+      <span><svg class="sign" viewBox="0 0 26 10" aria-hidden="true"><path d="M1 5h24" /></svg>Trench</span>
+      <span>Sketched for each stretch of time</span>
+    </div>
     <div class="legend" id="sure-legend">
       <span><i class="line dotted"></i>Inferred</span>
       <span><i class="line dashed"></i>Approximate</span>
       <span><i class="line solid"></i>Known</span>
       <button type="button" class="link" id="about-scenarios">About the scenarios</button>
+      <button type="button" class="link" id="face-land" hidden>Face the land</button>
       <button type="button" class="link" id="speed">Speed: normal</button>
     </div>
     </div>
@@ -159,6 +164,7 @@
       <li>The land in the sketch is today's land, with today's coasts and borders, carried on the blocks. The scenarios say nothing about future shores, mountains or sea level. That is why the future is a pencil sketch with no relief, and why a place's history of land and sea stops at today. A lighter line marks where a block was cut from its neighbor.</li>
       <li>Open ocean rides none of the ten blocks, and neither does an island more than 300 km from a continent's edge: Hawaii, Iceland and New Zealand among them. The sketch leaves those out, and a pin there has no place in the future.</li>
       <li>A latitude ahead of today is where a scenario's authors put that ground. It is no surer than the scenario.</li>
+      <li>Ahead of today the plates view draws the ridges and trenches the scenarios' authors sketched. Each sketch stands for a stretch of 25 or 50 million years and does not move with the continents, so a line can sit off the coast it belongs to until the next sketch takes over. The files do not say which side of a trench sinks, so these trenches have no teeth. There are no plates to tint and no faults.</li>
       <li>Only latitude is given as a number. Before about 180 million years ago, how far east or west a place sat is inferred.</li>
       <li>Before about 540 million years ago the evidence is sparse, and published models differ. The globe turns to flat tones there.</li>
       <li>Relief is stretched so that mountains and trenches show. At true scale the globe would look smooth.</li>
