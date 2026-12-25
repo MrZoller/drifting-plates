@@ -1,8 +1,8 @@
 # Runs on every pull request and on every push to main: the site's tests, then its build.
 #
-# Twenty-two of the site's tests read the data bundle: two compare it with pyGPlates, two check the
+# Twenty-three of the site's tests read the data bundle: two compare it with pyGPlates, two check the
 # sea and ice history, two check the globe's pictures, three check the plates view, ten check the
-# future scenarios, one checks the named moments and two check the stories' steps. The bundle is built by the pipeline from datasets that are not in the
+# future scenarios, one checks the named moments and three check the stories' steps. The bundle is built by the pipeline from datasets that are not in the
 # repository, so those tests are skipped here and run locally after `python3 pipeline/build.py`.
 # When the bundle has a home this job can fetch it from, they should run here too.
 

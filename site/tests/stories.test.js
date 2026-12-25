@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { STEP_SECONDS, STORIES, storyNamed } from '../src/stories.js';
+import { REWIND_SECONDS, STEP_SECONDS, STORIES, storyNamed } from '../src/stories.js';
+import { FORK, scenarioNamed } from '../src/scenarios.js';
+import { loadFuture, placeAhead, scenarioOf } from '../src/geo/future.js';
 import { MOMENTS } from '../src/moments.js';
 import { CERTAINTY, SPAN, certaintyAt } from '../src/time.js';
 import { KIND, loadPlates, stretchesAt } from '../src/globe/plates.js';
@@ -26,10 +28,21 @@ test('a story is a short run of steps, each one thing to see, in plain words, wi
     assert.ok(story.steps.length >= 4 && story.steps.length <= 10, `${story.title} can be read in a minute or two`);
     for (const [i, step] of story.steps.entries()) {
       const name = `${story.title}, step ${i + 1}`;
-      assert.ok(step.age >= 0 && step.age <= SPAN && Number.isInteger(step.age), `${name} is at a whole age in the past, or today`);
-      // a place to follow back, or a way to face: one or the other
-      assert.ok(Boolean(step.at) !== Boolean(step.look), `${name} has one place to face`);
-      const [lon, lat] = step.at ?? step.look;
+      assert.ok(step.age <= SPAN && Number.isInteger(step.age), `${name} is at a whole age`);
+      if (step.age < 0) {
+        // ahead of today: as far as the fork on the shared path, or beyond it in a scenario that reaches that far
+        if (step.scenario) assert.ok(-step.age <= scenarioNamed(step.scenario).ends, `${name}: ${step.scenario} runs that far`);
+        else assert.ok(-step.age <= FORK, `${name}: past the fork a step names its scenario`);
+        assert.equal(step.at, undefined, `${name}: ground cannot be followed ahead by its place today`);
+        // the conditional, as on the scenario cards: what would happen, never what will
+        assert.ok(!/\bwill\b/i.test(step.text), `${name} says "would", not "will"`);
+        if (step.scenario) assert.ok(/\bwould\b/.test(step.text) && step.text.startsWith(`${scenarioNamed(step.scenario).name}: `), `${name} names its scenario and keeps the conditional`);
+      } else {
+        assert.equal(step.scenario, undefined, `${name}: only a step ahead of today has a scenario`);
+        // a place to follow back, or a way to face: one or the other
+        assert.ok(Boolean(step.at) !== Boolean(step.look), `${name} has one place to face`);
+      }
+      const [lon, lat] = step.at ?? step.look ?? [0, 0];
       assert.ok(Math.abs(lon) <= 180 && Math.abs(lat) <= 70, `${name} faces somewhere the globe can turn to`);
       // a step that names how a boundary is drawn is one that shows the plates view
       if (/double lines|toothed lines/.test(step.text)) assert.ok(step.plates, `${name}: the marks it names are on the globe`);
@@ -43,6 +56,7 @@ test('a story is a short run of steps, each one thing to see, in plain words, wi
     assert.ok(MOMENTS.some((m) => m.key === story.after.moment), `${story.title} ends by offering a named moment`);
   }
   assert.ok(STEP_SECONDS >= 2 && STEP_SECONDS <= 6, 'a step is long enough to watch and short enough to wait for');
+  assert.ok(REWIND_SECONDS < STEP_SECONDS / 2, 'the way back to the fork is quick');
 });
 
 test('Pangaea breaks apart runs forward in time and ends today', () => {
@@ -157,5 +171,59 @@ test('each step of How we know is true of what this globe draws at that age', { 
   assert.ok(nearest(ends, trenchKinds) < 2500);
   // 6. the step about latitude faces ground near the equator: Britain in the tropics, as its rocks say
   assert.ok(Math.abs(vecToLonLat(then(latitude.at, latitude.age))[1]) < 15);
+});
+
+test('Four futures shows every scenario the site names, in the order the site lists them, and ranks none itself', () => {
+  const story = storyNamed('four-futures');
+  const shown = story.steps.filter((s) => s.scenario).map((s) => s.scenario);
+  assert.deepEqual(shown, ['novopangaea', 'pangaea-ultima', 'aurica', 'amasia']);
+  for (const s of story.steps.filter((x) => x.scenario)) assert.equal(-s.age, scenarioNamed(s.scenario).ends, 'each is shown where it ends');
+  assert.equal(story.steps[0].age, 0);
+  assert.match(story.steps[0].text, /None is a forecast\./);
+  assert.equal(story.steps[1].age, -FORK, 'the second step stands at the fork');
+  assert.match(story.steps[1].text, new RegExp(`first ${FORK} million years`));
+  assert.equal(story.steps.at(-1).age, 0);
+  // the one judgment in it is the authors', and is said to be theirs
+  assert.match(story.steps.at(-1).text, /Nobody knows\. The authors think/);
+  assert.equal(story.after.moment, 'fork', 'and it ends by handing the pick to the visitor');
+});
+
+test('each step of Four futures is true of where the scenarios put the continents', { skip }, () => {
+  const future = loadFuture(JSON.parse(fs.readFileSync(path.join(bundle, 'future.json'), 'utf8')));
+  const at = (key, [lon, lat], ahead) => placeAhead(future, scenarioOf(future, key), lon, lat, ahead);
+  const km = (key, a, b, ahead) => kmBetween(at(key, a, ahead), at(key, b, ahead));
+  const lat = (key, place, ahead) => vecToLonLat(at(key, place, ahead))[1];
+  const newYork = [-74, 40.7];
+  const casablanca = [-7.59, 33.57];
+  const losAngeles = [-118.2, 34];
+  const tokyo = [139.7, 35.7];
+  const shanghai = [121.5, 31.2];
+  const sydney = [151.21, -33.87];
+  const vostok = [106.8, -78.5];
+  const atlantic = (key, ahead) => km(key, newYork, casablanca, ahead);
+  const pacific = (key, ahead) => km(key, losAngeles, tokyo, ahead);
+
+  // the fork: three of the four have put no ground anywhere else by then, and Novopangaea has
+  for (const place of [newYork, sydney, vostok, [77.2, 28.6], [36.8, -1.3], [-47.9, -15.8]]) {
+    for (const key of ['aurica', 'amasia']) assert.ok(kmBetween(at(key, place, FORK), at('pangaea-ultima', place, FORK)) < 15, 'three agree');
+  }
+  assert.ok(kmBetween(at('novopangaea', sydney, FORK), at('pangaea-ultima', sydney, FORK)) > 500, 'Novopangaea already differs, for Australia');
+  // Novopangaea: the Atlantic is wider than today and the Pacific has closed
+  assert.ok(atlantic('novopangaea', 200) > atlantic('novopangaea', 0) + 2000, 'the Atlantic has widened');
+  assert.ok(pacific('novopangaea', 200) < 2000, 'the Pacific has closed');
+  // Pangaea Ultima: North America is back against Africa, and the Pacific is as wide as an ocean gets
+  assert.ok(km('pangaea-ultima', newYork, [13.2, -8.8], 250) < 1000, 'New York lies beside Angola');
+  assert.ok(pacific('pangaea-ultima', 250) > 15000, 'one great ocean on the other side');
+  // Aurica: both oceans have closed, Asia has parted, and Australia is in the middle, near the equator
+  assert.ok(atlantic('aurica', 250) < 1500, 'the Atlantic has closed');
+  assert.ok(km('aurica', losAngeles, shanghai, 250) < 3500, 'the Pacific has closed');
+  assert.ok(km('aurica', [37.6, 55.75], shanghai, 250) > km('aurica', [37.6, 55.75], shanghai, 0) + 2500, 'an ocean has opened between Moscow and Shanghai');
+  assert.ok(km('aurica', sydney, losAngeles, 250) < 3500 && km('aurica', sydney, shanghai, 250) < 3500, 'Australia lies between the Americas and East Asia');
+  assert.ok(Math.abs(lat('aurica', sydney, 250)) < 10);
+  // Amasia: both oceans are still open, cities of the southern hemisphere are well north, and Antarctica has stayed
+  assert.ok(atlantic('amasia', 200) > 3000 && pacific('amasia', 200) > 3000, 'the Atlantic and the Pacific are open');
+  for (const place of [sydney, [-77, -12], [-70.6, -33.4], [115.86, -31.95]]) assert.ok(lat('amasia', place, 200) > 35, 'the southern continents have gone north');
+  for (const place of [newYork, tokyo, [10.75, 59.9], [-97.1, 49.9]]) assert.ok(lat('amasia', place, 200) > 35);
+  assert.ok(lat('amasia', vostok, 200) < -70, 'all but Antarctica');
 });
 

@@ -26,7 +26,7 @@ import { crustToday, makePin, pinPosition } from './pin.js';
 import { decodeLink, encodeLink } from './link.js';
 import { MOMENTS, momentAt } from './moments.js';
 import { shareWords } from './share.js';
-import { STEP_SECONDS, STORIES } from './stories.js';
+import { REWIND_SECONDS, STEP_SECONDS, STORIES } from './stories.js';
 
 const DATA = new URL('data/v1/', document.baseURI).href;
 const PANGAEA = 250;           // a run back from today rests here, with most of the land in one continent: a new pin's first run, and every run after it
@@ -109,6 +109,7 @@ let lastTime = 0;
 let drawnAge = NaN;
 let slowFrames = 0;
 let pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+let storyCall = false;      // true while a story itself is setting time running or picking a scenario, so the two can tell it from the visitor
 let placeChoice = 0;        // goes up whenever a place is chosen or cleared, so a slow answer can tell it is out of date
 
 // A handle for automated checks and for poking at the site from the browser console.
@@ -602,7 +603,10 @@ function askScenario() {
 function chooseScenario(key, { setOff = true } = {}) {
   if (!ahead.data || !scenarioNamed(key)) return;
   touched();
-  cancelFlight();
+  if (!storyCall) {
+    cancelFlight();
+    if (state.story) state.story.scenarioWas = key;      // the visitor's own pick outlasts the story's
+  }
   const atFork = Math.abs(state.target + FORK) < 0.5;
   const limit = aheadLimit(key);
   if (key !== state.scenario) {
@@ -675,8 +679,10 @@ function cancelFlight() {
 // asked for by name: a scenario, or a named moment. moment: that moment, whose line is shown on arriving.
 function play(direction, { stopAt = null, rate = null, through = false, moment = null } = {}) {
   touched();
-  cancelFlight();
-  if (state.story) state.story.running = false;      // the story says so itself when the run is its own
+  if (!storyCall) {
+    cancelFlight();
+    if (state.story) Object.assign(state.story, { running: false, legs: [] });      // the visitor has taken time over
+  }
   if (direction > 0 && state.target >= SPAN) return;
   if (direction < 0 && state.target <= -limitAhead()) {
     if (!ahead.data) loadAhead().then(() => play(direction, { stopAt, rate, through, moment })).catch(() => toast('The future scenarios did not load. Check the connection and try again.'));
@@ -746,14 +752,23 @@ function stopPlaying(arrived = false) {
   const forward = state.playing < 0;
   const back = state.playing > 0;
   state.playing = 0;
-  if (state.story) state.story.running = false;
   state.stopAt = null;
   state.target = snapAge(state.target);
   if (!arrived) state.age = state.target;
   setPlayButtons();
-  announce();
   const moment = state.moment;
   state.moment = null;
+  // A story's own run: on arriving it goes on to the next leg of the step, if there is one, and says
+  // nothing of its own at the fork or at Pangaea, since the card is doing the telling. Stopped short,
+  // it is over.
+  if (state.story?.running) {
+    if (arrived) runLeg();
+    else Object.assign(state.story, { running: false, legs: [] });
+    if (!state.playing) announce();
+    requestFrame();
+    return;
+  }
+  announce();
   if (arrived && forward && ahead.data && Math.abs(state.target + FORK) < 0.5) askScenario();      // a run has come to the fork
   // A jump has come to the moment it was sent to: say what there is to see. Today needs no telling.
   else if (arrived && moment && moment.age !== 0 && Math.abs(state.target - moment.age) < 0.5) toast(moment.line, { ms: MOMENT_NOTICE_MS });
@@ -782,12 +797,22 @@ function showCard() {
   app.classList.toggle('in-story', inStory);
 }
 
-function startStory(story) {
+async function startStory(story) {
+  // a story that goes ahead of today needs the scenarios before its first step
+  if (!ahead.data && story.steps.some((step) => step.age < 0)) {
+    try {
+      await loadAhead();
+    } catch {
+      toast('The future scenarios did not load. Check the connection and try again.');
+      return;
+    }
+  }
   if (state.playing) stopPlaying();
-  // platesWas: how the visitor had the plates view, to go back to after a step that shows it. A story
-  // picked from the sheet while another is running takes over that story's record of it: the view
-  // may be on only because the step being left turned it on.
-  state.story = { story, index: 0, running: false, away: false, platesWas: state.story ? state.story.platesWas : state.plates };
+  // platesWas, scenarioWas: how the visitor had the plates view and which scenario they had picked, to
+  // go back to after a step that sets its own. A story picked from the sheet while another is running
+  // takes over that story's record: the view may be on only because the step being left turned it on.
+  const was = state.story ?? { platesWas: state.plates, scenarioWas: state.scenario };
+  state.story = { story, index: 0, running: false, away: false, legs: [], platesWas: was.platesWas, scenarioWas: was.scenarioWas };
   showCard();
   goToStep(0);
   el.storyNext.focus({ preventScroll: true });
@@ -802,17 +827,62 @@ function goToStep(index) {
   touched();
   if (state.playing) stopPlaying();
   hideToast();
-  const from = state.target;
-  const far = Math.abs(step.age - from);
-  if (far >= 0.5) {
-    play(step.age > from ? 1 : -1, { stopAt: step.age, rate: Math.max(8, far / STEP_SECONDS), through: true });
-    s.running = state.playing !== 0;
-  }
-  renderStory();
   setPlatesView(Boolean(step.plates) || s.platesWas);
-  const facing = step.look ?? placeThen(step.at, step.age);
+  s.legs = legsTo(step);
+  runLeg();
+  renderStory();
+  const facing = step.look ?? (step.age < 0 ? landAhead(step) : placeThen(step.at, step.age));
   if (facing) flyTo(facing[0], Math.max(-70, Math.min(70, facing[1])), undefined, { clears: true, slow: true });
   requestFrame();
+}
+
+// The runs that take time to a step. One, for most. A step ahead of today in another scenario than the
+// one showing takes two: back to the fork, then down the other branch, because that is where the
+// scenarios part. A step at or before today hands the scenario back to the visitor's own pick, if any,
+// once time is out of the future: a story picks no scenario for anyone.
+function legsTo(step) {
+  if (step.age >= 0) return [{ to: step.age, seconds: STEP_SECONDS }, { before: restoreScenario }];
+  const change = Boolean(step.scenario) && step.scenario !== state.scenario;
+  const legs = [];
+  if (change && state.target < -FORK - 0.5) legs.push({ to: -FORK, seconds: REWIND_SECONDS });
+  legs.push({ before: change ? () => chooseScenario(step.scenario, { setOff: false }) : null, to: step.age, seconds: STEP_SECONDS });
+  return legs;
+}
+
+// Sets off the next leg of the step being shown. The end of its run comes back here, from stopPlaying.
+function runLeg() {
+  const s = state.story;
+  while (s.legs.length) {
+    const leg = s.legs.shift();
+    storyCall = true;
+    try {
+      leg.before?.();
+      const far = leg.to === undefined ? 0 : Math.abs(leg.to - state.target);
+      if (far < 0.5) continue;
+      s.running = true;
+      play(leg.to > state.target ? 1 : -1, { stopAt: leg.to, rate: Math.max(8, far / leg.seconds), through: true });
+    } finally {
+      storyCall = false;
+    }
+    if (state.playing) return;      // with reduced motion the run was a cut, and has already gone on from here
+  }
+  s.running = false;
+}
+
+// Where a step ahead of today faces unless it says otherwise: wherever the most land will be.
+function landAhead(step) {
+  const scenario = scenarioOf(ahead.data, step.scenario ?? state.scenario ?? SHARED);
+  return landView(ahead.data, turnsAhead(ahead.data, scenario, -step.age));
+}
+
+function restoreScenario() {
+  const s = state.story;
+  if (!s || state.scenario === s.scenarioWas || state.target < 0) return;
+  state.scenario = s.scenarioWas;
+  setScenarioUi();
+  refreshPinAhead();
+  drawnAge = NaN;
+  saveLink();
 }
 
 function renderStory() {
@@ -836,7 +906,9 @@ function renderStory() {
 // and offers the way back, in place of words that no longer match the globe.
 function markStory(force = false) {
   const s = state.story;
-  const away = !s.running && Math.abs(state.target - s.story.steps[s.index].age) >= 0.5;
+  const step = s.story.steps[s.index];
+  // off the step's time, or looking at another scenario than the one its words are about
+  const away = !s.running && (Math.abs(state.target - step.age) >= 0.5 || (step.age < 0 && Boolean(step.scenario) && state.scenario !== step.scenario));
   if (away === s.away && !force) return;
   // a press on the face that is about to go keeps the keyboard's place in the card
   const held = (away ? el.storyStep : el.storyAway).contains(document.activeElement);
@@ -852,6 +924,7 @@ function leaveStory() {
   if (state.story.running && state.playing) stopPlaying();
   cancelFlight();
   setPlatesView(state.story.platesWas);
+  restoreScenario();          // unless time is ahead of today: there the scenario on show stays, with the view
   state.story = null;
   state.follow = false;
   showCard();

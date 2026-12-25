@@ -6,6 +6,7 @@ Phase 4 began on 25 December 2026. Its gate is that every accuracy and performan
 | --- | --- | --- |
 | 1 | A Share control, the globe's facing in the link, and named moments to jump to | Built |
 | 2 | Two guided stories: "Pangaea breaks apart" and "How we know" | Built |
+| 2b | Two more stories before launch: "Four futures" and "A sea across Texas" | "Four futures" is built |
 | 3 | The methods page, the About page, the footer credit and the licenses line | Not started |
 | 4 | The accuracy checks run on the final data and wired into the build; the speed, device, browser and access passes | Not started |
 | 5 | Hosting: the site on Cloudflare, the data in R2 under a version number, first at a private address | Not started |
@@ -181,4 +182,50 @@ At 390×664, outside a story, three views are a little taller than the screen, s
 ### Not checked
 
 - A real phone, a screen reader, and a geoscientist's reading of the eight steps.
+
+## Part 2b: more stories
+
+Both launch stories were tried on a phone on 25 December 2026, and the decision that followed is in the spec: stories are what set the site apart, so there will be more than two. Two come before launch, because the first two leave the future and the sea history untold. The rest follow after launch, one at a time: a story for any pinned place, India's run into Asia, ice at the poles, and before Pangaea.
+
+### "Four futures"
+
+Seven steps. It opens at today by saying what the four are and that none is a forecast, stops at the fork, shows each scenario where it ends, and comes back to today.
+
+| Step | Time | Scenario | Says | From | In the scenario data |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Today | | Four published scenarios, each built on an assumption; none is a forecast | [Green, Davies and Duarte, 2018](https://www.weforum.org/stories/2018/12/what-planet-earth-might-look-like-when-the-next-supercontinent-forms-four-scenarios/) | |
+| 2 | 25 Myr ahead | The shared path | For 25 million years three of the four agree, then they part over which ocean closes | [Davies, Green and Duarte, 2018](https://doi.org/10.1016/j.gloplacha.2018.07.015) | Pangaea Ultima, Aurica and Amasia put six test places in the same spot. Novopangaea has Sydney 1,070 km away |
+| 3 | 200 Myr ahead | Novopangaea | The Atlantic would keep widening and the Pacific would close | The authors' summary | New York to Casablanca 8,346 km, from 5,801 km today. Los Angeles to Tokyo 1,563 km, from 8,821 km |
+| 4 | 250 Myr ahead | Pangaea Ultima | The Atlantic would close; the Americas would rejoin Africa and Europe | The authors' summary | New York 674 km from Luanda. Los Angeles to Tokyo 17,293 km |
+| 5 | 250 Myr ahead | Aurica | Both oceans would close, a new one would open through Asia, and Australia would end up in the middle | The authors' summary | New York to Casablanca 925 km. Los Angeles to Shanghai 2,767 km. Moscow to Shanghai 9,862 km, from 6,823 km. Sydney 3° north of the equator |
+| 6 | 200 Myr ahead | Amasia | Both oceans would stay open; the continents would gather around the North Pole, all but Antarctica | The authors' summary | The Atlantic and the Pacific pairs both over 4,000 km. Sydney at 41° north, Lima at 52° north. Vostok still at 77° south |
+| 7 | Today | | Nobody knows which; the authors think Novopangaea the most likely | The authors' summary | |
+
+The words keep the scenario cards' rule: what would happen, never what will. A test holds every step ahead of today to that, and to opening with its scenario's name. The one judgment in the story is the authors' own and is said to be theirs. The site still ranks none of the four.
+
+### What the player gained
+
+| Piece | What it does |
+| --- | --- |
+| A step ahead of today | A step may have a time ahead of today and, past the fork, the scenario it shows. It needs no place: the globe turns to wherever that scenario has gathered the most land |
+| By way of the fork | From one scenario to another, time first runs back to the fork, in a little over a second, and then down the other branch at the usual four seconds. The scenarios part at the fork, so that is how the story gets from one to the next. It does not slide the continents straight from one ending to another |
+| No scenario is picked for the visitor | The story picks a scenario for each step. When it comes back to today, or is left there, it hands back whatever the visitor had picked before, or nothing. Left while ahead of today, the scenario on show stays, with the time and the view. A press on a scenario button during the story is the visitor's own pick and is kept |
+| Quiet at the fork | A story's own run does not raise the notice that asks for a scenario there, since the card is doing the telling. The last step's button, "Pick one yourself", leaves the story and goes to the fork, where the notice does ask |
+| Off a step | A step ahead of today also counts as left when another scenario is picked by hand, so its words never describe a different future from the one drawn |
+| The scenarios load first | A story with a step ahead of today fetches the scenario data before its first step, and says so if that fails |
+
+![On a phone: the list of three stories, Novopangaea where it ends, and Aurica where it ends](img/story-four-futures.webp)
+
+On a short phone the row of scenario buttons joins the keys in stepping aside during a story. The label beside the time and the timeline's fork still show which scenario is on.
+
+### Checked
+
+- 87 tests pass with the data bundle, two of them new. One holds the story to the site's own list of scenarios: all four, in the site's order, each shown where it ends, with the fork step at the fork. One reads the scenario data and checks every claim in the table above. Twenty-three tests now read the bundle.
+- In a headless browser at 390×664, 360×740, 390×844 and 1280×800: all seven steps with the page never taller than the screen. Back from Pangaea Ultima to Novopangaea goes by way of the fork. A scenario picked by hand turns the card to "You have moved away", and Return puts the step's scenario back. Left in the middle of a run ahead of today, the scenario on show stays. With a scenario picked before the story, that pick is back at step 7 and after leaving. With a pin placed. By keyboard. With reduced motion, where each step is a cut.
+- The checks for the first two stories, the moments, sharing and device location were run again against this build and came out as before.
+
+### Not checked
+
+- A real phone, a screen reader, and a geoscientist's reading of the seven steps.
+- Whether the quick run back to the fork reads as "another road from the same start" or just as a flicker. That is for a person to say.
 

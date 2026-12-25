@@ -12,6 +12,10 @@
 //          an ocean, whose floor near the ridge did not exist yet and so cannot be followed back
 //   plates true to show the step in the plates view: ridges, trenches and how each plate is moving.
 //          The view goes back to how the visitor had it at the next step that does not ask for it
+//
+// A step ahead of today has a negative age and, past the fork, names the scenario it shows. It needs
+// no place: the globe turns to wherever that scenario has gathered the most land. Its words keep the
+// conditional, as the scenario cards do: a scenario says what would happen if its assumption held.
 //   text   what there is to see. It has to fit the card on a small phone beside the globe, so it is
 //          short. Every sentence that states a fact rests on the page in `from`, and was checked
 //          against what this globe draws at that age (tests/stories.test.js)
@@ -22,6 +26,9 @@
 
 const NPS_PANGEA = ['National Park Service', 'https://www.nps.gov/subjects/fossils/supercontinent-pangea.htm'];
 const USGS_SEA_FLOOR = ['U.S. Geological Survey', 'https://pubs.usgs.gov/gip/dynamic/developing.html'];
+// the scenarios' own authors, for general readers, and their paper: the two sources the scenario cards rest on
+const FUTURES_SUMMARY = ['Green, Davies and Duarte, 2018', 'https://www.weforum.org/stories/2018/12/what-planet-earth-might-look-like-when-the-next-supercontinent-forms-four-scenarios/'];
+const FUTURES_PAPER = ['Davies, Green and Duarte, 2018', 'https://doi.org/10.1016/j.gloplacha.2018.07.015'];
 
 export const STORIES = [
   {
@@ -121,6 +128,49 @@ export const STORIES = [
     ],
     after: { label: 'See what may come next', moment: 'fork' },
   },
+  {
+    key: 'four-futures',
+    title: 'Four futures',
+    lead: 'Four published scenarios for the next supercontinent.',
+    steps: [
+      {
+        age: 0, look: [-40, 25],
+        text: 'No record tells the future. These are four published scenarios for the next supercontinent, each built on an assumption. None is a forecast.',
+        from: FUTURES_SUMMARY,
+      },
+      {
+        age: -25, look: [-40, 25],
+        text: 'For the first 25 million years three of the four agree: the continents keep today’s drift. Then the paths part, over which ocean closes.',
+        from: FUTURES_PAPER,
+      },
+      {
+        age: -200, scenario: 'novopangaea',
+        text: 'Novopangaea: today’s pattern holds. The Atlantic would keep widening and the Pacific would close, with the land gathered on the far side.',
+        from: FUTURES_SUMMARY,
+      },
+      {
+        age: -250, scenario: 'pangaea-ultima',
+        text: 'Pangaea Ultima: the Atlantic would stop widening and close again. The Americas would rejoin Africa and Europe in one landmass.',
+        from: FUTURES_SUMMARY,
+      },
+      {
+        age: -250, scenario: 'aurica',
+        text: 'Aurica: the Atlantic and the Pacific would both close, and a new ocean would open through Asia. Australia would end up in the middle.',
+        from: FUTURES_SUMMARY,
+      },
+      {
+        age: -200, scenario: 'amasia',
+        text: 'Amasia: the Atlantic and the Pacific would stay open. The continents would drift north and gather around the North Pole, all but Antarctica.',
+        from: FUTURES_SUMMARY,
+      },
+      {
+        age: 0, look: [-95, 22],
+        text: 'Which one? Nobody knows. The authors think Novopangaea most likely, as it only carries today’s motion on. The others need something new.',
+        from: FUTURES_SUMMARY,
+      },
+    ],
+    after: { label: 'Pick one yourself', moment: 'fork' },
+  },
 ];
 
 export const storyNamed = (key) => STORIES.find((s) => s.key === key) ?? null;
@@ -128,3 +178,6 @@ export const storyNamed = (key) => STORIES.find((s) => s.key === key) ?? null;
 // How long the globe takes to run from one step's time to the next: long enough to watch the
 // continents move, and no longer for a long stretch than for a short one.
 export const STEP_SECONDS = 4;
+// A step ahead of today in another scenario first goes back to the fork, quickly, and then runs
+// down the new branch at the usual pace.
+export const REWIND_SECONDS = 1.2;
