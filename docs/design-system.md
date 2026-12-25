@@ -101,7 +101,8 @@ The three line styles are for the past. A scenario is not a degree of knowing, s
 - The globe turns slowly until the first touch, then never again by itself.
 - A released drag glides for about a quarter of a second.
 - Time eases toward where the timeline was set, over about a tenth of a second.
-- The first run carries a new pin back 250 million years in 8 seconds, with the camera following.
+- The first run carries a place picked by name back 250 million years in 8 seconds, with the camera following. A tap on the globe only drops a pin: time waits and the globe does not turn, because a tap is often a way of looking for a place. Its card offers the run.
+- Every run back from today rests at 250 million years ago, at Pangaea, and the next one goes on.
 - Playback has three speeds, slow, normal and fast, on one button. Normal is the pace of the first run.
 - A run stops at today whichever way time is going, and a run from today stops at the fork, every time. A tap on a scenario at the fork sets time running along that branch; so does the play button, along the one already picked.
 - From today to the fork a run goes no faster than 10 million years a second, so the change from model to sketch can be seen.
@@ -124,6 +125,8 @@ Short sentences, plain words, one person talking. It says what it does not know.
 | Ahead of today, under it | "That is 18° south of where it is today. A published scenario, not a forecast." |
 | Before a scenario is picked | "20 million years ahead, on the path three of the four scenarios share, ..." |
 | A place no block carries | "The scenarios do not say where Honolulu goes." |
+| Next steps on the card | "Into the past" and "Into the future" at today; "Go further back" or "Go further ahead", and "Back to today", once time has moved |
+| At Pangaea, with no pin | "Most of the world's land is one continent here: Pangaea. Play on to go further back." |
 | At the fork | "Four published scenarios part here. Pick one to go on." |
 | At the fork, with one picked before | "Four published scenarios part here. Pick one, or play on with Aurica." |
 | A tap on lost sea floor | "That sea floor has since sunk into the mantle. Tap ground that still exists today." |

@@ -25,9 +25,9 @@ import { crustToday, makePin, pinPosition } from './pin.js';
 import { decodeLink, encodeLink } from './link.js';
 
 const DATA = new URL('data/v1/', document.baseURI).href;
-const FIRST_STOP = 250;        // the first run rests here, at Pangaea
+const PANGAEA = 250;           // a run back from today rests here, with most of the land in one continent: a new pin's first run, and every run after it
 const FIRST_RUN_SECONDS = 8;
-const PLAY_RATE = FIRST_STOP / FIRST_RUN_SECONDS;      // million years per second
+const PLAY_RATE = PANGAEA / FIRST_RUN_SECONDS;      // million years per second
 // Playback speeds, in million years per second. Normal is the pace of the first run.
 const SPEEDS = [{ name: 'slow', rate: 8 }, { name: 'normal', rate: PLAY_RATE }, { name: 'fast', rate: 125 }];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -591,8 +591,12 @@ function play(direction, { stopAt = null, rate = null, through = false } = {}) {
   // picked before: it is where one is picked, and the one place a pick can be changed before time runs on.
   const nearSide = state.target > -FORK + 0.5;
   if (!through && direction < 0 && state.target <= 0 && nearSide && stopAt !== null && stopAt < -FORK) stopAt = -FORK;
+  // Going back, Pangaea is the same kind of place: a new pin's first run rests there, so every run that
+  // comes to it from today's side does, from the play button or the card. The next run goes on.
+  const sincePangaea = state.target >= 0 && state.target < PANGAEA - 0.5;
+  if (direction > 0 && sincePangaea && stopAt !== null && stopAt > PANGAEA) stopAt = PANGAEA;
   state.stopAt = stopAt;
-  state.end = stopAt ?? (direction > 0 ? (state.target < 0 ? 0 : SPAN) : (state.target > 0 ? 0 : (nearSide ? -FORK : -limitAhead())));
+  state.end = stopAt ?? (direction > 0 ? (state.target < 0 ? 0 : (sincePangaea ? PANGAEA : SPAN)) : (state.target > 0 ? 0 : (nearSide ? -FORK : -limitAhead())));
   state.ownPace = rate !== null;
   state.rate = rate ?? SPEEDS[state.speed].rate;
   state.follow = true;         // the pin, or ahead of today and with no pin, the land
@@ -608,6 +612,7 @@ function play(direction, { stopAt = null, rate = null, through = false } = {}) {
 
 function stopPlaying(arrived = false) {
   const forward = state.playing < 0;
+  const back = state.playing > 0;
   state.playing = 0;
   state.stopAt = null;
   state.target = snapAge(state.target);
@@ -615,6 +620,9 @@ function stopPlaying(arrived = false) {
   setPlayButtons();
   announce();
   if (arrived && forward && ahead.data && Math.abs(state.target + FORK) < 0.5) askScenario();      // a run has come to the fork
+  // A run back has come to rest at Pangaea. With a pin the card says where the place was and offers the
+  // next step; with none, a notice says why time stopped here.
+  if (arrived && back && !state.pin && Math.abs(state.target - PANGAEA) < 0.5) toast('Most of the world’s land is one continent here: Pangaea. Play on to go further back.');
   requestFrame();
 }
 
@@ -654,7 +662,8 @@ function refreshPinAhead() {
 
 // Drop a pin on a piece of crust: what findCrust returned for a tap, or crustToday for a place
 // picked by name. Returns false when there is no crust to pin.
-function dropPin(crust, name, { run = true, personal = false, subject, context = '' } = {}) {
+// run: at today, fly to the pin and set off the first run back. stay: leave the globe as it is turned.
+function dropPin(crust, name, { run = true, stay = false, personal = false, subject, context = '' } = {}) {
   if (!crust) return false;
   placeChoice += 1;
   state.pin = makePin(motion, crust, { name, subject, personal });
@@ -671,12 +680,12 @@ function dropPin(crust, name, { run = true, personal = false, subject, context =
   touched();
   drawnAge = NaN;
   if (run && Math.abs(state.age) < 0.5) {
-    const stop = Math.min(FIRST_STOP, Math.floor(state.pin.until));
+    const stop = Math.min(PANGAEA, Math.floor(state.pin.until));
     flyTo(lon, lat * 0.85, () => {
       if (stop >= 1) play(1, { stopAt: stop, rate: Math.max(4, stop / FIRST_RUN_SECONDS) });
     });
   } else {
-    state.follow = true;
+    state.follow = !stay;
   }
   requestFrame();
   return true;
@@ -714,6 +723,7 @@ function setReadout(now) {
   if (el.note.textContent !== r.note) el.note.textContent = r.note;
   // two next steps at most: further the way time last went, and back to today
   $('go-back').hidden = state.age < -0.5 || state.age >= Math.min(state.pin.until, SPAN) - 0.5;
+  $('go-back').textContent = state.age < 0.5 ? 'Into the past' : 'Go further back';      // at today nothing has been gone back to yet
   $('go-today').hidden = Math.abs(state.age) < 0.5;
   el.goAhead.hidden = state.age > 0.5 || (ahead.data !== null && state.age <= -limitAhead() + 0.5);
   el.goAhead.textContent = state.age < -0.5 ? 'Go further ahead' : 'Into the future';
@@ -790,6 +800,12 @@ function drawSea() {
   }).join('');
 }
 
+// A tap on the globe drops a pin and nothing more: time stays where it is and the globe does not turn.
+// A tap is often a way of looking for a place, or of finding a city one has heard of, and a run back
+// through time set off by every tap gets in the way of that. The card offers the run; a place picked
+// by name, which is a choice and not a search, still gets it at once.
+const TAPPED = { run: false, stay: true };
+
 function onTap(x, y) {
   touched();
   const world = globe.fromScreen(x, y);
@@ -799,7 +815,7 @@ function onTap(x, y) {
     const under = ahead.turns ? blockUnder(ahead.data, ahead.turns, world) : null;
     const [lon, lat] = under ? vecToLonLat(under.present) : [0, 0];
     const near = under && places.rows.length ? places.nearest(lat, lon) : null;
-    if (!under || !pinToday(lon, lat, ...spotName(near, lat, lon, { run: false }))) toast('The scenarios move ten blocks of continent. Tap one of them.');
+    if (!under || !pinToday(lon, lat, ...spotName(near, lat, lon, TAPPED))) toast('The scenarios move ten blocks of continent. Tap one of them.');
     return;
   }
   const hit = findCrust(mesh, globe.rotations, state.age, world);
@@ -813,7 +829,7 @@ function onTap(x, y) {
   }
   const [lon, lat] = vecToLonLat(hit.present);
   const near = places.rows.length ? places.nearest(lat, lon) : null;
-  const [name, options] = spotName(near, lat, lon, { run: state.age < 0.5 });
+  const [name, options] = spotName(near, lat, lon, TAPPED);
   dropPin(hit, name, options);       // the crust that was tapped, not a second lookup at today's positions
 }
 
@@ -1015,7 +1031,15 @@ function bindUi() {
   el.playPast.addEventListener('click', toggle(1));
   el.playToday.addEventListener('click', toggle(-1));
 
-  $('go-back').addEventListener('click', () => play(1, { stopAt: Math.floor(Math.min(state.pin?.until ?? SPAN, SPAN)) }));
+  $('go-back').addEventListener('click', () => {
+    const oldest = Math.floor(Math.min(state.pin?.until ?? SPAN, SPAN));
+    // From today this is the first run again: to Pangaea, or as far back as the ground goes, at the first
+    // run's pace. From anywhere else it goes on to the oldest age the ground has, resting at Pangaea on the way.
+    if (state.target < 0.5) {
+      const stop = Math.min(PANGAEA, oldest);
+      play(1, { stopAt: stop, rate: Math.max(4, stop / FIRST_RUN_SECONDS) });
+    } else play(1, { stopAt: oldest });
+  });
   $('go-today').addEventListener('click', () => play(state.target > 0 ? -1 : 1, { stopAt: 0, rate: Math.max(PLAY_RATE, Math.abs(state.target) / 2.5) }));
   el.goAhead.addEventListener('click', intoFuture);
   el.scenarios.addEventListener('click', (e) => {

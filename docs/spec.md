@@ -76,9 +76,9 @@ Seven rules settle most design arguments before they start.
 The first 30 seconds deliver the whole idea: a place, its journey, and a way to ask how we know.
 
 1. A lit, slowly turning globe at the present day appears within 3 seconds, with one prompt: “Pick a place.”
-2. The visitor types a city, taps the globe, or allows the device location.
+2. The visitor types a city or allows the device location. A tap on the globe drops a pin too, but time waits: a tap is often a way of looking for a place, so its card offers “Into the past” and the run starts when asked.
 3. A pin drops. Time runs back to 250 million years ago in about 8 seconds while the camera follows the pin and a trail draws behind it.
-4. Playback rests at Pangaea with a one-line readout. Sample wording, not real data: “250 million years ago this spot was near 30° south, on dry land, deep inside Pangaea.”
+4. Playback rests at Pangaea with a one-line readout, as every later run back from today does. Sample wording, not real data: “250 million years ago this spot was near 30° south, on dry land, deep inside Pangaea.”
 5. Three next steps are offered: go further back, go into the future, or open “How do we know?”
 
 A sea history strip for the pin is now on screen, showing at a glance when that spot was under water. After that the visitor is in the core loop: move through time, watch the pin, tap anything to see its evidence. Guided stories are there for people who prefer to be shown.
