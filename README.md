@@ -6,7 +6,7 @@ Drifting Plates is a planned 3D globe for driftingplates.com. Pick a place and w
 
 ## Status
 
-Phase 2 is under way. With a pin placed, the site shows when that place was land, shallow sea, deep ocean or under an ice sheet over the last 540 million years. The globe draws the land, sea and ice of each age on its moving plates, with today's coastlines and borders over them to find places by. The seam test that gates the phase meets its rule at 108 of 109 map ages and misses by a point at one, and the globe has been watched on a phone and a computer. A plates view fades the terrain and shows each plate, its boundaries by kind and streaks of its motion; it is checked against pyGPlates. The sea floor's ridges, seamount chains and trenches show through the water, today and, on floor that still exists, back in time. See the [Phase 2 report](docs/phase-2-report.md).
+Phase 2 is built. With a pin placed, the site shows when that place was land, shallow sea, deep ocean or under an ice sheet over the last 540 million years. The globe draws the land, sea and ice of each age on its moving plates, with today's coastlines and borders over them to find places by. The seam test that gates the phase meets its rule at 108 of 109 map ages and misses by a point at one, and the globe has been watched on a phone and a computer. A plates view fades the terrain and shows each plate, its boundaries by kind and streaks of its motion; it is checked against pyGPlates. The sea floor's ridges, seamount chains and trenches show through the water, today and, on floor that still exists, back in time. Phase 3, the futures, has begun: the four published scenarios are read and checked against pyGPlates, and nothing of the future shows on the site yet. See the [Phase 2 report](docs/phase-2-report.md).
 
 Phase 1, the core globe, is built and waiting at its gate. The globe moves every plate through the last billion years, a pin follows any place, and the layout is phone-first. The automated checks pass. The gate itself needs people: a newcomer trying it on a phone, and the no-logo test of the look. See the [Phase 1 report](docs/phase-1-report.md).
 
@@ -28,11 +28,12 @@ npm run build                    # the static site, in site/dist
 
 The pipeline needs Python with pygplates, numpy, shapely, mapbox_earcut, opencv, netCDF4 and Pillow. To keep the datasets somewhere else, set `DRIFTING_PLATES_DATA`.
 
-Every pull request, and every push to `main`, runs the site's tests and build on GitHub (`.github/workflows/ci.yml`). The nine tests that read the data bundle, two against pyGPlates, two of the sea and ice history, two of the globe's pictures and three of the plates view, run only on a machine that has built it.
+Every pull request, and every push to `main`, runs the site's tests and build on GitHub (`.github/workflows/ci.yml`). The thirteen tests that read the data bundle, two against pyGPlates, two of the sea and ice history, two of the globe's pictures, three of the plates view and four of the future scenarios, run only on a machine that has built it.
 
 ## Read first
 
 - [Product spec](docs/spec.md): what the site is, why it can beat the existing options, the v1 features, data sources, phases and open decisions.
+- [Phase 3 report](docs/phase-3-report.md): the four future scenarios as data, a correction to Phase 0, and a first drawing test.
 - [Phase 2 report](docs/phase-2-report.md): the sea history and the globe's picture of the past, how they are made, the seam test, and what they cannot say.
 - [Phase 1 report](docs/phase-1-report.md): what was built, what was measured, and what the gate still needs.
 - [Design system](docs/design-system.md): the look and the voice, written down so new screens match.
@@ -70,11 +71,13 @@ docs/
   design-system.md           color, type, line language, motion and voice
   phase-0-report.md          findings of the data spike
   phase-1-report.md          the core globe: what was built and measured
-  phase-2-report.md          coastlines and sea history: in progress
+  phase-2-report.md          the past on the globe: sea and ice history, outlines, the plates view, the sea floor
+  phase-3-report.md          the futures: in progress
   img/                       diagrams used by the spec and this README
   research/
     existing-sites.md        survey notes
 phase0/                      the data spike: dataset fetch, rotation sampling, keyframes, the gate test
+phase3/                      a drawing test for the future view
 pipeline/                    builds the data bundle the site loads
   build.py                   runs every step and writes the manifest
   mesh.py                    plate polygons to one triangle mesh
@@ -87,6 +90,7 @@ pipeline/                    builds the data bundle the site loads
   base.py                    the fill between plates, and the seam test
   outlines.py                today's coastlines and borders, as a picture of distances the globe draws lines from
   plates.py                  plates, their boundaries by kind and how each moves, for the plates view
+  future.py                  the four future scenarios: where each puts each continent, and which continent a place rides
   measure.py                 what a first visit downloads
   sources.json               what each layer is made from
   results/                   numbers from the last build

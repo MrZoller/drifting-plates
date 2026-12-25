@@ -1,8 +1,8 @@
 # Drifting Plates: product spec
 
-24 December 2026 · Chris Zoller
+25 December 2026 · Chris Zoller
 
-> Exported on 24 December 2026 from the [working doc](https://claude.ai/artifact/RFPGhy4KrVAuWaSzKoCz1j). Re-export this file when the doc changes.
+> Exported on 25 December 2026 from the [working doc](https://claude.ai/artifact/RFPGhy4KrVAuWaSzKoCz1j). Re-export this file when the doc changes.
 
 ## Summary
 
@@ -134,7 +134,7 @@ v1 is five groups of features. Must items define the launch, Should items follow
 | Follow a place | Up to three pins at once, to compare places | Should |
 | Follow a place | Place story: a 5 to 7 line history of the pin, assembled from the data by fixed templates | Should |
 | Follow a place | Model spread: ghost markers where other published models put the same spot | Later |
-| Futures | One track to +25 Myr, the path all four scenarios share | Must |
+| Futures | One track to +25 Myr, the path three scenarios share. Novopangaea, when chosen, moves Australia and Antarctica its own way from today | Must |
 | Futures | A fork at +25 Myr into four named scenarios. The visitor picks one. Two end at +200 Myr and two at +250 Myr | Must |
 | Futures | Scenario cards: the assumption, the reference, and what would have to happen | Must |
 | Futures | Sketch-style drawing for every future view | Must |
@@ -162,7 +162,7 @@ A strip under the timeline shows how well each period is known. Tapping it expla
 | Back to roughly 180 Ma | Magnetic stripes in the ocean floor that still exists | How plates moved relative to each other, east-west included | High |
 | Roughly 180 to 540 Ma | Magnetism frozen in continental rocks; matching rocks and fossils | Latitude and orientation. East-west position is inferred | Medium |
 | 540 to 1,000 Ma | Sparse rock magnetism; ages of old mountain belts | The broad arrangement. Published models differ | Low |
-| Near future | The path all four published scenarios share, to +25 Myr | Likely positions, for a limited time | Medium |
+| Near future | The path three of the four published scenarios share, to +25 Myr | Likely positions, for a limited time | Medium |
 | Far future | Assumptions about where new subduction zones start | A set of scenarios, not a forecast | Speculative |
 
 The 180 Ma boundary is the approximate age of the oldest surviving ocean floor. Phase 0 confirms it against the seafloor age data.
@@ -193,7 +193,7 @@ One plain-language page has two halves: “How scientists know” and “How thi
 
 ### How the futures are explained
 
-To 25 million years ahead, the four published scenarios follow one shared path. Further out, the answer depends on where new subduction zones form, so the site shows four published scenarios instead of one forecast.
+To 25 million years ahead, three of the four published scenarios follow one shared path. Novopangaea already moves Australia and Antarctica its own way. Further out, the answer depends on where new subduction zones form, so the site shows four published scenarios instead of one forecast.
 
 | Scenario | Core assumption | Outcome |
 | --- | --- | --- |
@@ -482,7 +482,7 @@ Phase 2 began on 24 December 2026, while Phase 1’s gate was still open. Two pa
 - **Visual direction.** Relief model, decided on 22 December 2026. Lines keep the map convention of solid, dashed and dotted.
 - **Narration.** Decided on 22 December 2026. Guided stories get optional recorded narration as a Should. Video versions may follow later.
 - **Spine model.** Cao et al. 2024, in its paleomagnetic frame. Confirmed by Phase 0 on 22 December 2026.
-- **Fork.** The timeline forks 25 million years ahead. Decided on 23 December 2026, because the four scenarios share one path to that point.
+- **Fork.** The timeline forks 25 million years ahead. Decided on 23 December 2026, because the scenarios share one path to that point. A block-by-block check on 25 December 2026 found that three of the four do; Novopangaea already moves Australia and Antarctica differently: by +25 Myr it has Australia 1,080 km, and East and West Antarctica 1,570 and 1,580 km, from where the other three put them. Decided the same day: each scenario is drawn as published, so the shared track is what three scenarios share, and Novopangaea, when chosen, moves those blocks its own way from today. The other choice, holding all four together to the fork and easing Novopangaea onto its published path by +50 Myr, would have put three continents where no published scenario has them.
 - **Phase 0.** Finished on 23 December 2026, and its gate passed. Plate motion is stored as keyframes, sea history is read in the maps’ own frame, and deep ocean starts at 1,000 m.
 - **Time span.** v1 reaches back to 1,000 Ma. Decided on 24 December 2026.
 - **Open source.** Decided on 24 December 2026. The code and the data pipeline will be published, which backs the sourcing promise. The future scenario files keep their non-commercial terms whatever license the code takes.
@@ -494,8 +494,7 @@ Phase 2 began on 24 December 2026, while Phase 1’s gate was still open. Two pa
 
 ### Open decisions
 
-1. **Australia and East Africa before the fork.** The scenarios already disagree on these two blocks before +25 Myr, by up to 1,070 km. The shared track needs one rule for drawing them.
-2. **Code license.** Which open license the code and the data pipeline take. To choose before the repo is made public.
+1. **Code license.** Which open license the code and the data pipeline take. To choose before the repo is made public.
 
 ## Sources
 

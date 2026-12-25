@@ -175,6 +175,8 @@ Read on 23 December 2026 from a copy downloaded by hand, because the download li
 
 ### Where the fork begins
 
+> **Corrected on 25 December 2026.** The paragraph and table below name Australia and East Africa, and a largest gap of 1,070 km at +25 Myr. That came from 20 test places, none of them in Antarctica. Measured block by block, three scenarios are the same to +25 Myr, within 12 km, and Novopangaea alone differs: by 1,080 km for Australia, by 1,570 and 1,580 km for East and West Antarctica, and by 29 km for East Africa. See Part 1 of the [Phase 3 report](phase-3-report.md).
+
 To +25 Myr the four scenarios are identical for 17 of the 20 test places. Only Australia and East Africa differ, by up to 1,070 km. By +50 Myr the scenarios are a median of 5,178 km apart. The fork belongs at +25 Myr.
 
 | Myr ahead | Median gap between scenarios | Largest gap |
