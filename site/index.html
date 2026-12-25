@@ -56,9 +56,12 @@
     </div>
   </div>
 
-  <section class="card" id="card" aria-label="Place">
+  <section class="card" id="card" aria-label="Place" tabindex="-1">
     <div id="pick">
-      <h2>Pick a place</h2>
+      <div class="pick-head">
+        <h2>Pick a place</h2>
+        <button type="button" class="link" id="story-offer">Show me a story</button>
+      </div>
       <p class="lede">See where it has been over the last billion years.</p>
       <form id="place-form" autocomplete="off">
         <label for="place">City, town or country</label>
@@ -83,6 +86,26 @@
         <button type="button" class="quiet" id="go-back">Into the past</button>
         <button type="button" class="quiet" id="go-today">Back to today</button>
         <button type="button" class="quiet" id="go-ahead">Into the future</button>
+      </div>
+    </div>
+    <div id="story" hidden>
+      <div class="pin-head">
+        <h2 class="pin-name"><span id="story-title"></span> <span class="pin-where" id="story-count"></span></h2>
+        <button type="button" class="link" id="story-leave">Leave story</button>
+      </div>
+      <div id="story-step">
+        <p class="readout-main" id="story-text" aria-live="polite"></p>
+        <p class="readout-note" id="story-from"></p>
+        <div class="actions story-nav">
+          <button type="button" class="quiet" id="story-back">Back</button>
+          <button type="button" class="primary" id="story-next">Next</button>
+        </div>
+      </div>
+      <div id="story-away" hidden>
+        <p class="readout-main" id="story-away-text"></p>
+        <div class="actions story-nav">
+          <button type="button" class="primary" id="story-return"></button>
+        </div>
       </div>
     </div>
     <p class="visually-hidden" id="status" role="status" aria-live="polite"></p>

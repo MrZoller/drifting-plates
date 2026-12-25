@@ -26,6 +26,7 @@ import { crustToday, makePin, pinPosition } from './pin.js';
 import { decodeLink, encodeLink } from './link.js';
 import { MOMENTS, momentAt } from './moments.js';
 import { shareWords } from './share.js';
+import { STEP_SECONDS, STORIES } from './stories.js';
 
 const DATA = new URL('data/v1/', document.baseURI).href;
 const PANGAEA = 250;           // a run back from today rests here, with most of the land in one continent: a new pin's first run, and every run after it
@@ -52,7 +53,10 @@ const el = {
   sources: $('sources'), sourceList: $('source-list'), loadingWords: $('loading-words'),
   past: $('past'), fork: $('fork'), scenarios: $('scenarios'), faceLand: $('face-land'), goAhead: $('go-ahead'),
   futures: $('futures'), scenarioMore: $('scenario-more'), sketchLegend: $('sketch-legend'),
-  moments: $('moments'), momentList: $('moment-list'),
+  moments: $('moments'), momentList: $('moment-list'), card: $('card'),
+  story: $('story'), storyTitle: $('story-title'), storyCount: $('story-count'), storyStep: $('story-step'), storyText: $('story-text'),
+  storyFrom: $('story-from'), storyBack: $('story-back'), storyNext: $('story-next'), storyAway: $('story-away'),
+  storyAwayText: $('story-away-text'), storyReturn: $('story-return'), storyOffer: $('story-offer'),
 };
 // The time in words ends in a small mark that says it can be pressed. The mark stays tied to the last word.
 const whenLast = el.when.querySelector('.when-last');
@@ -78,6 +82,7 @@ const state = {
   flight: null,        // a camera move in progress
   moment: null,        // the named moment the current run is going to, if it was asked for by name
   viewPrivate: false,  // the globe was last turned to a place found by device location, so its facing stays out of links
+  story: null,         // the guided story being shown: { story, index, running, away }
 };
 
 let globe, overlay, controls, motion, mesh;
@@ -317,6 +322,7 @@ function frame(time) {
     globe.setAge(past);
     setAgeUi(state.age);
   }
+  if (state.story) markStory();
   if (stepAhead(dt)) moving = true;
   if ((state.age < 0) !== wasAhead) {
     wasAhead = state.age < 0;
@@ -340,8 +346,11 @@ function frame(time) {
     plates.shown = { age: state.age, stretches, streaks: streaksAt(plates.data, outlines, at, { inside: (i, v) => plates.map.plateAt(v) === i }) };
   }
   const now = pinNow();
-  if (state.follow && now && !state.flight) {
+  if (state.follow && now && !state.flight && !state.story) {      // a story turns the globe itself
     const [lon, lat] = vecToLonLat(now);
+    // Coming back to a place found by device location, as after a story has turned the globe elsewhere,
+    // makes the facing private again from the first frame of the move.
+    if (state.pin.personal) state.viewPrivate = true;
     if (easeView(lon, Math.max(-70, Math.min(70, lat * 0.85)), dt, 0.4)) moving = true;
     else if (!state.pin.personal) state.viewPrivate = false;      // at rest on a place that was named: the facing says nothing private now
   } else if (state.follow && !state.pin && !state.flight && wasAhead && ahead.turns) {
@@ -667,6 +676,7 @@ function cancelFlight() {
 function play(direction, { stopAt = null, rate = null, through = false, moment = null } = {}) {
   touched();
   cancelFlight();
+  if (state.story) state.story.running = false;      // the story says so itself when the run is its own
   if (direction > 0 && state.target >= SPAN) return;
   if (direction < 0 && state.target <= -limitAhead()) {
     if (!ahead.data) loadAhead().then(() => play(direction, { stopAt, rate, through, moment })).catch(() => toast('The future scenarios did not load. Check the connection and try again.'));
@@ -736,6 +746,7 @@ function stopPlaying(arrived = false) {
   const forward = state.playing < 0;
   const back = state.playing > 0;
   state.playing = 0;
+  if (state.story) state.story.running = false;
   state.stopAt = null;
   state.target = snapAge(state.target);
   if (!arrived) state.age = state.target;
@@ -748,7 +759,7 @@ function stopPlaying(arrived = false) {
   else if (arrived && moment && moment.age !== 0 && Math.abs(state.target - moment.age) < 0.5) toast(moment.line, { ms: MOMENT_NOTICE_MS });
   // A run back has come to rest at Pangaea. With a pin the card says where the place was and offers the
   // next step; with none, a notice says why time stopped here.
-  else if (arrived && back && !state.pin && Math.abs(state.target - PANGAEA) < 0.5) toast('Most of the world’s land is one continent here: Pangaea. Play on to go further back.');
+  else if (arrived && back && !state.pin && !state.story && Math.abs(state.target - PANGAEA) < 0.5) toast('Most of the world’s land is one continent here: Pangaea. Play on to go further back.');
   requestFrame();
 }
 
@@ -757,6 +768,97 @@ function setPlayButtons() {
   el.playToday.setAttribute('aria-pressed', String(state.playing < 0));
   el.playPast.setAttribute('aria-label', state.playing > 0 ? 'Pause' : 'Play back in time');
   el.playToday.setAttribute('aria-label', state.playing < 0 ? 'Pause' : 'Play forward in time');
+}
+
+// ---------- guided stories ----------
+
+// The card has three faces: a story's step, the pinned place, or the form to pick one.
+function showCard() {
+  const inStory = Boolean(state.story);
+  el.story.hidden = !inStory;
+  el.pick.hidden = inStory || Boolean(state.pin);
+  el.pinned.hidden = inStory || !state.pin;
+  el.card.setAttribute('aria-label', inStory ? 'Story' : 'Place');
+  app.classList.toggle('in-story', inStory);
+}
+
+function startStory(story) {
+  if (state.playing) stopPlaying();
+  state.story = { story, index: 0, running: false, away: false };
+  showCard();
+  goToStep(0);
+  el.storyNext.focus({ preventScroll: true });
+}
+
+// Shows a step: its words at once, to read while time runs to its age and the globe turns to its place.
+// The run takes the same few seconds however far it is, and does not rest on the way.
+function goToStep(index) {
+  const s = state.story;
+  const step = s.story.steps[index];
+  s.index = index;
+  touched();
+  if (state.playing) stopPlaying();
+  hideToast();
+  const from = state.target;
+  const far = Math.abs(step.age - from);
+  if (far >= 0.5) {
+    play(step.age > from ? 1 : -1, { stopAt: step.age, rate: Math.max(8, far / STEP_SECONDS), through: true });
+    s.running = state.playing !== 0;
+  }
+  renderStory();
+  const facing = placeThen(step.at, step.age);
+  if (facing) flyTo(facing[0], Math.max(-70, Math.min(70, facing[1])), undefined, { clears: true, slow: true });
+  requestFrame();
+}
+
+function renderStory() {
+  const { story, index } = state.story;
+  const step = story.steps[index];
+  const last = index === story.steps.length - 1;
+  el.storyTitle.textContent = story.title;
+  el.storyCount.textContent = `Step ${index + 1} of ${story.steps.length}`;
+  el.storyText.textContent = step.text;
+  el.storyFrom.replaceChildren('Source: ', Object.assign(document.createElement('a'), { href: step.from[1], textContent: step.from[0], target: '_blank', rel: 'noopener' }), '.');
+  el.storyBack.disabled = index === 0;
+  el.storyNext.textContent = last ? story.after.label : 'Next';
+  el.storyAwayText.textContent = `You have moved away from step ${index + 1}.`;
+  el.storyReturn.textContent = `Return to step ${index + 1}`;
+  markStory(true);
+}
+
+// The step's words describe one moment. When time is taken somewhere else by hand, the card says so
+// and offers the way back, in place of words that no longer match the globe.
+function markStory(force = false) {
+  const s = state.story;
+  const away = !s.running && Math.abs(state.target - s.story.steps[s.index].age) >= 0.5;
+  if (away === s.away && !force) return;
+  // a press on the face that is about to go keeps the keyboard's place in the card
+  const held = (away ? el.storyStep : el.storyAway).contains(document.activeElement);
+  s.away = away;
+  el.storyStep.hidden = away;
+  el.storyAway.hidden = !away;
+  if (held) (away ? el.storyReturn : el.storyNext).focus({ preventScroll: true });
+}
+
+// Leaves the story where it stands: the time and the way the globe faces stay as they are.
+function leaveStory() {
+  if (!state.story) return;
+  if (state.story.running && state.playing) stopPlaying();
+  cancelFlight();
+  state.story = null;
+  state.follow = false;
+  showCard();
+  drawnAge = NaN;       // the place card comes back up to date
+  requestFrame();
+  el.card.focus({ preventScroll: true });
+}
+
+function storyNext() {
+  const { story, index } = state.story;
+  if (index < story.steps.length - 1) return goToStep(index + 1);
+  leaveStory();
+  const moment = MOMENTS.find((m) => m.key === story.after.moment);
+  if (moment) jumpTo(moment);
 }
 
 // ---------- the pin ----------
@@ -800,8 +902,7 @@ function dropPin(crust, name, { run = true, stay = false, personal = false, subj
   state.pin.context = context;          // the state or country, shown beside the name
   refreshPinAhead();
   const { lon, lat } = state.pin;
-  el.pick.hidden = true;
-  el.pinned.hidden = false;
+  showCard();
   el.pinName.textContent = name;
   el.pinWhere.textContent = context;
   if (!context) fillContext();
@@ -809,7 +910,7 @@ function dropPin(crust, name, { run = true, stay = false, personal = false, subj
   attachSea();
   touched();
   drawnAge = NaN;
-  if (run && Math.abs(state.age) < 0.5) {
+  if (run && !state.story && Math.abs(state.age) < 0.5) {
     const stop = Math.min(PANGAEA, Math.floor(state.pin.until));
     flyTo(lon, lat * 0.85, () => {
       if (stop >= 1) play(1, { stopAt: stop, rate: Math.max(4, stop / FIRST_RUN_SECONDS) });
@@ -832,8 +933,7 @@ function clearPin() {
   state.pin = null;
   state.follow = false;
   attachSea();
-  el.pinned.hidden = true;
-  el.pick.hidden = false;
+  showCard();
   el.input.value = '';
   showMatches([]);
   drawnAge = NaN;
@@ -1006,16 +1106,17 @@ function easeView(lon, lat, dt, seconds, near = 0.02) {
 
 // clears: this move ends on a place that was asked for by name and is not followed after, so arriving
 // lets the globe's facing back into links. A move that is taken hold of on the way does not arrive.
-function flyTo(lon, lat, then, { clears = false } = {}) {
+// slow: a turn to watch, as a story makes between steps, not a quick move to a place just picked.
+function flyTo(lon, lat, then, { clears = false, slow = false } = {}) {
   controls.stop();
-  state.flight = { lon, lat, then, clears, left: reducedMotion.matches ? 0 : 0.9 };
+  state.flight = { lon, lat, then, clears, ease: slow ? 0.5 : 0.22, left: reducedMotion.matches ? 0 : (slow ? 2.4 : 0.9) };
   requestFrame();
 }
 
 function stepFlight(dt) {
   const f = state.flight;
   f.left -= dt;
-  const moving = easeView(f.lon, f.lat, dt, 0.22);
+  const moving = easeView(f.lon, f.lat, dt, f.ease);
   // A move that lets the facing back into links runs until it has truly arrived, not until its time is up.
   if ((f.left <= 0 && !(f.clears && state.viewPrivate && !reducedMotion.matches)) || !moving) {
     if (reducedMotion.matches) Object.assign(globe.view, { lon: f.lon, lat: f.lat });
@@ -1309,9 +1410,32 @@ function bindUi() {
   el.futures.addEventListener('click', (e) => { if (e.target === el.futures) el.futures.close(); });
   el.toast.addEventListener('click', hideToast);        // a notice in the way can be tapped away
 
-  // The moments sheet: a row for each named moment, from just ahead of today back into the past.
+  // Stories: a way in from the card when no place is picked, and from the top of the moments sheet.
+  const countWords = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+  const stepsOf = (story) => `${countWords[story.steps.length] ?? story.steps.length} steps`;
+  // With one story the link starts it. With more it opens the sheet, where they are listed first.
+  el.storyOffer.addEventListener('click', () => (STORIES.length === 1 ? startStory(STORIES[0]) : $('open-moments').click()));
+  el.storyBack.addEventListener('click', () => { if (state.story.index > 0) goToStep(state.story.index - 1); });
+  el.storyNext.addEventListener('click', storyNext);
+  el.storyReturn.addEventListener('click', () => goToStep(state.story.index));
+  $('story-leave').addEventListener('click', leaveStory);
+
+  // The moments sheet: a row for each story, then one for each named moment, from just ahead of today back into the past.
   const rows = new Map();
   const part = (cls, text) => Object.assign(document.createElement('span'), { className: cls, textContent: text });
+  for (const story of STORIES) {
+    const row = Object.assign(document.createElement('button'), { type: 'button', className: 'moment story-row' });
+    const line = part('moment-line', story.lead);
+    line.prepend(part('moment-when', `A story in ${stepsOf(story)}.`), ' ');
+    row.append(part('moment-name', story.title), line);
+    row.addEventListener('click', () => {
+      el.moments.close();
+      startStory(story);
+    });
+    const item = document.createElement('li');
+    item.append(row);
+    el.momentList.append(item);
+  }
   for (const m of MOMENTS) {
     const row = Object.assign(document.createElement('button'), { type: 'button', className: 'moment' });
     // the name, then the time and what there is to see, as one sentence would say it
@@ -1348,6 +1472,9 @@ function bindUi() {
   });
   sourced.append('. None of these have yet been reviewed by a geoscientist.');
   el.sources.querySelector('.limits').append(sourced);
+  const told = document.createElement('li');
+  told.append(`The ${STORIES.length > 1 ? 'stories were' : 'story “' + STORIES[0].title + '” was'} written for this site. Each step names the pages its facts come from, and was checked against what this globe draws at that age. Not yet reviewed by a geoscientist.`);
+  el.sources.querySelector('.limits').append(told);
   $('close-moments').addEventListener('click', () => el.moments.close());
   el.moments.addEventListener('click', (e) => { if (e.target === el.moments) el.moments.close(); });
   $('share').addEventListener('click', share);
