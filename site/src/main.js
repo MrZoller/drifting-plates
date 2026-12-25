@@ -24,11 +24,15 @@ import { Places, placeLabel } from './places.js';
 import { NONE, SEA_WORDS, Sea, readingAt, seaSummary, spans } from './sea.js';
 import { crustToday, makePin, pinPosition } from './pin.js';
 import { decodeLink, encodeLink } from './link.js';
+import { MOMENTS, momentAt } from './moments.js';
+import { shareWords } from './share.js';
 
 const DATA = new URL('data/v1/', document.baseURI).href;
 const PANGAEA = 250;           // a run back from today rests here, with most of the land in one continent: a new pin's first run, and every run after it
 const FIRST_RUN_SECONDS = 8;
 const PLAY_RATE = PANGAEA / FIRST_RUN_SECONDS;      // million years per second
+const JUMP_SECONDS = 2.5;      // a jump to a named moment takes this long, however far it is
+const MOMENT_NOTICE_MS = 8000;      // a moment's line is two sentences: it stays long enough to read while looking
 // Playback speeds, in million years per second. Normal is the pace of the first run.
 const SPEEDS = [{ name: 'slow', rate: 8 }, { name: 'normal', rate: PLAY_RATE }, { name: 'fast', rate: 125 }];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -48,7 +52,11 @@ const el = {
   sources: $('sources'), sourceList: $('source-list'), loadingWords: $('loading-words'),
   past: $('past'), fork: $('fork'), scenarios: $('scenarios'), faceLand: $('face-land'), goAhead: $('go-ahead'),
   futures: $('futures'), scenarioMore: $('scenario-more'), sketchLegend: $('sketch-legend'),
+  moments: $('moments'), momentList: $('moment-list'),
 };
+// The time in words ends in a small mark that says it can be pressed. The mark stays tied to the last word.
+const whenLast = el.when.querySelector('.when-last');
+const jumpMark = whenLast.querySelector('.jump-mark');
 
 const state = {
   age: 0,              // shown age, million years before today; negative for a time ahead of today
@@ -68,9 +76,12 @@ const state = {
   landTarget: null,    // where the camera is heading to keep land in view on a run ahead of today: [longitude, latitude]
   idle: true,          // the globe turns slowly until someone touches anything
   flight: null,        // a camera move in progress
+  moment: null,        // the named moment the current run is going to, if it was asked for by name
+  viewPrivate: false,  // the globe was last turned to a place found by device location, so its facing stays out of links
 };
 
 let globe, overlay, controls, motion, mesh;
+let homeView = null;       // the way the globe faces when the page opens
 // The plates view's data arrives the first time the view is opened. shown: what was worked out for the age last drawn.
 const plates = { data: null, map: null, loading: null, shown: { age: null, stretches: [], streaks: [] } };
 // The future scenarios: their data, each block's rotation as the globe shows it now, and a change
@@ -109,6 +120,7 @@ async function start() {
       return r[kind]();
     });
     globe = new Globe($('globe'));
+    homeView = { ...globe.view };
     const pictures = globe.loadPictures(`${DATA}relief.webp`, `${DATA}water.webp`);
     const [meshMeta, meshBytes, motionMeta, motionBytes, manifest] = await Promise.all([
       get('mesh.json', 'json'), get('mesh.bin', 'arrayBuffer'), get('motion.json', 'json'), get('motion.bin', 'arrayBuffer'),
@@ -462,7 +474,7 @@ function besideTime(shown) {
 function setAgeUi(age) {
   const shown = snapAge(age);
   const words = ageWords(shown);
-  if (el.when.textContent !== words) el.when.textContent = words;
+  if (el.when.textContent !== words) setWhen(words);
   app.classList.toggle('time-moved', shown !== 0);      // on a small screen the line under the name steps aside
   const beside = besideTime(shown);
   if (el.period.textContent !== beside.name || !el.periodNote.textContent) {
@@ -483,6 +495,13 @@ function setAgeUi(age) {
   el.handle.style.transform = age < 0 ? `translateY(${branchOffset(state.scenario, -age).toFixed(2)}px)` : '';
   el.track.setAttribute('aria-valuenow', String(-Math.round(shown)));
   el.track.setAttribute('aria-valuetext', `${words}, ${beside.name}`);
+}
+
+// Writes the time in words, keeping the mark on the same line as the last word.
+function setWhen(words) {
+  const cut = words.lastIndexOf(' ') + 1;
+  whenLast.replaceChildren(words.slice(cut), jumpMark);
+  el.when.replaceChildren(words.slice(0, cut), whenLast);
 }
 
 function setTarget(age) {
@@ -642,17 +661,19 @@ function cancelFlight() {
   state.flight = null;
 }
 
-// through: the run does not stop at the fork, because a scenario has just been asked for by name.
-function play(direction, { stopAt = null, rate = null, through = false } = {}) {
+// through: the run does not rest at the fork or at Pangaea on its way, because where it is going was
+// asked for by name: a scenario, or a named moment. moment: that moment, whose line is shown on arriving.
+function play(direction, { stopAt = null, rate = null, through = false, moment = null } = {}) {
   touched();
   cancelFlight();
   if (direction > 0 && state.target >= SPAN) return;
   if (direction < 0 && state.target <= -limitAhead()) {
-    if (!ahead.data) loadAhead().then(() => play(direction, { stopAt, rate, through })).catch(() => toast('The future scenarios did not load. Check the connection and try again.'));
+    if (!ahead.data) loadAhead().then(() => play(direction, { stopAt, rate, through, moment })).catch(() => toast('The future scenarios did not load. Check the connection and try again.'));
     else if (!state.scenario) askScenario();
     return;
   }
   state.playing = direction;
+  state.moment = moment;
   // Today is a place to rest whichever way time is running: a run stops there, and the next one goes on.
   // So is the fork, for a run that comes to it from today's side, whether or not a scenario has been
   // picked before: it is where one is picked, and the one place a pick can be changed before time runs on.
@@ -661,7 +682,7 @@ function play(direction, { stopAt = null, rate = null, through = false } = {}) {
   // Going back, Pangaea is the same kind of place: a new pin's first run rests there, so every run that
   // comes to it from today's side does, from the play button or the card. The next run goes on.
   const sincePangaea = state.target >= 0 && state.target < PANGAEA - 0.5;
-  if (direction > 0 && sincePangaea && stopAt !== null && stopAt > PANGAEA) stopAt = PANGAEA;
+  if (!through && direction > 0 && sincePangaea && stopAt !== null && stopAt > PANGAEA) stopAt = PANGAEA;
   state.stopAt = stopAt;
   state.end = stopAt ?? (direction > 0 ? (state.target < 0 ? 0 : (sincePangaea ? PANGAEA : SPAN)) : (state.target > 0 ? 0 : (nearSide ? -FORK : -limitAhead())));
   state.ownPace = rate !== null;
@@ -677,6 +698,42 @@ function play(direction, { stopAt = null, rate = null, through = false } = {}) {
   requestFrame();
 }
 
+// Where ground that is at [lon, lat] today was at an age, as [lon, lat], or null if it did not exist yet.
+function placeThen([lon, lat], age) {
+  const crust = crustToday(mesh, motion, lonLatToVec(lon, lat));
+  const then = crust && pinPosition(motion, makePin(motion, crust), age);
+  return then ? vecToLonLat(then) : null;
+}
+
+// Goes to a named moment: time runs there in a couple of seconds, without resting on the way, and the
+// moment's line is shown on arriving. With a pin placed the globe keeps to the pin; with none it turns
+// to where the moment happened.
+async function jumpTo(moment) {
+  if (moment.age < 0 && !ahead.data) {
+    try {
+      await loadAhead();
+    } catch {
+      toast('The future scenarios did not load. Check the connection and try again.');
+      return;
+    }
+  }
+  if (state.playing) stopPlaying();
+  hideToast();
+  const from = state.target;
+  if (Math.abs(from - moment.age) < 0.5) {
+    touched();
+    if (moment.age === -FORK && !state.scenario) askScenario();
+    else if (moment.age !== 0) toast(moment.line, { ms: MOMENT_NOTICE_MS });
+  } else {
+    play(moment.age > from ? 1 : -1, { stopAt: moment.age, rate: Math.max(PLAY_RATE, Math.abs(moment.age - from) / JUMP_SECONDS), through: true, moment });
+  }
+  const facing = !state.pin && moment.at ? placeThen(moment.at, moment.age) : null;
+  if (facing) {
+    state.viewPrivate = false;
+    flyTo(facing[0], Math.max(-70, Math.min(70, facing[1])));
+  }
+}
+
 function stopPlaying(arrived = false) {
   const forward = state.playing < 0;
   const back = state.playing > 0;
@@ -686,10 +743,14 @@ function stopPlaying(arrived = false) {
   if (!arrived) state.age = state.target;
   setPlayButtons();
   announce();
+  const moment = state.moment;
+  state.moment = null;
   if (arrived && forward && ahead.data && Math.abs(state.target + FORK) < 0.5) askScenario();      // a run has come to the fork
+  // A jump has come to the moment it was sent to: say what there is to see. Today needs no telling.
+  else if (arrived && moment && moment.age !== 0 && Math.abs(state.target - moment.age) < 0.5) toast(moment.line, { ms: MOMENT_NOTICE_MS });
   // A run back has come to rest at Pangaea. With a pin the card says where the place was and offers the
   // next step; with none, a notice says why time stopped here.
-  if (arrived && back && !state.pin && Math.abs(state.target - PANGAEA) < 0.5) toast('Most of the world’s land is one continent here: Pangaea. Play on to go further back.');
+  else if (arrived && back && !state.pin && Math.abs(state.target - PANGAEA) < 0.5) toast('Most of the world’s land is one continent here: Pangaea. Play on to go further back.');
   requestFrame();
 }
 
@@ -734,6 +795,10 @@ function dropPin(crust, name, { run = true, stay = false, personal = false, subj
   if (!crust) return false;
   placeChoice += 1;
   state.pin = makePin(motion, crust, { name, subject, personal });
+  // The globe turns to a pin unless it was dropped by a tap. Turned to where the visitor is, its facing
+  // would give that away, so it stays out of links until the globe is turned to some other place by name.
+  if (personal) state.viewPrivate = true;
+  else if (!stay) state.viewPrivate = false;
   state.pin.context = context;          // the state or country, shown beside the name
   refreshPinAhead();
   const { lon, lat } = state.pin;
@@ -1075,7 +1140,7 @@ function bindUi() {
     announce();
   };
   const onKey = (e) => {
-    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLButtonElement && e.key === ' ' || el.sources.open || el.futures.open) return;
+    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLButtonElement && e.key === ' ' || el.sources.open || el.futures.open || el.moments.open) return;
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     const big = e.shiftKey ? 10 : 1;
     if (e.key === 'ArrowLeft') stepTime(big);
@@ -1241,6 +1306,49 @@ function bindUi() {
   $('close-futures').addEventListener('click', () => el.futures.close());
   el.futures.addEventListener('click', (e) => { if (e.target === el.futures) el.futures.close(); });
   el.toast.addEventListener('click', hideToast);        // a notice in the way can be tapped away
+
+  // The moments sheet: a row for each named moment, from just ahead of today back into the past.
+  const rows = new Map();
+  const part = (cls, text) => Object.assign(document.createElement('span'), { className: cls, textContent: text });
+  for (const m of MOMENTS) {
+    const row = Object.assign(document.createElement('button'), { type: 'button', className: 'moment' });
+    // the name, then the time and what there is to see, as one sentence would say it
+    const line = part('moment-line', m.line);
+    if (m.age !== 0) line.prepend(part('moment-when', `${ageWords(m.age)[0].toUpperCase()}${ageWords(m.age).slice(1)}.`), ' ');
+    row.append(part('moment-name', m.name), line);
+    row.addEventListener('click', () => {
+      el.moments.close();
+      jumpTo(m);
+    });
+    const item = document.createElement('li');
+    item.append(row);
+    el.momentList.append(item);
+    rows.set(m.key, row);
+  }
+  $('open-moments').addEventListener('click', () => {
+    setNoteOpen(false);
+    const here = momentAt(state.target);
+    for (const [key, row] of rows) {
+      if (key === here?.key) row.setAttribute('aria-current', 'true');
+      else row.removeAttribute('aria-current');
+    }
+    el.moments.showModal();
+    el.moments.scrollTop = 0;
+    if (here) rows.get(here.key).scrollIntoView({ block: 'nearest' });
+  });
+  // The Sources sheet says where each moment's date comes from.
+  const cited = MOMENTS.filter((m) => m.more);
+  const sourced = document.createElement('li');
+  sourced.append('The lines under “Jump to a moment” were written for this site. Each was checked against what this globe draws at that age, and its date against a page: ');
+  cited.forEach((m, i) => {
+    const page = Object.assign(document.createElement('a'), { href: m.more[1], textContent: m.more[0], target: '_blank', rel: 'noopener' });
+    sourced.append(`${i === 0 ? '' : i === cited.length - 1 ? ' and ' : ', '}${m.name} (`, page, ')');
+  });
+  sourced.append('. None of these have yet been reviewed by a geoscientist.');
+  el.sources.querySelector('.limits').append(sourced);
+  $('close-moments').addEventListener('click', () => el.moments.close());
+  el.moments.addEventListener('click', (e) => { if (e.target === el.moments) el.moments.close(); });
+  $('share').addEventListener('click', share);
   $('open-sources').addEventListener('click', () => el.sources.showModal());
   $('close-sources').addEventListener('click', () => el.sources.close());
   el.sources.addEventListener('click', (e) => { if (e.target === el.sources) el.sources.close(); });
@@ -1269,14 +1377,15 @@ function showMatches(list, onChoose) {
 // A notice at the foot of the globe. Most go after a few seconds. One that says what to do next where
 // time has stopped stays for as long as that is true (stay), and is taken down by hideToast or a tap.
 let toastTimer = 0;
-function toast(text, { stay = false } = {}) {
+// ms: how long it stays, for a notice with more to read than most.
+function toast(text, { stay = false, ms = 4200 } = {}) {
   el.toast.textContent = text;
   el.toast.hidden = false;
   el.toast.classList.toggle('standing', stay);
   clearTimeout(toastTimer);
   if (!stay) {
     forkNotice = false;
-    toastTimer = setTimeout(() => { el.toast.hidden = true; }, 4200);
+    toastTimer = setTimeout(() => { el.toast.hidden = true; }, ms);
   }
 }
 
@@ -1331,10 +1440,41 @@ function buildSources(sources) {
 
 // ---------- a link that restores the view ----------
 
+// Hands the link to this view to the visitor: the share sheet on a phone or tablet, the clipboard elsewhere.
+async function share() {
+  const url = new URL(location.href);
+  url.hash = linkNow();
+  const personal = Boolean(state.pin?.personal);
+  const words = shareWords({
+    age: state.target, readout: state.pin ? el.main.textContent : '', personal,
+    scenario: scenarioNamed(state.scenario)?.name ?? null, tagline: document.querySelector('.tagline').textContent,
+  });
+  const data = { title: 'Drifting Plates', text: words, url: url.href };
+  if (window.matchMedia('(pointer: coarse)').matches && navigator.share && (!navigator.canShare || navigator.canShare(data))) {
+    try {
+      await navigator.share(data);
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError') return;        // the visitor closed the share sheet
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url.href);
+    toast(personal || state.viewPrivate ? 'Link copied. Your location is not in it.' : 'Link copied.');
+  } catch {
+    toast('Copy the link from the address bar. It keeps this view.');
+  }
+}
+
 let linkRestored = false;      // the address is not written until the view it arrived with has been restored
+// Which way the globe faces, for a link: left out until the visitor has touched anything, and while it
+// could give away a place found by device location.
+const linkView = () => (state.idle || state.viewPrivate ? null : { ...globe.view });
+const linkNow = () => encodeLink({ age: state.target, pin: state.pin, scenario: state.scenario, view: linkView(), home: homeView });
+
 function saveLink() {
   if (!motion || !linkRestored) return;
-  const hash = encodeLink({ age: state.target, pin: state.pin, scenario: state.scenario });
+  const hash = linkNow();
   if (hash === location.hash) return;
   try {
     history.replaceState(null, '', hash || location.pathname + location.search);
@@ -1343,7 +1483,7 @@ function saveLink() {
   }
 }
 
-function restoreFromLink({ age, scenario, pin }) {
+function restoreFromLink({ age, scenario, pin, view }) {
   // a time ahead of today is restored only if the scenarios loaded; without them the link opens at today
   if (age !== null && (age >= 0 || ahead.data)) {
     if (age < 0) {
@@ -1358,11 +1498,19 @@ function restoreFromLink({ age, scenario, pin }) {
     state.age = age;
     touched();
   }
-  if (!pin) return;
-  const name = pin.name || coordinateName(pin.lat, pin.lon);
-  const subject = name.startsWith('Near ') ? `this spot near ${name.slice(5)}` : (pin.name ? undefined : 'this spot');
-  if (pinToday(pin.lon, pin.lat, name, { run: false, subject }, pin.plateId)) {
-    const [lon, lat] = vecToLonLat(pinNow() ?? state.pin.present);
-    Object.assign(globe.view, { lon, lat: lat * 0.85 });
+  if (pin) {
+    const name = pin.name || coordinateName(pin.lat, pin.lon);
+    const subject = name.startsWith('Near ') ? `this spot near ${name.slice(5)}` : (pin.name ? undefined : 'this spot');
+    if (pinToday(pin.lon, pin.lat, name, { run: false, subject }, pin.plateId)) {
+      const [lon, lat] = vecToLonLat(pinNow() ?? state.pin.present);
+      Object.assign(globe.view, { lon, lat: lat * 0.85 });
+    }
+  }
+  // The link says which way the globe was turned: open on that, and do not swing round to the pin.
+  if (view) {
+    Object.assign(globe.view, view);
+    state.follow = false;
+    touched();
+    requestFrame();
   }
 }

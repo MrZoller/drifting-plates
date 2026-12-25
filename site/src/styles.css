@@ -85,11 +85,27 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .time-moved .tagline { display: none; }
 }
 .wordmark { font-family: var(--display); font-size: 19px; font-weight: 800; letter-spacing: -0.3px; line-height: 1; }
+.bar-links { display: flex; gap: 18px; flex: 0 0 auto; }
 .bar .link { min-height: 40px; flex: 0 0 auto; }
 
 /* Time, in words: the largest type on the screen */
 .when { grid-area: when; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+/* The time is also the way to jump through it: the whole of it is a button, and the small round mark
+   after its last word says so. */
+.when-jump { display: block; flex: 0 1 auto; min-width: 0; margin: 0; padding: 0; border: 0; background: none; color: inherit; text-align: left; }
+/* The mark hangs beside the last word and takes no room in the line, so it never pushes a word down. */
+.when-last { position: relative; white-space: nowrap; }
+.jump-mark {
+  position: absolute; left: calc(100% + 0.2em); bottom: 0.17em;
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  width: min(0.56em, 26px); height: min(0.56em, 26px);
+  background: var(--paper); border: 1.5px solid var(--ink); border-radius: 50%; box-shadow: 0 2px 0 var(--ink);
+}
+.jump-mark svg { width: 62%; height: 62%; fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.when-jump:hover .jump-mark { background: var(--table-front); }
+.when-jump:active .jump-mark { transform: translateY(2px); box-shadow: none; }
 .when-words {
+  display: block;
   font-family: var(--display);
   font-size: clamp(34px, 10.4vw, 40px);
   line-height: 0.95;
@@ -361,6 +377,26 @@ dialog::backdrop { background: rgba(27, 29, 30, 0.45); }
 .limits { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
 
 /* Four futures: a card for each scenario, read top to bottom. */
+/* Named moments to jump to: one row each, from just ahead of today back into the past. */
+.moments { list-style: none; margin: 0; padding: 0; }
+.moments li + li { border-top: 1px solid var(--ink); }
+/* the sheet's name and its way out stay in reach while the list scrolls under them */
+#moments .sheet-head { position: sticky; top: 0; z-index: 1; margin: -16px -18px 0; padding: 14px 18px 10px; background: var(--paper); border-bottom: 1px solid var(--ink); }
+#moments .sheet { gap: 0; }
+.moment {
+  display: flex; flex-direction: column; gap: 4px;
+  width: 100%; min-height: 44px; padding: 12px 0 13px; border: 0; background: none; color: inherit; text-align: left; scroll-margin-top: 62px;
+}
+.moment-name { font-family: var(--display); font-size: 21px; font-weight: 800; letter-spacing: -0.4px; line-height: 1.05; }
+.moment-line { font-size: 14.5px; line-height: 1.4; color: var(--ink-soft); }
+.moment-when { font-weight: 600; color: var(--ink); }
+.moment:hover .moment-name { color: var(--link-hover); }
+/* where time is resting now: the timeline's own handle, small, before the name */
+.moment[aria-current='true'] .moment-name::before {
+  content: ''; display: inline-block; width: 0.5em; height: 0.5em; margin-right: 0.32em; vertical-align: 0.08em;
+  background: var(--pin); border: 1.5px solid var(--ink); border-radius: 50%; box-sizing: border-box;
+}
+
 .futures { display: flex; flex-direction: column; gap: 14px; }
 .futures-intro { display: flex; flex-direction: column; gap: 8px; }
 /* the four at a glance, by what tells them apart: which ocean closes */
@@ -384,6 +420,7 @@ dialog::backdrop { background: rgba(27, 29, 30, 0.45); }
 .plain-note { margin: 24px; font-size: 16px; }
 .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 #app[data-state='unsupported'] .timeline, #app[data-state='unsupported'] .when { visibility: hidden; }
+#app:not([data-state='ready']) #share { visibility: hidden; }       /* there is no view to share yet, or none at all */
 
 /* Ahead of today the time takes more room ("years ahead"), so on a narrow screen what stands beside
    it takes less: no chip, and a long scenario name on two lines. The time then keeps to two lines. */

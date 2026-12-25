@@ -68,6 +68,8 @@ The three line styles are for the past. A scenario is not a degree of knowing, s
 ## Parts
 
 - **The name and its line.** The name is set in the display face. It is the logo; the header carries no other mark. Under it, one line says what the site is: "How the continents moved, and where they may go next." The line is 13 px, in soft ink, on two balanced lines. On a screen 860 px or wider it always shows. On a smaller one it shows while the globe is at today and steps aside once time moves. The time in words grows to two lines at that same moment, so the globe keeps its size.
+- **The time, and the way to jump through it.** The time in words is the largest type on the screen and is itself a button. A small round mark with a chevron hangs beside its last word, in the buttons' own paper, ink border and hard shadow, and says it can be pressed. It opens a sheet of named moments, listed from just ahead of today back into the past. Each row is the moment's name in the display face, then one sentence that begins with its time. The row for where time rests now carries the timeline's handle, small, before its name.
+- **Share.** A plain link in the header, beside Sources. On a phone or tablet it opens the device's share sheet; elsewhere it copies the link and says so.
 - **The mark.** A globe parting along a stepped mid-ocean ridge, with new crust in the pin's color showing in the gap. It is for the square places the name cannot fit: the browser tab and a phone's home screen. The tab drawing has no outlines, and every edge of it falls on a 16-pixel grid. The home-screen drawing has ink outlines and stands on the table with its shadow, as the globe does. `site/mark/make.py` draws both.
 
 ![The mark: a teal globe parted by a stepped orange ridge, outlined in ink](img/mark.svg)
@@ -115,8 +117,9 @@ The three line styles are for the past. A scenario is not a degree of knowing, s
 - A run stops at today whichever way time is going, and a run from today stops at the fork, every time. A tap on a scenario at the fork sets time running along that branch; so does the play button, along the one already picked.
 - From today to the fork a run goes no faster than 10 million years a second, so the change from model to sketch can be seen.
 - A change of scenario is a glide of 0.45 seconds, each block from its old place to its new one.
+- A jump to a named moment takes 2.5 seconds however far it is, and does not rest at today, the fork or Pangaea on the way. With no pin placed, the globe turns to where the moment happened; with a pin, it keeps to the pin. The moment's line then stays for 8 seconds.
 - On a run ahead of today with no pin, the globe comes round, slowly, to face the land once it has drifted out of sight.
-- With reduced motion set, camera moves, the first run, a run set off by picking a scenario and a change of scenario become cuts, and the globe does not turn by itself.
+- With reduced motion set, camera moves, the first run, a jump to a named moment, a run set off by picking a scenario and a change of scenario become cuts, and the globe does not turn by itself.
 
 ## Voice
 
@@ -125,6 +128,8 @@ Short sentences, plain words, one person talking. It says what it does not know.
 | Moment | The site says |
 | --- | --- |
 | What the site is, under its name | "How the continents moved, and where they may go next." |
+| Arriving at a named moment | "Seas stand high. A shallow sea runs through the middle of North America, from the Gulf of Mexico to the Arctic." |
+| A link copied | "Link copied." With a pin placed by device location: "Link copied. Your location is not in it." |
 | A pin in the past | "250 million years ago, San Antonio sat about 4° north of the equator, in the tropics." |
 | What changed | "It has since moved 25° north." |
 | Middle ages of the record | "Its latitude is known from rock magnetism; how far east or west it sat is inferred." |

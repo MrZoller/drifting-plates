@@ -51,7 +51,7 @@ test('a saved pin finds its own plate again, and its link carries the plate', ()
   const hash = encodeLink({ age: 100, pin });
   assert.equal(hash, '#t=100&p=0.000,0.000&c=101&n=Near%20Nowhere');
   const back = decodeLink(hash);
-  assert.deepEqual(back, { age: 100, scenario: null, pin: { lat: 0, lon: 0, name: 'Near Nowhere', plateId: 101 } });
+  assert.deepEqual(back, { age: 100, scenario: null, pin: { lat: 0, lon: 0, name: 'Near Nowhere', plateId: 101 }, view: null });
   const again = makePin(motion, crustToday(mesh, motion, lonLatToVec(back.pin.lon, back.pin.lat), back.pin.plateId), { name: back.pin.name });
   assert.equal(again.plateId, 101);
   assert.ok(kmBetween(pinPosition(motion, again, 100), where) < 1, 'the restored pin is where the tap was');
@@ -63,10 +63,10 @@ test('a saved pin finds its own plate again, and its link carries the plate', ()
 test('links leave out a pin placed by device location, and drop anything malformed', () => {
   assert.equal(encodeLink({ age: 0, pin: null }), '');
   assert.equal(encodeLink({ age: 66, pin: { lat: 1, lon: 2, name: 'x', plateId: 5, personal: true } }), '#t=66');
-  assert.deepEqual(decodeLink('#t=abc&p=95,10'), { age: null, scenario: null, pin: null });
-  assert.deepEqual(decodeLink('#t=5000'), { age: 1000, scenario: null, pin: null });
-  assert.deepEqual(decodeLink('#p=29.42,-98.49&c=x'), { age: null, scenario: null, pin: { lat: 29.42, lon: -98.49, name: '', plateId: null } });
-  assert.deepEqual(decodeLink(''), { age: null, scenario: null, pin: null });
+  assert.deepEqual(decodeLink('#t=abc&p=95,10'), { age: null, scenario: null, pin: null, view: null });
+  assert.deepEqual(decodeLink('#t=5000'), { age: 1000, scenario: null, pin: null, view: null });
+  assert.deepEqual(decodeLink('#p=29.42,-98.49&c=x'), { age: null, scenario: null, pin: { lat: 29.42, lon: -98.49, name: '', plateId: null }, view: null });
+  assert.deepEqual(decodeLink(''), { age: null, scenario: null, pin: null, view: null });
 });
 
 test('a link to a time ahead carries its scenario, and goes no further than the scenario does', () => {
@@ -74,13 +74,13 @@ test('a link to a time ahead carries its scenario, and goes no further than the 
   assert.equal(encodeLink({ age: -20, pin: null, scenario: null }), '#t=-20');
   // a scenario picked earlier is no part of a view of the past
   assert.equal(encodeLink({ age: 66, pin: null, scenario: 'aurica' }), '#t=66');
-  assert.deepEqual(decodeLink('#t=-150&s=aurica'), { age: -150, scenario: 'aurica', pin: null });
+  assert.deepEqual(decodeLink('#t=-150&s=aurica'), { age: -150, scenario: 'aurica', pin: null, view: null });
   // without a scenario time stops at the fork; with one, where that scenario ends
-  assert.deepEqual(decodeLink('#t=-150'), { age: -25, scenario: null, pin: null });
-  assert.deepEqual(decodeLink('#t=-150&s=atlantis'), { age: -25, scenario: null, pin: null });
-  assert.deepEqual(decodeLink('#t=-240&s=amasia'), { age: -200, scenario: 'amasia', pin: null });
-  assert.deepEqual(decodeLink('#t=-240&s=aurica'), { age: -240, scenario: 'aurica', pin: null });
-  assert.deepEqual(decodeLink('#t=90&s=aurica'), { age: 90, scenario: null, pin: null });
+  assert.deepEqual(decodeLink('#t=-150'), { age: -25, scenario: null, pin: null, view: null });
+  assert.deepEqual(decodeLink('#t=-150&s=atlantis'), { age: -25, scenario: null, pin: null, view: null });
+  assert.deepEqual(decodeLink('#t=-240&s=amasia'), { age: -200, scenario: 'amasia', pin: null, view: null });
+  assert.deepEqual(decodeLink('#t=-240&s=aurica'), { age: -240, scenario: 'aurica', pin: null, view: null });
+  assert.deepEqual(decodeLink('#t=90&s=aurica'), { age: 90, scenario: null, pin: null, view: null });
 });
 
 test('a pin known only by its coordinates carries no name in its link', () => {
