@@ -172,6 +172,7 @@ Three choices in the wording:
 ### Fixed on the way
 
 - Back, pressed by keyboard on step 2, greyed out under the focus on step 1 and dropped it. Next now takes the focus first.
+- A story picked from the moments sheet while another was showing a plates-view step took the view, which that step had turned on, for the visitor's own choice, and left it on afterwards. The new story now takes over the old one's record of how the visitor had it. The review of the pull request found this.
 
 ### Found on the way, not fixed here
 

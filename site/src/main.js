@@ -784,8 +784,10 @@ function showCard() {
 
 function startStory(story) {
   if (state.playing) stopPlaying();
-  // platesWas: how the visitor had the plates view, to go back to after a step that shows it
-  state.story = { story, index: 0, running: false, away: false, platesWas: state.plates };
+  // platesWas: how the visitor had the plates view, to go back to after a step that shows it. A story
+  // picked from the sheet while another is running takes over that story's record of it: the view
+  // may be on only because the step being left turned it on.
+  state.story = { story, index: 0, running: false, away: false, platesWas: state.story ? state.story.platesWas : state.plates };
   showCard();
   goToStep(0);
   el.storyNext.focus({ preventScroll: true });
