@@ -75,9 +75,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 /* Header */
-.bar { grid-area: bar; display: flex; justify-content: space-between; align-items: center; min-height: 40px; margin: -6px 0; }
+.bar { grid-area: bar; display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; min-height: 40px; margin: -6px 0 -4px; }
+/* The name, and under it one line that says what this is. The name sits level with the link beside it. */
+.masthead { min-width: 0; padding-top: 10px; }
+.tagline { margin-top: 5px; max-width: 30ch; font-size: 13px; line-height: 1.28; font-weight: 500; color: var(--ink-soft); text-wrap: balance; }
+/* On a small screen the line gives its room to the time once time leaves today: the time in words
+   grows to two lines just then, so the globe keeps its size. With room to spare the line stays. */
+@media not all and (min-width: 860px) and (min-height: 520px) {
+  .time-moved .tagline { display: none; }
+}
 .wordmark { font-family: var(--display); font-size: 19px; font-weight: 800; letter-spacing: -0.3px; line-height: 1; }
-.bar .link { min-height: 40px; }
+.bar .link { min-height: 40px; flex: 0 0 auto; }
 
 /* Time, in words: the largest type on the screen */
 .when { grid-area: when; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }

@@ -191,6 +191,14 @@ Tapping it opens a drawer. For each dataset in view it lists the authors, year a
 
 One plain-language page has two halves: “How scientists know” and “How this site was made.” It also carries known limits, dataset versions, a change log and a way to report an error.
 
+### 5. Who makes it, and on what terms
+
+The site says plainly whose it is, in the way SA Zips does. A footer line reads “A project by Chris Zoller” and leads to a short About page. That page says who makes the site and why, that it is a personal project run on his own time, that it is independent of the researchers whose data it uses, that it has no ads and nothing for sale, and how to get in touch. It links to the code.
+
+The Sources sheet ends with the site’s own terms: the code is open source under MIT and the writing is CC BY 4.0, with a link to the public repo and its notice of licenses. Each dataset’s license already shows beside its credit.
+
+Both are Musts for launch. They are built in Phase 4, when the repo is made public. Added on 25 December 2026.
+
 ### How the futures are explained
 
 To 25 million years ahead, three of the four published scenarios follow one shared path. Novopangaea already moves Australia and Antarctica its own way. Further out, the answer depends on where new subduction zones form, so the site shows four published scenarios instead of one forecast.
@@ -462,6 +470,8 @@ Phase 2 began on 24 December 2026, while Phase 1’s gate was still open. Two pa
 
 Phase 3 began on 25 December 2026. Four parts are built. The four scenarios are read from the published files and checked against pyGPlates. And the future shows on the site. The timeline runs on past today as one line and forks 25 million years ahead; every run from today stops at the fork, where the visitor picks one of the four scenarios or changes an earlier pick, and the site picks none for them. The globe draws the future as a pencil sketch: today’s land carried on the ten blocks the scenarios move, with the pencil strokes crossed where blocks overlap. A pin follows its block, and the readout says where the place would sit and names the scenario. Time ahead reads “150 million years ahead”. With no pin, a run ahead of today turns the globe to keep land in view, and a control does the same at any time. Land that no block carries, Hawaii, Iceland and New Zealand among it, is left out of the sketch. Each scenario has a card, on a sheet called Four futures: what it assumes, what would have to happen, where it ends and where it comes from, restated from its authors’ paper and their summary of it, and not yet read by a geoscientist. Ahead of today the plates view draws the ridges and trenches the scenarios’ authors sketched, one sketch for each stretch of 25 or 50 million years. That is everything this spec places in Phase 3. Its gate is still open. See the [Phase 3 report](https://github.com/MrZoller/drifting-plates/blob/main/docs/phase-3-report.md).
 
+Phase 4 has not begun. As well as its accuracy and performance checks, it carries the launch tasks: the site goes onto driftingplates.com, the repo is made public, the Sources sheet gains the site’s own licenses and a link to the repo, and the footer line and About page are added.
+
 ### Risks
 
 | Risk | Effect | Response |
@@ -481,6 +491,7 @@ Phase 3 began on 25 December 2026. Four parts are built. The four scenarios are 
 
 - **Non-commercial.** Decided on 21 December 2026. The site is free, with no ads, sponsors, paid tier or donation button. The future scenario data can therefore be used under its license, with credit.
 - **Name.** Drifting Plates. A trademark search is still to do before launch.
+- **Tagline and mark.** Decided on 25 December 2026. Under the name, one line says what the site is: “How the continents moved, and where they may go next.” It always shows on a wide screen. On a small one it shows at today and steps aside once time moves. The name is the logo, and the header carries no other mark. A small mark, a globe parting along a stepped ridge, serves the browser tab and the phone home screen.
 - **Visual direction.** Relief model, decided on 22 December 2026. Lines keep the map convention of solid, dashed and dotted.
 - **Narration.** Decided on 22 December 2026. Guided stories get optional recorded narration as a Should. Video versions may follow later.
 - **Spine model.** Cao et al. 2024, in its paleomagnetic frame. Confirmed by Phase 0 on 22 December 2026.
@@ -496,7 +507,7 @@ Phase 3 began on 25 December 2026. Four parts are built. The four scenarios are 
 
 ### Open decisions
 
-1. **Code license.** Decided on 25 December 2026: MIT. See “Open source” under Decisions made. Nothing else is open at present.
+1. **Contact address.** Decided on 25 December 2026: contact@driftingplates.com, as SA Zips uses an address at its own domain. It is delivered to a mailbox that already exists, so it needs no new mail account. To set up before launch. Nothing else is open at present.
 
 ## Sources
 

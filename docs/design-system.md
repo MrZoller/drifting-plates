@@ -67,6 +67,13 @@ The three line styles are for the past. A scenario is not a degree of knowing, s
 
 ## Parts
 
+- **The name and its line.** The name is set in the display face. It is the logo; the header carries no other mark. Under it, one line says what the site is: "How the continents moved, and where they may go next." The line is 13 px, in soft ink, on two balanced lines. On a screen 860 px or wider it always shows. On a smaller one it shows while the globe is at today and steps aside once time moves. The time in words grows to two lines at that same moment, so the globe keeps its size.
+- **The mark.** A globe parting along a stepped mid-ocean ridge, with new crust in the pin's color showing in the gap. It is for the square places the name cannot fit: the browser tab and a phone's home screen. The tab drawing has no outlines, and every edge of it falls on a 16-pixel grid. The home-screen drawing has ink outlines and stands on the table with its shadow, as the globe does. `site/mark/make.py` draws both.
+
+![The mark: a teal globe parted by a stepped orange ridge, outlined in ink](img/mark.svg)
+
+![The header on a phone: on arrival with the line under the name, and 250 million years back with the line folded away](img/masthead.webp)
+
 - **Card.** Paper, a 1 px ink border, corners of 3 px, and a hard shadow 3 px straight down. No soft shadows.
 - **Buttons.** The same border and hard shadow. One primary button per view, in the pin's color. A pressed button drops 2 px onto its shadow.
 - **Tags.** Small paper labels on the globe, tilted a few degrees, as on a museum model.
@@ -117,6 +124,7 @@ Short sentences, plain words, one person talking. It says what it does not know.
 
 | Moment | The site says |
 | --- | --- |
+| What the site is, under its name | "How the continents moved, and where they may go next." |
 | A pin in the past | "250 million years ago, San Antonio sat about 4° north of the equator, in the tropics." |
 | What changed | "It has since moved 25° north." |
 | Middle ages of the record | "Its latitude is known from rock magnetism; how far east or west it sat is inferred." |

@@ -463,6 +463,7 @@ function setAgeUi(age) {
   const shown = snapAge(age);
   const words = ageWords(shown);
   if (el.when.textContent !== words) el.when.textContent = words;
+  app.classList.toggle('time-moved', shown !== 0);      // on a small screen the line under the name steps aside
   const beside = besideTime(shown);
   if (el.period.textContent !== beside.name || !el.periodNote.textContent) {
     el.period.textContent = beside.name;
