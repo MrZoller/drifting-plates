@@ -278,6 +278,9 @@ function frame(time) {
     state.age = state.target;
   }
 
+  // the notice at the fork comes down once time is off the fork, by a pick, the play button or a hand on the timeline
+  if (forkNotice && (state.playing || Math.abs(state.target + FORK) >= 0.5)) hideToast();
+
   // the period's note steps back while time itself is moving, and returns when it rests
   const timeMoving = state.playing !== 0 || state.age !== state.target;
   if (timeMoving !== timeWasMoving) {
@@ -488,7 +491,7 @@ function setScenarioUi() {
 }
 
 // The fork is where the visitor picks: the site does not pick a future for them.
-let askedAt = -1e9;
+let forkNotice = false;        // the notice at the fork is up
 let nudgedAt = -1e9;
 function askScenario() {
   const now = performance.now();
@@ -498,11 +501,11 @@ function askScenario() {
     el.scenarios.classList.add('ask');
     nudgedAt = now;
   }
+  // The notice stays while time rests at the fork: it is the one thing on the page that says why time
+  // stopped and what to do. The frame loop takes it down when time moves off the fork.
   const picked = scenarioNamed(state.scenario);
-  if (now - askedAt > 5000) {
-    toast(picked ? `Four published scenarios part here. Pick one, or play on with ${picked.name}.` : 'Four published scenarios part here. Pick one to go on.');
-  }
-  askedAt = now;
+  toast(picked ? `Four scenarios part here. Pick one, or play on with ${picked.name}.` : 'Four scenarios part here. Pick one to go on.', { stay: true });
+  forkNotice = true;
 }
 
 // setOff: at the fork, set time running along the picked branch.
@@ -1190,6 +1193,7 @@ function bindUi() {
   $('about-scenarios').addEventListener('click', () => openFutures());
   $('close-futures').addEventListener('click', () => el.futures.close());
   el.futures.addEventListener('click', (e) => { if (e.target === el.futures) el.futures.close(); });
+  el.toast.addEventListener('click', hideToast);        // a notice in the way can be tapped away
   $('open-sources').addEventListener('click', () => el.sources.showModal());
   $('close-sources').addEventListener('click', () => el.sources.close());
   el.sources.addEventListener('click', (e) => { if (e.target === el.sources) el.sources.close(); });
@@ -1215,12 +1219,24 @@ function showMatches(list, onChoose) {
   }));
 }
 
+// A notice at the foot of the globe. Most go after a few seconds. One that says what to do next where
+// time has stopped stays for as long as that is true (stay), and is taken down by hideToast or a tap.
 let toastTimer = 0;
-function toast(text) {
+function toast(text, { stay = false } = {}) {
   el.toast.textContent = text;
   el.toast.hidden = false;
+  el.toast.classList.toggle('standing', stay);
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { el.toast.hidden = true; }, 4200);
+  if (!stay) {
+    forkNotice = false;
+    toastTimer = setTimeout(() => { el.toast.hidden = true; }, 4200);
+  }
+}
+
+function hideToast() {
+  clearTimeout(toastTimer);
+  forkNotice = false;
+  el.toast.hidden = true;
 }
 
 // ---------- sources ----------

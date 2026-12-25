@@ -211,12 +211,14 @@ The paper says all four scenarios keep today's drift for the first 25 million ye
 
 ## Changes to the place card and to runs, after a look at the preview
 
-Three things Chris noticed on his phone. They are about the past as much as the future, and went in with Part 3.
+Four things Chris noticed on his phone. Three are about the past as much as the future. All went in with Part 3.
 
 - **"Into the past" at today.** The card's button for going back read "Go further back" even at today, where nothing has been gone back to. It now reads "Into the past" at today and "Go further back" once time is in the past, as "Into the future" and "Go further ahead" do the other way.
 - **Every run back from today rests at Pangaea.** A new pin's first run stopped 250 million years ago, but the play button, pressed later at today, ran straight to the oldest age. Now any run that comes to 250 million years ago from today's side stops there, from the play button or the card, and the next one goes on. It is the same rule the fork follows ahead of today. With no pin on the globe a notice says why time stopped: "Most of the world's land is one continent here: Pangaea. Play on to go further back."
 - **A tap drops a pin and nothing more.** A tap on the globe used to set off the run back at once, as a place picked by name does. But a tap is often a way of looking for a place, or of finding a city one has heard of, and a run set off by every tap got in the way. Now a tap drops the pin, time stays where it is and the globe does not turn; the card offers "Into the past" and "Into the future". A place picked by name, or by the device's location, still gets the first run at once: that is a choice, not a search.
 
-The spec's account of the first 30 seconds was changed to match the last two.
+- **The notice at the fork stays.** It went after four seconds like any other notice, leaving nothing on the page to say why time had stopped. It now stays while time rests at the fork, a little higher so it does not cover the controls at the foot of the globe, and goes when a scenario is picked, time moves, or it is tapped. It was shortened to fit one line on a phone: "Four scenarios part here. Pick one to go on."
+
+The spec's account of the first 30 seconds was changed to match the second and third.
 
 Checked in a headless browser at phone size: the play button from today with and without a pin, from 100 and from 250 million years ago; the card's two buttons; two taps in a row at today and one in the past; and a place picked by name at today, which still runs.
