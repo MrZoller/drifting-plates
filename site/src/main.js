@@ -685,6 +685,8 @@ function dropPin(crust, name, { run = true, stay = false, personal = false, subj
       if (stop >= 1) play(1, { stopAt: stop, rate: Math.max(4, stop / FIRST_RUN_SECONDS) });
     });
   } else {
+    // a camera move still under way belongs to the place picked before, and so does the run it was to set off
+    cancelFlight();
     state.follow = !stay;
   }
   requestFrame();
