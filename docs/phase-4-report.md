@@ -5,7 +5,7 @@ Phase 4 began on 25 December 2026. Its gate is that every accuracy and performan
 | Part | What | State |
 | --- | --- | --- |
 | 1 | A Share control, the globe's facing in the link, and named moments to jump to | Built |
-| 2 | Two guided stories: "Pangaea breaks apart" and "How we know" | Not started |
+| 2 | Two guided stories: "Pangaea breaks apart" and "How we know" | The first is built, to be tried before the second is written |
 | 3 | The methods page, the About page, the footer credit and the licenses line | Not started |
 | 4 | The accuracy checks run on the final data and wired into the build; the speed, device, browser and access passes | Not started |
 | 5 | Hosting: the site on Cloudflare, the data in R2 under a version number, first at a private address | Not started |
@@ -66,3 +66,67 @@ On a computer the moment's line lay across the two links at the foot of the glob
 - Safari, and the preview copy, where the page sits inside another and sharing may be refused.
 - A geoscientist's reading of the eight sentences. The Sources sheet says so.
 - Whether a visitor finds the mark beside the time without being told. That belongs with the newcomer test.
+
+## Part 2: guided stories
+
+The spec asks for two stories at launch, for a visitor who would sooner be shown than explore. The first, "Pangaea breaks apart", is built end to end so that how a story feels can be judged on a phone before the second is written.
+
+### What was built
+
+| Piece | What it does |
+| --- | --- |
+| A story is a list of steps | Each step is an age, a place to face and a sentence or two with the page its facts come from. Stories are data in `site/src/stories.js`: a second story is a second entry and needs no new code. The step text is also the script for narration, when that comes |
+| The card's third face | While a story runs, the card that holds the place form or the pinned place shows the step instead: the story's name and "Step 4 of 8", the step's words at the size of the place's sentence, its source as a link, and Back and Next. Next is the one orange button and does not move between steps |
+| A step | The words change at once, to be read while time runs to the step's age and the globe turns to its place. The run takes four seconds however far it is and does not rest at today, the fork or Pangaea. With reduced motion both cut |
+| Two ways in | "Show me a story" beside the heading "Pick a place", and a row at the top of "Jump to a moment". With a second story the first link will open that list |
+| The way out | "Leave story", at the top right of the card at every step. Time and the globe's facing stay exactly as they are, and the card goes back to the place form or the pinned place |
+| The last step | In place of Next it offers "See what may come next", which leaves the story and goes to the fork |
+| Moving off a step | The timeline, the play buttons and the moments all still work during a story. If time is taken off the step's age, the card says "You have moved away from step 4" and offers "Return to step 4", so that its words never describe a globe that is no longer showing them |
+| Pins | A tap on the globe during a story still drops a pin, and its trail shows through the steps. The globe does not swing to the pin: the story turns the globe |
+
+![On a phone: the way in beside "Pick a place", and two steps of the story](img/story.webp)
+
+The link at the top right of the card now always changes what the card is for: "Show me a story", "Change place" or "Leave story".
+
+### The eight steps, and what each rests on
+
+Each step was checked as the moments were: its facts against a page, and what it says against what this globe draws at that age.
+
+| Step | Age | Says | From | What this globe draws there |
+| --- | --- | --- | --- | --- |
+| 1 | 250 Ma | Nearly all land is one continent; North America lies against northwest Africa | [National Park Service](https://www.nps.gov/subjects/fossils/supercontinent-pangea.htm) | Halifax 708 km from Casablanca |
+| 2 | 200 Ma | The break begins between North America and Africa; rift valleys; lava about 201 million years ago | [National Park Service](https://www.nps.gov/subjects/fossils/supercontinent-pangea.htm) | Still joined: 642 km |
+| 3 | 170 Ma | A narrow sea, the young Atlantic, with new sea floor forming | [U.S. Geological Survey](https://pubs.usgs.gov/publication/70247426): sea-floor spreading began between 195 and 170 million years ago | 914 km, and a strip of sea between the two |
+| 4 | 120 Ma | South America and Africa part from the south, like a zipper | [Royal Holloway](https://royalholloway.ac.uk/research-and-teaching/departments-and-schools/earth-sciences/news/ocean-discoveries-that-changed-the-world): the split began between the tip of Argentina and South Africa and worked north | Cape Town to Mar del Plata 996 km, up from 625 km at 150 Ma. Natal still 281 km from Douala |
+| 5 | 100 Ma | The last join, near the equator, gives way | [Granot and Dyment, 2015](https://hal-insu.archives-ouvertes.fr/insu-03580013): the final break-up, in the Equatorial Atlantic, about 100 million years ago | Natal to Douala 1,021 km |
+| 6 | 45 Ma | India has crossed the Tethys Sea and run into Asia | [U.S. Geological Survey](https://pubs.usgs.gov/gip/dynamic/himalaya.html): the collision 40 to 50 million years ago | Northern India 2,236 km from Lhasa, down from 6,868 km at 100 Ma |
+| 7 | 34 Ma | Australia has broken its last link with Antarctica, where ice is beginning to build | [University of Leicester](https://le.ac.uk/news/2021/november/antarctica-tectonics): the last land bridges broke about 34 million years ago, as the ice sheets began to build | Hobart 963 km from the Antarctic coast, up from 453 km at 66 Ma. East Antarctica reads as ice |
+| 8 | Today | The Atlantic still widens by about an inch a year; new sea floor forms at its ridge | [U.S. Geological Survey](https://pubs.usgs.gov/gip/dynamic/understanding.html): about 2.5 centimeters a year | Halifax to Casablanca 4,884 km |
+
+A first draft had seven steps, with India and Australia in one. On a phone that step needed three sentences and three sources, and its card pushed the timeline off the screen. One thing a step is easier to read and to check, so it became two.
+
+### Fitting a small phone
+
+A phone's browser leaves the page about 664 points of height once its own bars are drawn. At that height the story has to share the screen with the globe it is about.
+
+- No step is longer than 140 characters, which is four lines on a small phone. A test holds new steps to that.
+- The way in costs the arrival card no height: it sits beside the heading. A line of its own under the form made the card 26 points taller and pushed the foot of the page off a 664-point screen.
+- On a short phone the key under the timeline gives up its room while a story runs. The story sets its own pace, so the speed control is not missed there. The globe is then a little larger during a story than on arrival: 208 points against 196.
+
+### Checked
+
+- 83 tests pass with the data bundle, three of them new. Two hold a story to its rules: short steps in plain words, a page behind each, in time order. One reads the bundle and checks all eight steps against the plate model and the sea history. Twenty-one tests now read the bundle.
+- In a headless browser at 390×664, 390×844, 360×740 and 1280×800: every step, with the page never taller than the screen. Next and Back. Time moved by the timeline's keys, then "Return". A tap on the globe during a story. Leaving in the middle of a run: time stops where it is. Starting from the sheet with a pin placed, and from a link opened 150 million years ahead. The last step's offer, which arrives at the fork with its notice. By keyboard alone, where the focus stays on Next from step to step and moves to "Return" when the card changes. With reduced motion.
+
+### Not checked
+
+- A real phone. How long four seconds feels, and whether eight steps is too many, are for a person to say.
+- A screen reader. The step's words are in a live region and the time is announced when a run ends; neither was listened to.
+- A geoscientist's reading of the eight steps. The Sources sheet says so.
+
+### Left for later
+
+- A link that opens a story at a step. A link shared from a story now opens the same time and facing, without the story.
+- An offer of the story where a first run rests at Pangaea, which the spec's first-visit journey suggests.
+- Narration.
+

@@ -254,6 +254,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pin-where { font-weight: 500; color: var(--ink-soft); }
 .pin-where:empty { display: none; }
 
+/* A story: a way in beside the card's heading, and the card's third face, one step at a time. The link
+   at the top right of the card always changes what the card is for. The step's words are the size of
+   the place's sentence; the way on is the one orange button, and it does not move. */
+.pick-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -8px 0; }
+.pick-head .link { font-size: 13px; white-space: nowrap; }
+.story-nav .quiet { height: 44px; padding: 0 14px; font-size: 15px; box-shadow: 0 3px 0 var(--ink); }
+.story-nav .quiet:disabled { color: var(--muted); border-color: var(--muted); box-shadow: 0 3px 0 var(--muted); cursor: default; }
+.story-nav .quiet:disabled:active { transform: none; }
+.card:focus { outline: none; }       /* focus is put here only to hand the keyboard back after a story */
+
 /* The timeline */
 .timeline { grid-area: timeline; display: flex; flex-direction: column; gap: 3px; }
 .transport { display: flex; align-items: center; gap: 10px; }
@@ -385,6 +395,8 @@ dialog::backdrop { background: rgba(27, 29, 30, 0.45); }
 /* Named moments to jump to: one row each, from just ahead of today back into the past. */
 .moments { list-style: none; margin: 0; padding: 0; }
 .moments li + li { border-top: 1px solid var(--ink); }
+/* stories come first, and a heavier rule sets them off from the moments */
+.moments li:has(.story-row) + li:not(:has(.story-row)) { border-top-width: 3px; }
 /* the sheet's name and its way out stay in reach while the list scrolls under them */
 #moments .sheet-head { position: sticky; top: 0; z-index: 1; margin: -16px -18px 0; padding: 14px 18px 10px; background: var(--paper); border-bottom: 1px solid var(--ink); }
 #moments .sheet { gap: 0; }
@@ -443,6 +455,11 @@ dialog::backdrop { background: rgba(27, 29, 30, 0.45); }
 @media (max-width: 859px) and (max-height: 699px) {
   #app { gap: 8px; }
   .sea-legend { display: none; }
+}
+/* There a story's step is taller than the place card, and the globe is what it is about: the key under
+   the timeline gives its room up while a story runs. The story sets its own pace, so the speed is not missed. */
+@media (max-width: 859px) and (max-height: 699px) {
+  .in-story #sure-legend { display: none; }
 }
 
 /* Room to spare: the card docks at the side and the globe takes the rest. */
