@@ -5,7 +5,7 @@ Phase 4 began on 25 December 2026. Its gate is that every accuracy and performan
 | Part | What | State |
 | --- | --- | --- |
 | 1 | A Share control, the globe's facing in the link, and named moments to jump to | Built |
-| 2 | Two guided stories: "Pangaea breaks apart" and "How we know" | The first is built, to be tried before the second is written |
+| 2 | Two guided stories: "Pangaea breaks apart" and "How we know" | Built |
 | 3 | The methods page, the About page, the footer credit and the licenses line | Not started |
 | 4 | The accuracy checks run on the final data and wired into the build; the speed, device, browser and access passes | Not started |
 | 5 | Hosting: the site on Cloudflare, the data in R2 under a version number, first at a private address | Not started |
@@ -69,7 +69,7 @@ On a computer the moment's line lay across the two links at the foot of the glob
 
 ## Part 2: guided stories
 
-The spec asks for two stories at launch, for a visitor who would sooner be shown than explore. The first, "Pangaea breaks apart", is built end to end so that how a story feels can be judged on a phone before the second is written.
+The spec asks for two stories at launch, for a visitor who would sooner be shown than explore. The first, "Pangaea breaks apart", was built end to end so that how a story feels could be judged on a phone before the second was written. It was tried on a phone and a computer on 25 December 2026, and "How we know" followed; its section is further down.
 
 ### What was built
 
@@ -78,7 +78,7 @@ The spec asks for two stories at launch, for a visitor who would sooner be shown
 | A story is a list of steps | Each step is an age, a place to face and a sentence or two with the page its facts come from. Stories are data in `site/src/stories.js`: a second story is a second entry and needs no new code. The step text is also the script for narration, when that comes |
 | The card's third face | While a story runs, the card that holds the place form or the pinned place shows the step instead: the story's name and "Step 4 of 8", the step's words at the size of the place's sentence, its source as a link, and Back and Next. Next is the one orange button and does not move between steps |
 | A step | The words change at once, to be read while time runs to the step's age and the globe turns to its place. The run takes four seconds however far it is and does not rest at today, the fork or Pangaea. With reduced motion both cut |
-| Two ways in | "Show me a story" beside the heading "Pick a place", and a row at the top of "Jump to a moment". With a second story the first link will open that list |
+| Two ways in | "Show me a story" beside the heading "Pick a place", and a row for each story at the top of "Jump to a moment". With two stories, "Show me a story" opens a short sheet, "Pick a story", that lists them alone |
 | The way out | "Leave story", at the top right of the card at every step. Time and the globe's facing stay exactly as they are, and the card goes back to the place form or the pinned place |
 | The last step | In place of Next it offers "See what may come next", which leaves the story and goes to the fork |
 | Moving off a step | The timeline, the play buttons and the moments all still work during a story. If time is taken off the step's age, the card says "You have moved away from step 4" and offers "Return to step 4", so that its words never describe a globe that is no longer showing them |
@@ -129,4 +129,56 @@ A phone's browser leaves the page about 664 points of height once its own bars a
 - A link that opens a story at a step. A link shared from a story now opens the same time and facing, without the story.
 - An offer of the story where a first run rests at Pangaea, which the spec's first-visit journey suggests.
 - Narration.
+
+## Part 2, continued: "How we know"
+
+The second story is about evidence, not events. It walks the line under the timeline, which is solid where positions are known, dashed where they are approximate and dotted where they are inferred, and says at each stretch what the knowledge rests on. It starts and ends at today.
+
+### What the player gained
+
+| Piece | What it does |
+| --- | --- |
+| A step can show the plates view | A step marked `plates` turns the view on. The next step that does not ask for it puts the view back as the visitor had it, and so does leaving. A press on the Plates view button during a story is the visitor's own choice and outlasts the story |
+| A step can face an ocean | A step gives either a place to follow back in time, as before, or a way to face on the globe as it stands at that age. Sea floor near a ridge did not exist yet at the ages these steps show, so it cannot be followed back |
+| A list of stories | With two stories, "Show me a story" opens the moments sheet as "Pick a story", holding the two stories and no moments |
+
+![On a phone: the list of stories, a step in the plates view, and the step where the sea floor's record ends](img/story-how-we-know.webp)
+
+### The eight steps, and what each rests on
+
+| Step | Age | View | Says | From | What this globe draws there |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Today | Globe | South America fits Africa, with the same fossils on both; Wegener said so in 1912 | [U.S. Geological Survey](https://pubs.usgs.gov/gip/dynamic/historical.html) | Wound back to 150 Ma, Natal is 209 km from Douala |
+| 2 | Today | Plates | New floor forms at the ridges, the double lines, and moves away to both sides | [U.S. Geological Survey](https://pubs.usgs.gov/gip/dynamic/developing.html) | A ridge 336 km from the middle of the view |
+| 3 | 90 Ma | Plates | Each strip recorded the magnetic field as it cooled, so it can be dated; take away the young strips and the ocean narrows | [U.S. Geological Survey](https://pubs.usgs.gov/gip/dynamic/understanding.html) | Halifax to Casablanca 2,801 km, against 4,884 km today, with the ridge 70 km from the middle of the view |
+| 4 | 150 Ma | Plates | Old floor sinks back into the mantle at the trenches, the toothed lines | [U.S. Geological Survey](https://pubs.usgs.gov/gip/dynamic/developing.html) | A trench 490 km from the middle of the view, down the west side of the Americas |
+| 5 | 180 Ma | Plates | Almost no sea floor is older than about 180 million years; the line turns dashed here | [Physical Geology, by Steven Earle](https://opentextbc.ca/geology/chapter/18-2-the-geology-of-the-oceanic-crust/): the oldest floor of the open ocean is about 180 million years old | The step stands exactly where the timeline's line changes. Phase 0 measured 0.6% of today's sea floor as older than that |
+| 6 | 300 Ma | Globe | Magnetism frozen in rocks records latitude, but not how far east or west | [Torsvik and others, 2012](https://gfzpublic.gfz-potsdam.de/pubman/item/item_245469_1/component/file_245468/18925.pdf): latitudes and rotations, but not longitudes | The dashed stretch. The step faces Britain, 7° north of the equator |
+| 7 | 750 Ma | Globe | The globe is least sure and its line is dotted; the model it follows is, in its authors' words, a working hypothesis | [Cao and others, 2024](https://doi.org/10.1016/j.gsf.2024.101922) | The dotted stretch. Land is drawn flat and plain here, since the maps of relief begin at 540 Ma |
+| 8 | Today | Globe | The motion is now measured by satellite positioning, and the rates agree with the sea-floor record | [U.S. Geological Survey](https://pubs.usgs.gov/gip/dynamic/understanding.html) | Nothing to check: no measured motion is drawn |
+
+Three choices in the wording:
+
+- **The steps name the marks.** "Drawn here as double lines" and "the toothed lines" say how a ridge and a trench look, because on a short phone the key under the timeline is hidden while a story runs. A test refuses a step that names those marks without showing the plates view.
+- **The last step does not point at the streaks.** The plates view's streaks show motion against the Earth's spin axis, which is not what satellite positioning measures, so the step about measurement is shown on the plain globe.
+- **Step 5 says "almost none".** A patch of floor under the eastern Mediterranean is older, as the textbook cited says, and Phase 0 found the same in the age grid.
+
+### Checked
+
+- 85 tests pass with the data bundle, two of them new. One holds the story to the timeline: the step that says the line turns dashed stands where it does, the step about latitude is in the dashed stretch and the step about the dotted line is in the dotted one. One reads the bundle: a ridge and a trench are drawn where the plates-view steps face, the Atlantic at step 3 is narrower than today's, and Britain at step 6 is near the equator. Twenty-two tests now read the bundle.
+- In a headless browser at 390×664, 360×740, 390×844 and 1280×800: all eight steps, with the page never taller than the screen. The plates view comes on at step 2 and goes off at step 6. Back from step 2 turns it off again. Leaving puts it back as it was. A visitor who had it on before the story keeps it on throughout, and one who turns it off mid-story finds it off on leaving. The list of stories opens from "Show me a story", closes with Escape, and works by keyboard. With reduced motion.
+- The first story's checks, and the device-location checks, were run again against this build and came out as before.
+
+### Fixed on the way
+
+- Back, pressed by keyboard on step 2, greyed out under the focus on step 1 and dropped it. Next now takes the focus first.
+- A story picked from the moments sheet while another was showing a plates-view step took the view, which that step had turned on, for the visitor's own choice, and left it on afterwards. The new story now takes over the old one's record of how the visitor had it. The review of the pull request found this.
+
+### Found on the way, not fixed here
+
+At 390×664, outside a story, three views are a little taller than the screen, so the page scrolls: the arrival card at any time but today (5 points over), the plates view with its key (26 over), and the fork with its row of scenarios (45 over). None is new, and no phase before this one was checked at that height. It belongs with the device pass in part 4.
+
+### Not checked
+
+- A real phone, a screen reader, and a geoscientist's reading of the eight steps.
 

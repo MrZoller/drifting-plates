@@ -5,8 +5,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { STEP_SECONDS, STORIES, storyNamed } from '../src/stories.js';
 import { MOMENTS } from '../src/moments.js';
-import { SPAN } from '../src/time.js';
-import { kmBetween, loadMotion, lonLatToVec } from '../src/geo/rotate.js';
+import { CERTAINTY, SPAN, certaintyAt } from '../src/time.js';
+import { KIND, loadPlates, stretchesAt } from '../src/globe/plates.js';
+import { kmBetween, loadMotion, lonLatToVec, vecToLonLat } from '../src/geo/rotate.js';
 import { loadMesh } from '../src/geo/mesh.js';
 import { crustToday, makePin, pinPosition } from '../src/pin.js';
 import { ICE, Sea, readingAt, unpack } from '../src/sea.js';
@@ -26,7 +27,12 @@ test('a story is a short run of steps, each one thing to see, in plain words, wi
     for (const [i, step] of story.steps.entries()) {
       const name = `${story.title}, step ${i + 1}`;
       assert.ok(step.age >= 0 && step.age <= SPAN && Number.isInteger(step.age), `${name} is at a whole age in the past, or today`);
-      assert.ok(Math.abs(step.at[0]) <= 180 && Math.abs(step.at[1]) <= 90, `${name} has a place to face`);
+      // a place to follow back, or a way to face: one or the other
+      assert.ok(Boolean(step.at) !== Boolean(step.look), `${name} has one place to face`);
+      const [lon, lat] = step.at ?? step.look;
+      assert.ok(Math.abs(lon) <= 180 && Math.abs(lat) <= 70, `${name} faces somewhere the globe can turn to`);
+      // a step that names how a boundary is drawn is one that shows the plates view
+      if (/double lines|toothed lines/.test(step.text)) assert.ok(step.plates, `${name}: the marks it names are on the globe`);
       // four lines on a small phone: more than that and the card squeezes the globe the step is about
       assert.ok(step.text.length <= 140 && step.text.endsWith('.'), `${name}: ${step.text.length} characters`);
       assert.ok(!/\b(Ma|Myr|mya|Ga)\b/.test(step.text) && !/—/.test(step.text), `${name} keeps to plain words`);
@@ -62,6 +68,7 @@ test('each step of Pangaea breaks apart is true of what this globe draws at that
 
   // every step has ground to turn the globe to
   for (const [i, s] of steps.entries()) assert.ok(then(s.at, s.age), `step ${i + 1}: the place it faces exists then`);
+  assert.ok(steps.every((s) => !s.plates), 'this story is told on the plain globe');
 
   // 1 and 2. North America lies against northwest Africa, and still does when the rifting starts
   const halifax = [-63.57, 44.65];
@@ -93,3 +100,62 @@ test('each step of Pangaea breaks apart is true of what this globe draws at that
   // 8. the Atlantic today is an ocean: several thousand km where there were a few hundred
   assert.ok(km(halifax, casablanca, 0) > 4000 && km(natal, douala, 0) > 4000);
 });
+
+test('How we know walks the timeline\'s own line: solid, then dashed where the sea floor ends, then dotted', () => {
+  const steps = storyNamed('how-we-know').steps;
+  assert.equal(steps[0].age, 0);
+  assert.equal(steps.at(-1).age, 0, 'it ends at today, where the motion is measured');
+  const dashed = steps.find((s) => /turns dashed here/.test(s.text));
+  assert.equal(dashed.age, CERTAINTY[0].to, 'the step that says the line turns dashed stands where it does');
+  assert.equal(certaintyAt(dashed.age - 1).line, 'solid');
+  assert.equal(certaintyAt(dashed.age + 1).line, 'dashed');
+  assert.match(dashed.text, new RegExp(`${CERTAINTY[0].to} million years`), 'and gives the same age the timeline uses');
+  const latitude = steps.find((s) => /latitude/.test(s.text));
+  assert.equal(certaintyAt(latitude.age).line, 'dashed', 'latitude without longitude is the dashed stretch');
+  const dotted = steps.find((s) => /dotted/.test(s.text));
+  assert.equal(certaintyAt(dotted.age).line, 'dotted');
+  // the sea-floor steps are the ones in the plates view, and they come before the record runs out
+  assert.ok(steps.filter((s) => s.plates).every((s) => s.age <= CERTAINTY[0].to));
+});
+
+test('each step of How we know is true of what this globe draws at that age', { skip }, () => {
+  const read = (name) => { const b = fs.readFileSync(path.join(bundle, name)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
+  const json = (name) => JSON.parse(fs.readFileSync(path.join(bundle, name), 'utf8'));
+  const mesh = loadMesh(json('mesh.json'), read('mesh.bin'));
+  const motion = loadMotion(json('motion.json'), read('motion.bin'));
+  const plates = loadPlates(json('plates.json'), read('plates.bin'), motion);
+  const then = ([lon, lat], age) => pinPosition(motion, makePin(motion, crustToday(mesh, motion, lonLatToVec(lon, lat))), age);
+  const km = (a, b, age) => kmBetween(then(a, age), then(b, age));
+  const steps = storyNamed('how-we-know').steps;
+  for (const [i, s] of steps.entries()) if (s.at) assert.ok(then(s.at, s.age), `step ${i + 1}: the place it faces exists then`);
+
+  // how far the nearest boundary of some kinds is from where a step faces, in km
+  const nearest = (step, kinds) => {
+    const face = lonLatToVec(...step.look);
+    let best = Infinity;
+    for (const stretch of stretchesAt(plates, step.age)) {
+      if (!kinds.includes(stretch.kind)) continue;
+      for (const v of stretch.points) best = Math.min(best, kmBetween(face, v));
+    }
+    return best;
+  };
+  const [shapes, ridges, strips, trenches, ends, latitude] = steps;
+
+  // 1. the shapes: the corner of Brazil sat in the Gulf of Guinea before the ocean opened
+  assert.ok(km([-35.21, -5.79], [9.7, 4.05], 150) < 400, 'South America fits against Africa');
+  // 2. a ridge runs where the step faces, in the middle of the Atlantic
+  assert.ok(nearest(ridges, [KIND.ridge]) < 600, 'a ridge is drawn in view');
+  // 3. take away the young strips and the ocean narrows: the Atlantic is well short of its width today, with its ridge in view
+  const halifax = [-63.57, 44.65];
+  const casablanca = [-7.59, 33.57];
+  assert.ok(km(halifax, casablanca, strips.age) < 0.65 * km(halifax, casablanca, 0), 'the Atlantic is narrower');
+  assert.ok(km(halifax, casablanca, strips.age) > 2000, 'and is still an ocean');
+  assert.ok(nearest(strips, [KIND.ridge]) < 1200, 'its ridge is drawn in view');
+  // 4 and 5. a trench runs where these steps face
+  const trenchKinds = [KIND.trench, KIND.trenchLeft, KIND.trenchRight];
+  assert.ok(nearest(trenches, trenchKinds) < 1200, 'a trench is drawn in view');
+  assert.ok(nearest(ends, trenchKinds) < 2500);
+  // 6. the step about latitude faces ground near the equator: Britain in the tropics, as its rocks say
+  assert.ok(Math.abs(vecToLonLat(then(latitude.at, latitude.age))[1]) < 15);
+});
+
