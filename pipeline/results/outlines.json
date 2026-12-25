@@ -1,0 +1,70 @@
+{
+ "source": "Natural Earth 4.1.0, 1:50m countries, from world-atlas 2.0.2",
+ "pieces_of_land": 1616,
+ "borders_between_pieces": 354,
+ "size": [
+  2048,
+  1024
+ ],
+ "bytes": 161934,
+ "land_share_of_pixels": 0.3331,
+ "worst_packing_error_within_20_km_of_a_line_km": 5.54,
+ "checks": [
+  {
+   "place": "Wichita, Kansas",
+   "coast_km": -64.0,
+   "border_km": 64.0,
+   "on_land": true,
+   "border_within_40_km": false
+  },
+  {
+   "place": "mid Pacific",
+   "coast_km": 64.0,
+   "border_km": 64.0,
+   "on_land": false,
+   "border_within_40_km": false
+  },
+  {
+   "place": "49th parallel, Manitoba",
+   "coast_km": -64.0,
+   "border_km": 3.0,
+   "on_land": true,
+   "border_within_40_km": true
+  },
+  {
+   "place": "Alice Springs",
+   "coast_km": -64.0,
+   "border_km": 64.0,
+   "on_land": true,
+   "border_within_40_km": false
+  },
+  {
+   "place": "Geneva",
+   "coast_km": -64.0,
+   "border_km": 4.0,
+   "on_land": true,
+   "border_within_40_km": true
+  },
+  {
+   "place": "El Paso",
+   "coast_km": -64.0,
+   "border_km": 5.0,
+   "on_land": true,
+   "border_within_40_km": true
+  },
+  {
+   "place": "South Pole",
+   "coast_km": -64.0,
+   "border_km": 64.0,
+   "on_land": true,
+   "border_within_40_km": false
+  },
+  {
+   "place": "North Pole",
+   "coast_km": 64.0,
+   "border_km": 49.9,
+   "on_land": false,
+   "border_within_40_km": false
+  }
+ ]
+}

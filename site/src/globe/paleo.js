@@ -26,7 +26,7 @@ function stack(width, height, depth) {
 // The gray values of a sheet, one byte per pixel. The sheet is loaded as a picture, the way the
 // relief is, and read back through a canvas; the sheets carry no color profile, so the values
 // come back as they were packed.
-async function grays(url) {
+export async function grays(url) {
   const picture = new Image();
   picture.decoding = 'async';
   picture.src = url;
