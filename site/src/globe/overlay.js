@@ -7,6 +7,7 @@
 import { PERIODS, certaintyAt } from '../time.js';
 
 const INK = '#1B1D1E';
+const AXIS_LENGTH = 0.11;          // how far the axis pin stands out of each pole, as a share of the globe's radius
 const PAPER = '#FBFAF7';
 const DASH = { solid: [], dashed: [9, 7], dotted: [0.1, 6.5] };
 
@@ -51,8 +52,36 @@ export class Overlay {
     return { pinVisible: Boolean(here && here.front) };
   }
 
+  // The axis the globe turns on, as the pin of a desk globe: a short rod out of each pole. It shows
+  // which way is up even when a pole is round the back, where its rod still stands clear of the edge.
+  // In this model the axis is the one thing that never moves; the continents move past it.
+  axis(v) {
+    const from = this.globe.toScreen(v);
+    const to = this.globe.toScreen(v.map((x) => x * (1 + AXIS_LENGTH)));
+    const c = this.ctx;
+    c.save();
+    if (!from.front) {
+      // behind the globe: only the part that clears the globe's edge can be seen
+      c.beginPath();
+      c.rect(0, 0, this.width, this.height);
+      c.arc(this.width / 2, this.height / 2, this.globe.size.radius, 0, Math.PI * 2);
+      c.clip('evenodd');
+    }
+    c.lineCap = 'round';
+    for (const [width, color] of [[5, 'rgba(251, 250, 247, 0.8)'], [2.6, INK]]) {
+      c.beginPath();
+      c.moveTo(from.x, from.y);
+      c.lineTo(to.x, to.y);
+      c.lineWidth = width;
+      c.strokeStyle = color;
+      c.stroke();
+    }
+    c.restore();
+  }
+
   // The poles are always marked, so that north and south can be told at any age.
   pole(v, label) {
+    this.axis(v);
     const p = this.globe.toScreen(v);
     if (!p.front) return;
     const c = this.ctx;

@@ -145,6 +145,7 @@ function requestFrame() {
 }
 
 let timeWasMoving = false;
+let zoomedIn = false;
 
 function frame(time) {
   frameRequested = false;
@@ -196,6 +197,10 @@ function frame(time) {
   if (state.follow && now && !state.flight) {
     const [lon, lat] = vecToLonLat(now);
     if (easeView(lon, Math.max(-70, Math.min(70, lat * 0.85)), dt, 0.4)) moving = true;
+  }
+  if ((globe.view.zoom > 1.001) !== zoomedIn) {
+    zoomedIn = !zoomedIn;
+    el.stage.classList.toggle('zoomed', zoomedIn);        // the marks over the globe fade at the edge only while zoomed in
   }
   globe.place();
   globe.render();
