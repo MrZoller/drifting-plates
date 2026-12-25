@@ -32,7 +32,7 @@ const app = $('app');
 const el = {
   when: $('when'), period: $('period'), stage: $('stage'), shadow: $('shadow'), toast: $('toast'),
   pick: $('pick'), pinned: $('pinned'), form: $('place-form'), input: $('place'), matches: $('matches'),
-  pinName: $('pin-name'), pinWhere: $('pin-where'), speed: $('speed'), outlines: $('outlines'),
+  pinName: $('pin-name'), pinWhere: $('pin-where'), speed: $('speed'), outlines: $('outlines'), latitude: $('latitude'),
   formNote: $('form-note'), main: $('readout-main'), note: $('readout-note'), status: $('status'),
   track: $('track'), periods: $('periods'), sure: $('sure'), handle: $('handle'), periodChip: $('period-chip'),
   whenPeriod: $('when-period'), periodButton: $('period-button'), periodNote: $('period-note-text'), periodMore: $('period-note-more'),
@@ -49,6 +49,7 @@ const state = {
   rate: PLAY_RATE,
   speed: 1,            // which of SPEEDS the play buttons use
   outlines: true,      // whether today's coasts and borders are drawn over the globe
+  latitude: true,      // whether the equator and the other latitude lines are drawn
   ownPace: false,      // the current run set its own rate, such as the first run
   stopAt: null,        // where the current run ends
   pin: null,
@@ -698,6 +699,14 @@ function bindUi() {
     el.outlines.textContent = `Outlines: ${state.outlines ? 'on' : 'off'}`;
     el.outlines.setAttribute('aria-pressed', String(state.outlines));
     globe.setOutlines(null, state.outlines);
+    requestFrame();
+  });
+  // The latitude lines: on until turned off, for anyone who wants the globe bare.
+  el.latitude.addEventListener('click', () => {
+    state.latitude = !state.latitude;
+    el.latitude.textContent = `Latitude lines: ${state.latitude ? 'on' : 'off'}`;
+    el.latitude.setAttribute('aria-pressed', String(state.latitude));
+    globe.setLatitude(state.latitude);
     requestFrame();
   });
   // Playback speed: one button that steps through slow, normal and fast.

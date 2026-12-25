@@ -34,8 +34,9 @@ const SHARED = /* glsl */ `
   uniform vec3 uLight;
   uniform float uShine;
   uniform float uDensity;        // the display's pixels to one screen pixel
-  const float MINOR_PX = 1.2;
-  const float EQUATOR_PX = 1.8;
+  uniform float uLatitude;       // 1 draws the latitude lines, 0 leaves them out
+  const float MINOR_PX = 0.75;
+  const float EQUATOR_PX = 1.15;
   vec3 light(vec3 color, vec3 n, float wet) {
     float lit = max(dot(n, uLight), 0.0);
     vec3 c = color * (0.84 + 0.22 * lit);
@@ -56,12 +57,13 @@ const SHARED = /* glsl */ `
   // They are drawn in the sea's blue over light ground and in paper over dark, never in ink: ink is
   // for today's borders and coasts, and a circle of latitude must not pass for a border.
   vec3 latitudeLines(vec3 c, vec3 world) {
+    if (uLatitude <= 0.0) return c;
     float lat = degrees(asin(clamp(world.z, -1.0, 1.0)));
     float minor = max(max(lineAt(lat, 30.0, MINOR_PX), lineAt(lat, -30.0, MINOR_PX)), max(lineAt(lat, 60.0, MINOR_PX), lineAt(lat, -60.0, MINOR_PX)));
     float light = smoothstep(0.36, 0.5, dot(c, vec3(0.299, 0.587, 0.114)));
     vec3 tone = mix(vec3(0.984, 0.980, 0.969), vec3(0.078, 0.345, 0.420), light);
-    c = mix(c, tone, minor * mix(0.50, 0.72, light));
-    return mix(c, tone, lineAt(lat, 0.0, EQUATOR_PX) * mix(0.64, 0.90, light));
+    c = mix(c, tone, uLatitude * minor * mix(0.46, 0.68, light));
+    return mix(c, tone, uLatitude * lineAt(lat, 0.0, EQUATOR_PX) * mix(0.62, 0.86, light));
   }
 `;
 
@@ -288,7 +290,7 @@ export class Globe {
       uLayers: { value: new Vector3(0, 0, 0) },
       uOutlines: { value: null }, uOutline: { value: new Vector3(0, 0, 64) },
       uPixel: { value: new Vector2(1 / 512, 1 / 256) }, uMaps: { value: 0 }, uPast: { value: 0 }, uZMax: { value: 7500 },
-      uLight: { value: LIGHT }, uShine: { value: 1 }, uDensity: { value: 1 },
+      uLight: { value: LIGHT }, uShine: { value: 1 }, uDensity: { value: 1 }, uLatitude: { value: 1 },
     };
     const base = new Mesh(new SphereGeometry(0.9985, 96, 64), new ShaderMaterial({
       glslVersion: GLSL3, vertexShader: BASE_VERTEX, fragmentShader: BASE_FRAGMENT, uniforms: this.uniforms,
@@ -336,6 +338,11 @@ export class Globe {
     this.uniforms.uRelief.value = relief;
     this.uniforms.uWater.value = water;
     this.reliefWidth = relief.image.width;
+  }
+
+  // Whether the latitude lines are drawn. The poles are marked either way.
+  setLatitude(on) {
+    this.uniforms.uLatitude.value = on ? 1 : 0;
   }
 
   // outlines: from loadOutlines, or null until it arrives. on: whether the visitor wants them drawn.

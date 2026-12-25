@@ -117,7 +117,7 @@ v1 is five groups of features. Must items define the launch, Should items follow
 | Globe and time | Surviving sea floor carried back: ocean floor that still exists keeps its measured shapes as it moves back in time, and floor since lost is a smoother estimate | Should |
 | Globe and time | Plainer drawing before 540 Ma, where only continental blocks are known | Must |
 | Globe and time | Play at three speeds, scrub and step controls, plus jump buttons for about 8 named moments | Must |
-| Globe and time | The equator, latitude circles and both poles, always drawn, to keep visitors oriented. Faint modern coastlines and borders, on by default | Must |
+| Globe and time | The equator, latitude circles and both poles, each with a short axis pin, drawn to keep visitors oriented; the latitude lines can be turned off. Faint modern coastlines and borders, on by default | Must |
 | Globe and time | Plates view: one toggle fades the terrain and shows each plate, its boundaries by type, and streaks for direction and speed. Outlines, pins, trails and labels stay | Must |
 | Globe and time | Sea floor colored by age in the plates view | Should |
 | Globe and time | Cross-section cards: tapping a boundary shows a labeled diagram of what happens beneath that kind of boundary | Should |

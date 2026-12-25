@@ -34,7 +34,10 @@
     <canvas id="overlay" tabindex="0" role="img" aria-label="The globe. Drag to turn it, pinch or scroll to zoom, tap to drop a pin."></canvas>
     <div class="loading" id="loading"><span class="ridge" aria-hidden="true"></span><span id="loading-words">Loading the plates</span></div>
     <p class="toast" id="toast" role="status" hidden></p>
-    <button type="button" class="link stage-control" id="outlines" aria-pressed="true">Outlines: on</button>
+    <div class="stage-controls">
+      <button type="button" class="link stage-control" id="outlines" aria-pressed="true">Outlines: on</button>
+      <button type="button" class="link stage-control" id="latitude" aria-pressed="true">Latitude lines: on</button>
+    </div>
   </div>
 
   <section class="card" id="card" aria-label="Place">
