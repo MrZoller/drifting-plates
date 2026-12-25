@@ -22,11 +22,16 @@
       <h1 class="wordmark">Drifting Plates</h1>
       <p class="tagline">How the continents moved, and where they may go next.</p>
     </div>
-    <button type="button" class="link" id="open-sources">Sources</button>
+    <div class="bar-links">
+      <button type="button" class="link" id="share">Share</button>
+      <button type="button" class="link" id="open-sources">Sources</button>
+    </div>
   </header>
 
   <div class="when">
-    <p class="when-words" id="when">Today</p>
+    <button type="button" class="when-jump" id="open-moments" aria-haspopup="dialog">
+      <span class="when-words" id="when"><span class="when-last">Today<span class="jump-mark" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 4.6 6 7.6l3-3"/></svg></span></span></span><span class="visually-hidden">. Jump to a moment</span>
+    </button>
     <div class="when-period" id="when-period">
       <button type="button" class="period-name" id="period-button" aria-expanded="false" aria-controls="period-note">
         <i class="chip" id="period-chip" style="background:#F9F97F" aria-hidden="true"></i><span id="period">Quaternary</span>
@@ -184,6 +189,16 @@
       <li>The strip under the timeline is read at the pin's exact spot, and the globe's picture is coarser, so right at an old shoreline the two can differ. Before 100 million years ago the maps' own plate model also puts places hundreds of kilometers from where this globe does; the picture rides on this globe's plates, so a pin stays on its own ground.</li>
       <li>The short note on each period was written for this site and checked against the page it links to. The note and the card on each scenario restate what its authors wrote, and the card links to it. None of these have yet been reviewed by a geoscientist.</li>
     </ul>
+  </div>
+</dialog>
+
+<dialog id="moments" aria-labelledby="moments-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="moments-title">Jump to a moment</h2>
+      <button type="button" class="link" id="close-moments">Close</button>
+    </div>
+    <ul class="moments" id="moment-list"></ul>
   </div>
 </dialog>
 

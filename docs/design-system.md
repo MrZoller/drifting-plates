@@ -68,6 +68,8 @@ The three line styles are for the past. A scenario is not a degree of knowing, s
 ## Parts
 
 - **The name and its line.** The name is set in the display face. It is the logo; the header carries no other mark. Under it, one line says what the site is: "How the continents moved, and where they may go next." The line is 13 px, in soft ink, on two balanced lines. On a screen 860 px or wider it always shows. On a smaller one it shows while the globe is at today and steps aside once time moves. The time in words grows to two lines at that same moment, so the globe keeps its size.
+- **The time, and the way to jump through it.** The time in words is the largest type on the screen and is itself a button. A small round mark with a chevron hangs beside its last word, in the buttons' own paper, ink border and hard shadow, and says it can be pressed. It opens a sheet of named moments, listed from just ahead of today back into the past. Each row is the moment's name in the display face, then one sentence that begins with its time. The row for where time rests now carries the timeline's handle, small, before its name.
+- **Share.** A plain link in the header, beside Sources. On a phone or tablet it opens the device's share sheet; elsewhere it copies the link and says so.
 - **The mark.** A globe parting along a stepped mid-ocean ridge, with new crust in the pin's color showing in the gap. It is for the square places the name cannot fit: the browser tab and a phone's home screen. The tab drawing has no outlines, and every edge of it falls on a 16-pixel grid. The home-screen drawing has ink outlines and stands on the table with its shadow, as the globe does. `site/mark/make.py` draws both.
 
 ![The mark: a teal globe parted by a stepped orange ridge, outlined in ink](img/mark.svg)
@@ -89,7 +91,7 @@ The three line styles are for the past. A scenario is not a degree of knowing, s
 - **Period tag.** A small paper tag names the period under a mouse pointer, or under a finger while it is on the timeline, with the years it ran. It appears at once and stands clear of a fingertip.
 - **Period chip.** A square chip in the period's color sits beside the period's name under the time, so the name and its stretch of the timeline are tied together on any screen.
 - **Period note.** Two or three plain sentences on what lived in the period and what the world was like, with one link to read more. On a screen at least 860 px wide and 760 px tall it sits under the period's name, like the label beside a museum case, and the name is plain text. On any other screen the name is a link that opens the note as a paper card. The note fades out while time is moving and returns when time rests.
-- **Notices.** A paper strip at the foot of the globe, tilted one degree. Most go after about four seconds. The one at the fork stays for as long as time rests there, because it is the one thing that says why time stopped; it stands a little higher, clear of the controls at the foot of the globe, and goes when a scenario is picked, time moves, or it is tapped.
+- **Notices.** A paper strip at the foot of the globe, tilted one degree. Most go after about four seconds. The one at the fork stays for as long as time rests there, because it is the one thing that says why time stopped; it stands a little higher, clear of the controls at the foot of the globe, and goes when a scenario is picked, time moves, or it is tapped. A notice never lies across the controls at the foot of the globe. On a screen with room to spare, where the Plates view button and the two links share that foot, every notice stands above them. On a small screen a passing notice lies low, to cover as little of the globe as it can, and the two links under it step aside until it has gone or is tapped away. A named moment's line stays 8 seconds, since it is two sentences to read while looking.
 - **The fork.** The timeline's last stretch is the future: one ink line from today to the fork, then four thin branches, each as long as its scenario runs, ending in a tick. The picked branch is in ink and the handle rides it. The word "Future" sits under it where the certainty line would be. On a phone the future has 23% of the bar, on a wide screen 17%.
 - **Scenario buttons.** Four paper buttons under the timeline, shown only ahead of today, in the order the scenarios' authors list them. The picked one is ink. A run from today always stops at the fork, and the row nudges twice: the fork is where a scenario is picked and the one place a pick is changed before time runs on. A tap on any of the four there sets time off along it. No scenario is picked for the visitor.
 - **The future on the globe.** A pencil sketch: today's land on the scenarios' blocks, a pencil coast about a pixel wide, borders at a third strength, and straight, even hatching at about a quarter strength, a set of strokes per block that turns with it. Where blocks overlap the strokes cross and the paper darkens. A lighter line marks where a block was cut from its neighbor, and a pencil ring runs round the ball. The sketch comes in over the first three million years. No waver or texture is added by formula.
@@ -115,8 +117,9 @@ The three line styles are for the past. A scenario is not a degree of knowing, s
 - A run stops at today whichever way time is going, and a run from today stops at the fork, every time. A tap on a scenario at the fork sets time running along that branch; so does the play button, along the one already picked.
 - From today to the fork a run goes no faster than 10 million years a second, so the change from model to sketch can be seen.
 - A change of scenario is a glide of 0.45 seconds, each block from its old place to its new one.
+- A jump to a named moment takes 2.5 seconds however far it is, and does not rest at today, the fork or Pangaea on the way. With no pin placed, the globe turns to where the moment happened; with a pin, it keeps to the pin. The moment's line then stays for 8 seconds.
 - On a run ahead of today with no pin, the globe comes round, slowly, to face the land once it has drifted out of sight.
-- With reduced motion set, camera moves, the first run, a run set off by picking a scenario and a change of scenario become cuts, and the globe does not turn by itself.
+- With reduced motion set, camera moves, the first run, a jump to a named moment, a run set off by picking a scenario and a change of scenario become cuts, and the globe does not turn by itself.
 
 ## Voice
 
@@ -125,6 +128,8 @@ Short sentences, plain words, one person talking. It says what it does not know.
 | Moment | The site says |
 | --- | --- |
 | What the site is, under its name | "How the continents moved, and where they may go next." |
+| Arriving at a named moment | "Seas stand high. A shallow sea runs through the middle of North America, from the Gulf of Mexico to the Arctic." |
+| A link copied | "Link copied." With a pin placed by device location: "Link copied. Your location is not in it." |
 | A pin in the past | "250 million years ago, San Antonio sat about 4° north of the equator, in the tropics." |
 | What changed | "It has since moved 25° north." |
 | Middle ages of the record | "Its latitude is known from rock magnetism; how far east or west it sat is inferred." |

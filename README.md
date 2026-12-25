@@ -6,6 +6,8 @@ Drifting Plates is a planned 3D globe for driftingplates.com. Pick a place and w
 
 ## Status
 
+Phase 4, the launch, has begun. Its first part is built: a Share control, a link that also keeps which way the globe is turned, and a sheet of ten named moments to jump to, from Rodinia to the fork in the future. Still to build: two guided stories, the methods and About pages, the accuracy and speed checks wired into the build, and the hosting. See the [Phase 4 report](docs/phase-4-report.md).
+
 Phase 2 is built. With a pin placed, the site shows when that place was land, shallow sea, deep ocean or under an ice sheet over the last 540 million years. The globe draws the land, sea and ice of each age on its moving plates, with today's coastlines and borders over them to find places by. The seam test that gates the phase meets its rule at 108 of 109 map ages and misses by a point at one, and the globe has been watched on a phone and a computer. A plates view fades the terrain and shows each plate, its boundaries by kind and streaks of its motion; it is checked against pyGPlates. The sea floor's ridges, seamount chains and trenches show through the water, today and, on floor that still exists, back in time. See the [Phase 2 report](docs/phase-2-report.md).
 
 Phase 3, the futures, is under way. The timeline runs on past today and forks 25 million years ahead into four published scenarios; the visitor picks one. The globe draws the future as a pencil sketch, today's land carried on the ten blocks the scenarios move, and a pin follows its block. The scenarios are read from the published files and checked against pyGPlates. Each scenario has a card that says what it assumes, what would have to happen and where it comes from, and the plates view draws the ridges and trenches the scenarios' authors sketched. That is everything the spec places in Phase 3; its gate, a reader describing the future as scenarios and not a forecast, is still open. See the [Phase 3 report](docs/phase-3-report.md).
@@ -30,11 +32,12 @@ npm run build                    # the static site, in site/dist
 
 The pipeline needs Python with pygplates, numpy, shapely, mapbox_earcut, opencv, netCDF4 and Pillow. To keep the datasets somewhere else, set `DRIFTING_PLATES_DATA`.
 
-Every pull request, and every push to `main`, runs the site's tests and build on GitHub (`.github/workflows/ci.yml`). The nineteen tests that read the data bundle, two against pyGPlates, two of the sea and ice history, two of the globe's pictures, three of the plates view and ten of the future scenarios, run only on a machine that has built it.
+Every pull request, and every push to `main`, runs the site's tests and build on GitHub (`.github/workflows/ci.yml`). The twenty tests that read the data bundle, two against pyGPlates, two of the sea and ice history, two of the globe's pictures, three of the plates view, ten of the future scenarios and one of the named moments, run only on a machine that has built it.
 
 ## Read first
 
 - [Product spec](docs/spec.md): what the site is, why it can beat the existing options, the v1 features, data sources, phases and open decisions.
+- [Phase 4 report](docs/phase-4-report.md): the launch phase, part by part: sharing and the named moments so far.
 - [Phase 3 report](docs/phase-3-report.md): the four future scenarios as data, a correction to Phase 0, and the future on the site: the forked timeline, the sketch on the globe, and pins that follow their block.
 - [Phase 2 report](docs/phase-2-report.md): the sea history and the globe's picture of the past, how they are made, the seam test, and what they cannot say.
 - [Phase 1 report](docs/phase-1-report.md): what was built, what was measured, and what the gate still needs.
