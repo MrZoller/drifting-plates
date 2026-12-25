@@ -117,7 +117,7 @@ v1 is five groups of features. Must items define the launch, Should items follow
 | Globe and time | Surviving sea floor carried back: ocean floor that still exists keeps its measured shapes as it moves back in time, and floor since lost is a smoother estimate | Should |
 | Globe and time | Plainer drawing before 540 Ma, where only continental blocks are known | Must |
 | Globe and time | Play at three speeds, scrub and step controls, plus jump buttons for about 8 named moments | Must |
-| Globe and time | The equator, latitude circles and both poles, always drawn, to keep visitors oriented. Faint modern coastlines and borders, on by default | Must |
+| Globe and time | The equator, latitude circles and both poles, each with a short axis pin, drawn to keep visitors oriented; the latitude lines can be turned off. Faint modern coastlines and borders, on by default | Must |
 | Globe and time | Plates view: one toggle fades the terrain and shows each plate, its boundaries by type, and streaks for direction and speed. Outlines, pins, trails and labels stay | Must |
 | Globe and time | Sea floor colored by age in the plates view | Should |
 | Globe and time | Cross-section cards: tapping a boundary shows a labeled diagram of what happens beneath that kind of boundary | Should |
@@ -458,7 +458,7 @@ Phase 0 finished on 23 December 2026 and its gate passed. Its measurements, and 
 
 Phase 1 was built on 24 December 2026 and waits at its gate, which needs a newcomer on a real phone and the no-logo test. What was built and measured is in the [Phase 1 report](phase-1-report.md).
 
-Phase 2 began on 24 December 2026, while Phase 1’s gate was still open. Two parts are built. A pin has a history of land, sea and ice, shown as a strip under the timeline, in the readout and in a one-line summary. And the globe itself draws the land, sea and ice of each age on its moving plates, back to 540 million years ago. The seam test meets its rule at 108 of the 109 map ages and misses by one point at 250 million years ago; stills show no seam at any age looked at. Nobody has yet watched it play on a real device. The plates view and the see-through sea floor are not started. See the [Phase 2 report](phase-2-report.md).
+Phase 2 began on 24 December 2026, while Phase 1’s gate was still open. Two parts are built. A pin has a history of land, sea and ice, shown as a strip under the timeline, in the readout and in a one-line summary. And the globe itself draws the land, sea and ice of each age on its moving plates, back to 540 million years ago. The seam test meets its rule at 108 of the 109 map ages and misses by one point at 250 million years ago; stills show no seam at any age looked at. It has since been watched on a phone and a computer, and the gate is recorded as met with that miss listed. Today’s coastlines and country borders are drawn over the globe, carried on the plates, and can be turned off. The plates view and the see-through sea floor are not started. See the [Phase 2 report](phase-2-report.md).
 
 ### Risks
 

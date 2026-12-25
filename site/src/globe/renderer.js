@@ -13,6 +13,7 @@
 // Axes: x points at longitude 0 on the equator, y at 90 degrees east, z at the north pole.
 
 import { LAND_EXAGGERATION, LAND_STOPS, SEA_EXAGGERATION, SEA_STOPS, rampGlsl } from './tints.js';
+import { outlineStrength } from './outlines.js';
 import {
   BufferAttribute, BufferGeometry, DataTexture, FloatType, FrontSide, GLSL3, LinearFilter,
   LinearMipmapLinearFilter, LinearSRGBColorSpace, Mesh, NearestFilter, NoColorSpace, PerspectiveCamera,
@@ -32,6 +33,10 @@ const LIGHT = new Vector3(-0.52, 0.58, 0.63).normalize();
 const SHARED = /* glsl */ `
   uniform vec3 uLight;
   uniform float uShine;
+  uniform float uDensity;        // the display's pixels to one screen pixel
+  uniform float uLatitude;       // 1 draws the latitude lines, 0 leaves them out
+  const float MINOR_PX = 0.75;
+  const float EQUATOR_PX = 1.15;
   vec3 light(vec3 color, vec3 n, float wet) {
     float lit = max(dot(n, uLight), 0.0);
     vec3 c = color * (0.84 + 0.22 * lit);
@@ -40,18 +45,25 @@ const SHARED = /* glsl */ `
     float gloss = pow(max(r, 0.0), 90.0) * 0.20 + pow(max(r, 0.0), 6.0) * 0.10;
     return c + gloss * wet * uShine;
   }
-  // Latitude lines, about a pixel wide at any zoom: the equator, and fainter circles every 30 degrees.
+  // Latitude lines, the same width at any zoom: the equator, and lighter circles every 30 degrees.
   // Only latitude is drawn. In this reference frame it is the one coordinate that is known through
   // deep time; a full grid would suggest that east-west position is known too.
+  // The width is in screen pixels, not the display's own, so a line is no thinner on a dense screen.
   float lineAt(float lat, float at, float width) {
     float d = abs(lat - at) / max(fwidth(lat), 1e-5);
-    return 1.0 - smoothstep(width - 0.5, width + 0.5, d);
+    float reach = 0.5 * width * uDensity;
+    return 1.0 - smoothstep(reach - 0.5, reach + 0.5, d);
   }
+  // They are drawn in the sea's blue over light ground and in paper over dark, never in ink: ink is
+  // for today's borders and coasts, and a circle of latitude must not pass for a border.
   vec3 latitudeLines(vec3 c, vec3 world) {
+    if (uLatitude <= 0.0) return c;
     float lat = degrees(asin(clamp(world.z, -1.0, 1.0)));
-    float minor = max(max(lineAt(lat, 30.0, 0.55), lineAt(lat, -30.0, 0.55)), max(lineAt(lat, 60.0, 0.55), lineAt(lat, -60.0, 0.55)));
-    c = mix(c, vec3(0.106, 0.114, 0.118), minor * 0.26);
-    return mix(c, vec3(0.106, 0.114, 0.118), lineAt(lat, 0.0, 0.8) * 0.6);
+    float minor = max(max(lineAt(lat, 30.0, MINOR_PX), lineAt(lat, -30.0, MINOR_PX)), max(lineAt(lat, 60.0, MINOR_PX), lineAt(lat, -60.0, MINOR_PX)));
+    float light = smoothstep(0.36, 0.5, dot(c, vec3(0.299, 0.587, 0.114)));
+    vec3 tone = mix(vec3(0.984, 0.980, 0.969), vec3(0.078, 0.345, 0.420), light);
+    c = mix(c, tone, uLatitude * minor * mix(0.46, 0.68, light));
+    return mix(c, tone, uLatitude * lineAt(lat, 0.0, EQUATOR_PX) * mix(0.62, 0.86, light));
   }
 `;
 
@@ -125,6 +137,8 @@ const PLATE_FRAGMENT = /* glsl */ `
   uniform sampler2D uWater;
   uniform sampler2DArray uHeights;
   uniform sampler2DArray uKnown;
+  uniform sampler2D uOutlines;   // today's coasts and borders, as signed distances in kilometers
+  uniform vec3 uOutline;         // how strongly to draw coasts and borders, 0 to 1 each, and the distance a full byte stands for
   uniform vec2 uPixel;           // one pixel of a height picture, as a share of the picture
   uniform float uLod;
   in vec3 vPresent;
@@ -182,6 +196,24 @@ const PLATE_FRAGMENT = /* glsl */ `
     vec3 frozen = ICE_TINT * (0.93 + 0.5 * shade(slope, ${(LAND_EXAGGERATION * 1.5).toFixed(1)}));
     color = mix(color, frozen, ice * uDetail);
     shine *= 1.0 - ice;
+    if (uOutline.x + uOutline.y > 0.0) {
+      // Today's coasts and borders, carried on the plates. The picture says how far the nearest line
+      // is; a line is drawn where that is under about a pixel on the screen, in ink on light ground
+      // and in paper on dark. Borders are drawn on today's land only, and stop short of the coast.
+      vec3 km = (texture(uOutlines, uv).rgb * 255.0 - 128.0) / 127.0 * uOutline.z;
+      float perPixel = max(length(dFdx(vWorld)), length(dFdy(vWorld))) * 6371.0;
+      // The picture stores no distance beyond a cap. On a small globe, or near the globe's edge, one
+      // pixel can span more ground than the cap, and a capped reading would pass for "a line is near".
+      // So a reading near the cap never draws a line, and "inland" is judged within what is stored.
+      float far = uOutline.z * 0.9;
+      float coast = (1.0 - smoothstep(0.3, 1.1, abs(km.r) / perPixel)) * (1.0 - smoothstep(0.8 * far, far, abs(km.r)));
+      float inland = smoothstep(min(1.2 * perPixel, 0.4 * far), min(2.6 * perPixel, 0.8 * far), -km.r);
+      float nearest = min(abs(km.g), abs(km.b));
+      float border = (1.0 - smoothstep(0.15, 0.85, nearest / perPixel)) * (1.0 - smoothstep(0.8 * far, far, nearest)) * inland;
+      float bright = dot(color, vec3(0.299, 0.587, 0.114));
+      vec3 tone = mix(vec3(0.984, 0.980, 0.969), vec3(0.106, 0.114, 0.118), smoothstep(0.36, 0.5, bright));
+      color = mix(color, tone, max(coast * 0.5 * uOutline.x, border * 0.4 * uOutline.y));
+    }
     fragColor = vec4(light(latitudeLines(color, normalize(vWorld)), normalize(vNormal), shine), vAlpha);
   }
 `;
@@ -256,8 +288,9 @@ export class Globe {
       uRelief: { value: null }, uWater: { value: null }, uLod: { value: 0 }, uDetail: { value: 1 },
       uHeights: { value: null }, uKnown: { value: null }, uFill: { value: null }, uFillIce: { value: null },
       uLayers: { value: new Vector3(0, 0, 0) },
+      uOutlines: { value: null }, uOutline: { value: new Vector3(0, 0, 64) },
       uPixel: { value: new Vector2(1 / 512, 1 / 256) }, uMaps: { value: 0 }, uPast: { value: 0 }, uZMax: { value: 7500 },
-      uLight: { value: LIGHT }, uShine: { value: 1 },
+      uLight: { value: LIGHT }, uShine: { value: 1 }, uDensity: { value: 1 }, uLatitude: { value: 1 },
     };
     const base = new Mesh(new SphereGeometry(0.9985, 96, 64), new ShaderMaterial({
       glslVersion: GLSL3, vertexShader: BASE_VERTEX, fragmentShader: BASE_FRAGMENT, uniforms: this.uniforms,
@@ -267,6 +300,8 @@ export class Globe {
     this.scene.add(base);
     this.scratch = new Vector3();
     this.mapsWanted = 0;
+    this.outlines = null;
+    this.outlinesOn = true;
   }
 
   // mesh: from loadMesh. Builds the one draw call that is every plate.
@@ -305,6 +340,26 @@ export class Globe {
     this.reliefWidth = relief.image.width;
   }
 
+  // Whether the latitude lines are drawn. The poles are marked either way.
+  setLatitude(on) {
+    this.uniforms.uLatitude.value = on ? 1 : 0;
+  }
+
+  // outlines: from loadOutlines, or null until it arrives. on: whether the visitor wants them drawn.
+  setOutlines(outlines, on) {
+    if (outlines) this.outlines = outlines;
+    this.outlinesOn = on;
+    this.drawOutlines(this.uniforms.uAge.value);
+  }
+
+  drawOutlines(age) {
+    const u = this.uniforms;
+    if (!this.outlines) return;
+    const { coast, borders } = outlineStrength(age, this.outlinesOn);
+    u.uOutlines.value = this.outlines.texture;
+    u.uOutline.value.set(coast, borders, this.outlines.maxKm);
+  }
+
   // paleo: a Paleo (see paleo.js). Its pictures arrive later; until then the globe carries today's surface back.
   setPaleo(paleo) {
     this.paleo = paleo;
@@ -316,6 +371,7 @@ export class Globe {
     u.uAge.value = age;
     u.uDetail.value = 1 - smoothstep(500, 560, age);
     this.rotationTexture.needsUpdate = true;
+    this.drawOutlines(age);
     const past = this.paleo?.at(age);
     this.mapsWanted = past ? 1 : 0;
     if (!past) {
@@ -348,6 +404,7 @@ export class Globe {
     this.size.height = height;
     this.size.ratio = ratio;
     this.renderer.setPixelRatio(ratio);
+    this.uniforms.uDensity.value = ratio;
     this.renderer.setSize(width, height, false);
     this.camera.aspect = width / height;
     this.place();

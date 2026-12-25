@@ -123,6 +123,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   -webkit-mask-image: var(--edge), var(--ends); -webkit-mask-composite: source-in;
   mask-image: var(--edge), var(--ends); mask-composite: intersect;
 }
+/* What is drawn over the globe is chosen at the globe's own corner, as on a map. */
+/* One in each bottom corner, where the round globe leaves room; the strip between them still turns the globe. */
+.stage-controls { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; justify-content: space-between; gap: 14px; pointer-events: none; }
+.stage-control { min-height: 32px; padding: 0 2px; font-size: 12px; pointer-events: auto; }
+#app[data-state='loading'] .stage-controls, #app[data-state='unsupported'] .stage-controls { display: none; }
 #overlay { cursor: grab; touch-action: none; }
 #overlay:active { cursor: grabbing; }
 /* the fade would take the focus ring with it, so the ring is drawn on the stage */
@@ -321,6 +326,8 @@ dialog::backdrop { background: rgba(27, 29, 30, 0.45); }
 
 /* Room to spare: the card docks at the side and the globe takes the rest. */
 @media (min-width: 860px) and (min-height: 520px) {
+  /* the stage is wide here and its left corner is clear, so the two sit together */
+  .stage-controls { right: auto; justify-content: flex-start; }
   #app {
     grid-template-columns: minmax(330px, 400px) minmax(0, 1fr);
     grid-template-rows: auto auto minmax(0, 1fr) auto auto;

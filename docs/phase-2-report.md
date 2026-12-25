@@ -1,6 +1,6 @@
 # Phase 2 report
 
-Status on 24 December 2026: the gate is close and not yet called. Part 1, a pin's history of land, sea and ice, is built. Part 2, the same history drawn on the globe, is built. Its seam test meets the rule at 108 of the 109 map ages and misses by one point at the other, and stills show no seam at any age looked at. Nobody has yet watched it play on a real device, which the gate also asks for. The plates view and the see-through sea floor, which the spec also places in this phase, are not started.
+Status on 24 December 2026: the seam gate is recorded as met, with one miss listed. Three parts are built: a pin's history of land, sea and ice; the same history drawn on the globe; and today's coastlines and borders over it. The seam test meets its rule at 108 of the 109 map ages and misses by one point at the other. Chris has watched the globe play on a phone and on a computer and found it good on both, which is the part of the gate a headless browser could not judge. The plates view and the see-through sea floor, which the spec also places in this phase, are not started.
 
 Phase 2 began while Phase 1's gate was still open. That gate needs a newcomer on a real phone and the no-logo test, and it stays open.
 
@@ -182,15 +182,56 @@ The gate reads "coastlines and motion show no seams". `pipeline/base.py` measure
 | Held in memory | 25 MB of pictures, and the same again on the graphics chip |
 | Time to build | Pictures about 1.5 minutes, fill and seam test about 3 minutes, after a first run that places a million spots on both models' plates (about 8 minutes, kept between runs) |
 
-`npm test` now runs 44 tests. One new test holds the seam measurements from the committed results, the single miss included, so it runs on GitHub and fails if a second age slips or any age gets worse. One reads the bundle and is skipped there.
+With Part 2, `npm test` ran 44 tests; Part 3 brings it to 47. One new test holds the seam measurements from the committed results, the single miss included, so it runs on GitHub and fails if a second age slips or any age gets worse. One reads the bundle and is skipped there.
+
+### Checked by a person
+
+On 24 December 2026 Chris looked at the merged globe on his phone and on his computer and reported that it "looks really good both on my phone and computer". That stands in for the two checks a headless browser could not make, motion by eye and running on a real phone. It was one person on two devices; no frame rates were measured, and the browsers were not named.
+
+## Part 3: today's coastlines and borders
+
+### What was built
+
+| Piece | What it does |
+| --- | --- |
+| Outlines | A thin line along today's coasts and country borders, carried on the plates, so a visitor can find Texas or Africa on a globe that shows ancient shores |
+| When they show | Borders at every age. Today's coast only once the old shores take over from it, in the first 3 million years, because today its own shore is plain to see |
+| Tone | Ink on light ground, paper on dark, at about half strength for coasts and less for borders |
+| Turning them off | "Outlines: on" at the corner of the globe |
+
+### How it is made
+
+`pipeline/outlines.py` turns Natural Earth's 1:50 million countries into one picture, 2048 by 1024, that holds distances and no lines: for every spot of a present-day map, how far the nearest coast or border is, in kilometers, with a sign for which side the spot is on. The globe's shader draws a line where that distance is under about a pixel's width on the screen. So the outlines need no geometry of their own. They ride on the plates with the land, exist only where and when their crust does, and stay thin at any zoom.
+
+The sign is what keeps a line whole. A distance without one cannot be smoothed between pixels across a line, and the line breaks into beads. A coast has two sides, land and sea. A border has none of its own, so each of the 1,616 pieces of land gets one of four colors, no two neighbors alike, and the two bits of the color become two fields; each of the 354 borders is the edge of at least one.
+
+### What was measured
+
+| Measure | Result |
+| --- | --- |
+| File | 162 KB, loaded after the first view |
+| Held in memory | 8 MB |
+| Packing error within 20 km of a line | At worst 5.5 km |
+| Known places | Eight, in `pipeline/results/outlines.json` and held by `npm test`: Wichita, Alice Springs and the South Pole on land and far from a border; Geneva, El Paso and the 49th parallel on land and within 5 km of one; the mid Pacific and the North Pole at sea |
+
+### What they cannot show
+
+- **Fine coast.** Detail under about 20 km is smoothed away, so small islands and narrow straits are missing or rounded.
+- **What was there.** The outlines show where today's ground is. A border across Pangaea is 250 million years early, and the Sources sheet says so.
+- **Disputed lines.** Borders are as Natural Earth draws them.
+- **Antarctica's ice shelves.** Natural Earth's land stops where the ice goes afloat, so the outline cuts in at the Ross and Ronne shelves.
+
+### Choices made while building
+
+1. **A picture, not line geometry.** Lines as geometry would each need a plate, a span of ages and cutting at every plate edge. Looked up from the present-day map by the shader that already draws the land, they need none of that.
+2. **The control sits at the corner of the globe,** as on a map. On the row under the timeline it pushed the speed control onto a line of its own on a phone.
+3. **Antarctica's outline circles the pole** and has no edge there, and other outlines cross the date line. Both are handled when the outlines are drawn flat.
 
 ### Not checked
 
-- **Motion, by eye.** Everything above is stills from a headless browser.
-- **Speed on a phone.** The shader now reads about 14 texture samples a pixel. A headless browser cannot say how that runs on a phone.
+- **Outlines and axis pins on a real device.** Both were looked at in a headless browser only.
 - **Safari.** The pictures are stacked textures, which need WebGL 2. The site already required it.
 
 ## Not done
 
-- **The plates view,** the see-through sea floor of the past, and modern coastlines and borders, which the spec also places in Phase 2.
-- **A real phone,** for speed and for watching the shores move.
+- **The plates view** and the see-through sea floor of the past, which the spec also places in Phase 2.
