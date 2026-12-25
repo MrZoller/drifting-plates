@@ -226,6 +226,8 @@ function layoutBackdrop() {
   const radius = globe.size.radius;
   const cy = r.height / 2;
   document.documentElement.style.setProperty('--horizon', `${Math.round(r.top + cy + radius * 0.2)}px`);
+  // how wide the fade at the stage's edges is: a little less than the room the resting globe leaves there
+  el.stage.style.setProperty('--fade', `${Math.round(Math.max(8, Math.min(30, Math.min(r.width, r.height) * 0.045)))}px`);
   const w = Math.min(radius * 1.5, r.width);
   Object.assign(el.shadow.style, { width: `${w}px`, height: `${radius * 0.22}px`, left: `${r.width / 2 - w / 2}px`, top: `${Math.min(r.height - radius * 0.14, cy + radius * 0.9)}px` });
 }
