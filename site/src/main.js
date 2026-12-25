@@ -9,6 +9,8 @@ import { Controls } from './globe/controls.js';
 import { Overlay } from './globe/overlay.js';
 import { Paleo, layersAt } from './globe/paleo.js';
 import { loadOutlines } from './globe/outlines.js';
+import { loadPlates, outlinesAt, streaksAt, stretchesAt } from './globe/plates.js';
+import { PlateMap } from './globe/platemap.js';
 import { fillRotations, loadMotion, lonLatToVec, vecToLonLat } from './geo/rotate.js';
 import { findCrust, loadMesh } from './geo/mesh.js';
 import { CERTAINTY, PERIODS, SPAN, ageToX, ageWords, letteringOn, periodAt, periodAtX, periodSpan, snapAge, xToAge } from './time.js';
@@ -32,7 +34,7 @@ const app = $('app');
 const el = {
   when: $('when'), period: $('period'), stage: $('stage'), shadow: $('shadow'), toast: $('toast'),
   pick: $('pick'), pinned: $('pinned'), form: $('place-form'), input: $('place'), matches: $('matches'),
-  pinName: $('pin-name'), pinWhere: $('pin-where'), speed: $('speed'), outlines: $('outlines'), latitude: $('latitude'),
+  pinName: $('pin-name'), pinWhere: $('pin-where'), speed: $('speed'), outlines: $('outlines'), latitude: $('latitude'), plates: $('plates'), platesLegend: $('plates-legend'),
   formNote: $('form-note'), main: $('readout-main'), note: $('readout-note'), status: $('status'),
   track: $('track'), periods: $('periods'), sure: $('sure'), handle: $('handle'), periodChip: $('period-chip'),
   whenPeriod: $('when-period'), periodButton: $('period-button'), periodNote: $('period-note-text'), periodMore: $('period-note-more'),
@@ -50,6 +52,7 @@ const state = {
   speed: 1,            // which of SPEEDS the play buttons use
   outlines: true,      // whether today's coasts and borders are drawn over the globe
   latitude: true,      // whether the equator and the other latitude lines are drawn
+  plates: false,       // whether the plates view is on
   ownPace: false,      // the current run set its own rate, such as the first run
   stopAt: null,        // where the current run ends
   pin: null,
@@ -59,6 +62,8 @@ const state = {
 };
 
 let globe, overlay, controls, motion, mesh;
+// The plates view's data arrives the first time the view is opened. shown: what was worked out for the age last drawn.
+const plates = { data: null, map: null, loading: null, shown: { age: null, stretches: [], streaks: [] } };
 const places = new Places(DATA);
 const sea = new Sea(DATA);
 const paleo = new Paleo(DATA, () => { globe?.setAge(state.age); requestFrame(); });
@@ -141,6 +146,23 @@ function unsupported() {
   el.pick.innerHTML = '<h2>This device cannot draw the globe</h2><p class="lede">Drifting Plates needs WebGL 2, which this browser does not offer. A current version of Safari, Chrome, Firefox or Edge will show it.</p>';
 }
 
+// The plates view's data: boundary lines, the stretches of them in force at each age, and rotations for
+// ridges and for plates that have since sunk. Fetched once, when the view is first opened.
+function loadPlatesData() {
+  const get = (name, kind) => fetch(DATA + name).then((r) => {
+    if (!r.ok) throw new Error(`${name}: ${r.status}`);
+    return r[kind]();
+  });
+  plates.loading ??= Promise.all([get('plates.json', 'json'), get('plates.bin', 'arrayBuffer')]).then(([meta, bytes]) => {
+    plates.data = loadPlates(meta, bytes, motion);
+    plates.map = new PlateMap();
+  }).catch((error) => {
+    plates.loading = null;
+    throw error;
+  });
+  return plates.loading;
+}
+
 // ---------- frame loop ----------
 
 function requestFrame() {
@@ -199,6 +221,15 @@ function frame(time) {
     setAgeUi(state.age);
   }
   if (globe.easeMaps(reducedMotion.matches ? 1 : dt)) moving = true;
+  if (globe.easePlates(reducedMotion.matches ? 1 : dt)) moving = true;
+  const platesStrength = plates.data ? globe.uniforms.uPlates.value : 0;
+  if (plates.data && (state.plates || platesStrength > 0) && plates.shown.age !== state.age) {
+    const at = Math.max(0, state.age);
+    const stretches = stretchesAt(plates.data, at);
+    const outlines = outlinesAt(plates.data, stretches);
+    plates.map.draw(outlines);
+    plates.shown = { age: state.age, stretches, streaks: streaksAt(plates.data, outlines, at, { inside: (i, v) => plates.map.plateAt(v) === i }) };
+  }
   const now = pinNow();
   if (state.follow && now && !state.flight) {
     const [lon, lat] = vecToLonLat(now);
@@ -210,7 +241,7 @@ function frame(time) {
   }
   globe.place();
   globe.render();
-  overlay.draw(state.pin, state.age, now);
+  overlay.draw(state.pin, state.age, now, platesStrength > 0 ? { ...plates.shown, strength: platesStrength } : null);
   if (state.age !== drawnAge) {
     drawnAge = state.age;
     setReadout(now);
@@ -705,6 +736,25 @@ function bindUi() {
     el.outlines.setAttribute('aria-pressed', String(state.outlines));
     globe.setOutlines(null, state.outlines);
     requestFrame();
+  });
+  // The plates view: the terrain steps back, and plates, their boundaries and their motion show.
+  el.plates.addEventListener('click', async () => {
+    state.plates = !state.plates;
+    if (state.plates && !plates.data) {
+      el.plates.setAttribute('aria-busy', 'true');
+      try {
+        await loadPlatesData();
+      } catch (error) {
+        console.warn('The plates did not load.', error);
+        state.plates = false;
+        toast('The plates view did not load. Check the connection and try again.');
+      }
+      el.plates.removeAttribute('aria-busy');
+    }
+    el.plates.setAttribute('aria-pressed', String(state.plates));
+    el.platesLegend.hidden = !state.plates;
+    globe.setPlates(plates.map?.texture ?? null, state.plates);
+    resize();
   });
   // The latitude lines: on until turned off, for anyone who wants the globe bare.
   el.latitude.addEventListener('click', () => {
