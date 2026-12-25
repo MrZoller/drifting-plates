@@ -88,7 +88,8 @@ The fork before a pick; Miami beside West Africa in Aurica, 250 million years ah
 ### What was built
 
 - **The timeline runs on past today.** The past keeps about four fifths of the bar. The rest is the future: one line from today to the fork, 25 million years ahead, then a branch for each scenario, each as long as its scenario runs (two end 200 million years ahead, two 250). The picked branch is drawn in ink and the handle rides it.
-- **The visitor picks.** Time stops at the fork until one of four buttons under the timeline is pressed. Picking at the fork sets time running along that branch. The site has no default scenario: a default would be a ranking.
+- **The visitor picks, at the fork, every time.** A run from today stops at the fork, where four buttons under the timeline name the scenarios. A tap on one sets time running along that branch. On a later run the fork stops time again, with the last pick marked: a tap on it, or the play button, goes on with it, and a tap on another changes the pick. The site has no default scenario: a default would be a ranking.
+- **The step to the fork is slowed.** At the normal pace 25 million years would pass in under a second, and the change from model to sketch with it. A run from today to the fork takes two and a half seconds at the least.
 - **Before a pick, the shared path.** To the fork the globe moves the blocks the way three scenarios do. The site uses Pangaea Ultima's numbers for it; Aurica's and Amasia's put no ground more than 12.5 km from there, and a test holds that.
 - **The globe becomes a sketch.** Just past today the relief model gives way, over three million years, to a pencil drawing on paper: today's land carried on the ten blocks, a pencil coast, light hatching, today's borders, a plain sea and a pencil ring round the ball.
 - **A pin follows its block.** Its path through the scenario is a thin dashed pencil line, and the readout says where the place would sit: "250 million years ahead, in the Aurica scenario, Miami would sit about 8° north of the equator, in the tropics." A place no block carries says so.
@@ -121,6 +122,10 @@ A first version gave the strokes a waver by formula. It read as wood grain, not 
 ### A change of scenario
 
 Picking another scenario at the same moment does not jump. Each block glides, over 0.45 seconds, from where one scenario has it to where the other does, so the eye can follow which continent went where. With reduced motion set it is a cut. If the new scenario ends sooner than the time shown, time comes back to its end.
+
+### A change after the first look
+
+At first the fork stopped time only until a scenario had been picked. After that a run from today went straight past it, and the four buttons, which show only ahead of today, could be reached only while time was already moving. Chris found picking a second scenario awkward on his phone for that reason. Now every run from today stops at the fork. Checked in a headless browser at phone size: a run with nothing picked, with a pick kept by a tap or by the play button, with the pick changed at the fork, and with a pick made on the way to the fork, which does not stop there to ask again.
 
 ### Words
 

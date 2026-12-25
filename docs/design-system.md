@@ -84,7 +84,7 @@ The three line styles are for the past. A scenario is not a degree of knowing, s
 - **Period note.** Two or three plain sentences on what lived in the period and what the world was like, with one link to read more. On a screen at least 860 px wide and 760 px tall it sits under the period's name, like the label beside a museum case, and the name is plain text. On any other screen the name is a link that opens the note as a paper card. The note fades out while time is moving and returns when time rests.
 - **Notices.** A paper strip at the foot of the globe, tilted one degree.
 - **The fork.** The timeline's last stretch is the future: one ink line from today to the fork, then four thin branches, each as long as its scenario runs, ending in a tick. The picked branch is in ink and the handle rides it. The word "Future" sits under it where the certainty line would be. On a phone the future has 23% of the bar, on a wide screen 17%.
-- **Scenario buttons.** Four paper buttons under the timeline, shown only ahead of today, in the order the scenarios' authors list them. The picked one is ink. At the fork with none picked, time stops and the row nudges twice. No scenario is picked for the visitor.
+- **Scenario buttons.** Four paper buttons under the timeline, shown only ahead of today, in the order the scenarios' authors list them. The picked one is ink. A run from today always stops at the fork, and the row nudges twice: the fork is where a scenario is picked and the one place a pick is changed before time runs on. A tap on any of the four there sets time off along it. No scenario is picked for the visitor.
 - **The future on the globe.** A pencil sketch: today's land on the scenarios' blocks, a pencil coast about a pixel wide, borders at a third strength, and straight, even hatching at about a quarter strength, a set of strokes per block that turns with it. Where blocks overlap the strokes cross and the paper darkens. A lighter line marks where a block was cut from its neighbor, and a pencil ring runs round the ball. The sketch comes in over the first three million years. No waver or texture is added by formula.
 - **Face the land.** Ahead of today the plates switch gives its corner to a button that turns the globe to the view with the most land in it. It turns ink while the land is out of sight.
 - **Scenario note.** Where the past shows the period's chip, name and note, the future shows the scenario's name, a hatched chip, and two sentences on what the scenario assumes, ending "One of four published scenarios, not a forecast." On a phone the chip is dropped and a long name takes two lines, so the time keeps to two.
@@ -102,7 +102,8 @@ The three line styles are for the past. A scenario is not a degree of knowing, s
 - Time eases toward where the timeline was set, over about a tenth of a second.
 - The first run carries a new pin back 250 million years in 8 seconds, with the camera following.
 - Playback has three speeds, slow, normal and fast, on one button. Normal is the pace of the first run.
-- A run stops at today whichever way time is going, and at the fork until a scenario is picked. Picking at the fork sets time running along that branch.
+- A run stops at today whichever way time is going, and a run from today stops at the fork, every time. A tap on a scenario at the fork sets time running along that branch; so does the play button, along the one already picked.
+- From today to the fork a run goes no faster than 10 million years a second, so the change from model to sketch can be seen.
 - A change of scenario is a glide of 0.45 seconds, each block from its old place to its new one.
 - On a run ahead of today with no pin, the globe comes round, slowly, to face the land once it has drifted out of sight.
 - With reduced motion set, camera moves, the first run and a change of scenario become cuts, and the globe does not turn by itself.
@@ -123,6 +124,7 @@ Short sentences, plain words, one person talking. It says what it does not know.
 | Before a scenario is picked | "20 million years ahead, on the path three of the four scenarios share, ..." |
 | A place no block carries | "The scenarios do not say where Honolulu goes." |
 | At the fork | "Four published scenarios part here. Pick one to go on." |
+| At the fork, with one picked before | "Four published scenarios part here. Pick one, or play on with Aurica." |
 | A tap on lost sea floor | "That sea floor has since sunk into the mantle. Tap ground that still exists today." |
 | No match in search | "No place by that name is in the list. Try a larger town nearby, or tap the globe." |
 | Loading | "Loading the plates" |

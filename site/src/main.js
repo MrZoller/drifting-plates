@@ -73,6 +73,7 @@ const plates = { data: null, map: null, loading: null, shown: { age: null, stret
 // The future scenarios: their data, each block's rotation as the globe shows it now, and a change
 // of scenario that is under way.
 const ahead = { data: null, loading: null, turns: null, swap: null };
+const NEAR_RATE = 10;            // million years per second, at most, on a run from today to the fork
 const SWAP_S = 0.45;           // the blocks take this long to move from one scenario's places to another's
 const LAND_AWAY = 0.12;         // with less of the land than this facing the viewer, the continents count as out of sight
 const TRAIL_STEP = 5;          // a pin's path ahead is worked out every this many million years
@@ -252,7 +253,10 @@ function frame(time) {
   let moving = false;
 
   if (state.playing) {
-    let next = state.target + state.playing * state.rate * dt;
+    // From today to the fork is a short step on this timeline, and the globe changes from a model to a
+    // sketch on the way. A run ahead takes it at no more than NEAR_RATE, so both can be seen.
+    const rate = state.playing < 0 && state.target <= 0 && state.target > -FORK ? Math.min(state.rate, NEAR_RATE) : state.rate;
+    let next = state.target + state.playing * rate * dt;
     // no run goes past what the picked scenario holds, whatever it set out for
     const end = state.playing < 0 ? Math.max(state.end, -limitAhead()) : state.end;
     if ((state.playing > 0 && next >= end) || (state.playing < 0 && next <= end)) {
@@ -486,7 +490,10 @@ function askScenario() {
     el.scenarios.classList.add('ask');
     nudgedAt = now;
   }
-  if (now - askedAt > 5000) toast('Four published scenarios part here. Pick one to go on.');
+  const picked = scenarioNamed(state.scenario);
+  if (now - askedAt > 5000) {
+    toast(picked ? `Four published scenarios part here. Pick one, or play on with ${picked.name}.` : 'Four published scenarios part here. Pick one to go on.');
+  }
   askedAt = now;
 }
 
@@ -494,29 +501,27 @@ function chooseScenario(key) {
   if (!ahead.data || !scenarioNamed(key)) return;
   touched();
   cancelFlight();
-  const atFork = !state.scenario && Math.abs(state.target + FORK) < 0.5;
+  const atFork = Math.abs(state.target + FORK) < 0.5;
+  const limit = aheadLimit(key);
   if (key !== state.scenario) {
     if (ahead.turns && state.age < 0) ahead.swap = { from: ahead.turns, t: 0 };
-    const was = limitAhead();
     state.scenario = key;
-    const limit = aheadLimit(key);
     if (state.target < -limit) {                // the new scenario ends sooner than the time shown
       if (state.playing) stopPlaying();
       state.target = -limit;
       state.age = -limit;
-    } else if (state.playing < 0) {
-      // A run that was headed for the end of what there was now ends where the new scenario does.
-      // One with a nearer stop of its own keeps it, unless the new scenario ends before that.
-      if (state.end <= -was || state.end < -limit) {
-        state.end = -limit;
-        if (state.stopAt !== null) state.stopAt = -limit;
-      }
     }
+  }
+  // A run headed ahead of today now ends where the picked scenario does. That holds for a pick made on
+  // the way to the fork too, the same one or another: it is a pick, and the run does not stop to ask again.
+  if (state.playing < 0 && state.end < 0) {
+    state.end = -limit;
+    if (state.stopAt !== null) state.stopAt = -limit;
   }
   setScenarioUi();
   refreshPinAhead();
   drawnAge = NaN;
-  if (atFork && !state.playing) play(-1);       // picking a branch at the fork sets off along it
+  if (atFork && !state.playing) play(-1);       // a tap on a branch at the fork sets off along it, the one already picked or another
   else announce();
   saveLink();                                   // the address names the scenario at once, not when the globe comes to rest
   requestFrame();
@@ -555,9 +560,13 @@ function play(direction, { stopAt = null, rate = null } = {}) {
     return;
   }
   state.playing = direction;
-  state.stopAt = stopAt;
   // Today is a place to rest whichever way time is running: a run stops there, and the next one goes on.
-  state.end = stopAt ?? (direction > 0 ? (state.target < 0 ? 0 : SPAN) : (state.target > 0 ? 0 : -limitAhead()));
+  // So is the fork, for a run that comes to it from today's side, whether or not a scenario has been
+  // picked before: it is where one is picked, and the one place a pick can be changed before time runs on.
+  const nearSide = state.target > -FORK + 0.5;
+  if (direction < 0 && state.target <= 0 && nearSide && stopAt !== null && stopAt < -FORK) stopAt = -FORK;
+  state.stopAt = stopAt;
+  state.end = stopAt ?? (direction > 0 ? (state.target < 0 ? 0 : SPAN) : (state.target > 0 ? 0 : (nearSide ? -FORK : -limitAhead())));
   state.ownPace = rate !== null;
   state.rate = rate ?? SPEEDS[state.speed].rate;
   state.follow = true;         // the pin, or ahead of today and with no pin, the land
@@ -572,13 +581,14 @@ function play(direction, { stopAt = null, rate = null } = {}) {
 }
 
 function stopPlaying(arrived = false) {
+  const forward = state.playing < 0;
   state.playing = 0;
   state.stopAt = null;
   state.target = snapAge(state.target);
   if (!arrived) state.age = state.target;
   setPlayButtons();
   announce();
-  if (arrived && !state.scenario && ahead.data && Math.abs(state.target + FORK) < 0.5) askScenario();
+  if (arrived && forward && ahead.data && Math.abs(state.target + FORK) < 0.5) askScenario();      // a run has come to the fork
   requestFrame();
 }
 
