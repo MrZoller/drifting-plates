@@ -169,7 +169,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   position: absolute; left: 4%; right: 4%; bottom: 8px; margin: 0 auto; width: fit-content; transform: rotate(-1deg);
   max-width: min(92%, 420px); padding: 7px 12px; font-size: 14px; font-weight: 500; text-align: center;
   background: var(--paper); border: 1px solid var(--ink); border-radius: 2px; box-shadow: 0 2px 0 rgba(27, 29, 30, 0.5);
+  cursor: pointer;
 }
+/* a notice that stays up stands clear of the controls at the foot of the globe */
+.toast.standing { bottom: 38px; }
 
 /* The card */
 .card {
@@ -344,6 +347,27 @@ dialog::backdrop { background: rgba(27, 29, 30, 0.45); }
 .source h3 { margin: 0 0 2px; }
 .source .what { color: var(--ink-soft); margin-top: 4px; }
 .limits { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+
+/* Four futures: a card for each scenario, read top to bottom. */
+.futures { display: flex; flex-direction: column; gap: 14px; }
+.futures-intro { display: flex; flex-direction: column; gap: 8px; }
+/* the four at a glance, by what tells them apart: which ocean closes */
+.futures-glance { list-style: none; margin: 0; padding: 4px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.futures-glance .link { display: block; width: 100%; min-height: 34px; text-align: left; font-size: 14.5px; font-weight: 400; color: var(--ink); text-decoration: none; }
+.futures-glance .link b { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.future-card { display: flex; flex-direction: column; gap: 5px; scroll-margin-top: 10px; }
+.future-card + .future-card, .future-made { border-top: 1px solid var(--ink); padding-top: 12px; }
+.future-card h3 { font-family: var(--display); font-size: 23px; font-weight: 800; letter-spacing: -0.4px; line-height: 1.05; margin: 0; }
+.future-closes { font-weight: 600; }
+/* a heading sits on what it heads: the browser's own margins are taken off */
+.sheet h4 { font-size: 13px; font-weight: 600; color: var(--ink-soft); margin: 8px 0 0; }
+.future-card p, .futures-intro p { margin: 0; }
+.future-card ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.future-card .quiet { align-self: flex-start; margin-top: 8px; }
+.future-made { display: flex; flex-direction: column; gap: 8px; }
+#about-scenarios { display: none; }
+.ahead-of-today #about-scenarios { display: inline-block; text-align: left; }
+#scenario-more { font-size: 13px; min-height: 0; }
 
 .plain-note { margin: 24px; font-size: 16px; }
 .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }

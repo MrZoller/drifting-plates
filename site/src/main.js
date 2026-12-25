@@ -16,7 +16,8 @@ import { aheadRotation, blockAt, blockCaps, blockMasks, blockUnder, landInView, 
 import { findCrust, loadMesh } from './geo/mesh.js';
 import { CERTAINTY, FORK, FUTURE, PERIODS, SPAN, ageToTrack, ageToX, ageWords, letteringOn, periodAt, periodAtX, periodSpan, snapAge, trackToAge } from './time.js';
 import { coordinateName, readout, readoutAhead } from './readout.js';
-import { NEAR_FUTURE, NOT_A_FORECAST, SCENARIOS, SCENARIO_MORE, SHARED, aheadLimit, branchOffset, scenarioNamed } from './scenarios.js';
+import { NEAR_FUTURE, NOT_A_FORECAST, SCENARIOS, SHARED, aheadLimit, branchOffset, scenarioNamed } from './scenarios.js';
+import { buildFutures } from './futures-sheet.js';
 import { PERIOD_NOTES } from './period-notes.js';
 import { Places, placeLabel } from './places.js';
 import { NONE, SEA_WORDS, Sea, readingAt, seaSummary, spans } from './sea.js';
@@ -24,9 +25,9 @@ import { crustToday, makePin, pinPosition } from './pin.js';
 import { decodeLink, encodeLink } from './link.js';
 
 const DATA = new URL('data/v1/', document.baseURI).href;
-const FIRST_STOP = 250;        // the first run rests here, at Pangaea
+const PANGAEA = 250;           // a run back from today rests here, with most of the land in one continent: a new pin's first run, and every run after it
 const FIRST_RUN_SECONDS = 8;
-const PLAY_RATE = FIRST_STOP / FIRST_RUN_SECONDS;      // million years per second
+const PLAY_RATE = PANGAEA / FIRST_RUN_SECONDS;      // million years per second
 // Playback speeds, in million years per second. Normal is the pace of the first run.
 const SPEEDS = [{ name: 'slow', rate: 8 }, { name: 'normal', rate: PLAY_RATE }, { name: 'fast', rate: 125 }];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -45,6 +46,7 @@ const el = {
   playPast: $('play-past'), playToday: $('play-today'), credit: $('credit'),
   sources: $('sources'), sourceList: $('source-list'), loadingWords: $('loading-words'),
   past: $('past'), fork: $('fork'), scenarios: $('scenarios'), faceLand: $('face-land'), goAhead: $('go-ahead'),
+  futures: $('futures'), scenarioMore: $('scenario-more'),
 };
 
 const state = {
@@ -276,6 +278,9 @@ function frame(time) {
     state.age = state.target;
   }
 
+  // the notice at the fork comes down once time is off the fork, by a pick, the play button or a hand on the timeline
+  if (forkNotice && (state.playing || Math.abs(state.target + FORK) >= 0.5)) hideToast();
+
   // the period's note steps back while time itself is moving, and returns when it rests
   const timeMoving = state.playing !== 0 || state.age !== state.target;
   if (timeMoving !== timeWasMoving) {
@@ -431,9 +436,10 @@ function besideTime(shown) {
     const { name, color } = periodAt(shown);
     return { name, color, ...PERIOD_NOTES[name] };
   }
+  // ahead of today "More" opens the scenario's card on the Four futures sheet, not a page elsewhere
   const s = scenarioNamed(state.scenario);
-  if (!s) return { ...NEAR_FUTURE, color: null, more: SCENARIO_MORE };
-  return { name: s.name, color: null, note: `${s.note} ${NOT_A_FORECAST}`, more: SCENARIO_MORE };
+  if (!s) return { ...NEAR_FUTURE, color: null, card: 'the four scenarios' };
+  return { name: s.name, color: null, note: `${s.note} ${NOT_A_FORECAST}`, card: `what ${s.name} assumes` };
 }
 
 function setAgeUi(age) {
@@ -446,8 +452,13 @@ function setAgeUi(age) {
     el.periodChip.style.background = beside.color ?? '';
     el.periodChip.classList.toggle('sketch', !beside.color);       // no period has a color yet; the chip is hatched like the sketch
     el.periodNote.textContent = beside.note;
-    el.periodMore.textContent = beside.more[0];
-    el.periodMore.href = beside.more[1];
+    el.periodMore.hidden = Boolean(beside.card);
+    el.scenarioMore.hidden = !beside.card;
+    if (beside.card) el.scenarioMore.textContent = beside.card;
+    else {
+      el.periodMore.textContent = beside.more[0];
+      el.periodMore.href = beside.more[1];
+    }
   }
   el.handle.style.left = `${(ageToTrack(age, pastShare) * 100).toFixed(3)}%`;
   // past the fork the handle rides the picked scenario's branch
@@ -480,7 +491,7 @@ function setScenarioUi() {
 }
 
 // The fork is where the visitor picks: the site does not pick a future for them.
-let askedAt = -1e9;
+let forkNotice = false;        // the notice at the fork is up
 let nudgedAt = -1e9;
 function askScenario() {
   const now = performance.now();
@@ -490,14 +501,15 @@ function askScenario() {
     el.scenarios.classList.add('ask');
     nudgedAt = now;
   }
+  // The notice stays while time rests at the fork: it is the one thing on the page that says why time
+  // stopped and what to do. The frame loop takes it down when time moves off the fork.
   const picked = scenarioNamed(state.scenario);
-  if (now - askedAt > 5000) {
-    toast(picked ? `Four published scenarios part here. Pick one, or play on with ${picked.name}.` : 'Four published scenarios part here. Pick one to go on.');
-  }
-  askedAt = now;
+  toast(picked ? `Four scenarios part here. Pick one, or play on with ${picked.name}.` : 'Four scenarios part here. Pick one to go on.', { stay: true });
+  forkNotice = true;
 }
 
-function chooseScenario(key) {
+// setOff: at the fork, set time running along the picked branch.
+function chooseScenario(key, { setOff = true } = {}) {
   if (!ahead.data || !scenarioNamed(key)) return;
   touched();
   cancelFlight();
@@ -521,10 +533,29 @@ function chooseScenario(key) {
   setScenarioUi();
   refreshPinAhead();
   drawnAge = NaN;
-  if (atFork && !state.playing) play(-1);       // a tap on a branch at the fork sets off along it, the one already picked or another
+  // A tap on a branch at the fork sets off along it, the one already picked or another. The run has its
+  // end named, so with reduced motion set it is a cut to that end, as a first run is.
+  if (setOff && atFork && !state.playing) play(-1, { stopAt: -limit });
   else announce();
   saveLink();                                   // the address names the scenario at once, not when the globe comes to rest
   requestFrame();
+}
+
+// From a scenario's card: put that scenario on the globe. Past the fork that is a change of scenario
+// where time stands. Short of the fork, time runs to the scenario's end with no stop there: the pick
+// has just been made, by name. From the past, time first comes to today, as a cut.
+function showScenario(key) {
+  el.futures.close();
+  if (!ahead.data || !scenarioNamed(key)) return;
+  const short = state.target > -FORK - 0.5;       // short of the fork, or at it
+  if (state.playing) stopPlaying();
+  if (state.target > 0) {
+    state.target = 0;
+    state.age = 0;
+  }
+  chooseScenario(key, { setOff: false });         // the run below is this pick's run, from the fork too
+  const limit = aheadLimit(key);
+  if (short && !state.playing) play(-1, { stopAt: -limit, rate: Math.max(4, limit / FIRST_RUN_SECONDS), through: true });
 }
 
 // Into the future from wherever time stands: to the fork, or along the picked scenario to its end.
@@ -550,12 +581,13 @@ function cancelFlight() {
   state.flight = null;
 }
 
-function play(direction, { stopAt = null, rate = null } = {}) {
+// through: the run does not stop at the fork, because a scenario has just been asked for by name.
+function play(direction, { stopAt = null, rate = null, through = false } = {}) {
   touched();
   cancelFlight();
   if (direction > 0 && state.target >= SPAN) return;
   if (direction < 0 && state.target <= -limitAhead()) {
-    if (!ahead.data) loadAhead().then(() => play(direction, { stopAt, rate })).catch(() => toast('The future scenarios did not load. Check the connection and try again.'));
+    if (!ahead.data) loadAhead().then(() => play(direction, { stopAt, rate, through })).catch(() => toast('The future scenarios did not load. Check the connection and try again.'));
     else if (!state.scenario) askScenario();
     return;
   }
@@ -564,9 +596,13 @@ function play(direction, { stopAt = null, rate = null } = {}) {
   // So is the fork, for a run that comes to it from today's side, whether or not a scenario has been
   // picked before: it is where one is picked, and the one place a pick can be changed before time runs on.
   const nearSide = state.target > -FORK + 0.5;
-  if (direction < 0 && state.target <= 0 && nearSide && stopAt !== null && stopAt < -FORK) stopAt = -FORK;
+  if (!through && direction < 0 && state.target <= 0 && nearSide && stopAt !== null && stopAt < -FORK) stopAt = -FORK;
+  // Going back, Pangaea is the same kind of place: a new pin's first run rests there, so every run that
+  // comes to it from today's side does, from the play button or the card. The next run goes on.
+  const sincePangaea = state.target >= 0 && state.target < PANGAEA - 0.5;
+  if (direction > 0 && sincePangaea && stopAt !== null && stopAt > PANGAEA) stopAt = PANGAEA;
   state.stopAt = stopAt;
-  state.end = stopAt ?? (direction > 0 ? (state.target < 0 ? 0 : SPAN) : (state.target > 0 ? 0 : (nearSide ? -FORK : -limitAhead())));
+  state.end = stopAt ?? (direction > 0 ? (state.target < 0 ? 0 : (sincePangaea ? PANGAEA : SPAN)) : (state.target > 0 ? 0 : (nearSide ? -FORK : -limitAhead())));
   state.ownPace = rate !== null;
   state.rate = rate ?? SPEEDS[state.speed].rate;
   state.follow = true;         // the pin, or ahead of today and with no pin, the land
@@ -582,6 +618,7 @@ function play(direction, { stopAt = null, rate = null } = {}) {
 
 function stopPlaying(arrived = false) {
   const forward = state.playing < 0;
+  const back = state.playing > 0;
   state.playing = 0;
   state.stopAt = null;
   state.target = snapAge(state.target);
@@ -589,6 +626,9 @@ function stopPlaying(arrived = false) {
   setPlayButtons();
   announce();
   if (arrived && forward && ahead.data && Math.abs(state.target + FORK) < 0.5) askScenario();      // a run has come to the fork
+  // A run back has come to rest at Pangaea. With a pin the card says where the place was and offers the
+  // next step; with none, a notice says why time stopped here.
+  if (arrived && back && !state.pin && Math.abs(state.target - PANGAEA) < 0.5) toast('Most of the world’s land is one continent here: Pangaea. Play on to go further back.');
   requestFrame();
 }
 
@@ -628,7 +668,8 @@ function refreshPinAhead() {
 
 // Drop a pin on a piece of crust: what findCrust returned for a tap, or crustToday for a place
 // picked by name. Returns false when there is no crust to pin.
-function dropPin(crust, name, { run = true, personal = false, subject, context = '' } = {}) {
+// run: at today, fly to the pin and set off the first run back. stay: leave the globe as it is turned.
+function dropPin(crust, name, { run = true, stay = false, personal = false, subject, context = '' } = {}) {
   if (!crust) return false;
   placeChoice += 1;
   state.pin = makePin(motion, crust, { name, subject, personal });
@@ -645,12 +686,14 @@ function dropPin(crust, name, { run = true, personal = false, subject, context =
   touched();
   drawnAge = NaN;
   if (run && Math.abs(state.age) < 0.5) {
-    const stop = Math.min(FIRST_STOP, Math.floor(state.pin.until));
+    const stop = Math.min(PANGAEA, Math.floor(state.pin.until));
     flyTo(lon, lat * 0.85, () => {
       if (stop >= 1) play(1, { stopAt: stop, rate: Math.max(4, stop / FIRST_RUN_SECONDS) });
     });
   } else {
-    state.follow = true;
+    // a camera move still under way belongs to the place picked before, and so does the run it was to set off
+    cancelFlight();
+    state.follow = !stay;
   }
   requestFrame();
   return true;
@@ -688,6 +731,7 @@ function setReadout(now) {
   if (el.note.textContent !== r.note) el.note.textContent = r.note;
   // two next steps at most: further the way time last went, and back to today
   $('go-back').hidden = state.age < -0.5 || state.age >= Math.min(state.pin.until, SPAN) - 0.5;
+  $('go-back').textContent = state.age < 0.5 ? 'Into the past' : 'Go further back';      // at today nothing has been gone back to yet
   $('go-today').hidden = Math.abs(state.age) < 0.5;
   el.goAhead.hidden = state.age > 0.5 || (ahead.data !== null && state.age <= -limitAhead() + 0.5);
   el.goAhead.textContent = state.age < -0.5 ? 'Go further ahead' : 'Into the future';
@@ -764,6 +808,12 @@ function drawSea() {
   }).join('');
 }
 
+// A tap on the globe drops a pin and nothing more: time stays where it is and the globe does not turn.
+// A tap is often a way of looking for a place, or of finding a city one has heard of, and a run back
+// through time set off by every tap gets in the way of that. The card offers the run; a place picked
+// by name, which is a choice and not a search, still gets it at once.
+const TAPPED = { run: false, stay: true };
+
 function onTap(x, y) {
   touched();
   const world = globe.fromScreen(x, y);
@@ -773,7 +823,7 @@ function onTap(x, y) {
     const under = ahead.turns ? blockUnder(ahead.data, ahead.turns, world) : null;
     const [lon, lat] = under ? vecToLonLat(under.present) : [0, 0];
     const near = under && places.rows.length ? places.nearest(lat, lon) : null;
-    if (!under || !pinToday(lon, lat, ...spotName(near, lat, lon, { run: false }))) toast('The scenarios move ten blocks of continent. Tap one of them.');
+    if (!under || !pinToday(lon, lat, ...spotName(near, lat, lon, TAPPED))) toast('The scenarios move ten blocks of continent. Tap one of them.');
     return;
   }
   const hit = findCrust(mesh, globe.rotations, state.age, world);
@@ -787,7 +837,7 @@ function onTap(x, y) {
   }
   const [lon, lat] = vecToLonLat(hit.present);
   const near = places.rows.length ? places.nearest(lat, lon) : null;
-  const [name, options] = spotName(near, lat, lon, { run: state.age < 0.5 });
+  const [name, options] = spotName(near, lat, lon, TAPPED);
   dropPin(hit, name, options);       // the crust that was tapped, not a second lookup at today's positions
 }
 
@@ -964,7 +1014,7 @@ function bindUi() {
     announce();
   };
   const onKey = (e) => {
-    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLButtonElement && e.key === ' ' || el.sources.open) return;
+    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLButtonElement && e.key === ' ' || el.sources.open || el.futures.open) return;
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     const big = e.shiftKey ? 10 : 1;
     if (e.key === 'ArrowLeft') stepTime(big);
@@ -989,7 +1039,15 @@ function bindUi() {
   el.playPast.addEventListener('click', toggle(1));
   el.playToday.addEventListener('click', toggle(-1));
 
-  $('go-back').addEventListener('click', () => play(1, { stopAt: Math.floor(Math.min(state.pin?.until ?? SPAN, SPAN)) }));
+  $('go-back').addEventListener('click', () => {
+    const oldest = Math.floor(Math.min(state.pin?.until ?? SPAN, SPAN));
+    // From today this is the first run again: to Pangaea, or as far back as the ground goes, at the first
+    // run's pace. From anywhere else it goes on to the oldest age the ground has, resting at Pangaea on the way.
+    if (state.target < 0.5) {
+      const stop = Math.min(PANGAEA, oldest);
+      play(1, { stopAt: stop, rate: Math.max(4, stop / FIRST_RUN_SECONDS) });
+    } else play(1, { stopAt: oldest });
+  });
   $('go-today').addEventListener('click', () => play(state.target > 0 ? -1 : 1, { stopAt: 0, rate: Math.max(PLAY_RATE, Math.abs(state.target) / 2.5) }));
   el.goAhead.addEventListener('click', intoFuture);
   el.scenarios.addEventListener('click', (e) => {
@@ -1122,6 +1180,20 @@ function bindUi() {
     }, { maximumAge: 600000, timeout: 10000 });
   });
 
+  // The Four futures sheet: a card for each scenario. It opens at the card asked for, or at the top.
+  const futures = buildFutures($('futures-body'), { show: showScenario });
+  const openFutures = (key = null) => {
+    setNoteOpen(false);
+    el.futures.showModal();
+    const card = futures.at(key);
+    if (card) card.scrollIntoView({ block: 'start' });
+    else el.futures.scrollTop = 0;
+  };
+  el.scenarioMore.addEventListener('click', () => openFutures(state.scenario));
+  $('about-scenarios').addEventListener('click', () => openFutures());
+  $('close-futures').addEventListener('click', () => el.futures.close());
+  el.futures.addEventListener('click', (e) => { if (e.target === el.futures) el.futures.close(); });
+  el.toast.addEventListener('click', hideToast);        // a notice in the way can be tapped away
   $('open-sources').addEventListener('click', () => el.sources.showModal());
   $('close-sources').addEventListener('click', () => el.sources.close());
   el.sources.addEventListener('click', (e) => { if (e.target === el.sources) el.sources.close(); });
@@ -1147,12 +1219,24 @@ function showMatches(list, onChoose) {
   }));
 }
 
+// A notice at the foot of the globe. Most go after a few seconds. One that says what to do next where
+// time has stopped stays for as long as that is true (stay), and is taken down by hideToast or a tap.
 let toastTimer = 0;
-function toast(text) {
+function toast(text, { stay = false } = {}) {
   el.toast.textContent = text;
   el.toast.hidden = false;
+  el.toast.classList.toggle('standing', stay);
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { el.toast.hidden = true; }, 4200);
+  if (!stay) {
+    forkNotice = false;
+    toastTimer = setTimeout(() => { el.toast.hidden = true; }, 4200);
+  }
+}
+
+function hideToast() {
+  clearTimeout(toastTimer);
+  forkNotice = false;
+  el.toast.hidden = true;
 }
 
 // ---------- sources ----------

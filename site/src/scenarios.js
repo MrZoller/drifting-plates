@@ -1,8 +1,8 @@
 // The four published futures, as the page names and explains them. Where each one puts the
 // continents comes from the data bundle (geo/future.js); a test holds the two to each other.
 //
-// The notes restate the scenarios' own summary by their authors (Green, Davies and Duarte), which
-// each note links to. The site ranks none of them: the order is the order the authors list them in.
+// The notes restate the scenarios' own summary by their authors (Green, Davies and Duarte). The
+// "Four futures" sheet has a card on each, with its sources (scenario-cards.js). The site ranks none of them: the order is the order the authors list them in.
 
 import { FORK, FUTURE } from './time.js';
 
@@ -29,9 +29,6 @@ export const NEAR_FUTURE = {
 };
 
 export const NOT_A_FORECAST = 'One of four published scenarios, not a forecast.';
-
-export const SCENARIO_MORE = ['four scenarios for the next supercontinent',
-  'https://www.weforum.org/stories/2018/12/what-planet-earth-might-look-like-when-the-next-supercontinent-forms-four-scenarios/'];
 
 export const scenarioNamed = (key) => SCENARIOS.find((s) => s.key === key) ?? null;
 

@@ -1,6 +1,6 @@
 # Phase 3 report: the futures
 
-Status on 25 December 2026: two parts built. The four scenarios' motion is read from the published files, stored for the site and checked. The future shows on the site: the timeline forks, the globe draws a scenario as a sketch, and a pin follows its block. Scenario cards and the scenarios' schematic boundaries are still to build, and the phase's gate, test readers describing the future as scenarios and not a forecast, is still open.
+Status on 25 December 2026: three parts built. The four scenarios' motion is read from the published files, stored for the site and checked. The future shows on the site: the timeline forks, the globe draws a scenario as a sketch, and a pin follows its block. Each scenario has a card. The scenarios' schematic boundaries, a Should, are still to build, and the phase's gate, test readers describing the future as scenarios and not a forecast, is still open.
 
 Phase 3 began while the Phase 1 gate was still open; that gate needs a newcomer on a real phone.
 
@@ -167,5 +167,58 @@ Nothing new in the first view's data: `future.json`, 53 KB, is fetched once the 
 
 ### Still to build in Phase 3
 
-- Scenario cards: the assumption, the reference, and what would have to happen.
+- Scenario cards: the assumption, the reference, and what would have to happen. Built in Part 3.
 - The scenarios' schematic ridges and trenches, drawn as sketches that change by time slice.
+
+## Part 3: the scenario cards
+
+### What was built
+
+A sheet called "Four futures", like the Sources sheet: one page to scroll, with a card for each scenario.
+
+- **At the top**, why there are four and who rebuilt them, in two short paragraphs, then the four at a glance by the one thing that tells them apart: the Pacific closes, the Atlantic closes, both close, neither closes. Each line goes to its card.
+- **Each card** says what the scenario assumes, what would have to happen, in three steps with the paper's dates, where it ends, and where it comes from. A button puts that scenario on the globe.
+- **At the foot**, how the four were made and what that means for reading them, and two links: the paper and its authors' summary.
+
+It opens from "More", beside the scenario's name, at that scenario's card, and from "About the scenarios", beside the playback speed, at the top. Both show only ahead of today.
+
+Reading about a scenario is not picking it. Opening or scrolling the sheet changes nothing on the globe; only a card's button does. From short of the fork that button runs time to the scenario's end without a stop at the fork, since the pick has just been made by name. Past the fork it changes the scenario where time stands.
+
+### Where the words come from
+
+| Source | Read | Used for |
+| --- | --- | --- |
+| Davies, Green and Duarte, 2018, *Global and Planetary Change* 169, 133-144, [doi:10.1016/j.gloplacha.2018.07.015](https://doi.org/10.1016/j.gloplacha.2018.07.015) | The accepted manuscript, from Bangor University's repository | Which oceans close, the dated steps, when each scenario ends, whom the paper credits for each, how the four were built, and their limits |
+| The same authors' [summary for general readers](https://www.weforum.org/stories/2018/12/what-planet-earth-might-look-like-when-the-next-supercontinent-forms-four-scenarios/) | In full | Each assumption in plain words, the order of the collisions, and the authors' view that Novopangaea is the most likely |
+| Mitchell, Kilian and Evans, 2012, *Nature* 482, 208-211; Duarte, Schellart and Rosas, 2018, *Geological Magazine* 155, 45-58 | Title, journal and DOI confirmed; the papers themselves were not read | The link on the Amasia and Aurica cards |
+
+Every date on a card is the paper's. The paper spells two of the names Pangea Ultima and Novopangea; the site keeps the spelling it uses for Pangaea everywhere else.
+
+### One place the paper and its files differ
+
+The paper says all four scenarios keep today's drift for the first 25 million years. Part 1 found that in the published files Novopangaea already moves Australia and Antarctica its own way by then. The sheet says both: what the paper says, and what the files hold.
+
+### What was checked
+
+- A test holds the cards to their rules: one card per scenario the site names; each ends when its data does (200 or 250 million years ahead); no card says "will"; every step after the first says "would"; no abbreviated time; the line that tells the four apart differs for each; only Novopangaea carries its authors' view.
+- In a headless browser, at phone and desktop sizes: the sheet opens at the top and at a card; a line at the top goes to its card; a card's button from the fork runs to the scenario's end, 250 million years ahead for Aurica, and past the fork changes the scenario where time stands; Escape and Close shut it.
+- `npm test`: 70 tests.
+
+### Not checked
+
+- **A geoscientist's reading.** The cards restate the authors' own words as carefully as I could, but nobody qualified has read them. The spec asks for that before launch.
+- **The two original papers.** The cards say only what the 2018 paper says about them.
+
+## Changes to the place card and to runs, after a look at the preview
+
+Four things Chris noticed on his phone. Three are about the past as much as the future. All went in with Part 3.
+
+- **"Into the past" at today.** The card's button for going back read "Go further back" even at today, where nothing has been gone back to. It now reads "Into the past" at today and "Go further back" once time is in the past, as "Into the future" and "Go further ahead" do the other way.
+- **Every run back from today rests at Pangaea.** A new pin's first run stopped 250 million years ago, but the play button, pressed later at today, ran straight to the oldest age. Now any run that comes to 250 million years ago from today's side stops there, from the play button or the card, and the next one goes on. It is the same rule the fork follows ahead of today. With no pin on the globe a notice says why time stopped: "Most of the world's land is one continent here: Pangaea. Play on to go further back."
+- **A tap drops a pin and nothing more.** A tap on the globe used to set off the run back at once, as a place picked by name does. But a tap is often a way of looking for a place, or of finding a city one has heard of, and a run set off by every tap got in the way. Now a tap drops the pin, time stays where it is and the globe does not turn; the card offers "Into the past" and "Into the future". A place picked by name, or by the device's location, still gets the first run at once: that is a choice, not a search.
+
+- **The notice at the fork stays.** It went after four seconds like any other notice, leaving nothing on the page to say why time had stopped. It now stays while time rests at the fork, a little higher so it does not cover the controls at the foot of the globe, and goes when a scenario is picked, time moves, or it is tapped. It was shortened to fit one line on a phone: "Four scenarios part here. Pick one to go on."
+
+The spec's account of the first 30 seconds was changed to match the second and third.
+
+Checked in a headless browser at phone size: the play button from today with and without a pin, from 100 and from 250 million years ago; the card's two buttons; two taps in a row at today and one in the past; and a place picked by name at today, which still runs.

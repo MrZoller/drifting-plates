@@ -82,12 +82,13 @@ The three line styles are for the past. A scenario is not a degree of knowing, s
 - **Period tag.** A small paper tag names the period under a mouse pointer, or under a finger while it is on the timeline, with the years it ran. It appears at once and stands clear of a fingertip.
 - **Period chip.** A square chip in the period's color sits beside the period's name under the time, so the name and its stretch of the timeline are tied together on any screen.
 - **Period note.** Two or three plain sentences on what lived in the period and what the world was like, with one link to read more. On a screen at least 860 px wide and 760 px tall it sits under the period's name, like the label beside a museum case, and the name is plain text. On any other screen the name is a link that opens the note as a paper card. The note fades out while time is moving and returns when time rests.
-- **Notices.** A paper strip at the foot of the globe, tilted one degree.
+- **Notices.** A paper strip at the foot of the globe, tilted one degree. Most go after about four seconds. The one at the fork stays for as long as time rests there, because it is the one thing that says why time stopped; it stands a little higher, clear of the controls at the foot of the globe, and goes when a scenario is picked, time moves, or it is tapped.
 - **The fork.** The timeline's last stretch is the future: one ink line from today to the fork, then four thin branches, each as long as its scenario runs, ending in a tick. The picked branch is in ink and the handle rides it. The word "Future" sits under it where the certainty line would be. On a phone the future has 23% of the bar, on a wide screen 17%.
 - **Scenario buttons.** Four paper buttons under the timeline, shown only ahead of today, in the order the scenarios' authors list them. The picked one is ink. A run from today always stops at the fork, and the row nudges twice: the fork is where a scenario is picked and the one place a pick is changed before time runs on. A tap on any of the four there sets time off along it. No scenario is picked for the visitor.
 - **The future on the globe.** A pencil sketch: today's land on the scenarios' blocks, a pencil coast about a pixel wide, borders at a third strength, and straight, even hatching at about a quarter strength, a set of strokes per block that turns with it. Where blocks overlap the strokes cross and the paper darkens. A lighter line marks where a block was cut from its neighbor, and a pencil ring runs round the ball. The sketch comes in over the first three million years. No waver or texture is added by formula.
 - **Face the land.** Ahead of today the plates switch gives its corner to a button that turns the globe to the view with the most land in it. It turns ink while the land is out of sight.
-- **Scenario note.** Where the past shows the period's chip, name and note, the future shows the scenario's name, a hatched chip, and two sentences on what the scenario assumes, ending "One of four published scenarios, not a forecast." On a phone the chip is dropped and a long name takes two lines, so the time keeps to two.
+- **Scenario note.** Where the past shows the period's chip, name and note, the future shows the scenario's name, a hatched chip, and two sentences on what the scenario assumes, ending "One of four published scenarios, not a forecast." On a phone the chip is dropped and a long name takes two lines, so the time keeps to two. "More" under it opens the scenario's card.
+- **Four futures.** A sheet like Sources: one page to scroll, no tabs. At the top the four are told apart in one line each, by which ocean closes. Each card has the same four small headings, It assumes, What would have to happen, Where it ends, Where it comes from, and one button that puts the scenario on the globe. The steps are numbered because they are a sequence. Reading the sheet never changes the globe.
 
 ## Layout
 
@@ -100,13 +101,14 @@ The three line styles are for the past. A scenario is not a degree of knowing, s
 - The globe turns slowly until the first touch, then never again by itself.
 - A released drag glides for about a quarter of a second.
 - Time eases toward where the timeline was set, over about a tenth of a second.
-- The first run carries a new pin back 250 million years in 8 seconds, with the camera following.
+- The first run carries a place picked by name back 250 million years in 8 seconds, with the camera following. A tap on the globe only drops a pin: time waits and the globe does not turn, because a tap is often a way of looking for a place. Its card offers the run.
+- Every run back from today rests at 250 million years ago, at Pangaea, and the next one goes on.
 - Playback has three speeds, slow, normal and fast, on one button. Normal is the pace of the first run.
 - A run stops at today whichever way time is going, and a run from today stops at the fork, every time. A tap on a scenario at the fork sets time running along that branch; so does the play button, along the one already picked.
 - From today to the fork a run goes no faster than 10 million years a second, so the change from model to sketch can be seen.
 - A change of scenario is a glide of 0.45 seconds, each block from its old place to its new one.
 - On a run ahead of today with no pin, the globe comes round, slowly, to face the land once it has drifted out of sight.
-- With reduced motion set, camera moves, the first run and a change of scenario become cuts, and the globe does not turn by itself.
+- With reduced motion set, camera moves, the first run, a run set off by picking a scenario and a change of scenario become cuts, and the globe does not turn by itself.
 
 ## Voice
 
@@ -123,8 +125,10 @@ Short sentences, plain words, one person talking. It says what it does not know.
 | Ahead of today, under it | "That is 18° south of where it is today. A published scenario, not a forecast." |
 | Before a scenario is picked | "20 million years ahead, on the path three of the four scenarios share, ..." |
 | A place no block carries | "The scenarios do not say where Honolulu goes." |
-| At the fork | "Four published scenarios part here. Pick one to go on." |
-| At the fork, with one picked before | "Four published scenarios part here. Pick one, or play on with Aurica." |
+| Next steps on the card | "Into the past" and "Into the future" at today; "Go further back" or "Go further ahead", and "Back to today", once time has moved |
+| At Pangaea, with no pin | "Most of the world's land is one continent here: Pangaea. Play on to go further back." |
+| At the fork | "Four scenarios part here. Pick one to go on." |
+| At the fork, with one picked before | "Four scenarios part here. Pick one, or play on with Aurica." |
 | A tap on lost sea floor | "That sea floor has since sunk into the mantle. Tap ground that still exists today." |
 | No match in search | "No place by that name is in the list. Try a larger town nearby, or tap the globe." |
 | Loading | "Loading the plates" |

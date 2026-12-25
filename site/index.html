@@ -23,7 +23,7 @@
       </button>
       <div class="period-note" id="period-note">
         <p id="period-note-text"></p>
-        <p class="period-more">More: <a id="period-note-more" target="_blank" rel="noopener"></a></p>
+        <p class="period-more">More: <a id="period-note-more" target="_blank" rel="noopener"></a><button type="button" class="link" id="scenario-more" hidden></button></p>
       </div>
     </div>
   </div>
@@ -66,7 +66,7 @@
       <p class="readout-main" id="readout-main"></p>
       <p class="readout-note" id="readout-note"></p>
       <div class="actions">
-        <button type="button" class="quiet" id="go-back">Go further back</button>
+        <button type="button" class="quiet" id="go-back">Into the past</button>
         <button type="button" class="quiet" id="go-today">Back to today</button>
         <button type="button" class="quiet" id="go-ahead">Into the future</button>
       </div>
@@ -125,6 +125,7 @@
       <span><i class="line dotted"></i>Inferred</span>
       <span><i class="line dashed"></i>Approximate</span>
       <span><i class="line solid"></i>Known</span>
+      <button type="button" class="link" id="about-scenarios">About the scenarios</button>
       <button type="button" class="link" id="speed">Speed: normal</button>
     </div>
     </div>
@@ -165,8 +166,18 @@
       <li>Ice sheets are read by color from the painted maps of the PALEOMAP atlas, because the elevation maps hold no ice. They are the atlas author's estimate of where land ice lay. Mountain glaciers and small ice caps are left out, and an ice age shorter than the gap between maps can be missed or stretched.</li>
       <li>Floating sea ice is not counted. The North Pole today reads as deep ocean, because the ice there is a few meters of frozen sea over about 4 km of water. A place reads as ice only where an ice sheet rested on the ground.</li>
       <li>The strip under the timeline is read at the pin's exact spot, and the globe's picture is coarser, so right at an old shoreline the two can differ. Before 100 million years ago the maps' own plate model also puts places hundreds of kilometers from where this globe does; the picture rides on this globe's plates, so a pin stays on its own ground.</li>
-      <li>The short note on each period was written for this site and checked against the page it links to. The note on each scenario restates its authors' own summary, which it links to. The notes have not yet been reviewed by a geoscientist.</li>
+      <li>The short note on each period was written for this site and checked against the page it links to. The note and the card on each scenario restate what its authors wrote, and the card links to it. None of these have yet been reviewed by a geoscientist.</li>
     </ul>
+  </div>
+</dialog>
+
+<dialog id="futures" aria-labelledby="futures-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="futures-title">Four futures</h2>
+      <button type="button" class="link" id="close-futures">Close</button>
+    </div>
+    <div class="futures" id="futures-body"></div>
   </div>
 </dialog>
 
