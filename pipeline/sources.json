@@ -9,6 +9,16 @@
    "license": "CC BY 4.0",
    "license_read_from": "readme.txt in the download folder",
    "retrieved": "2026-12-24"
+  },
+  {
+   "key": "naturalearth",
+   "title": "Natural Earth 1:50m countries, version 4.1.0",
+   "authors": "Natural Earth",
+   "record": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/",
+   "license": "Public domain",
+   "license_read_from": "Natural Earth's Terms of Use page, https://www.naturalearthdata.com/about/terms-of-use/",
+   "version": "4.1.0, as packed in world-atlas 2.0.2",
+   "retrieved": "2026-12-24"
   }
  ],
  "layers": [
@@ -39,6 +49,13 @@
    "dataset": "scotese2018",
    "short": "Scotese and Wright, 2018",
    "processing": "All 109 maps in the set, back to 540 million years ago. These maps were drawn with the PALEOMAP plate model, not the one that moves this globe, so each was first brought back to where its ground is today: every spot of a present-day grid was moved back with the PALEOMAP model and the map's height read there. The globe then carries that picture on its own plates, and blends the heights of the two nearest maps for any moment in between. Where the two models disagree about a continent's edge, the nearest reading within 400 km is continued. Cracks between plates are filled from the same maps for up to 300 km. Ice sheets come from the painted PALEOMAP PaleoAtlas maps in the same record."
+  },
+  {
+   "key": "outlines",
+   "label": "Today's coastlines and borders",
+   "dataset": "naturalearth",
+   "short": "Natural Earth",
+   "processing": "The outlines of today's land and the borders between countries, turned into a picture that says how far each spot is from the nearest line. The globe draws a thin line where that distance is small and carries it on the plates with the land. Coasts finer than about 20 km are smoothed. Borders are as Natural Earth draws them."
   },
   {
    "key": "sea",

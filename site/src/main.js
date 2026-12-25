@@ -8,6 +8,7 @@ import { Globe, webglAvailable } from './globe/renderer.js';
 import { Controls } from './globe/controls.js';
 import { Overlay } from './globe/overlay.js';
 import { Paleo, layersAt } from './globe/paleo.js';
+import { loadOutlines } from './globe/outlines.js';
 import { fillRotations, loadMotion, lonLatToVec, vecToLonLat } from './geo/rotate.js';
 import { findCrust, loadMesh } from './geo/mesh.js';
 import { CERTAINTY, PERIODS, SPAN, ageToX, ageWords, letteringOn, periodAt, periodAtX, periodSpan, snapAge, xToAge } from './time.js';
@@ -31,7 +32,7 @@ const app = $('app');
 const el = {
   when: $('when'), period: $('period'), stage: $('stage'), shadow: $('shadow'), toast: $('toast'),
   pick: $('pick'), pinned: $('pinned'), form: $('place-form'), input: $('place'), matches: $('matches'),
-  pinName: $('pin-name'), pinWhere: $('pin-where'), speed: $('speed'),
+  pinName: $('pin-name'), pinWhere: $('pin-where'), speed: $('speed'), outlines: $('outlines'),
   formNote: $('form-note'), main: $('readout-main'), note: $('readout-note'), status: $('status'),
   track: $('track'), periods: $('periods'), sure: $('sure'), handle: $('handle'), periodChip: $('period-chip'),
   whenPeriod: $('when-period'), periodButton: $('period-button'), periodNote: $('period-note-text'), periodMore: $('period-note-more'),
@@ -47,6 +48,7 @@ const state = {
   playing: 0,          // +1 back in time, -1 toward today, 0 stopped
   rate: PLAY_RATE,
   speed: 1,            // which of SPEEDS the play buttons use
+  outlines: true,      // whether today's coasts and borders are drawn over the globe
   ownPace: false,      // the current run set its own rate, such as the first run
   stopAt: null,        // where the current run ends
   pin: null,
@@ -119,6 +121,9 @@ async function start() {
   // matters on a slow device, where drawing the globe can leave no idle moment at all.
   const whenIdle = window.requestIdleCallback ? (f) => window.requestIdleCallback(f, { timeout: 1500 }) : (f) => setTimeout(f, 300);
   whenIdle(() => places.load().then(fillContext).catch(() => {}));
+  // Nor are today's outlines, which only help once the globe has left today.
+  whenIdle(() => loadOutlines(DATA).then((outlines) => { globe.setOutlines(outlines, state.outlines); requestFrame(); })
+    .catch((error) => console.warn("Today's outlines did not load.", error)));
   // Nor are the ancient shorelines: until they arrive the globe carries today's surface back.
   globe.setPaleo(paleo);
   whenIdle(() => paleo.load(() => layersAt(paleo.meta.ages, state.age).lower).catch((error) => console.warn('The ancient maps did not load.', error)));
@@ -692,6 +697,14 @@ function bindUi() {
     if (!el.pick.hidden && document.activeElement === el.input && el.input.value.trim().length >= 2) refresh();
   };
 
+  // Today's coasts and borders over the globe: on until turned off.
+  el.outlines.addEventListener('click', () => {
+    state.outlines = !state.outlines;
+    el.outlines.textContent = `Outlines: ${state.outlines ? 'on' : 'off'}`;
+    el.outlines.setAttribute('aria-pressed', String(state.outlines));
+    globe.setOutlines(null, state.outlines);
+    requestFrame();
+  });
   // Playback speed: one button that steps through slow, normal and fast.
   el.speed.addEventListener('click', () => {
     state.speed = (state.speed + 1) % SPEEDS.length;

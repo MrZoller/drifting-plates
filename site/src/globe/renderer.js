@@ -13,6 +13,7 @@
 // Axes: x points at longitude 0 on the equator, y at 90 degrees east, z at the north pole.
 
 import { LAND_EXAGGERATION, LAND_STOPS, SEA_EXAGGERATION, SEA_STOPS, rampGlsl } from './tints.js';
+import { outlineStrength } from './outlines.js';
 import {
   BufferAttribute, BufferGeometry, DataTexture, FloatType, FrontSide, GLSL3, LinearFilter,
   LinearMipmapLinearFilter, LinearSRGBColorSpace, Mesh, NearestFilter, NoColorSpace, PerspectiveCamera,
@@ -125,6 +126,8 @@ const PLATE_FRAGMENT = /* glsl */ `
   uniform sampler2D uWater;
   uniform sampler2DArray uHeights;
   uniform sampler2DArray uKnown;
+  uniform sampler2D uOutlines;   // today's coasts and borders, as signed distances in kilometers
+  uniform vec3 uOutline;         // how strongly to draw coasts and borders, 0 to 1 each, and the distance a full byte stands for
   uniform vec2 uPixel;           // one pixel of a height picture, as a share of the picture
   uniform float uLod;
   in vec3 vPresent;
@@ -182,6 +185,19 @@ const PLATE_FRAGMENT = /* glsl */ `
     vec3 frozen = ICE_TINT * (0.93 + 0.5 * shade(slope, ${(LAND_EXAGGERATION * 1.5).toFixed(1)}));
     color = mix(color, frozen, ice * uDetail);
     shine *= 1.0 - ice;
+    if (uOutline.x + uOutline.y > 0.0) {
+      // Today's coasts and borders, carried on the plates. The picture says how far the nearest line
+      // is; a line is drawn where that is under about a pixel on the screen, in ink on light ground
+      // and in paper on dark. Borders are drawn on today's land only, and stop short of the coast.
+      vec3 km = (texture(uOutlines, uv).rgb * 255.0 - 128.0) / 127.0 * uOutline.z;
+      float perPixel = max(length(dFdx(vWorld)), length(dFdy(vWorld))) * 6371.0;
+      float coast = 1.0 - smoothstep(0.3, 1.1, abs(km.r) / perPixel);
+      float inland = smoothstep(1.2, 2.6, -km.r / perPixel);
+      float border = (1.0 - smoothstep(0.15, 0.85, min(abs(km.g), abs(km.b)) / perPixel)) * inland;
+      float bright = dot(color, vec3(0.299, 0.587, 0.114));
+      vec3 tone = mix(vec3(0.984, 0.980, 0.969), vec3(0.106, 0.114, 0.118), smoothstep(0.36, 0.5, bright));
+      color = mix(color, tone, max(coast * 0.5 * uOutline.x, border * 0.4 * uOutline.y));
+    }
     fragColor = vec4(light(latitudeLines(color, normalize(vWorld)), normalize(vNormal), shine), vAlpha);
   }
 `;
@@ -256,6 +272,7 @@ export class Globe {
       uRelief: { value: null }, uWater: { value: null }, uLod: { value: 0 }, uDetail: { value: 1 },
       uHeights: { value: null }, uKnown: { value: null }, uFill: { value: null }, uFillIce: { value: null },
       uLayers: { value: new Vector3(0, 0, 0) },
+      uOutlines: { value: null }, uOutline: { value: new Vector3(0, 0, 64) },
       uPixel: { value: new Vector2(1 / 512, 1 / 256) }, uMaps: { value: 0 }, uPast: { value: 0 }, uZMax: { value: 7500 },
       uLight: { value: LIGHT }, uShine: { value: 1 },
     };
@@ -267,6 +284,8 @@ export class Globe {
     this.scene.add(base);
     this.scratch = new Vector3();
     this.mapsWanted = 0;
+    this.outlines = null;
+    this.outlinesOn = true;
   }
 
   // mesh: from loadMesh. Builds the one draw call that is every plate.
@@ -305,6 +324,21 @@ export class Globe {
     this.reliefWidth = relief.image.width;
   }
 
+  // outlines: from loadOutlines, or null until it arrives. on: whether the visitor wants them drawn.
+  setOutlines(outlines, on) {
+    if (outlines) this.outlines = outlines;
+    this.outlinesOn = on;
+    this.drawOutlines(this.uniforms.uAge.value);
+  }
+
+  drawOutlines(age) {
+    const u = this.uniforms;
+    if (!this.outlines) return;
+    const { coast, borders } = outlineStrength(age, this.outlinesOn);
+    u.uOutlines.value = this.outlines.texture;
+    u.uOutline.value.set(coast, borders, this.outlines.maxKm);
+  }
+
   // paleo: a Paleo (see paleo.js). Its pictures arrive later; until then the globe carries today's surface back.
   setPaleo(paleo) {
     this.paleo = paleo;
@@ -316,6 +350,7 @@ export class Globe {
     u.uAge.value = age;
     u.uDetail.value = 1 - smoothstep(500, 560, age);
     this.rotationTexture.needsUpdate = true;
+    this.drawOutlines(age);
     const past = this.paleo?.at(age);
     this.mapsWanted = past ? 1 : 0;
     if (!past) {
