@@ -130,14 +130,17 @@ async function start() {
     },
     tap: onTap,
   });
+  // The address is read once, before anything can draw: a frame drawn while the scenarios are on
+  // their way must not find a view to save and write an empty address over the link.
+  const linked = decodeLink(location.hash);
   bindUi();
   new ResizeObserver(resize).observe(el.stage);
   resize();
   // A link to a time ahead needs the scenarios before it can be shown.
-  const linked = decodeLink(location.hash).age;
-  if (linked !== null && linked < 0) await loadAhead().catch((error) => console.warn('The future scenarios did not load.', error));
+  if (linked.age !== null && linked.age < 0) await loadAhead().catch((error) => console.warn('The future scenarios did not load.', error));
   app.dataset.state = 'ready';
-  restoreFromLink();
+  restoreFromLink(linked);
+  linkRestored = true;
   setAgeUi(state.age);
   requestFrame();
   // The place list is not needed for the first picture; fetch it once that is up. The time limit
@@ -1187,8 +1190,9 @@ function buildSources(sources) {
 
 // ---------- a link that restores the view ----------
 
+let linkRestored = false;      // the address is not written until the view it arrived with has been restored
 function saveLink() {
-  if (!motion) return;
+  if (!motion || !linkRestored) return;
   const hash = encodeLink({ age: state.target, pin: state.pin, scenario: state.scenario });
   if (hash === location.hash) return;
   try {
@@ -1198,8 +1202,7 @@ function saveLink() {
   }
 }
 
-function restoreFromLink() {
-  const { age, scenario, pin } = decodeLink(location.hash);
+function restoreFromLink({ age, scenario, pin }) {
   // a time ahead of today is restored only if the scenarios loaded; without them the link opens at today
   if (age !== null && (age >= 0 || ahead.data)) {
     if (age < 0) {
