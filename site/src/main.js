@@ -250,7 +250,8 @@ function frame(time) {
 
   if (state.playing) {
     let next = state.target + state.playing * state.rate * dt;
-    const end = state.end;
+    // no run goes past what the picked scenario holds, whatever it set out for
+    const end = state.playing < 0 ? Math.max(state.end, -limitAhead()) : state.end;
     if ((state.playing > 0 && next >= end) || (state.playing < 0 && next <= end)) {
       next = end;
       state.target = next;
@@ -493,19 +494,28 @@ function chooseScenario(key) {
   const atFork = !state.scenario && Math.abs(state.target + FORK) < 0.5;
   if (key !== state.scenario) {
     if (ahead.turns && state.age < 0) ahead.swap = { from: ahead.turns, t: 0 };
+    const was = limitAhead();
     state.scenario = key;
     const limit = aheadLimit(key);
     if (state.target < -limit) {                // the new scenario ends sooner than the time shown
       if (state.playing) stopPlaying();
       state.target = -limit;
       state.age = -limit;
-    } else if (state.playing < 0 && state.stopAt === null) state.end = -limit;
+    } else if (state.playing < 0) {
+      // A run that was headed for the end of what there was now ends where the new scenario does.
+      // One with a nearer stop of its own keeps it, unless the new scenario ends before that.
+      if (state.end <= -was || state.end < -limit) {
+        state.end = -limit;
+        if (state.stopAt !== null) state.stopAt = -limit;
+      }
+    }
   }
   setScenarioUi();
   refreshPinAhead();
   drawnAge = NaN;
   if (atFork && !state.playing) play(-1);       // picking a branch at the fork sets off along it
   else announce();
+  saveLink();                                   // the address names the scenario at once, not when the globe comes to rest
   requestFrame();
 }
 
@@ -653,8 +663,12 @@ function clearPin() {
 
 function setReadout(now) {
   if (!state.pin) return;
-  const lat = now ? vecToLonLat(now)[1] : null;
   const shown = snapAge(state.age);
+  // Ahead of today the sentence is worked out from where the scenario puts the place, not from where
+  // the globe is drawing it: during a change of scenario the pin is still gliding from its old place,
+  // and the sentence names the new scenario from its first frame.
+  const there = state.age < 0 ? (ahead.data ? pinAhead(state.pin, turnsAt(-state.age)) : null) : now;
+  const lat = there ? vecToLonLat(there)[1] : null;
   const r = shown < 0 ? readoutAhead(state.pin, -shown, lat, scenarioNamed(state.scenario)?.name ?? null)
     : readout(state.pin, shown, lat, seaFor(state.pin, shown));
   if (el.main.textContent !== r.main) el.main.textContent = r.main;
