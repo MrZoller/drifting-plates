@@ -6,7 +6,7 @@ Drifting Plates is a planned 3D globe for driftingplates.com. Pick a place and w
 
 ## Status
 
-Phase 2 is under way. With a pin placed, the site shows when that place was land, shallow sea, deep ocean or under an ice sheet over the last 540 million years, and the globe itself now draws the land, sea and ice of each age on its moving plates. The seam test that gates the phase passes by measurement; it has not yet been watched in motion on a real device. See the [Phase 2 report](docs/phase-2-report.md).
+Phase 2 is under way. With a pin placed, the site shows when that place was land, shallow sea, deep ocean or under an ice sheet over the last 540 million years, and the globe itself now draws the land, sea and ice of each age on its moving plates. The seam test that gates the phase meets its rule at 108 of 109 map ages and misses by a point at one; it has not yet been watched in motion on a real device. See the [Phase 2 report](docs/phase-2-report.md).
 
 Phase 1, the core globe, is built and waiting at its gate. The globe moves every plate through the last billion years, a pin follows any place, and the layout is phone-first. The automated checks pass. The gate itself needs people: a newcomer trying it on a phone, and the no-logo test of the look. See the [Phase 1 report](docs/phase-1-report.md).
 

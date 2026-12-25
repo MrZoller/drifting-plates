@@ -18,7 +18,9 @@ where they are today), so unlike the plates it does not ride anything: the site 
 age's picture to the next.
 
 The same pass measures the seams, age by age (pipeline/results/seams.json), on a half-degree grid
-of the globe, using the very pictures the site draws from:
+of the globe. It measures what ships: the plates' pictures are read back from the packed sheets
+paleo.py wrote, and the fill is packed, saved, read back and only then measured, so the loss from
+packing and from the fill's small size is inside the test.
   - how much of the globe the plates cover, and how much is covered twice;
   - land area and coastline length of what the site draws, against the source map's own;
   - how much of the drawn coastline runs exactly where two plates meet, land on one and sea on
@@ -41,7 +43,7 @@ from scipy.spatial import cKDTree
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from ice import atlas_maps, ice_mask, nearest_map, on_nodes  # noqa: E402
 from lib import EARTH_RADIUS_KM, MODEL, OUT, RESULTS, SPAN_MA, WORK, keyframe_table, load_model, write_json  # noqa: E402
-from paleo import BLUR_PIXELS, HEIGHT, PLAIN_M, QUALITY, WIDTH, encode, level_poles, pictures, read_at, sheet, smooth  # noqa: E402
+from paleo import BLUR_PIXELS, PLAIN_M, QUALITY, WIDTH, decode, encode, level_poles, read_at, sheet, smooth  # noqa: E402
 from sea import DEEP_M, assign_plates, dem_files, read_dem, rotation_matrix, unit  # noqa: E402
 
 SOURCE_DEG = 0.25             # spacing of the present-day spots that stand for the crust
@@ -158,6 +160,26 @@ def look_up(picture, v, nearest=False):
     return (picture[y0, x0] * (1 - b) + picture[y0, x1] * b) * (1 - a) + (picture[y0 + 1, x0] * (1 - b) + picture[y0 + 1, x1] * b) * a
 
 
+def tiles(name, size, cols, count):
+    """The pictures packed in one of the bundle's sheets, as shipped."""
+    w, h = size
+    picture = np.asarray(Image.open(OUT / name).convert('L'))
+    return [picture[(n // cols) * h:(n // cols + 1) * h, (n % cols) * w:(n % cols + 1) * w] for n in range(count)]
+
+
+def shipped_pictures():
+    """What paleo.py shipped for each age: the stored heights, and the "known and ice" picture."""
+    meta = json.loads((OUT / 'paleo.json').read_text())
+    heights = [t for f in meta['files'] for t in tiles(f['file'], meta['size'], f['cols'], f['count'])]
+    known = tiles(meta['known']['file'], meta['known']['size'], meta['known']['cols'], len(meta['ages']))
+    return meta, heights, known
+
+
+def as_drawn(stored, v):
+    """Height in meters where the site would draw it: the stored bytes smoothed between pixels, then turned into meters."""
+    return decode(look_up(stored.astype(np.float32), v))
+
+
 class Composer:
     """Works out, for one map age, what the site draws on every cell of the globe."""
 
@@ -179,8 +201,8 @@ class Composer:
         self.maps = atlas_maps()
         self.today = None
 
-    def at(self, age, path, height_picture, ice_picture, shown_picture):
-        """height_picture, ice_picture, shown_picture: what paleo.py made for this age, in present-day coordinates."""
+    def at(self, age, path, stored, known_picture):
+        """stored, known_picture: what paleo.py shipped for this age, in present-day coordinates."""
         cao, pm, cells = self.cao, self.pm, self.cells
         chord = lambda km: 2 * np.sin(km / EARTH_RADIUS_KM / 2)
         raw = read_dem(path)
@@ -188,7 +210,8 @@ class Composer:
         if self.today is None:
             self.today = z
         ice_nodes = (on_nodes(ice_mask(self.maps[nearest_map(age, self.maps)[0]], raw, age)) & (raw > DEEP_M)).astype(np.float32)
-        ice_picture = np.zeros_like(height_picture) if ice_picture is None else ice_picture
+        shown_picture = np.minimum(known_picture, 1).astype(np.float32)
+        ice_picture = np.maximum(known_picture.astype(np.float32) - 1, 0) / 254
         rc = matrices(self.rm_cao, self.cao_ids, age)
         rp = matrices(self.rm_pm, self.pm_ids, age)
         exists = (cao >= 0) & np.isin(cao, list(rc)) & (self.until >= age) & (self.since <= age)
@@ -232,8 +255,8 @@ class Composer:
         for pid, part in zip(pids, np.split(order, starts[1:])):
             idx = use[part]
             today_spot = cells[idx] @ rc[int(pid)]                      # back to where that crust is today
-            shown = look_up(shown_picture, today_spot, nearest=True)
-            height[idx] = np.where(shown, look_up(height_picture, today_spot), read_at(self.today, today_spot))
+            shown = look_up(shown_picture, today_spot) >= 0.5
+            height[idx] = np.where(shown, as_drawn(stored, today_spot), read_at(self.today, today_spot))
             frozen[idx] = np.where(shown, look_up(ice_picture, today_spot), 0)
         # 2. bare cells whose nearest crust has a reading: the old map itself, read in that crust's frame
         use = np.nonzero(filled & known[anchor])[0]
@@ -245,14 +268,12 @@ class Composer:
             then = (cells[idx] @ rc[int(k // 100000)]) @ rp[int(k % 100000)].T      # to today, then to where PALEOMAP has it
             height[idx] = read_at(z, then)
             frozen[idx] = read_at(ice_nodes, then)
-        plates_only = np.where(covered, height, PLAIN_M)
+        on_plates = np.where(covered, height, PLAIN_M).astype(np.float32)
         # the fill gives way to the plain deep sea with distance from the crust it borrows from
         hold = np.clip((FADE_KM - far_km) / (FADE_KM - FILL_KM), 0, 1)
         hold = np.where(covered, 1, np.where(filled, hold * hold * (3 - 2 * hold), 0)).astype(np.float32)
-        height = PLAIN_M + (height - PLAIN_M) * hold
-        frozen = frozen * hold
-        return {'height': height, 'ice': frozen, 'plates_only': plates_only, 'covered': covered, 'twice': twice,
-                'owner': np.where(covered, cao[first], -1), 'map_land': read_at(z, cells) > 0}
+        return {'fill': PLAIN_M + (height - PLAIN_M) * hold, 'fill_ice': frozen * hold, 'on_plates': on_plates, 'covered': covered,
+                'twice': twice, 'owner': np.where(covered, cao[first], -1).astype(np.int32), 'map_land': read_at(z, cells) > 0}
 
 
 def main():
@@ -261,11 +282,35 @@ def main():
     weight = c.weight
     grid = lambda a: a.reshape(wr, wc)
     small = lambda a: cv2.resize(grid(a), BASE, interpolation=cv2.INTER_AREA)
-    base_tiles, ice_tiles, rows_out = [], [], []
-    for (age, path), (same_age, height_picture, ice_picture, shown_picture, _) in zip(dem_files(), pictures()):
-        assert age == same_age
-        d = c.at(age, path, height_picture, ice_picture, shown_picture)
-        land, land_plates, covered = d['height'] > 0, d['plates_only'] > 0, d['covered']
+    meta, stored, known = shipped_pictures()
+    dems = dem_files()
+    assert [a for a, _ in dems] == meta['ages'], 'run paleo.py first'
+
+    # First pass: what the plates show on every cell, and the fill for the cells between them.
+    kept, base_tiles, ice_tiles = [], [], []
+    for n, (age, path) in enumerate(dems):
+        d = c.at(age, path, stored[n], known[n])
+        base_tiles.append(encode(small(d['fill'])))
+        ice_tiles.append(np.clip(np.rint(small(d['fill_ice']) * 255), 0, 255).astype(np.uint8))
+        kept.append({k: d[k] for k in ('on_plates', 'covered', 'twice', 'owner', 'map_land')})
+        if n % 12 == 0:
+            print(f'  {age:5.0f} Ma  filled', flush=True)
+    picture, rows = sheet(base_tiles, BASE_COLS)
+    Image.fromarray(picture, 'L').save(OUT / 'paleo-base.webp', quality=QUALITY, method=6)
+    ice_picture, _ = sheet(ice_tiles, BASE_COLS)
+    Image.fromarray(ice_picture, 'L').save(OUT / 'paleo-base-ice.webp', lossless=True, method=6)
+    meta['base'] = {'file': 'paleo-base.webp', 'ice': 'paleo-base-ice.webp', 'size': list(BASE), 'cols': BASE_COLS, 'rows': rows,
+                    'frame': 'where things were at that age, not where they are today',
+                    'encoding': 'heights as in the main pictures; ice as byte / 255'}
+    (OUT / 'paleo.json').write_text(json.dumps(meta, separators=(',', ':')))
+
+    # Second pass: the seam test, on the fill as it shipped.
+    shipped_fill = tiles('paleo-base.webp', BASE, BASE_COLS, len(dems))
+    rows_out = []
+    for (age, _), d, fill in zip(dems, kept, shipped_fill):
+        covered = d['covered']
+        drawn = np.where(covered, d['on_plates'], as_drawn(fill, c.cells))
+        land, land_plates = drawn > 0, d['on_plates'] > 0
         row = {
             'age_ma': age,
             'covered': round(share(covered, weight), 4),
@@ -282,22 +327,9 @@ def main():
             'coast_km_off_the_plates': round(off_plate_coast_km(grid(land), grid(d['owner']))),
         }
         rows_out.append(row)
-        base_tiles.append(encode(small(d['height'])))
-        ice_tiles.append(np.clip(np.rint(small(d['ice']) * 255), 0, 255).astype(np.uint8))
         if len(rows_out) % 12 == 1:
-            print(f"  {age:5.0f} Ma  covered {row['covered']:.1%}  twice {row['covered_twice']:.1%}  land {row['land_in_map']:.1%} in map, "
-                  f"{row['land_drawn']:.1%} drawn  coast x{row['coast_km_drawn'] / row['coast_km_in_map']:.2f} "
-                  f"(x{row['coast_km_drawn_without_fill'] / row['coast_km_in_map']:.2f} without fill)", flush=True)
-
-    picture, rows = sheet(base_tiles, BASE_COLS)
-    Image.fromarray(picture, 'L').save(OUT / 'paleo-base.webp', quality=QUALITY, method=6)
-    ice_picture, _ = sheet(ice_tiles, BASE_COLS)
-    Image.fromarray(ice_picture, 'L').save(OUT / 'paleo-base-ice.webp', lossless=True, method=6)
-    meta = json.loads((OUT / 'paleo.json').read_text())
-    meta['base'] = {'file': 'paleo-base.webp', 'ice': 'paleo-base-ice.webp', 'size': list(BASE), 'cols': BASE_COLS, 'rows': rows,
-                    'frame': 'where things were at that age, not where they are today',
-                    'encoding': 'heights as in the main pictures; ice as byte / 255'}
-    (OUT / 'paleo.json').write_text(json.dumps(meta, separators=(',', ':')))
+            print(f"  {age:5.0f} Ma  covered {row['covered']:.1%}  land {row['land_in_map']:.1%} in map, {row['land_drawn']:.1%} drawn  "
+                  f"seam shore {row['seam_coast_km'] / row['coast_km_drawn']:.1%}  coast x{row['coast_km_drawn'] / row['coast_km_in_map']:.2f}", flush=True)
 
     past = [r for r in rows_out if r['age_ma'] > 0]
     ratio = lambda r, k: r[k] / r['coast_km_in_map']
@@ -325,14 +357,18 @@ def main():
             'worst': round(max(r['coast_km_off_the_plates'] / r['coast_km_drawn'] for r in past), 3)},
         'covered_twice_worst': round(max(r['covered_twice'] for r in past), 4),
     }
-    # The gate for Phase 2. A seam would put more shore on the lines between plates than there is today,
-    # and lost or doubled crust would pull the land area away from the map's.
+    # The rule set for the Phase 2 gate before the shipped pictures were measured. A seam would put more
+    # shore on the lines between plates than there is today, and lost or doubled crust would pull the
+    # land area away from the map's. The rule is kept as set; ages that miss it are listed, not hidden.
     floor = summary['seam_coast_over_coast_drawn']['today']
+    over = [r['age_ma'] for r in past if r['seam_coast_km'] / r['coast_km_drawn'] > floor + 0.05]
+    off = [r['age_ma'] for r in rows_out if abs(r['land_drawn'] / r['land_in_map'] - 1) > 0.10]
     gate = {
         'seam_coast_no_more_than_today_plus': 0.05,
         'land_within_of_the_map': 0.10,
-        'passed': bool(summary['seam_coast_over_coast_drawn']['worst'] <= floor + 0.05
-                       and 0.90 <= summary['land_drawn_over_map']['least'] and summary['land_drawn_over_map']['most'] <= 1.10),
+        'ages_with_more_seam_coast': over,
+        'ages_with_land_off': off,
+        'passed': not over and not off,
     }
     write_json(RESULTS / 'seams.json', {
         'note': 'Measured on a half-degree grid of the globe at each map age. "Drawn" is what the site shows: the plates over the fill.',

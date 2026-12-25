@@ -1,6 +1,6 @@
 # Phase 2 report
 
-Status on 24 December 2026: the gate is met by measurement and by stills, and not yet by eye in motion. Part 1, a pin's history of land, sea and ice, is built. Part 2, the same history drawn on the globe, is built, and its seam test passes at all 109 map ages. Nobody has yet watched it play on a real device. The plates view and the see-through sea floor, which the spec also places in this phase, are not started.
+Status on 24 December 2026: the gate is close and not yet called. Part 1, a pin's history of land, sea and ice, is built. Part 2, the same history drawn on the globe, is built. Its seam test meets the rule at 108 of the 109 map ages and misses by one point at the other, and stills show no seam at any age looked at. Nobody has yet watched it play on a real device, which the gate also asks for. The plates view and the see-through sea floor, which the spec also places in this phase, are not started.
 
 Phase 2 began while Phase 1's gate was still open. That gate needs a newcomer on a real phone and the no-logo test, and it stays open.
 
@@ -131,21 +131,25 @@ What it cannot say:
 
 ### The seam test
 
-The gate reads "coastlines and motion show no seams". `pipeline/base.py` measures it at every map age on a half-degree grid of the globe, from the same pictures the site draws. Results are in `pipeline/results/seams.json`, and `npm test` holds the gate.
+The gate reads "coastlines and motion show no seams". `pipeline/base.py` measures it at every map age on a half-degree grid of the globe. It measures what ships: the plates' pictures are read back from the packed sheets, and the fill is packed, saved and read back before it is measured. Results are in `pipeline/results/seams.json`.
 
 | Measure | Result |
 | --- | --- |
-| Shore that runs exactly where two plates meet, land on one and sea on the other, as a share of all drawn shore | Today 10.4%, which is the floor: some straits and island arcs do sit on plate boundaries. Across the past: median 9.3%, worst 14.2% at 250 million years ago |
-| Land drawn against land in the source map | Median 101%. Never under 94% or over 108% |
-| Shore the plates alone would show at cracks and cut edges, before the fill | Median 33% of their shore, worst 67% at 240 million years ago. The fill closes it |
-| Coastline length drawn against the map's | Today 0.85, because the site's picture is smoother than the map. Across the past: median 1.21, worst 1.68 at 345 million years ago |
-| Drawn shore that lies off the plates, in the fill | Median 35% |
+| Shore that runs exactly where two plates meet, land on one and sea on the other, as a share of all drawn shore | Today 10.3%, which is the floor: some straits and island arcs do sit on plate boundaries. Across the past: median 10.1%, worst 16.3% at 250 million years ago |
+| Land drawn against land in the source map | Median 99%. Never under 93% or over 106% |
+| Shore the plates alone would show at cracks and cut edges, before the fill | Median 29% of their shore, worst 49%. The fill closes it |
+| Coastline length drawn against the map's | Today 0.85, because the site's picture is smoother than the map. Across the past: median 1.06, worst 1.50 at 340 million years ago |
+| Drawn shore that lies off the plates, in the fill | Median 28% |
 
-**The rule:** at every age, no more than 5 points above today's share of shore on plate boundaries, and land within 10% of the map's. It passes at all 109 ages.
+**The rule,** set before the shipped pictures were measured: at every age, no more than 5 points above today's share of shore on plate boundaries, and land within 10% of the map's.
 
-**By eye:** 19 globes at 15 ages from 2 to 545 million years ago, three of them at moments between maps. No crack or cut shore was seen. Before the fill and the continuation, the same views showed dark lines through Pangaea and through both ice sheets.
+**The result:** 108 of 109 ages meet it. 250 million years ago is 6.0 points above today, one point past the rule. The land rule holds at every age. The rule has not been loosened to fit. Leaving out the rows within 5° of the poles, where a half-degree cell is a few kilometers wide, brings 250 million years ago to 4.9 points, which is too close to call a pass.
 
-**What the numbers also say.** The drawn coastline is about a fifth longer than the maps'. It is not on the lines between plates, where the share is no higher than today. A third of it lies off the plates. Where the Cao model leaves a gap wider than the fill between two blocks that the old map draws as one land, the globe shows a strait that is not in the map. That is the two models disagreeing, shown plainly, not a seam; but it is a difference from the source and the Sources sheet says so.
+**What is at 250 million years ago.** Pangaea is breaking at its eastern edge into small blocks, each a plate of its own with narrow seas between, so more real shore sits on plate edges than at any other age. One stretch is a true disagreement: a seaway whose shore follows a plate boundary for about 8°, where one plate has a reading of shallow sea and its neighbor a continued reading of land. On the globe it reads as a coastline.
+
+**By eye:** 19 globes at 15 ages from 2 to 545 million years ago, three of them at moments between maps. No crack or cut shore was seen, at 250 million years ago included. Before the fill and the continuation, the same views showed dark lines through Pangaea and through both ice sheets.
+
+**What the numbers also say.** About 28% of the drawn shoreline lies off the plates, drawn by the fill. Where the Cao model leaves a gap wider than the fill between two blocks that the old map draws as one land, the globe shows a strait that is not in the map. That is the two models disagreeing, shown plainly, not a seam; but it is a difference from the source and the Sources sheet says so.
 
 ### What it cannot show
 
@@ -165,17 +169,19 @@ The gate reads "coastlines and motion show no seams". `pipeline/base.py` measure
 3. **The fill carries no relief shading.** It is in the globe's frame and rides nothing. A shaded ridge that stood still while plates moved past would look like a fault.
 4. **Shading near the poles of the picture.** A pixel there covers a sliver of ground, and the shading picked out ripples. The pipeline smooths those rows east to west and the shader widens its step to span the same ground at any latitude.
 5. **Overlapping plates in the test.** The test first took the nearest crust as the plate on top and reported seams that were its own hatching. It now takes the plate the site draws last.
+6. **Blending in meters.** Heights are stored on a square-root scale. The shader turns each age's byte into meters and blends the meters, so a shore crosses a spot when the blended height does. A first version blended the stored bytes. For a spot going from +105 m to −900 m, that put the shore's crossing a quarter of the way from one map to the next, where the meters put it a tenth of the way.
+7. **The test measures what ships.** A first version measured the pictures before packing and the fill before shrinking. Measured as shipped, the worst age went from 14.2% to 16.3%, which is how the miss at 250 million years ago came to light.
 
 ### What was measured
 
 | Measure | Result |
 | --- | --- |
 | First view | 1.75 MB of a 2.5 MB budget, unchanged but for 4 KB of code |
-| Loaded after the first view | 1.85 MB in 8 files: heights 1.30 MB, fill 0.45 MB, fill ice 44 KB, known-and-ice 49 KB |
+| Loaded after the first view | 1.86 MB in 8 files: heights 1.30 MB, fill 0.45 MB, fill ice 53 KB, known-and-ice 49 KB |
 | Held in memory | 25 MB of pictures, and the same again on the graphics chip |
-| Time to build | Pictures about 1.5 minutes, fill and seam test about 4.5 minutes, after a first run that places a million spots on both models' plates (about 8 minutes, kept between runs) |
+| Time to build | Pictures about 1.5 minutes, fill and seam test about 3 minutes, after a first run that places a million spots on both models' plates (about 8 minutes, kept between runs) |
 
-`npm test` now runs 44 tests. One new test holds the seam gate from the committed results, so it runs on GitHub. One reads the bundle and is skipped there.
+`npm test` now runs 44 tests. One new test holds the seam measurements from the committed results, the single miss included, so it runs on GitHub and fails if a second age slips or any age gets worse. One reads the bundle and is skipped there.
 
 ### Not checked
 

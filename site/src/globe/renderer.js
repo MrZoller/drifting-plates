@@ -64,11 +64,16 @@ const PAST = /* glsl */ `
   uniform float uDetail;
 ${rampGlsl('landTint', LAND_STOPS)}
 ${rampGlsl('seaTint', SEA_STOPS)}
-  // Height in meters at a spot of a stack of pictures, for the moment on screen.
-  float heightIn(sampler2DArray pictures, vec2 uv) {
-    float e = mix(texture(pictures, vec3(uv, uLayers.x)).r, texture(pictures, vec3(uv, uLayers.y)).r, uLayers.z);
-    float s = (e * 255.0 - 128.0) / 127.0;
+  // A stored byte as a height in meters: fine steps near sea level, coarse far from it.
+  float meters(float stored) {
+    float s = (stored * 255.0 - 128.0) / 127.0;
     return sign(s) * s * s * uZMax;
+  }
+  // Height in meters at a spot of a stack of pictures, for the moment on screen. Each age is turned
+  // into meters first and the meters are blended, so a shore crosses a spot when the blended height
+  // does, not when the stored bytes do.
+  float heightIn(sampler2DArray pictures, vec2 uv) {
+    return mix(meters(texture(pictures, vec3(uv, uLayers.x)).r), meters(texture(pictures, vec3(uv, uLayers.y)).r), uLayers.z);
   }
   // How brightly a slope is lit from the north-west of its own map, the way printed relief maps are.
   float shade(vec2 slope, float exaggeration) {
