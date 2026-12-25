@@ -109,6 +109,7 @@ let lastTime = 0;
 let drawnAge = NaN;
 let slowFrames = 0;
 let pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+let storyAsked = 0;         // goes up whenever a story is asked for or left, so one that waited for data can tell it is out of date
 let storyCall = false;      // true while a story itself is setting time running or picking a scenario, so the two can tell it from the visitor
 let placeChoice = 0;        // goes up whenever a place is chosen or cleared, so a slow answer can tell it is out of date
 
@@ -800,14 +801,19 @@ function showCard() {
 }
 
 async function startStory(story) {
+  const asked = (storyAsked += 1);
+  const place = placeChoice;
   // a story that goes ahead of today needs the scenarios before its first step
   if (!ahead.data && story.steps.some((step) => step.age < 0)) {
     try {
       await loadAhead();
     } catch {
-      toast('The future scenarios did not load. Check the connection and try again.');
+      if (asked === storyAsked) toast('The future scenarios did not load. Check the connection and try again.');
       return;
     }
+    // While the scenarios were on their way the visitor chose something else: another story, leaving
+    // one, or a place. That choice stands, and this story does not start over it.
+    if (asked !== storyAsked || place !== placeChoice) return;
   }
   if (state.playing) stopPlaying();
   // platesWas, scenarioWas: how the visitor had the plates view and which scenario they had picked, to
@@ -922,6 +928,7 @@ function markStory(force = false) {
 
 // Leaves the story where it stands: the time and the way the globe faces stay as they are.
 function leaveStory() {
+  storyAsked += 1;          // a story still waiting for its data does not start after this
   if (!state.story) return;
   if (state.story.running && state.playing) stopPlaying();
   cancelFlight();
