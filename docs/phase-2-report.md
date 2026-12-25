@@ -1,6 +1,6 @@
 # Phase 2 report
 
-Status on 24 December 2026: the seam gate is recorded as met, with one miss listed. Four parts are built: a pin's history of land, sea and ice; the same history drawn on the globe; today's coastlines and borders over it; and the plates view. The seam test meets its rule at 108 of the 109 map ages and misses by one point at the other. Chris has watched the globe play on a phone and on a computer and found it good on both, which is the part of the gate a headless browser could not judge. The see-through sea floor, which the spec also places in this phase, is not started. The plates view has not been looked at on a real device.
+Status on 24 December 2026: the seam gate is recorded as met, with one miss listed. Five parts are built: a pin's history of land, sea and ice; the same history drawn on the globe; today's coastlines and borders over it; the plates view; and a sea floor whose shapes show through the water. That is everything the spec places in Phase 2. The seam test meets its rule at 108 of the 109 map ages and misses by one point at the other. Chris has watched the globe play on a phone and on a computer and found it good on both, which is the part of the gate a headless browser could not judge. Chris has looked at the plates view in the preview and found it good. The repainted sea floor has not been looked at on a real device.
 
 Phase 2 began while Phase 1's gate was still open. That gate needs a newcomer on a real phone and the no-logo test, and it stays open.
 
@@ -319,6 +319,61 @@ Tints: 1,204 pairs of plates touch at some age. With seven tints, 13 pairs share
 - Plate names.
 - The view is not kept in the page address, so a shared link opens on the terrain.
 
+## Part 5: the sea floor, seen through the water
+
+### What was built
+
+| Piece | What it does |
+| --- | --- |
+| Today's sea floor, repainted | Ridges, seamount chains, fracture zones and trenches now show at a glance. The sea keeps its colors and its overall tone |
+| Surviving floor keeps its shapes | Back in time, sea floor that still exists carries today's measured shapes with it, laid over the depth the old maps give it |
+| Lost floor stays plain | Floor that has since sunk into the mantle is one plain tone, as before. Where shapes end and the plain tone begins is where the surviving floor ends |
+| Sources sheet | One more plain statement: the shapes are today's, later seamounts ride back with the floor, and the colors exaggerate |
+
+No new data is downloaded. The present-day picture is repainted from the same grid, and the old sea borrows its shapes from that picture in the graphics chip.
+
+### How it is made
+
+**Today.** The picture was tinted by depth and shaded from a blurred copy of the grid. Depth alone hides the floor's shapes: a ridge 2 km high on a floor 5 km down is one dark blue beside another, and the blur, 18 km wide, wiped out fracture zones. `pipeline/relief.py` now does two things differently.
+
+- It shades the floor from the grid nearly as it comes, smoothed by 0.7 of a cell instead of 1.6, and a little more strongly.
+- It tints each spot as if it were shallower or deeper by 1.2 times how far it stands above or below the floor around it, where "around" is about 200 km and a rise or a deep counts for at most 1,500 m. Land counts as sea level, so a coast below mountains is not read as a deep.
+
+**The past.** The old maps give the sea's depth at each age, at 0.7° a pixel, far too coarse for a seamount. Today's picture has the shapes. The shader divides today's picture by a broad blur of itself, which leaves the shapes and drops the colors, and lays the result over the old sea. It does so only well out from today's shores, where the blur is all water; nearer in, the old maps' own smooth sea stays.
+
+### What was measured
+
+| Measure | Before | Now |
+| --- | --- | --- |
+| How much the deep floor's shapes show: the typical difference between a pixel's brightness and the brightness around it, over water deeper than 2,000 m | 5.1% of the mean | 11.0% |
+| Mean brightness of that water | 0.312 | 0.309 |
+| `relief.webp` | 266,788 bytes | 436,994 bytes |
+| A first view | 1.76 MB | 1.93 MB of the 2.5 MB budget |
+
+`npm test` runs 54 tests. The new one holds the contrast at 9% or more and the picture under 480,000 bytes, from the committed results.
+
+Three ways of painting were laid side by side on the North Atlantic and the western and central Pacific: sharper shading alone, sharper shading with the rise-and-deep tint, and a version that mixed a pale floor with water by depth. The second showed ridges best and kept the palette. The third turned the shelves gray. The rise-and-deep tint was then tried at three strengths; the gentlest that still showed the East Pacific Rise was kept.
+
+### What it cannot show
+
+- **Shapes that grew later.** The floor rides back with the shapes it has today. Most of the Hawaiian chain is younger than 47 million years, and at 60 million years ago the globe still shows it on the Pacific floor. Nothing in the data says when a seamount formed.
+- **True depth, in the tint.** A rise is tinted shallower than it is and a trench deeper. The broad run from shelf to deep plain is unchanged, and the sea history of a pin does not use the picture.
+- **Shapes near today's shores.** Within roughly 150 km of a present-day coast or shelf the old sea is the old maps' smooth one.
+- **Lost floor.** One plain tone, by the decision of 24 December. Before about 180 million years ago that is nearly all of the sea.
+- **Finer than 11 km.** The grid is 6 arc-minutes, and the picture is 2,048 pixels round the globe.
+
+### Choices made while building
+
+1. **Repaint, not a new layer.** A separate picture of sea floor shading was considered. The present-day picture already had to be right, and the shader could take the shapes from it, so nothing new is downloaded.
+2. **The palette stays.** The sea still runs from `#A9DCD0` to `#124F62`. A spot's tint moves along that run; no new color appears.
+3. **The picture grew by 170 KB.** Shapes cost bytes. The first view is now 77% of its budget, up from 70%.
+
+### Not checked
+
+- A real phone or computer screen. Looks were in a headless browser at phone and desktop sizes, at today and at 30, 45, 60 and 90 million years ago.
+
 ## Not done
 
-- **The see-through sea floor** of the past, which the spec also places in Phase 2.
+- Two Shoulds of the plates view: the sea floor colored by age, and cards that open from a boundary.
+- Plate names, and keeping the plates view in the page address.
+- The Phase 1 gate, which needs a newcomer on a real phone and the no-logo test, is still open.

@@ -81,3 +81,11 @@ test('the seam measurements hold: shores do not gather on the lines between plat
   assert.ok(over.length <= 1, `ages over the rule: ${over.join(', ')}`);
   assert.deepEqual(r.gate.ages_with_land_off, []);
 });
+
+test('the painted sea floor shows its shapes, and the picture still fits a first view', () => {
+  const r = JSON.parse(fs.readFileSync(path.join(here, '../../pipeline/results/relief.json'), 'utf8'));
+  // local contrast of brightness over water deeper than 2,000 m, as a share of the mean; it was 0.051
+  // when the floor was tinted by depth alone and shaded from a blurred grid
+  assert.ok(r.deep_floor_contrast >= 0.09, `the deep floor's contrast is ${r.deep_floor_contrast}`);
+  assert.ok(r.bytes < 480000, `relief.webp is ${r.bytes} bytes`);
+});

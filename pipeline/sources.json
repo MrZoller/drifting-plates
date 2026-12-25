@@ -41,7 +41,7 @@
    "label": "Today's land and sea floor",
    "dataset": "scotese2018",
    "short": "Scotese and Wright, 2018",
-   "processing": "The present-day map from the set, tinted by height and depth and shaded as if lit from the north-west. It is what the globe shows today, and what it keeps wherever the older maps say nothing."
+   "processing": "The present-day map from the set, tinted by height and depth and shaded as if lit from the north-west. The sea floor is tinted lighter where it stands above the floor around it and darker where it lies below, so that ridges, seamount chains and trenches show through the water. It is what the globe shows today, and what it keeps wherever the older maps say nothing."
   },
   {
    "key": "past",
