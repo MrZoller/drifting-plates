@@ -95,6 +95,7 @@ What it cannot say:
 
 - **It is one author's estimate,** read from a painting. It is not a measured ice margin.
 - **Mountain glaciers and small ice caps are left out** by rules 3 and 4.
+- **Floating sea ice is not counted.** The atlas paints Arctic sea ice on its youngest maps and the rules drop it, so the North Pole today reads as deep ocean. The Sources sheet says so.
 - **Short ice ages can be missed or stretched.** The peak of the Late Ordovician ice age is usually put at a million years or two, and here it fills four ages, 455 to 440. A reading holds for the whole gap between maps.
 - **The ice ages of the last 2.6 million years are too short for the maps.** The atlas has a map of the Last Glacial Maximum, and it is left out, because it shows one moment and not a stage.
 

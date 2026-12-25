@@ -1,9 +1,9 @@
 {
- "first_view_bytes": 1745441,
+ "first_view_bytes": 1745539,
  "budget_bytes": 2500000,
  "within_budget": true,
  "first_view_files": {
-  "index.html": 3050,
+  "index.html": 3148,
   "assets/index-CqH37Jfg.js": 150527,
   "assets/index-B6UOGkOO.css": 4179,
   "assets/bricolage-grotesque-latin-wght-normal-CSj8YlpE.woff2": 41248,
