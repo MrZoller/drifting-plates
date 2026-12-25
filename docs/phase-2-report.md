@@ -1,6 +1,6 @@
 # Phase 2 report
 
-Status on 24 December 2026: the seam gate is recorded as met, with one miss listed. Three parts are built: a pin's history of land, sea and ice; the same history drawn on the globe; and today's coastlines and borders over it. The seam test meets its rule at 108 of the 109 map ages and misses by one point at the other. Chris has watched the globe play on a phone and on a computer and found it good on both, which is the part of the gate a headless browser could not judge. The plates view and the see-through sea floor, which the spec also places in this phase, are not started.
+Status on 24 December 2026: the seam gate is recorded as met, with one miss listed. Four parts are built: a pin's history of land, sea and ice; the same history drawn on the globe; today's coastlines and borders over it; and the plates view. The seam test meets its rule at 108 of the 109 map ages and misses by one point at the other. Chris has watched the globe play on a phone and on a computer and found it good on both, which is the part of the gate a headless browser could not judge. The see-through sea floor, which the spec also places in this phase, is not started. The plates view has not been looked at on a real device.
 
 Phase 2 began while Phase 1's gate was still open. That gate needs a newcomer on a real phone and the no-logo test, and it stays open.
 
@@ -232,6 +232,93 @@ The sign is what keeps a line whole. A distance without one cannot be smoothed b
 - **Outlines and axis pins on a real device.** Both were looked at in a headless browser only.
 - **Safari.** The pictures are stacked textures, which need WebGL 2. The site already required it.
 
+## Part 4: the plates view
+
+### What was built
+
+| Piece | What it does |
+| --- | --- |
+| The switch | "Plates view", a paper button in the corner of the globe's stage. It turns dark while the view is on. |
+| The terrain steps back | Land, sea and ice fade to a pale cast of themselves over a third of a second. The shading of the relief stays, so continents still read. |
+| Each plate takes a tint | Seven light tints, shared out so that plates that touch differ. Outlines, latitude lines, the pin, its trail and its tags stay as they were. |
+| Boundaries by kind | A double line for a ridge or rift, a line with teeth for a trench, the teeth pointing at the plate that rides over, and a single line for a fault or any other boundary. These are the symbols geologic maps use. |
+| How sure | Boundaries are solid back to 180 million years ago, dashed to 540 and dotted before that, like the trail and the timeline. |
+| Streaks | Each is the path a spot took over the 10 million years before the moment shown, faint where it was and strong where it is, with a dot on the end it has reached. The spots ride on their plates. |
+| A key | Under the timeline while the view is on: ridge, trench, fault, and what a streak is. |
+| Sources sheet | Three more plain statements: what the symbols and tints mean, why old boundaries are dashed, and what yardstick the streaks are measured against. |
+
+The data arrives the first time the view is opened, not before.
+
+### How it is made
+
+The model describes each plate, at each moment, as a closed loop of boundary lines. pyGPlates works out which lines close which plate and where neighboring lines cut each other off. `pipeline/plates.py` asks it at every whole million years, 1,001 times, and stores the answer in a form the site can move smoothly in between.
+
+- **Each line is stored once, on the body that carries it.** A trench or a fault moves with a plate. A ridge moves with neither of its plates: the model keeps it halfway between them. That halfway motion is still one rigid turn of the whole ridge, so each ridge gets a rotation history of its own, fitted here. The fit is exact: the worst ridge is off by 0.000 km.
+- **Each stretch of a line that is a boundary is stored once too**, with the ages it lasts for, the two plates it parts, and where along the line it starts and ends as that changes.
+- **A plate's outline is not stored.** The site chains the stretches that name the plate, end to end.
+- **Rotations are added for what the site did not have**: 1,164 ridges, and 222 plates. Most of those are ocean plates whose crust has since sunk into the mantle, so the plate mesh never needed them.
+
+The model changes its lines at whole ages, and a line listed from age A is meant to hold back to just after A - 1. A first version stored a list every 5 million years and used the younger list in between. Checked against pyGPlates between the stored ages, up to 42% of the boundary length was more than 25 km from where the model has it. Storing every whole age, and using the older list in between, removed that.
+
+For the tints, the site draws each plate's outline, filled, into a flat picture of the globe, 1,024 by 512, whenever the age changes, and the shader lays it over the faded terrain. Boundaries and streaks are drawn on the overlay with the pin and its trail.
+
+### What was measured
+
+| Measure | Result |
+| --- | --- |
+| Plates at one age | 9 to 46 |
+| Lines stored | 3,741, with 41,239 points |
+| Stretches stored | 12,101, with 38,809 rows for their ends |
+| Rotation rows added | 15,698 |
+| Boundary length by kind, over all ages | Ridge 42%, trench 37%, fault 20%, other 2% |
+| Size | `plates.bin` 914,866 bytes, `plates.json` 9,473. Loaded when the view is first opened. The first view is unchanged at 1.76 MB of its 2.5 MB budget |
+
+Against pyGPlates, reading the bundle the way the site does, at 25 ages: 20 of them halfway between whole ages, where the site has to move things itself.
+
+| Check | Result |
+| --- | --- |
+| Share of the model's boundary length within 25 km of where the site draws it | At least 97.3% at every age; 99.4% or more at 22 of the 25 |
+| Share of what the site draws within 25 km of the model's boundary | At least 99.2% |
+| Typical distance between the two | Under 1 km at every age |
+| 1,500 spots on the globe, at 7 ages: on the same plate in both | At least 99.6% |
+
+The lowest age is 2.5 million years ago, where the model swaps a few lines partway through a million years. The checks are in `pipeline/results/plates.json`, and a test holds them.
+
+Tints: 1,204 pairs of plates touch at some age. With seven tints, 13 pairs share one, for 0.3% of the time plates spend touching.
+
+`npm test` now runs 53 tests. Six are new: two for telling whether a spot lies inside an outline, one that holds the checks above, and three that read the bundle and are skipped on GitHub: stretches lie where the pipeline read them, spots land on the plates pyGPlates puts them on, and every plate has an outline and a streak of a believable length.
+
+### What it cannot show
+
+- **A streak is not a textbook plate speed.** The model measures motion against the Earth's spin axis, which is what magnetism in rocks records. Against the deep mantle, or by GPS today, the same plates move in other directions and at other speeds. In this model the Pacific plate has moved west over the last 10 million years; against the deep mantle it moves north-west. Africa, which the model ties to the magnetic record directly, turns 5.3° in the same 10 million years. The streaks agree with what the globe itself does when it plays, which is the one thing they can honestly claim. How plates move against each other does not depend on the yardstick.
+- **A plate new to the model has a short streak.** Where a plate's rotations do not go back 10 million years, the streak stops where they stop.
+- **Some plates stand still.** A few ocean plates of the oldest ages are fixed to the model's frame for part of their lives, and get no streak there.
+- **Collision zones are not told apart.** The model's mountain belts, old terrane edges and unclassified lines are drawn as one kind, a single line. They are 2% of the boundary length.
+- **Tints mean nothing.** They only tell neighbors apart.
+- **Zoomed far in, a tint's edge is soft.** The picture of tints is 1,024 pixels round the globe, about 39 km a pixel. The boundary line over it is drawn sharp.
+- **Nothing for the future.** The scenario files hold sketches, not moving boundaries; they are Phase 3.
+
+### Choices made while building
+
+1. **Lines move as the model moves them.** Storing pictures of the boundaries every few million years would have been simpler, and would have jumped: a fast plate moves 100 km or more in a million years. Each line riding its own body moves smoothly at any speed of play.
+2. **Symbols by shape, not by color.** Geologic maps already have the symbols, they work without color, and color was needed for the plates themselves.
+3. **Dashed and dotted, not fainter.** The spec said older boundaries would be drawn fainter. The site already has a line language for how sure a thing is, and using it here keeps one rule.
+4. **Streaks ride on the plates.** Each plate carries its own spots, so a streak moves with its ground and vanishes at a trench.
+5. **The streak's length is a time, not a scale.** "The last 10 million years" can be said in the key in five words, and a faster plate draws a longer streak by itself.
+6. **The switch is a button, the other two are links.** The plates view changes the whole picture; outlines and latitude lines add a detail.
+
+### Not checked
+
+- A real phone or computer screen. All looks were in a headless browser at phone and desktop sizes, at today and at 95, 100, 300 and 700 million years ago.
+- Speed on a phone. The work done each frame while time moves takes about 2 ms on the build machine, plus drawing the picture of tints, which was not timed.
+- Safari.
+
+### Not done
+
+- The sea floor colored by age, and cards that open from a boundary. Both are Shoulds in the spec.
+- Plate names.
+- The view is not kept in the page address, so a shared link opens on the terrain.
+
 ## Not done
 
-- **The plates view** and the see-through sea floor of the past, which the spec also places in Phase 2.
+- **The see-through sea floor** of the past, which the spec also places in Phase 2.

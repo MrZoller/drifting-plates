@@ -10,6 +10,8 @@ const INK = '#1B1D1E';
 const AXIS_LENGTH = 0.11;          // how far the axis pin stands out of each pole, as a share of the globe's radius
 const PAPER = '#FBFAF7';
 const DASH = { solid: [], dashed: [9, 7], dotted: [0.1, 6.5] };
+const EDGE_DASH = { solid: [], dashed: [7, 4.5], dotted: [0.1, 4.6] };      // the same language, cut finer for plate boundaries
+const TOOTH_EVERY = 15;            // pixels between a trench's teeth
 
 export class Overlay {
   constructor(canvas, globe) {
@@ -28,10 +30,15 @@ export class Overlay {
 
   // pin: null or { name, trail: [[x,y,z] per million years from today], until }
   // now: the pin's position at the shown age (unit vector) or null if its ground did not exist yet
-  draw(pin, age, now) {
+  // plates: null, or { stretches, streaks, strength } while the plates view shows
+  draw(pin, age, now, plates = null) {
     const c = this.ctx;
     c.setTransform(this.ratio, 0, 0, this.ratio, 0, 0);
     c.clearRect(0, 0, this.width, this.height);
+    if (plates && plates.strength > 0) {
+      this.streaks(plates.streaks, plates.strength);
+      this.boundaries(plates.stretches, age, plates.strength);
+    }
     this.pole([0, 0, 1], 'North Pole');
     this.pole([0, 0, -1], 'South Pole');
     if (!pin) return { pinVisible: false };
@@ -50,6 +57,114 @@ export class Overlay {
       this.tag(pin.name, here.x, here.y, { side: 1, tilt: -4 });
     }
     return { pinVisible: Boolean(here && here.front) };
+  }
+
+  // Plate boundaries, in the symbols geologic maps use: a ridge is a double line, a trench a line
+  // with teeth on the side of the plate that rides over, a fault or any other boundary a single
+  // line. Solid, dashed or dotted says how sure the age is, as on the timeline and the trail.
+  boundaries(stretches, age, strength) {
+    const c = this.ctx;
+    const style = certaintyAt(Math.max(0, age)).line;
+    const size = Math.max(0.75, Math.min(1.15, this.globe.size.radius / 330));
+    c.lineJoin = 'round';
+    c.lineCap = style === 'dotted' ? 'round' : 'butt';
+    const stroke = (run, width, color, alpha, dash = EDGE_DASH[style]) => {
+      c.beginPath();
+      run.forEach((p, i) => (i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y)));
+      c.setLineDash(dash);
+      c.lineWidth = width * size;
+      c.strokeStyle = color;
+      c.globalAlpha = alpha * strength;
+      c.stroke();
+    };
+    for (const s of stretches) {
+      let run = [];
+      const flush = () => {
+        if (run.length > 1) {
+          if (s.kind === 0) {
+            stroke(run, 3.5, INK, 1);
+            stroke(run, 1.5, PAPER, 1, style === 'dotted' ? [] : EDGE_DASH[style]);
+          } else if (s.kind <= 3) {
+            stroke(run, 1.7, INK, 1);
+            if (s.kind !== 3) this.teeth(run, s.kind === 1 ? 1 : -1, size, strength);
+          } else {
+            stroke(run, s.kind === 4 ? 1.5 : 1.1, INK, s.kind === 4 ? 1 : 0.7);
+          }
+        }
+        run = [];
+      };
+      for (const v of s.points) {
+        const p = this.globe.toScreen(v);
+        if (p.front) run.push(p); else flush();
+      }
+      flush();
+    }
+    c.setLineDash([]);
+    c.globalAlpha = 1;
+  }
+
+  // side: 1 for teeth on the left of the way the line runs, -1 for the right
+  teeth(run, side, size, strength) {
+    const c = this.ctx;
+    const every = TOOTH_EVERY * size;
+    c.setLineDash([]);
+    c.fillStyle = INK;
+    c.globalAlpha = strength;
+    let next = every / 2;
+    for (let i = 1; i < run.length; i += 1) {
+      const dx = run[i].x - run[i - 1].x;
+      const dy = run[i].y - run[i - 1].y;
+      const length = Math.hypot(dx, dy);
+      if (length < 1e-6) continue;
+      while (next <= length) {
+        const x = run[i - 1].x + (dx * next) / length;
+        const y = run[i - 1].y + (dy * next) / length;
+        const ux = dx / length;
+        const uy = dy / length;
+        const nx = uy * side;              // on a screen, where y runs down, the left of (ux, uy) is (uy, -ux)
+        const ny = -ux * side;
+        c.beginPath();
+        c.moveTo(x - ux * 3.4 * size, y - uy * 3.4 * size);
+        c.lineTo(x + ux * 3.4 * size, y + uy * 3.4 * size);
+        c.lineTo(x + nx * 5.6 * size, y + ny * 5.6 * size);
+        c.closePath();
+        c.fill();
+        next += every;
+      }
+      next -= length;
+    }
+  }
+
+  // A streak is the path a spot took over the last 10 million years: faint where it was, strong
+  // where it is, with a dot on the end it has reached.
+  streaks(streaks, strength) {
+    const c = this.ctx;
+    const size = Math.max(0.75, Math.min(1.15, this.globe.size.radius / 330));
+    c.setLineDash([]);
+    c.lineCap = 'round';
+    c.strokeStyle = INK;
+    c.fillStyle = INK;
+    for (const path of streaks) {
+      const pts = path.map((v) => this.globe.toScreen(v));
+      const head = pts[pts.length - 1];
+      if (!pts.every((p) => p.front)) continue;
+      const long = Math.hypot(head.x - pts[0].x, head.y - pts[0].y);
+      if (long < 1.5) continue;
+      for (let i = 1; i < pts.length; i += 1) {
+        const f = i / (pts.length - 1);
+        c.beginPath();
+        c.moveTo(pts[i - 1].x, pts[i - 1].y);
+        c.lineTo(pts[i].x, pts[i].y);
+        c.lineWidth = (0.7 + 0.9 * f) * size;
+        c.globalAlpha = (0.12 + 0.5 * f) * strength;
+        c.stroke();
+      }
+      c.globalAlpha = 0.72 * strength;
+      c.beginPath();
+      c.arc(head.x, head.y, 1.7 * size, 0, Math.PI * 2);
+      c.fill();
+    }
+    c.globalAlpha = 1;
   }
 
   // The axis the globe turns on, as the pin of a desk globe: a short stem out of each pole with a small

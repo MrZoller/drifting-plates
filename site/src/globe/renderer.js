@@ -25,6 +25,7 @@ const FOV = 26;
 const MAX_PLATES = 512;
 const FADE_MYR = 1.5;                 // new crust fades in over this long, so strips do not pop
 const MAPS_IN_S = 0.5;                // the old maps fade in over this long when they arrive
+const PLATES_IN_S = 0.35;             // the plates view comes and goes over this long
 const PAST_BY_MYR = 3;                // by this age the picture is built from the old heights alone
 
 // Studio light from the upper left, a little in front. Given in view space, so it stays put as the globe turns.
@@ -35,6 +36,8 @@ const SHARED = /* glsl */ `
   uniform float uShine;
   uniform float uDensity;        // the display's pixels to one screen pixel
   uniform float uLatitude;       // 1 draws the latitude lines, 0 leaves them out
+  uniform sampler2D uPlateMap;   // each plate filled with its tint, as a flat picture of the globe at this age
+  uniform float uPlates;         // 0 shows the terrain, 1 the plates view
   const float MINOR_PX = 0.75;
   const float EQUATOR_PX = 1.15;
   vec3 light(vec3 color, vec3 n, float wet) {
@@ -43,7 +46,17 @@ const SHARED = /* glsl */ `
     c *= 0.64 + 0.36 * pow(max(n.z, 0.0), 0.45);          // the edge of the ball falls into shade
     float r = 2.0 * dot(n, uLight) * n.z - uLight.z;        // the light's mirror image, as the eye sees it
     float gloss = pow(max(r, 0.0), 90.0) * 0.20 + pow(max(r, 0.0), 6.0) * 0.10;
-    return c + gloss * wet * uShine;
+    return c + gloss * wet * uShine * (1.0 - 0.85 * uPlates);
+  }
+  // The plates view: the terrain steps back to a pale cast of itself, its shading kept, and each
+  // plate takes its tint. world: where this spot is on the globe at the age shown.
+  vec3 platesView(vec3 c, vec3 world) {
+    if (uPlates <= 0.0) return c;
+    vec2 uv = vec2(atan(world.y, world.x) / 6.28318530718 + 0.5, asin(clamp(world.z, -1.0, 1.0)) / 3.14159265359 + 0.5);
+    vec3 tint = textureLod(uPlateMap, uv, 0.0).rgb;
+    float gray = dot(c, vec3(0.299, 0.587, 0.114));
+    vec3 pale = mix(vec3(gray), vec3(0.98, 0.975, 0.96), 0.68);
+    return mix(c, pale * mix(vec3(1.0), tint, 0.88) * 1.08, uPlates);
   }
   // Latitude lines, the same width at any zoom: the equator, and lighter circles every 30 degrees.
   // Only latitude is drawn. In this reference frame it is the one coordinate that is known through
@@ -196,6 +209,7 @@ const PLATE_FRAGMENT = /* glsl */ `
     vec3 frozen = ICE_TINT * (0.93 + 0.5 * shade(slope, ${(LAND_EXAGGERATION * 1.5).toFixed(1)}));
     color = mix(color, frozen, ice * uDetail);
     shine *= 1.0 - ice;
+    color = platesView(color, normalize(vWorld));
     if (uOutline.x + uOutline.y > 0.0) {
       // Today's coasts and borders, carried on the plates. The picture says how far the nearest line
       // is; a line is drawn where that is under about a pixel on the screen, in ink on light ground
@@ -256,7 +270,7 @@ const BASE_FRAGMENT = /* glsl */ `
       color = mix(color, filled, on);
       shine = mix(shine, seaShine(z, land) * (1.0 - ice), on);
     }
-    fragColor = vec4(light(latitudeLines(color, w), normalize(vNormal), shine), 1.0);
+    fragColor = vec4(light(latitudeLines(platesView(color, w), w), normalize(vNormal), shine), 1.0);
   }
 `;
 
@@ -291,6 +305,7 @@ export class Globe {
       uOutlines: { value: null }, uOutline: { value: new Vector3(0, 0, 64) },
       uPixel: { value: new Vector2(1 / 512, 1 / 256) }, uMaps: { value: 0 }, uPast: { value: 0 }, uZMax: { value: 7500 },
       uLight: { value: LIGHT }, uShine: { value: 1 }, uDensity: { value: 1 }, uLatitude: { value: 1 },
+      uPlateMap: { value: null }, uPlates: { value: 0 },
     };
     const base = new Mesh(new SphereGeometry(0.9985, 96, 64), new ShaderMaterial({
       glslVersion: GLSL3, vertexShader: BASE_VERTEX, fragmentShader: BASE_FRAGMENT, uniforms: this.uniforms,
@@ -300,6 +315,7 @@ export class Globe {
     this.scene.add(base);
     this.scratch = new Vector3();
     this.mapsWanted = 0;
+    this.platesWanted = 0;
     this.outlines = null;
     this.outlinesOn = true;
   }
@@ -392,6 +408,20 @@ export class Globe {
 
   // The old maps arrive after the first view. They are brought in over a moment, not switched on.
   // Returns true while there is more to do.
+  // The plates view comes and goes over a third of a second. map: the PlateMap's texture.
+  setPlates(map, on) {
+    if (map) this.uniforms.uPlateMap.value = map;
+    this.platesWanted = on && this.uniforms.uPlateMap.value ? 1 : 0;
+  }
+
+  easePlates(dt) {
+    const u = this.uniforms.uPlates;
+    if (u.value === this.platesWanted) return false;
+    const step = dt / PLATES_IN_S;
+    u.value = this.platesWanted ? Math.min(1, u.value + step) : Math.max(0, u.value - step);
+    return u.value !== this.platesWanted;
+  }
+
   easeMaps(dt) {
     const u = this.uniforms.uMaps;
     if (u.value === this.mapsWanted) return false;

@@ -34,6 +34,7 @@
     <canvas id="overlay" tabindex="0" role="img" aria-label="The globe. Drag to turn it, pinch or scroll to zoom, tap to drop a pin."></canvas>
     <div class="loading" id="loading"><span class="ridge" aria-hidden="true"></span><span id="loading-words">Loading the plates</span></div>
     <p class="toast" id="toast" role="status" hidden></p>
+    <button type="button" class="quiet stage-switch" id="plates" aria-pressed="false">Plates view</button>
     <div class="stage-controls">
       <button type="button" class="link stage-control" id="outlines" aria-pressed="true">Outlines: on</button>
       <button type="button" class="link stage-control" id="latitude" aria-pressed="true">Latitude lines: on</button>
@@ -100,6 +101,12 @@
       <span data-code="4"><i class="swatch sea-deep"></i>Deep ocean</span>
       <span data-code="5"><i class="swatch sea-ice"></i>Ice sheet</span>
     </div>
+    <div class="legend plates-legend" id="plates-legend" hidden>
+      <span><svg class="sign" viewBox="0 0 26 10" aria-hidden="true"><path d="M1 3.4h24M1 6.6h24" /></svg>Ridge</span>
+      <span><svg class="sign" viewBox="0 0 26 10" aria-hidden="true"><path d="M1 7.5h24" /><path class="solid" d="M3 7.5l3.4-5.2 3.4 5.2zM14 7.5l3.4-5.2 3.4 5.2z" /></svg>Trench</span>
+      <span><svg class="sign" viewBox="0 0 26 10" aria-hidden="true"><path d="M1 5h24" /></svg>Fault</span>
+      <span><svg class="sign" viewBox="0 0 26 10" aria-hidden="true"><path class="faint" d="M2 5h17" /><circle class="solid" cx="21.5" cy="5" r="2.1" /></svg>Path over 10 million years</span>
+    </div>
     <div class="legend">
       <span><i class="line dotted"></i>Inferred</span>
       <span><i class="line dashed"></i>Approximate</span>
@@ -125,6 +132,9 @@
       <li>Back to 540 million years ago the globe draws land, sea and ice from maps of each age, about 5 million years apart, with detail of about 100 km. Between two maps it blends their heights, so a shoreline moves smoothly; the real one may have moved in fits.</li>
       <li>Those maps were drawn with a different plate model from the one that moves this globe. Each was brought back to where its ground is today and is carried on this globe's plates, so shores and plates cannot drift apart. Where the two models disagree about a continent's edge, the nearest reading within 400 km is continued.</li>
       <li>The thin outlines are today's coasts and country borders, carried on the plates to help find places. They show where that ground is, not what was there: a border drawn across Pangaea is 250 million years early. Borders are as Natural Earth draws them and are not a statement about any disputed line. "Outlines", at the corner of the globe, turns them off.</li>
+      <li>The plates view draws each plate and its boundaries as the plate model defines them. A double line is a ridge or a rift, where plates part. A line with teeth is a trench, where one plate sinks; the teeth point at the plate that rides over. A single line is a fault or any other boundary. The tints mean nothing: they only tell neighbors apart, and with seven tints a few neighbors match.</li>
+      <li>Ocean plates older than the sea floor that survives, about 180 million years, are worked out from indirect evidence. Their boundaries are drawn dashed, and dotted before 540 million years ago, like the rest of the globe's lines.</li>
+      <li>A streak is the path a spot took over the 10 million years before the moment shown, as this model moves it. The model measures motion against the Earth's spin axis, which is what magnetism in rocks records. Measured against the deep mantle, or by GPS today, the same plates move in other directions and at other speeds, so a streak is not a plate's speed as a textbook gives it. How plates move against each other does not depend on the yardstick.</li>
       <li>Plate outlines are today's shapes, and crust has been squeezed and stretched since, so moved back they leave cracks. Cracks are filled from the same maps for up to 300 km. Where the old maps say nothing about a piece of crust, the globe keeps today's surface there.</li>
       <li>Nearly all sea floor older than about 180 million years has since sunk into the mantle. Where lost sea floor was, the globe shows one plain tone.</li>
       <li>Only latitude is given as a number. Before about 180 million years ago, how far east or west a place sat is inferred.</li>

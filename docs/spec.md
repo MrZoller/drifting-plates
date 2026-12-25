@@ -286,8 +286,8 @@ The strip is built by moving the pin back with Scotese’s plate model, the one 
 
 ### What the plates view and the sea floor can and cannot show
 
-- **Plates and boundaries come from the spine model.** Nothing in the plates view is drawn by hand.
-- **Older boundaries are inferred.** Ocean plates older than the surviving sea floor, roughly 180 Ma, are reconstructed from indirect evidence. They are drawn fainter.
+- **Plates and boundaries come from the spine model.** Nothing in the plates view is drawn by hand. A streak shows motion as the spine model measures it, against the Earth’s spin axis; against the deep mantle or by GPS the same plates move differently, so a streak is not a textbook plate speed.
+- **Older boundaries are inferred.** Ocean plates older than the surviving sea floor, roughly 180 Ma, are reconstructed from indirect evidence. They are drawn dashed, and dotted before 540 Ma, in the site’s line language.
 - **The sea floor today is measured.** Ridges, trenches and seamount chains come from a present-day depth grid.
 - **The sea floor of the past is partly real.** Floor that still exists is carried back on its plate. Floor that has since sunk into the mantle is one plain tone. An estimate from the PaleoDEMs was tried in Phase 2 and dropped: away from the plates, the maps’ plate model and the globe’s disagree too much to place it. Before roughly 180 Ma nearly all of the sea floor is that plain tone.
 - **Relief is exaggerated.** At true scale even the deepest trench would be invisible on a globe, so heights are stretched and the methods page says by how much.
@@ -458,7 +458,7 @@ Phase 0 finished on 23 December 2026 and its gate passed. Its measurements, and 
 
 Phase 1 was built on 24 December 2026 and waits at its gate, which needs a newcomer on a real phone and the no-logo test. What was built and measured is in the [Phase 1 report](phase-1-report.md).
 
-Phase 2 began on 24 December 2026, while Phase 1’s gate was still open. Two parts are built. A pin has a history of land, sea and ice, shown as a strip under the timeline, in the readout and in a one-line summary. And the globe itself draws the land, sea and ice of each age on its moving plates, back to 540 million years ago. The seam test meets its rule at 108 of the 109 map ages and misses by one point at 250 million years ago; stills show no seam at any age looked at. It has since been watched on a phone and a computer, and the gate is recorded as met with that miss listed. Today’s coastlines and country borders are drawn over the globe, carried on the plates, and can be turned off. The plates view and the see-through sea floor are not started. See the [Phase 2 report](phase-2-report.md).
+Phase 2 began on 24 December 2026, while Phase 1’s gate was still open. Two parts are built. A pin has a history of land, sea and ice, shown as a strip under the timeline, in the readout and in a one-line summary. And the globe itself draws the land, sea and ice of each age on its moving plates, back to 540 million years ago. The seam test meets its rule at 108 of the 109 map ages and misses by one point at 250 million years ago; stills show no seam at any age looked at. It has since been watched on a phone and a computer, and the gate is recorded as met with that miss listed. Today’s coastlines and country borders are drawn over the globe, carried on the plates, and can be turned off. The plates view is built: one switch fades the terrain and shows each plate in a tint, its boundaries by kind and streaks of its motion, checked against pyGPlates at 25 ages. It has not yet been looked at on a real device. The see-through sea floor is not started. See the [Phase 2 report](phase-2-report.md).
 
 ### Risks
 

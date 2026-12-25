@@ -130,6 +130,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .stage-controls { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; justify-content: space-between; gap: 14px; pointer-events: none; }
 .stage-control { min-height: 32px; padding: 0 2px; font-size: 12px; pointer-events: auto; }
 #app[data-state='loading'] .stage-controls, #app[data-state='unsupported'] .stage-controls { display: none; }
+/* The switch for the plates view: a paper button in the stage's top left corner, where the round globe leaves room. */
+.stage-switch { position: absolute; left: 0; top: 0; z-index: 3; height: 28px; padding: 0 9px; font-size: 12px; }
+.stage-switch[aria-pressed='true'] { background: var(--ink); color: var(--paper); box-shadow: 0 2px 0 rgba(27, 29, 30, 0.35); }
+.stage-switch[aria-busy='true'] { opacity: 0.6; }
+#app[data-state='loading'] .stage-switch, #app[data-state='unsupported'] .stage-switch { display: none; }
 #overlay { cursor: grab; touch-action: none; }
 #overlay:active { cursor: grabbing; }
 /* the fade would take the focus ring with it, so the ring is drawn on the stage */
@@ -291,6 +296,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* the two keys, the sea strip's and the certainty line's, share a row where there is room */
 .legends { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 56px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
+/* the plates view's key: the boundary symbols as the globe draws them */
+.sign { flex: 0 0 auto; width: 26px; height: 10px; fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.sign .solid { fill: var(--ink); stroke: none; }
+.sign .faint { opacity: 0.45; }
 .line { display: inline-block; width: 18px; height: 0; border-top: 3px solid var(--ink); }
 
 .credit { grid-area: credit; font-size: 12px; line-height: 1.4; color: var(--ink-soft); }
@@ -329,7 +338,8 @@ dialog::backdrop { background: rgba(27, 29, 30, 0.45); }
 /* Room to spare: the card docks at the side and the globe takes the rest. */
 @media (min-width: 860px) and (min-height: 520px) {
   /* the stage is wide here and its left corner is clear, so the two sit together */
-  .stage-controls { right: auto; justify-content: flex-start; }
+  .stage-controls { left: 112px; right: auto; justify-content: flex-start; }
+  .stage-switch { top: auto; bottom: 3px; }
   #app {
     grid-template-columns: minmax(330px, 400px) minmax(0, 1fr);
     grid-template-rows: auto auto minmax(0, 1fr) auto auto;
