@@ -969,7 +969,7 @@ function bindUi() {
     const big = e.shiftKey ? 10 : 1;
     if (e.key === 'ArrowLeft') stepTime(big);
     else if (e.key === 'ArrowRight') stepTime(-big);
-    else if (e.key === 'Home' && e.target === el.track) { stepTime(SPAN); }
+    else if (e.key === 'Home' && e.target === el.track) { stepTime(SPAN - state.target); }       // to the oldest age, from either side of today
     else if (e.key === 'End' && e.target === el.track) { stepTime(state.target > 0 ? -state.target : -FUTURE); }       // to today, then to the end of the future
     else if (e.key === ' ') {
       if (state.playing) stopPlaying();
