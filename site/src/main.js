@@ -16,7 +16,8 @@ import { aheadRotation, blockAt, blockCaps, blockMasks, blockUnder, landInView, 
 import { findCrust, loadMesh } from './geo/mesh.js';
 import { CERTAINTY, FORK, FUTURE, PERIODS, SPAN, ageToTrack, ageToX, ageWords, letteringOn, periodAt, periodAtX, periodSpan, snapAge, trackToAge } from './time.js';
 import { coordinateName, readout, readoutAhead } from './readout.js';
-import { NEAR_FUTURE, NOT_A_FORECAST, SCENARIOS, SCENARIO_MORE, SHARED, aheadLimit, branchOffset, scenarioNamed } from './scenarios.js';
+import { NEAR_FUTURE, NOT_A_FORECAST, SCENARIOS, SHARED, aheadLimit, branchOffset, scenarioNamed } from './scenarios.js';
+import { buildFutures } from './futures-sheet.js';
 import { PERIOD_NOTES } from './period-notes.js';
 import { Places, placeLabel } from './places.js';
 import { NONE, SEA_WORDS, Sea, readingAt, seaSummary, spans } from './sea.js';
@@ -45,6 +46,7 @@ const el = {
   playPast: $('play-past'), playToday: $('play-today'), credit: $('credit'),
   sources: $('sources'), sourceList: $('source-list'), loadingWords: $('loading-words'),
   past: $('past'), fork: $('fork'), scenarios: $('scenarios'), faceLand: $('face-land'), goAhead: $('go-ahead'),
+  futures: $('futures'), scenarioMore: $('scenario-more'),
 };
 
 const state = {
@@ -431,9 +433,10 @@ function besideTime(shown) {
     const { name, color } = periodAt(shown);
     return { name, color, ...PERIOD_NOTES[name] };
   }
+  // ahead of today "More" opens the scenario's card on the Four futures sheet, not a page elsewhere
   const s = scenarioNamed(state.scenario);
-  if (!s) return { ...NEAR_FUTURE, color: null, more: SCENARIO_MORE };
-  return { name: s.name, color: null, note: `${s.note} ${NOT_A_FORECAST}`, more: SCENARIO_MORE };
+  if (!s) return { ...NEAR_FUTURE, color: null, card: 'the four scenarios' };
+  return { name: s.name, color: null, note: `${s.note} ${NOT_A_FORECAST}`, card: `what ${s.name} assumes` };
 }
 
 function setAgeUi(age) {
@@ -446,8 +449,13 @@ function setAgeUi(age) {
     el.periodChip.style.background = beside.color ?? '';
     el.periodChip.classList.toggle('sketch', !beside.color);       // no period has a color yet; the chip is hatched like the sketch
     el.periodNote.textContent = beside.note;
-    el.periodMore.textContent = beside.more[0];
-    el.periodMore.href = beside.more[1];
+    el.periodMore.hidden = Boolean(beside.card);
+    el.scenarioMore.hidden = !beside.card;
+    if (beside.card) el.scenarioMore.textContent = beside.card;
+    else {
+      el.periodMore.textContent = beside.more[0];
+      el.periodMore.href = beside.more[1];
+    }
   }
   el.handle.style.left = `${(ageToTrack(age, pastShare) * 100).toFixed(3)}%`;
   // past the fork the handle rides the picked scenario's branch
@@ -527,6 +535,23 @@ function chooseScenario(key) {
   requestFrame();
 }
 
+// From a scenario's card: put that scenario on the globe. Past the fork that is a change of scenario
+// where time stands. Short of the fork, time runs to the scenario's end with no stop there: the pick
+// has just been made, by name. From the past, time first comes to today, as a cut.
+function showScenario(key) {
+  el.futures.close();
+  if (!ahead.data || !scenarioNamed(key)) return;
+  const short = state.target > -FORK + 0.5;
+  if (state.playing) stopPlaying();
+  if (state.target > 0) {
+    state.target = 0;
+    state.age = 0;
+  }
+  chooseScenario(key);
+  const limit = aheadLimit(key);
+  if (short && !state.playing) play(-1, { stopAt: -limit, rate: Math.max(4, limit / FIRST_RUN_SECONDS), through: true });
+}
+
 // Into the future from wherever time stands: to the fork, or along the picked scenario to its end.
 async function intoFuture() {
   if (!ahead.data) {
@@ -550,12 +575,13 @@ function cancelFlight() {
   state.flight = null;
 }
 
-function play(direction, { stopAt = null, rate = null } = {}) {
+// through: the run does not stop at the fork, because a scenario has just been asked for by name.
+function play(direction, { stopAt = null, rate = null, through = false } = {}) {
   touched();
   cancelFlight();
   if (direction > 0 && state.target >= SPAN) return;
   if (direction < 0 && state.target <= -limitAhead()) {
-    if (!ahead.data) loadAhead().then(() => play(direction, { stopAt, rate })).catch(() => toast('The future scenarios did not load. Check the connection and try again.'));
+    if (!ahead.data) loadAhead().then(() => play(direction, { stopAt, rate, through })).catch(() => toast('The future scenarios did not load. Check the connection and try again.'));
     else if (!state.scenario) askScenario();
     return;
   }
@@ -564,7 +590,7 @@ function play(direction, { stopAt = null, rate = null } = {}) {
   // So is the fork, for a run that comes to it from today's side, whether or not a scenario has been
   // picked before: it is where one is picked, and the one place a pick can be changed before time runs on.
   const nearSide = state.target > -FORK + 0.5;
-  if (direction < 0 && state.target <= 0 && nearSide && stopAt !== null && stopAt < -FORK) stopAt = -FORK;
+  if (!through && direction < 0 && state.target <= 0 && nearSide && stopAt !== null && stopAt < -FORK) stopAt = -FORK;
   state.stopAt = stopAt;
   state.end = stopAt ?? (direction > 0 ? (state.target < 0 ? 0 : SPAN) : (state.target > 0 ? 0 : (nearSide ? -FORK : -limitAhead())));
   state.ownPace = rate !== null;
@@ -964,7 +990,7 @@ function bindUi() {
     announce();
   };
   const onKey = (e) => {
-    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLButtonElement && e.key === ' ' || el.sources.open) return;
+    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLButtonElement && e.key === ' ' || el.sources.open || el.futures.open) return;
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     const big = e.shiftKey ? 10 : 1;
     if (e.key === 'ArrowLeft') stepTime(big);
@@ -1122,6 +1148,19 @@ function bindUi() {
     }, { maximumAge: 600000, timeout: 10000 });
   });
 
+  // The Four futures sheet: a card for each scenario. It opens at the card asked for, or at the top.
+  const futures = buildFutures($('futures-body'), { show: showScenario });
+  const openFutures = (key = null) => {
+    setNoteOpen(false);
+    el.futures.showModal();
+    const card = futures.at(key);
+    if (card) card.scrollIntoView({ block: 'start' });
+    else el.futures.scrollTop = 0;
+  };
+  el.scenarioMore.addEventListener('click', () => openFutures(state.scenario));
+  $('about-scenarios').addEventListener('click', () => openFutures());
+  $('close-futures').addEventListener('click', () => el.futures.close());
+  el.futures.addEventListener('click', (e) => { if (e.target === el.futures) el.futures.close(); });
   $('open-sources').addEventListener('click', () => el.sources.showModal());
   $('close-sources').addEventListener('click', () => el.sources.close());
   el.sources.addEventListener('click', (e) => { if (e.target === el.sources) el.sources.close(); });
