@@ -34,6 +34,7 @@ const LIGHT = new Vector3(-0.52, 0.58, 0.63).normalize();
 const SHARED = /* glsl */ `
   uniform vec3 uLight;
   uniform float uShine;
+  const vec3 LUMA = vec3(0.299, 0.587, 0.114);
   uniform float uDensity;        // the display's pixels to one screen pixel
   uniform float uLatitude;       // 1 draws the latitude lines, 0 leaves them out
   uniform sampler2D uPlateMap;   // each plate filled with its tint, as a flat picture of the globe at this age
@@ -200,6 +201,13 @@ const PLATE_FRAGMENT = /* glsl */ `
       float land = clamp(z / max(fwidth(z), 1.0) + 0.5, 0.0, 1.0);        // a shoreline about a pixel soft
       vec3 dry = landTint(max(z, 0.0)) * (0.80 + 0.62 * shade(slope, ${(LAND_EXAGGERATION * 3).toFixed(1)}));
       vec3 sea = seaTint(max(-z, 0.0)) * (0.92 + 0.55 * shade(slope, ${(SEA_EXAGGERATION * 3).toFixed(1)}));
+      // Sea floor that still exists keeps its measured shapes as it rides back. The old maps give its
+      // depth then, far too coarsely for a seamount; today's picture has the shapes. So what today's
+      // picture shows beyond a broad blur of itself, the ridges, fracture zones and seamount chains,
+      // is laid over the old sea. Only well out from today's shores, where that blur is all water.
+      float shapes = clamp(dot(color, LUMA) / max(dot(textureLod(uRelief, uv, uLod + 3.0).rgb, LUMA), 0.04), 0.55, 1.7);
+      float openSea = smoothstep(0.42, 0.62, textureLod(uWater, uv, uLod + 2.0).r);
+      sea *= mix(1.0, shapes, openSea);
       color = mix(color, mix(sea, dry, land), past);
       shine = mix(shine, seaShine(z, land), past);
       ice = mask.y * uMaps;

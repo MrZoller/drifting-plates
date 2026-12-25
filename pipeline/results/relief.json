@@ -6,7 +6,17 @@
  ],
  "land_exaggeration": 34.0,
  "sea_exaggeration": 22.0,
- "bytes": 266788,
+ "floor": {
+  "exaggeration": 36.0,
+  "blur_cells": 0.7,
+  "shade": 0.72,
+  "rise_reach_cells": 18,
+  "rise_gain": 1.2,
+  "rise_limit_m": 1500.0
+ },
+ "bytes": 436994,
  "water_bytes": 49026,
- "land_share": 0.3203
+ "land_share": 0.3203,
+ "deep_floor_contrast": 0.11,
+ "deep_floor_contrast_before_the_floor_was_repainted": 0.0511
 }

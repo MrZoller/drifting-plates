@@ -32,7 +32,7 @@ The backdrop is two flat tones that meet behind the globe, like a table's far ed
 ### The globe
 
 - Land runs from `#C9D2B2` in the lowlands through `#E6DCBA` to `#F8F4EC` on the highest ground.
-- Sea floor runs from `#A9DCD0` on the shelves to `#1A6074` on the deep plains and `#124F62` in the trenches, so ridges and trenches show through the water.
+- Sea floor runs from `#A9DCD0` on the shelves to `#1A6074` on the deep plains and `#124F62` in the trenches, so ridges and trenches show through the water. The tint follows depth, pushed lighter on a rise and darker in a deep by 1.2 times how far the spot stands from the floor around it, and the floor is shaded from the grid nearly as it comes. In the past, floor that still exists keeps these shapes, laid over the depth the old maps give it.
 - Lost sea floor, which has since sunk into the mantle, is one plain tone, `#1E6477`.
 - Relief is shaded as if lit from the north-west, the convention on printed relief maps, and stretched about 34 times on land so that it reads.
 - One studio light from the upper left gives the water a small highlight. The light stays put as the globe turns.
