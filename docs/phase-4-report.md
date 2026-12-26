@@ -87,7 +87,7 @@ The spec asks for two stories at launch, for a visitor who would sooner be shown
 
 ![On a phone: the way in beside "Pick a place", and two steps of the story](img/story.webp)
 
-The link at the top right of the card now always changes what the card is for: "Show me a story", "Change place" or "Leave story".
+The link at the top right of the card now always changes what the card is for: "Show me a story", "Change place" (since renamed "Remove pin", see the end of this report) or "Leave story".
 
 ### The eight steps, and what each rests on
 
@@ -228,4 +228,15 @@ On a short phone the row of scenario buttons joins the keys in stepping aside du
 
 - A real phone, a screen reader, and a geoscientist's reading of the seven steps.
 - Whether the quick run back to the fork reads as "another road from the same start" or just as a flicker. That is for a person to say.
+
+## A change after trying the stories: "Remove pin"
+
+On 25 December 2026 the question came up whether a place, once picked, can be cleared so that nothing is selected. It could: "Change place" removed the pin and its trail and brought back the form. Two things hid that.
+
+- **The label** said a place can only be swapped for another. It is now "Remove pin", the pair of the form's "Drop a pin". To change place, tap the globe, or remove the pin and type a new one.
+- **On a phone the link put the cursor in the text box**, so the keyboard came up as if a place had to be typed. On a touch screen the card now takes the focus and the keyboard stays down. With a mouse and keyboard the cursor still lands in the box.
+
+A screen reader is told "Pin removed." A pin dropped with no run to follow it, as by a tap, is now announced with its place at that time, so that line does not linger.
+
+Checked in a headless browser as a phone and as a computer: after "Remove pin" there is no pin, no trail and no place in the link; the phone's focus is on the card and the computer's is in the box. One new test holds the two labels together.
 
