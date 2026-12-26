@@ -353,7 +353,7 @@ Phase 0 ran the point test once, with a small copy of the math written for the p
 | --- | --- | --- |
 | Point test | The site pins 500 places and moves each to as many as 60 ages: 20 whole ages, 20 half-way between, 20 just beside moments where a plate changes course. The 300 hardest plate-moments found by scanning every plate are added. pyGPlates works out the same answers afresh from the model's files | Any pair is more than 10 km apart; the site has no answer where pyGPlates has one; fewer than 98% of places land on the plate pyGPlates gives; or a place on a neighboring plate lies more than 5 km from its plate's edge |
 | Known events | Twelve textbook facts, in `site/checks/known-events.json`, each measured on the globe as a pin would be | Any fact does not hold, or the globe has no ground for a place at that age |
-| Independent check | The site's answers for 20 cities at five ages, against the GPlates Web Service, which shares no code or files with this build | Any pair is more than 10 km apart. If the service cannot be reached the check is recorded as not run |
+| Independent check | The site's answers for 20 cities at five ages, against the GPlates Web Service, which shares no code or files with this build | Any pair is more than 10 km apart, or the service places a city the site has no ground for. If the service cannot be reached the check is recorded as not run |
 | Picture test | The site is built and opened in headless Chromium with software drawing. The globe is drawn at 12 key ages and each picture is compared with the one kept from the build before, in `pipeline/results/pictures/` | More than 0.2% of a picture's pixels moved by more than 24 levels of 255, or its average moved by more than 1. Without Playwright the check is recorded as not run |
 
 `python3 pipeline/build.py` now ends with `pipeline/check.py`. The record of the last run is `pipeline/results/accuracy.json`.
@@ -370,7 +370,7 @@ Phase 0 ran the point test once, with a small copy of the math written for the p
 - **Point test: passes.** The worst of 23,505 pairs is 3.817 km, against a limit of 10. These are Phase 0's figures to within a rounding, which is what should happen: the site ships Phase 0's keyframes unchanged, and the page's code is the same arithmetic.
 - **496 of the 500 places land on the plate pyGPlates gives.** The other 4 lie between 1.68 and 2.42 km from the edge of their plate. The site's outlines are simplified by up to 2 km and grown by 3 km so that no gaps open, so a point that close to an edge can fall on either side. They are counted and held to the 5 km rule, not compared.
 - **Known events: all twelve hold**, after one change, below.
-- **Independent check: passes.** The service placed 85 of the 100 city-ages; the rest it does not place that far back. The worst difference from the site's answer is 0.87 km. Phase 0 measured 0.07 km between the service and pyGPlates; the rest is the keyframes' own 1 km allowance.
+- **Independent check: passes.** The service placed 85 of the 100 city-ages; the rest it does not place that far back, and the site has no ground for any of those 15 either. The worst difference from the site's answer is 0.87 km. Phase 0 measured 0.07 km between the service and pyGPlates; the rest is the keyframes' own 1 km allowance.
 - **Picture test: twelve pictures kept.** A second run found all twelve identical to the first, to the pixel.
 
 ![The twelve views of the picture test](img/picture-test.webp)
@@ -386,7 +386,7 @@ The fact is now measured from Miami to Bissau, about 380 km down the same coast,
 ### What runs where
 
 - **On the machine that builds the data:** all four checks, and the site's tests, 27 of which read the bundle when this part was written. Three are new tests of the checks themselves: that the known events hold, that the point test fails a pair too far apart, a plate it cannot answer and a place on the wrong plate, and that the record is of the bundle on that machine.
-- **On GitHub:** pyGPlates and the datasets are not there, so the checks themselves do not run. A test of the record does: a pull request whose `accuracy.json` shows a miss, or fewer than 500 places, 60 ages or 300 hard cases, fails. Another holds the figures on the methods page to that record.
+- **On GitHub:** pyGPlates and the datasets are not there, so the checks themselves do not run. A test of the record does: a pull request whose `accuracy.json` shows a miss, or fewer than 500 places, 60 ages or 300 hard cases, fails. Another holds the figures on the methods page to that record. How the independent check is judged needs neither, so it is in a module of its own (`pipeline/service.py`) with seven tests that do run there. A review of the pull request found that a city the site had lost was only left out of the comparison; it is now a miss.
 
 ### The methods page
 

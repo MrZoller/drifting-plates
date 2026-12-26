@@ -79,6 +79,8 @@ test('the build\'s record of its accuracy checks shows every check that ran pass
   // the two checks that need other tools may not have run on a given machine; if they ran, they passed
   const service = record.independent_check;
   if (service.ran) assert.ok(service.passed && service.worst_km <= LIMIT_KM && service.compared >= 50, `${service.worst_km} km over ${service.compared}`);
+  // a city the service places and the site has lost is a miss by itself, not one pair fewer to compare
+  if (service.ran) assert.ok(service.site_has_no_ground === 0 && service.rows.every((r) => !('site' in r)));
   const pictures = record.picture_test;
   if (pictures.ran) assert.ok(pictures.passed && pictures.views === 12);
 });

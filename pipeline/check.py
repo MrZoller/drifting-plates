@@ -9,8 +9,9 @@ The spec lists five. Four run here, on the finished bundle, with the site's own 
                      more than 10 km.
   Known events       Twelve textbook facts must hold (site/checks/known-events.json).
   Independent check  The site's answers for 20 cities at five ages are compared with the GPlates Web
-                     Service, which shares no code or files with this build. If the service cannot be
-                     reached the check is recorded as not run; it does not fail the build.
+                     Service, which shares no code or files with this build. A city the service places
+                     and the site has no ground for is a miss. If the service cannot be reached the
+                     check is recorded as not run; it does not fail the build.
   Picture test       The globe is drawn at 12 key ages and compared with the pictures kept from the
                      build before (pipeline/pictures.py). Needs Playwright; recorded as not run without it.
 
@@ -34,6 +35,7 @@ import pygplates
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from lib import BUILD, EARTH_RADIUS_KM, MODEL, OUT, REPO, RESULTS, SPAN_MA, load_model, model_files, sha256, write_json  # noqa: E402
 from common import PLACES, haversine_km  # noqa: E402
+from service import judge  # noqa: E402
 
 LIMIT_KM = 10.0
 EDGE_KM = 5.0             # the site's plate outlines are simplified by up to 2 km and grown by 3 km
@@ -96,30 +98,19 @@ def site_answers(ref):
 
 
 def independent(positions):
-    """The site's answers against the GPlates Web Service."""
+    """The site's answers against the GPlates Web Service. How they are judged is in service.py."""
     lons = ','.join(str(lon) for _, lon, _ in PLACES)
     lats = ','.join(str(lat) for _, _, lat in PLACES)
-    rows, worst = [], 0.0
+    answers = {}
     try:
         for age in SERVICE_AGES:
             url = f'{SERVICE}?lons={lons}&lats={lats}&time={age}&model={SERVICE_MODEL}'
             with urllib.request.urlopen(url, timeout=60) as reply:
-                coords = json.load(reply)['coordinates']
-            for place, c in zip(positions, coords):
-                ours = place['at'][str(age)]
-                if c is None or c[0] is None or abs(c[0]) > 360 or abs(c[1]) > 90:
-                    rows.append({'place': place['name'], 'age': age, 'service': 'does not place it at this age'})
-                elif ours is None:
-                    rows.append({'place': place['name'], 'age': age, 'site': 'has no ground for it at this age'})
-                else:
-                    km = haversine_km(ours[0], ours[1], c[0], c[1])
-                    worst = max(worst, km)
-                    rows.append({'place': place['name'], 'age': age, 'km_apart': round(km, 2)})
+                answers[age] = json.load(reply)['coordinates']
+        judged = judge(positions, answers, LIMIT_KM, haversine_km)
     except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as err:
-        return {'ran': False, 'why': f'the GPlates Web Service could not be reached: {err}', 'passed': None}
-    compared = [r for r in rows if 'km_apart' in r]
-    return {'ran': True, 'service': SERVICE, 'model': SERVICE_MODEL, 'limit_km': LIMIT_KM, 'asked': len(rows), 'compared': len(compared),
-            'worst_km': round(worst, 2), 'passed': bool(compared) and worst <= LIMIT_KM, 'rows': rows}
+        return {'ran': False, 'why': f'the GPlates Web Service could not be reached, or its answer could not be read: {err}', 'passed': None}
+    return {'ran': True, 'service': SERVICE, 'model': SERVICE_MODEL, **judged}
 
 
 def pictures(accept):
@@ -149,7 +140,8 @@ def main():
           f'{max([p["km_from_the_edge_of_its_plate"] for p in point["places_on_a_neighboring_plate"]], default=0)} km of an edge')
     print(f'known events: {known["held"]} of {len(known["events"])} hold')
     service = {'ran': False, 'why': 'switched off with --no-service', 'passed': None} if '--no-service' in flags else independent(site['positions'])
-    print('independent check: ' + (f'worst {service["worst_km"]} km over {service["compared"]} pairs' if service['ran'] else service['why']))
+    print('independent check: ' + (f'worst {service["worst_km"]} km over {service["compared"]} pairs; the site has no ground for {service["site_has_no_ground"]} that the service places'
+                                   if service['ran'] else service['why']))
     drawn = {'ran': False, 'why': 'switched off with --no-pictures', 'passed': None} if '--no-pictures' in flags else pictures('--accept-pictures' in flags)
     if not drawn['ran']:
         print('picture test: ' + drawn['why'])

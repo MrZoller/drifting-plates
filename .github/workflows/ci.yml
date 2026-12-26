@@ -53,3 +53,6 @@ jobs:
       - name: Check that the Python scripts compile
         working-directory: .
         run: python3 -m compileall -q pipeline phase0 passes
+      - name: Test the Python that needs no data
+        working-directory: .
+        run: python3 -m unittest discover -s pipeline -p 'test_*.py'

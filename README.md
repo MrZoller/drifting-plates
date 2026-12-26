@@ -102,6 +102,7 @@ pipeline/                    builds the data bundle the site loads
   future.py                  the four future scenarios: where each puts each continent, and which continent a place rides
   check.py                   the accuracy checks, the build's last step: the point test, known events, the web service, the pictures
   pictures.py                the picture test: the globe at 12 key ages against the pictures kept from the build before
+  service.py                 how the comparison with the web service is judged, and test_service.py, its tests
   sources.json               what each layer is made from
   results/                   numbers from the last build, the record of its accuracy checks, and the kept pictures
 passes/                      the speed, device, access, browser and tap passes, run in real browser engines

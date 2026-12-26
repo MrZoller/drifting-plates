@@ -226,6 +226,8 @@
   "asked": 100,
   "compared": 85,
   "worst_km": 0.87,
+  "site_has_no_ground": 0,
+  "only_the_site_places": 0,
   "passed": true,
   "rows": [
    {
@@ -426,7 +428,8 @@
    {
     "place": "Anchorage",
     "age": 100,
-    "service": "does not place it at this age"
+    "service": "does not place it at this age",
+    "site_agrees": true
    },
    {
     "place": "San Antonio",
@@ -441,7 +444,8 @@
    {
     "place": "Dakar",
     "age": 250,
-    "service": "does not place it at this age"
+    "service": "does not place it at this age",
+    "site_agrees": true
    },
    {
     "place": "New York",
@@ -526,7 +530,8 @@
    {
     "place": "Anchorage",
     "age": 250,
-    "service": "does not place it at this age"
+    "service": "does not place it at this age",
+    "site_agrees": true
    },
    {
     "place": "San Antonio",
@@ -541,7 +546,8 @@
    {
     "place": "Dakar",
     "age": 400,
-    "service": "does not place it at this age"
+    "service": "does not place it at this age",
+    "site_agrees": true
    },
    {
     "place": "New York",
@@ -586,7 +592,8 @@
    {
     "place": "Tokyo",
     "age": 400,
-    "service": "does not place it at this age"
+    "service": "does not place it at this age",
+    "site_agrees": true
    },
    {
     "place": "Sydney",
@@ -626,7 +633,8 @@
    {
     "place": "Anchorage",
     "age": 400,
-    "service": "does not place it at this age"
+    "service": "does not place it at this age",
+    "site_agrees": true
    },
    {
     "place": "San Antonio",
@@ -636,12 +644,14 @@
    {
     "place": "Miami",
     "age": 540,
-    "service": "does not place it at this age"
+    "service": "does not place it at this age",
+    "site_agrees": true
    },
    {
     "place": "Dakar",
     "age": 540,
-    "service": "does not place it at this age"
+    "service": "does not place it at this age",
+    "site_agrees": true
    },
    {
     "place": "New York",
@@ -651,7 +661,8 @@
    {
     "place": "Halifax",
     "age": 540,
-    "service": "does not place it at this age"
+    "service": "does not place it at this age",
+    "site_agrees": true
    },
    {
     "place": "Casablanca",
@@ -661,7 +672,8 @@
    {
     "place": "London",
     "age": 540,
-    "service": "does not place it at this age"
+    "service": "does not place it at this age",
+    "site_agrees": true
    },
    {
     "place": "Moscow",
@@ -686,12 +698,14 @@
    {
     "place": "Tokyo",
     "age": 540,
-    "service": "does not place it at this age"
+    "service": "does not place it at this age",
+    "site_agrees": true
    },
    {
     "place": "Sydney",
     "age": 540,
-    "service": "does not place it at this age"
+    "service": "does not place it at this age",
+    "site_agrees": true
    },
    {
     "place": "Hobart",
@@ -701,7 +715,8 @@
    {
     "place": "Cape Town",
     "age": 540,
-    "service": "does not place it at this age"
+    "service": "does not place it at this age",
+    "site_agrees": true
    },
    {
     "place": "Nairobi",
@@ -721,12 +736,14 @@
    {
     "place": "Lima",
     "age": 540,
-    "service": "does not place it at this age"
+    "service": "does not place it at this age",
+    "site_agrees": true
    },
    {
     "place": "Anchorage",
     "age": 540,
-    "service": "does not place it at this age"
+    "service": "does not place it at this age",
+    "site_agrees": true
    }
   ]
  },
