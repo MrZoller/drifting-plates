@@ -5,6 +5,7 @@
 import '@fontsource-variable/bricolage-grotesque/index.css';
 import '@fontsource-variable/instrument-sans/index.css';
 import './pages.css';
+import { DATA_DIR } from './data-dir.js';
 import { fillLimits } from './limits.js';
 import { creditLine, datasetsOf, longDate } from './manifest.js';
 
@@ -27,7 +28,7 @@ const settle = () => {
 
 if ($('limits')) fillLimits($('limits'));
 if ($('layers')) {
-  fetch(`${import.meta.env.BASE_URL}data/v1/manifest.json`)
+  fetch(`${import.meta.env.BASE_URL}${DATA_DIR}manifest.json`)
     .then((reply) => (reply.ok ? reply.json() : Promise.reject(new Error(String(reply.status)))))
     .then(showManifest)
     .catch(() => {

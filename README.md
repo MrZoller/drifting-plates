@@ -6,7 +6,7 @@ Drifting Plates is a planned 3D globe for driftingplates.com. Pick a place and w
 
 ## Status
 
-Phase 4, the launch, has begun. Its first part is built: a Share control, a link that also keeps which way the globe is turned, and a sheet of ten named moments to jump to, from Rodinia to the fork in the future. So is its second: two guided stories, "Pangaea breaks apart" and "How we know", each in eight steps. Two more stories planned before launch are built as well: "Four futures" and "A sea across Texas". Its third part is built too: a methods page, "How we know, and how this was made", an About page, and a footer line that says whose project this is. So is its fourth. The accuracy checks now run as the last step of the data build, with the site's own code, and fail it on any miss: on the final data the site is within 3.8 km of pyGPlates at 500 places and 60 ages. Four passes, for speed, screen sizes, accessibility and other browser engines, found and fixed what they could without real devices: a first visit now downloads 2.2 MB by itself, every view fits its screen on 33 screens, and the globe can be turned from the keyboard. Still to do: the hosting, and going public. See the [Phase 4 report](docs/phase-4-report.md).
+Phase 4, the launch, has begun. Its first part is built: a Share control, a link that also keeps which way the globe is turned, and a sheet of ten named moments to jump to, from Rodinia to the fork in the future. So is its second: two guided stories, "Pangaea breaks apart" and "How we know", each in eight steps. Two more stories planned before launch are built as well: "Four futures" and "A sea across Texas". Its third part is built too: a methods page, "How we know, and how this was made", an About page, and a footer line that says whose project this is. So is its fourth. The accuracy checks now run as the last step of the data build, with the site's own code, and fail it on any miss: on the final data the site is within 3.8 km of pyGPlates at 500 places and 60 ages. Four passes, for speed, screen sizes, accessibility and other browser engines, found and fixed what they could without real devices: a first visit now downloads 2.2 MB by itself, every view fits its screen on 33 screens, and the globe can be turned from the keyboard. Its fifth part is built on this repository's side: the site is set up to be hosted on Cloudflare, which builds it from this repository, with the data bundle now committed here, and a host pass checks a deployed address against the rules the host is given. The steps in the Cloudflare account are in the [hosting guide](docs/hosting.md). Still to do: going public. See the [Phase 4 report](docs/phase-4-report.md).
 
 Phase 2 is built. With a pin placed, the site shows when that place was land, shallow sea, deep ocean or under an ice sheet over the last 540 million years. The globe draws the land, sea and ice of each age on its moving plates, with today's coastlines and borders over them to find places by. The seam test that gates the phase meets its rule at 108 of 109 map ages and misses by a point at one, and the globe has been watched on a phone and a computer. A plates view fades the terrain and shows each plate, its boundaries by kind and streaks of its motion; it is checked against pyGPlates. The sea floor's ridges, seamount chains and trenches show through the water, today and, on floor that still exists, back in time. See the [Phase 2 report](docs/phase-2-report.md).
 
@@ -18,25 +18,34 @@ Phase 0, the data spike, is done and its gate passed. See the [Phase 0 report](d
 
 ## Run it
 
-The site needs a data bundle, which is built from the published datasets and is not committed.
+The data bundle the site loads is committed, in `site/public/data/v1`, so the site runs from a fresh clone:
+
+```
+cd site
+npm install
+npm run dev                      # the site, at the address Vite prints
+npm test                         # the site's own checks, including against pyGPlates' answers
+npm run build                    # the static site, in site/dist
+npm run host                     # the built site, served as Cloudflare will serve it
+```
+
+Rebuilding the bundle needs the published datasets:
 
 ```
 python3 phase0/fetch.py          # download the datasets (about 300 MB, 3 GB unpacked) into phase0/data
 (cd site && npm install)         # the site's packages; the build's last step uses them
 python3 pipeline/build.py        # build the bundle into site/public/data/v1, then run the accuracy checks on it
-cd site
-npm run dev                      # the site, at the address Vite prints
-npm test                         # the site's own checks, including against pyGPlates
-npm run build                    # the static site, in site/dist
 ```
+
+A rebuilt bundle is committed whole. The built site serves it from a folder named after its contents, so nothing else has to change.
 
 The pipeline needs Python with pygplates, numpy, shapely, mapbox_earcut, opencv, netCDF4 and Pillow, and Node for its last step. To keep the datasets somewhere else, set `DRIFTING_PLATES_DATA`.
 
 The build ends with the accuracy checks (`pipeline/check.py`), run with the site's own code on the bundle just built, and fails on any miss: the point test against pyGPlates, twelve known events, a comparison with the GPlates Web Service, and a picture test at 12 key ages. The picture test needs Playwright (`pip install playwright`, then `playwright install chromium`); without it, or without a network for the web service, that one check is recorded as not run. What the last build found is kept in `pipeline/results/accuracy.json`. When a picture is meant to change, look at the new ones and run `python3 pipeline/check.py --accept-pictures`.
 
-Five passes stand in for people with real devices: `python3 passes/run.py --stories` opens the built site in headless browsers and checks its speed, its fit on 33 screens, its accessibility, two more browser engines, and what a tap does while the place list is still on its way. They need Playwright (`playwright install chromium firefox webkit`). Each keeps a record in `passes/results/`, and each says in its own header what it cannot see.
+Five passes stand in for people with real devices: `python3 passes/run.py --stories` opens the built site in headless browsers and checks its speed, its fit on 33 screens, its accessibility, two more browser engines, and what a tap does while the place list is still on its way. They need Playwright (`playwright install chromium firefox webkit`). Each keeps a record in `passes/results/`, and each says in its own header what it cannot see. A sixth, `python3 passes/host.py <address>`, is pointed at a deployed copy of the site and asks the host itself whether it serves the site as `site/public/_headers` and the rest say it should.
 
-Every pull request, and every push to `main`, runs the site's tests and build on GitHub (`.github/workflows/ci.yml`). The twenty-eight tests that read the data bundle, two against pyGPlates, three of the accuracy checks, one of how the bundle is packed, two of the sea and ice history, two of the globe's pictures, three of the plates view, ten of the future scenarios, one of the named moments and four of the stories' steps, run only on a machine that has built it.
+Every pull request, and every push to `main`, runs all of the site's tests and its build on GitHub (`.github/workflows/ci.yml`), then serves the build with Cloudflare's local server and runs the host pass against it, without its browser check. Cloudflare builds and deploys `main` itself; the [hosting guide](docs/hosting.md) has the setup.
 
 ## Read first
 
@@ -45,6 +54,7 @@ Every pull request, and every push to `main`, runs the site's tests and build on
 - [Phase 3 report](docs/phase-3-report.md): the four future scenarios as data, a correction to Phase 0, and the future on the site: the forked timeline, the sketch on the globe, and pins that follow their block.
 - [Phase 2 report](docs/phase-2-report.md): the sea history and the globe's picture of the past, how they are made, the seam test, and what they cannot say.
 - [Phase 1 report](docs/phase-1-report.md): what was built, what was measured, and what the gate still needs.
+- [Hosting guide](docs/hosting.md): how the site is hosted on Cloudflare, what the host is told, the one-time steps in the account, and how to check a deployed address.
 - [Design system](docs/design-system.md): the look and the voice, written down so new screens match.
 - [Phase 0 report](docs/phase-0-report.md): what the real data showed, the gate result, and the changes it led to.
 - [Survey of existing sites](docs/research/existing-sites.md): what was tested on 21 December 2026, what each site does well, and what to learn from it.
@@ -74,10 +84,11 @@ The site replays reconstructions published by geoscientists. It does not run its
 
 ```
 README.md
-.github/workflows/ci.yml     the tests and build that run on every pull request
+.github/workflows/ci.yml     the tests, the build and the host check that run on every pull request
 docs/
   spec.md                    product spec, exported from the working doc
   design-system.md           color, type, line language, motion and voice
+  hosting.md                 how the site is hosted, and the steps in the Cloudflare account
   phase-0-report.md          findings of the data spike
   phase-1-report.md          the core globe: what was built and measured
   phase-2-report.md          the past on the globe: sea and ice history, outlines, the plates view, the sea floor
@@ -112,12 +123,17 @@ passes/                      the speed, device, access, browser and tap passes, 
   access.py                  an audit of every view, a walk with the keyboard alone, color blindness and contrast
   browsers.py                the same short visit in Firefox and in WebKit
   taps.py                    a tap on the globe while the place list is slow: only the pin's name may wait
+  host.py                    a deployed address: files, what may be kept, what is missing, headers, search engines
   results/                   the record of the last run of each
 site/                        the site: plain JavaScript modules, Three.js, built with Vite
   src/geo/                   plate-motion math and the crust lookup
   src/globe/                 renderer, controls, the pin and trail overlay
   src/                       time, readout sentences, place search, sea history, the page itself
   checks/                    the accuracy checks' side that runs the site's own code, and the list of known events
+  public/data/v1/            the data bundle, built by the pipeline and committed
+  public/_headers            what the host tells browsers: what to keep, the security headers (and _redirects, 404.html, robots.txt)
+  host/missing.js            the one script that runs on the host: the answer for an address with no file
+  wrangler.jsonc             what Cloudflare deploys
   tests/                     run with npm test
   mark/make.py               draws the mark and the tab and home-screen icons made from it
 ```

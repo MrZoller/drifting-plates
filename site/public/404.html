@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found | Drifting Plates</title>
+<meta name="theme-color" content="#DDE2E3">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<!-- The host serves this page for any address that has no file, whatever folder the address names.
+     So its links start at the site's root, and its few styles are here, not in a built stylesheet
+     whose name changes. The colors and the sheet are the reading pages' (src/tokens.css, src/pages.css). -->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #1b1d1e; background: #dde2e3; font: 16.5px/1.5 'Instrument Sans Variable', 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-text-size-adjust: 100%; }
+  h1, p { margin: 0; }
+  a { color: #14586b; text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { color: #0b3a47; }
+  a:focus-visible { outline: 2px solid #14586b; outline-offset: 2px; border-radius: 2px; }
+  .page { max-width: 47rem; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+  .page-bar { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding: 10px 0 18px; }
+  .wordmark { font-family: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Arial Narrow', system-ui, sans-serif; font-size: 20px; font-weight: 800; letter-spacing: -0.3px; color: #1b1d1e; text-decoration: none; }
+  .wordmark:hover { color: #1b1d1e; text-decoration: underline; text-underline-offset: 4px; }
+  .page-nav { display: flex; gap: 18px; font-size: 15px; font-weight: 600; }
+  .sheet-page { background: #fbfaf7; border: 1px solid #1b1d1e; border-radius: 3px; box-shadow: 0 3px 0 #1b1d1e; padding: clamp(20px, 5vw, 44px) clamp(18px, 5vw, 48px) clamp(24px, 5vw, 48px); }
+  h1 { font-family: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Arial Narrow', system-ui, sans-serif; font-size: clamp(34px, 8vw, 52px); font-weight: 800; letter-spacing: -1.4px; line-height: 0.98; text-wrap: balance; }
+  .standfirst { font-size: 19px; line-height: 1.4; font-weight: 500; color: #2e3437; margin-top: 14px; max-width: 34em; text-wrap: pretty; }
+  .go { display: inline-flex; align-items: center; height: 44px; margin-top: 26px; padding: 0 14px; border: 1px solid #1b1d1e; border-radius: 3px; background: #e55a32; color: #1b1d1e; font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 0 3px 0 #1b1d1e; }
+  .go:hover { color: #1b1d1e; }
+  .go:active { transform: translateY(2px); box-shadow: 0 1px 0 #1b1d1e; }
+  .go:focus-visible { outline-color: #1b1d1e; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="page-bar">
+    <a class="wordmark" href="/">Drifting Plates</a>
+    <nav class="page-nav" aria-label="Pages">
+      <a href="/">The globe</a>
+      <a href="/methods.html">Methods</a>
+      <a href="/about.html">About</a>
+    </nav>
+  </header>
+  <main class="sheet-page">
+    <h1>No page at this address</h1>
+    <p class="standfirst">The address may be mistyped, or the page may have moved. The globe, the methods and the story of the project are all still here.</p>
+    <a class="go" href="/">Open the globe</a>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+// How Cloudflare hosts the site: as a Worker that serves the built site in dist/ as static files.
+// Headers are in public/_headers, second addresses in public/_redirects. docs/hosting.md has the
+// whole setup and the steps in the Cloudflare account.
+{
+  // The Worker's name in the Cloudflare account. Cloudflare's builds fail if the two differ.
+  "name": "drifting-plates",
+  "compatibility_date": "2026-12-26",
+  // Runs only for an address that has no file, and answers "not found". Every file is served without it.
+  "main": "host/missing.js",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Leave every address with no file to the script above.
+    "not_found_handling": "none",
+    // Serve each page under its file's name and never redirect: about.html stays about.html.
+    "html_handling": "none"
+  }
+}

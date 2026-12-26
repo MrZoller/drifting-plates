@@ -1,17 +1,19 @@
-# Runs on every pull request and on every push to main: the site's tests, then its build.
+# Runs on every pull request and on every push to main: the site's tests, its build, and a check of
+# how the host would serve that build.
 #
-# Twenty-eight of the site's tests read the data bundle: two compare it with pyGPlates, three run
-# the accuracy checks, one checks how the bundle is packed, two check the sea and ice history, two check the globe's pictures, three check
-# the plates view, ten check the future scenarios, one checks the named moments and four check the
-# stories' steps. The bundle is built by the pipeline from datasets that are not in the repository,
-# so those tests are skipped here and run locally after `python3 pipeline/build.py`.
-# When the bundle has a home this job can fetch it from, they should run here too.
+# The data bundle is in the repository (site/public/data/v1), so every test of the site runs here,
+# the ones that read the bundle among them.
 #
 # The full accuracy checks (the point test against pyGPlates, the known events, the outside web
-# service and the picture test) run as the last step of that build and need pyGPlates, so they do
+# service and the picture test) run as the last step of the data build and need pyGPlates, so they do
 # not run here. What does run here is a test of the record they leave, pipeline/results/accuracy.json:
 # a pull request whose record shows a miss fails. The same holds for the speed, device, access,
 # browser and tap passes (passes/*.py), which need real browser engines: their records are in passes/results/.
+#
+# The host pass is the exception: the part of it that needs no browser runs here, against the built
+# site served by Cloudflare's own local server (wrangler dev). It checks the headers, what a browser
+# may keep, what a missing address answers, and that every data file arrives as its manifest
+# describes. Cloudflare builds and deploys the site itself, from this repository (docs/hosting.md).
 
 name: CI
 
@@ -39,17 +41,22 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version-file: site/.node-version      # the same version Cloudflare's build uses
           cache: npm
           cache-dependency-path: site/package-lock.json
       - name: Install
         run: npm ci
       - name: Test
         run: npm test
-      - name: Say what was not tested
-        run: echo "::notice title=Tests that need the data bundle were skipped::The 28 tests that read the data bundle (two against pyGPlates, three of the accuracy checks, one of how the bundle is packed, two of the sea and ice history, two of the globe's pictures, three of the plates view, ten of the future scenarios, one of the named moments, four of the stories' steps) need the bundle, which is not in the repository. Run them locally after python3 pipeline/build.py."
       - name: Build
         run: npm run build
+      - name: Check how the host would serve it
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          npx wrangler dev --port 8787 --ip 127.0.0.1 > /tmp/wrangler.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://127.0.0.1:8787/index.html && break; sleep 1; done
+          python3 ../passes/host.py http://127.0.0.1:8787 --no-browser || { tail -30 /tmp/wrangler.log; exit 1; }
       - name: Check that the Python scripts compile
         working-directory: .
         run: python3 -m compileall -q pipeline phase0 passes

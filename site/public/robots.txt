@@ -1,0 +1,4 @@
+# Everything here may be read. The addresses that should stay out of search engines (workers.dev)
+# say so in a header on each response, which a crawler can only see if it is allowed to ask.
+User-agent: *
+Allow: /

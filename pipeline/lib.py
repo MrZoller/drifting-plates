@@ -2,7 +2,8 @@
 
 The build reuses Phase 0's dataset loaders and its sampled rotations. Source datasets and
 intermediate files live in $DRIFTING_PLATES_DATA (default phase0/data); nothing there is committed.
-The finished bundle is written to site/public/data/<version>/, which is not committed either.
+The finished bundle is written to site/public/data/<version>/, which is committed: the host builds
+the site from the repository (docs/hosting.md).
 """
 import gzip
 import hashlib

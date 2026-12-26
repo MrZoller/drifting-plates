@@ -1,0 +1,25 @@
+# How Cloudflare serves the built site. Workers static assets reads this file; other hosts ignore it.
+# passes/host.py checks a deployed address against these rules.
+
+# Files whose address changes whenever their contents do, so a browser may keep them for good.
+# Vite names each built file after its contents, and the data bundle is served from a folder named
+# after its manifest (vite.config.js). Pages keep the host's default: check for a newer copy each time.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Every response. The site runs its own scripts and loads its own files, and nothing else: the one
+# outside script allowed is Cloudflare's cookieless page counter, which the host may add to a page.
+# Styles set on elements are allowed because the timeline's bands are colored that way.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+# The address Cloudflare gives the Worker, and the one it gives each preview of a branch, stay out
+# of search engines. Only the site's own domain is meant to be found.
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex
