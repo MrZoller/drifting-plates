@@ -10,7 +10,7 @@ Phase 4 began on 25 December 2026. Its gate is that every accuracy and performan
 | 3 | The methods page, the About page, the footer credit and the licenses line | Built |
 | 4a | The accuracy checks, run on the final data with the site's own code and wired into the build | Built |
 | 4b | The speed, device, browser and access passes | Built |
-| 5 | Hosting: the site on Cloudflare, built from this repository with the data in it, first at a private address | Built here; the steps in the Cloudflare account are still to do |
+| 5 | Hosting: the site on Cloudflare, built from this repository with the data in it, first at a private address | Built, and live at a private address |
 | 6 | Going public: the repo, the contact address, the domain, a trademark search | Not started |
 
 Two gates from earlier phases are still open and need people: a newcomer on a real phone (Phase 1) and an outside reader of the future view (Phase 3). So does the expert read.
@@ -522,7 +522,7 @@ All of it by a person. In particular:
 
 ## Part 5: hosting
 
-The site is set up to be hosted on Cloudflare, and a pass checks a deployed address. What is left is in the Cloudflare account, and needs its owner: connecting the repository, which takes a few minutes. [The hosting guide](hosting.md) has those steps and the whole setup. This part records what was decided and what was found.
+The site is hosted on Cloudflare, and a pass checks a deployed address. The repository was connected in the Cloudflare account on 26 December 2026, and the site has been live since at a private address, linked from nowhere. [The hosting guide](hosting.md) has the whole setup. This part records what was decided and what was found, first on Cloudflare's local server and then on the real host.
 
 ### Three decisions
 
@@ -559,9 +559,26 @@ Cloudflare's tool can serve the built site on this machine with the same code it
 - The speed, tap, access and browser passes and the accuracy checks were run again on the new build. All passed. On a good mobile connection the site can be used in 2.33 seconds.
 - A dry run of the deploy reads the config and bundles the script.
 
+### On the real host
+
+The repository was connected and Cloudflare built and deployed `main`. The host pass was then run against the `workers.dev` address, and its record is the one in `passes/results/host.json`. All eight checks pass, and the real host behaves as the local server did.
+
+- **The files.** All 24 data files are there and are the files the manifest describes. The four packed files arrive as packed. The ten JSON files arrive compressed: the place list of 1.24 MB crosses as 0.51 MB.
+- **A first visit fetches 2.18 MB by itself**, against 2.17 MB in the speed pass and a budget of 2.5. Cloudflare compresses text with Zstandard for a browser that takes it, which here comes out a little larger than gzip: the main script crosses as 181 kB, against 173 kB as gzip. That is not worth chasing.
+- **What may be kept, and what is missing.** Built files and data carry the year; pages do not. All 18 requests for a missing address answer 404 and `no-store`.
+- **Search engines.** Every answer carries "noindex", the not-found one included.
+- **In a browser.** The globe draws, a tap drops a pin, time runs into the past with its maps, the plates view opens, and both reading pages open and fill in from the data. Nothing is refused by the content policy, and no request goes to any other host.
+
+One thing failed on the real host that could not have failed here. Cloudflare builds every branch that is not `main` as a preview, with a different command from the one that deploys `main`, and that command [requires a `previews` block in the config](https://developers.cloudflare.com/workers/previews/configuration/), which may be empty. The config had none, so the first pull request after the connection got a failed build where `main` had passed. With the block added, the branch built and was served at an address of its own, and the host pass passes there as well.
+
+Two things Cloudflare does by itself are worth knowing, and are for part 6 to settle with the domain:
+
+- It adds two headers, `report-to` and `nel`, that ask a browser to tell Cloudflare when a connection to the site fails. Nothing is sent when things work.
+- It sends no `Strict-Transport-Security` header at a `workers.dev` address. The site's own domain should have one.
+
 ### What this could not check
 
-- **The real host.** Everything above ran on this machine. The first thing to do after the repository is connected is `python3 passes/host.py` against the `workers.dev` address: it will show whether Cloudflare's network treats the files as its local server does, and how much smaller its compression makes the first visit.
+- **Real phones.** The site can now be opened on one. The 3-second target, the frame rate and Safari on an iPhone are still to be tried by a person.
 - **A deploy in progress.** The few seconds in which locations disagree cannot be staged. The script is there for it, and its answer was tested.
 - **Old tabs across a data rebuild.** A tab opened before a deploy that changes the bundle will find its data folder gone. It gets a clean "not found" and works again when reloaded. Keeping the old folder for a while would avoid that; it is not built.
 

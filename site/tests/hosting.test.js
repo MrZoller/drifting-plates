@@ -92,7 +92,8 @@ test('the host config: static files, one script for what is missing, pages under
   assert.match(config.compatibility_date, /^\d{4}-\d{2}-\d{2}$/);
   assert.ok(fs.existsSync(path.join(site, config.main)));
   assert.deepEqual(config.assets, { directory: './dist', binding: 'ASSETS', not_found_handling: 'none', html_handling: 'none' });
-  assert.deepEqual(Object.keys(config).sort(), ['assets', 'compatibility_date', 'main', 'name'], 'nothing else: no routes, no stores, no secrets');
+  assert.deepEqual(config.previews, {}, 'a preview of a branch is the same site: Cloudflare\'s preview command refuses a config without this block');
+  assert.deepEqual(Object.keys(config).sort(), ['assets', 'compatibility_date', 'main', 'name', 'previews'], 'nothing else: no routes, no stores, no secrets');
 });
 
 test('files named after their contents may be kept for a year; nothing else is told to be kept', () => {
@@ -194,6 +195,7 @@ test('the host pass found the site served as these files say', () => {
   assert.ok(c['the files']['packed files sent as they are'] && c['the files']['text files compressed on the way']);
   assert.ok(c['what is missing'].rows.length >= 12 && c['what is missing'].rows.every((r) => r.status === 404 && r.kept === 'no-store'));
   assert.ok(c['what a browser may keep'].passed && c['second addresses'].passed && c['security headers'].passed && c['search engines'].passed);
+  assert.equal(c['search engines']['this address should be'], record.asked === 'driftingplates.com' ? 'findable' : record.asked === 'a workers.dev address' ? 'kept out of search engines' : c['search engines']['this address should be']);
   if (c['the first visit'].ran) assert.ok(c['the first visit']['on the wire, MB'] <= c['the first visit']['budget, MB']);
   if (c['in a browser'].ran) {
     assert.deepEqual(c['in a browser']['refused by the content policy'], []);

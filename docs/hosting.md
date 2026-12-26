@@ -31,6 +31,7 @@ How Drifting Plates is put on the internet, what the host is told to do, and the
 - **Pages keep their file names.** `about.html` is served as `about.html`, with no redirect, the same as on any other server. `/`, `/about` and `/methods` serve the same pages without sending the browser anywhere.
 - **Every answer carries the security headers.** Scripts may come only from the site itself and from Cloudflare's page counter. No inline script, no `eval`. The site may not be framed by another site. The device's location may be asked for only by the site itself.
 - **A `workers.dev` address is kept out of search engines.** That covers the Worker's own address and the address of every branch preview. The site's own domain never carries that header.
+- **Every other branch gets a preview.** Cloudflare builds each branch that is not `main` and serves it at an address of its own, `<branch>-drifting-plates.<your-subdomain>.workers.dev`, with a comment on the pull request. It refuses to without a `previews` block in `wrangler.jsonc`; the block is empty, because a preview is the same static files and the same script. A preview is public to anyone who has its address, and carries "noindex" like every `workers.dev` address.
 
 ## Counting visits
 
@@ -40,17 +41,18 @@ It is not switched on yet. It belongs with the domain, in part 6: at the private
 
 ## One-time setup in the Cloudflare account
 
-These steps need the account's owner. They follow [Cloudflare's guide to connecting a repository](https://developers.cloudflare.com/workers/ci-cd/builds/).
+Done on 26 December 2026. The steps are kept here for the record, and for anyone who hosts a copy. They need the account's owner, and follow [Cloudflare's guide to connecting a repository](https://developers.cloudflare.com/workers/ci-cd/builds/).
 
 1. In the Cloudflare dashboard, open **Workers & Pages** and choose **Create application**.
 2. Choose **GitHub**. If asked, sign in to GitHub and give Cloudflare's app access to the `drifting-plates` repository. The repository is private, so it has to be granted by name.
 3. Pick the `drifting-plates` repository.
 4. Fill in the settings:
    - **Project name:** `drifting-plates`. It has to match the name in `site/wrangler.jsonc`, or the build fails.
-   - **Production branch:** `main`.
-   - **Root directory:** `site`.
+   - **Production branch:** `main`. The form may not ask: `main` is what it uses when it does not.
+   - **Root directory:** `site`. The form labels it **Path**.
    - **Build command:** `npm run build`.
    - **Deploy command:** leave it as `npx wrangler deploy`.
+   - **API token:** let Cloudflare create one. It stays inside Cloudflare.
    - **Preview command:** leave it as it is. If builds for other branches are offered, turn them on: each pull request then gets its own address.
 5. Choose **Save and Deploy**. The first build takes a minute or two.
 6. Note the address it ends with: `drifting-plates.<your-subdomain>.workers.dev`.
@@ -90,11 +92,13 @@ GitHub does this on every pull request, without the browser check.
 - **A change to the site.** Merge it into `main`. Cloudflare builds and deploys it.
 - **A new data bundle.** Run `python3 pipeline/build.py`, which rebuilds `site/public/data/v1` and runs the accuracy checks. Commit the whole folder. The build serves it from a new folder by itself. A tab left open from before the deploy will find its old data folder gone and has to be reloaded.
 - **A bad deploy.** In the dashboard, open the Worker, then **Deployments**, and roll back to the version before. Or revert the commit on `main`.
+- **Old previews.** A preview stays after its branch is merged. Delete it in the dashboard, under the Worker's previews, or with `npx wrangler preview delete --name <branch>`.
 - **What it costs.** Static files are free to serve. The script runs only for addresses with no file, which counts against the free plan's daily allowance of Worker requests. If that ran out, missing addresses would get Cloudflare's own error page. Every real file would still be served.
 
 ## Not done here
 
 - The domain, the public launch and the page counter: part 6.
+- Two things Cloudflare does by itself, to settle when the domain is set up. It adds `report-to` and `nel` headers, which ask a browser to tell Cloudflare when a connection to the site fails. And it sends no `Strict-Transport-Security` header at a `workers.dev` address; the site's own domain should have one.
 - A privacy note on the About page: that the site keeps nothing about its visitors, where it is hosted and how visits are counted. It goes in with the page counter, so that it is written once and is true when it appears.
 - A link-preview picture for shared links. The spec plans a small function at the edge for it. The script added here is the place it would go.
 - The repository is still private, so the links on the site to its code and its licenses lead nowhere for a visitor until part 6.
