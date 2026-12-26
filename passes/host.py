@@ -15,10 +15,14 @@ address where the site is hosted, and asks the host itself:
 5. The security headers, on pages and on files.
 6. Search engines. Any workers.dev address says "noindex" on every answer; the site's own domain
    never does.
-7. In a browser: the globe draws, a pin drops, the reading pages open, nothing is refused by the
-   content policy, and no request goes anywhere but to the site itself.
+7. Found and shared. Each page names its one official address and the picture a shared link shows,
+   and that picture, the site map and the home-screen icons are all there.
+8. In a browser: the globe draws, a pin drops, the reading pages open, nothing is refused by the
+   content policy, and no request goes anywhere but to the site itself. The one exception is the
+   page counter, on the site's own domain only: there it may run, and what it reports is read to
+   see that it is told a page, never the place or time in the page's address.
 
-Needs only Python for 1 to 6. Part 7 needs Playwright and is recorded as not run without it.
+Needs only Python for 1 to 7. Part 8 needs Playwright and is recorded as not run without it.
 
 To try the rules before a deploy, serve the built site with Cloudflare's own local server:
     cd site && npm run build && npx wrangler dev
@@ -43,8 +47,10 @@ from common import RESULTS, SOFTWARE, write_json  # noqa: E402
 YEAR = 31536000
 PAGES = ['index.html', 'about.html', 'methods.html']
 SECOND = {'': 'index.html', 'about': 'about.html', 'methods': 'methods.html'}      # public/_redirects
-SECURITY = {'content-security-policy': "default-src 'self'", 'x-content-type-options': 'nosniff',
+SECURITY = {'content-security-policy': "default-src 'self'", 'x-content-type-options': 'nosniff', 'strict-transport-security': 'max-age=31536000',
             'referrer-policy': 'strict-origin-when-cross-origin', 'permissions-policy': 'geolocation=(self)'}
+HOME = 'https://driftingplates.com/'               # the site's one official address, whatever address it is being asked at
+COUNTER = {'static.cloudflareinsights.com', 'cloudflareinsights.com'}     # Cloudflare Web Analytics: its script, and where it reports
 AS_A_BROWSER = {'Accept-Encoding': 'gzip, deflate, br, zstd', 'User-Agent': 'Mozilla/5.0 (compatible; drifting-plates host pass)'}
 
 
@@ -207,6 +213,36 @@ def search_engines(base, built, folder):
             'robots.txt': {'status': status, 'shuts crawlers out': shut}, 'passed': right and status == 200 and not shut}
 
 
+def found_and_shared(base):
+    """What a search engine and a link preview are told, and that what they are pointed at is there."""
+    pages = []
+    for name, path in (('index.html', ''), ('about.html', 'about.html'), ('methods.html', 'methods.html')):
+        status, headers, body = ask(base + name)
+        html = plain(headers, body).decode('utf-8', 'replace') if status == 200 else ''
+        tag = lambda pattern: (re.search(pattern, html) or [None, None])[1]
+        got = {'canonical': tag(r'<link rel="canonical" href="([^"]*)"'), 'og:url': tag(r'<meta property="og:url" content="([^"]*)"'),
+               'og:image': tag(r'<meta property="og:image" content="([^"]*)"'), 'card': tag(r'<meta name="twitter:card" content="([^"]*)"'),
+               'manifest': tag(r'<link rel="manifest" href="([^"]*)"')}
+        pages.append({'page': name, **got, 'right': got['canonical'] == HOME + path and got['og:url'] == HOME + path
+                      and got['og:image'] == HOME + 'share.jpg' and got['card'] == 'summary_large_image'
+                      and (got['manifest'] or '').lstrip('./') == 'site.webmanifest'})      # the build writes it relative to the page
+    status, headers, body = ask(base + 'share.jpg')
+    picture = {'status': status, 'type': headers.get('content-type'), 'bytes': len(body), 'right': status == 200 and headers.get('content-type') == 'image/jpeg' and 20000 < len(body) < 300000}
+    status, headers, body = ask(base + 'sitemap.xml')
+    listed = re.findall(r'<loc>([^<]+)</loc>', plain(headers, body).decode('utf-8', 'replace')) if status == 200 else []
+    there = [{'address': loc, 'here': ask(base + loc[len(HOME):], {'Sec-Fetch-Mode': 'navigate'})[0]} for loc in listed if loc.startswith(HOME)]
+    site_map = {'status': status, 'lists': listed, 'answers here': there, 'right': status == 200 and len(there) == 3 == len(listed) and all(r['here'] == 200 for r in there)}
+    status, headers, body = ask(base + 'site.webmanifest')
+    try:
+        icons = [i['src'] for i in json.loads(plain(headers, body))['icons']] if status == 200 else []
+    except (ValueError, KeyError):
+        icons = []
+    manifest = {'status': status, 'icons': sorted(set(icons)), 'icons there': all(ask(base + src.lstrip('/'))[0] == 200 for src in icons),
+                'right': status == 200 and len(icons) >= 2 and all(ask(base + src.lstrip('/'))[0] == 200 for src in icons)}
+    return {'pages': pages, 'the picture for shared links': picture, 'the site map': site_map, 'the home-screen manifest': manifest,
+            'passed': all(p['right'] for p in pages) and picture['right'] and site_map['right'] and manifest['right']}
+
+
 def until(page, expression, seconds=90):
     """Waits for an expression to hold. Playwright's own wait evaluates a string inside the page, which
     the site's content policy refuses, as it should; asking from outside, again and again, is allowed."""
@@ -223,14 +259,22 @@ def in_a_browser(base):
     except ImportError as err:
         return {'ran': False, 'why': f'Playwright is not installed ({err.name})', 'passed': None}
     home = urllib.parse.urlsplit(base).netloc
-    errors, refused, elsewhere, failed = [], [], set(), []
+    counted = base == HOME                 # the page counter belongs on the site's own domain and nowhere else
+    errors, refused, elsewhere, failed, reports = [], [], set(), [], []
+
+    def seen(request):
+        url = urllib.parse.urlsplit(request.url)
+        if url.scheme in ('http', 'https') and url.netloc != home:
+            elsewhere.add(url.netloc)
+        if url.path.endswith('/cdn-cgi/rum') and request.method == 'POST':
+            reports.append(request.post_data or '')
     with sync_playwright() as p:
         browser = p.chromium.launch(args=SOFTWARE)
         page = browser.new_context(viewport={'width': 1280, 'height': 800}).new_page()
         page.add_init_script("window.__refused = []; addEventListener('securitypolicyviolation', (e) => window.__refused.push(e.violatedDirective + ' ' + (e.blockedURI || 'inline')));")
         page.on('console', lambda m: errors.append(m.text[:200]) if m.type == 'error' else None)
         page.on('pageerror', lambda e: errors.append(str(e)[:200]))
-        page.on('request', lambda r: elsewhere.add(urllib.parse.urlsplit(r.url).netloc) if urllib.parse.urlsplit(r.url).scheme in ('http', 'https') and urllib.parse.urlsplit(r.url).netloc != home else None)
+        page.on('request', seen)
         page.on('response', lambda r: failed.append(f'{r.status} {urllib.parse.urlsplit(r.url).path}') if r.status >= 400 else None)
         steps = {}
         page.goto(base)
@@ -240,6 +284,7 @@ def in_a_browser(base):
         page.mouse.click(box['x'] + box['width'] / 2, box['y'] + box['height'] / 2)
         page.wait_for_timeout(2500)
         steps['a tap drops a pin'] = page.evaluate('Boolean(window.driftingPlates.state.pin)')
+        address = page.evaluate('location.href')            # by now the pin and the time are in the address, after the # sign
         page.click('#play-past')
         page.wait_for_timeout(4000)
         steps['time runs into the past, with its maps'] = page.evaluate('window.driftingPlates.state.age > 20 && window.driftingPlates.globe.heightsIn > 0')
@@ -259,9 +304,14 @@ def in_a_browser(base):
         failed = [f for f in failed if not f.endswith('/no-such-page')]
         errors[so_far:] = [e for e in errors[so_far:] if '404' not in e]     # the browser's own note that the address was not found
         browser.close()
-    return {'ran': True, 'steps': steps, 'refused by the content policy': sorted(set(refused)), 'requests to other hosts': sorted(elsewhere),
-            'answers of 400 or more': failed, 'errors': errors[:10],
-            'passed': all(steps.values()) and not refused and not elsewhere and not failed and not errors}
+    # What the counter was told. Every address in a report must stop before the ? and the #: the place and the time live after them.
+    told = sorted({word for body in reports for word in re.findall(r'https?:[^"\s]+', body.replace('\\/', '/')) if '#' in word or '?' in word})
+    counter = {'belongs here': counted, 'ran': bool(elsewhere & COUNTER) or bool(reports), 'reports read': len(reports),
+               'a place and time were in the page address': '#' in address, 'addresses with a place or time in them': told}
+    strangers = sorted(elsewhere - COUNTER) if counted else sorted(elsewhere)
+    return {'ran': True, 'steps': steps, 'refused by the content policy': sorted(set(refused)), 'requests to other hosts': strangers,
+            'the page counter': counter, 'answers of 400 or more': failed, 'errors': errors[:10],
+            'passed': all(steps.values()) and not refused and not strangers and not failed and not errors and not told}
 
 
 if __name__ == '__main__':
@@ -280,6 +330,7 @@ if __name__ == '__main__':
         'second addresses': second_addresses(base),
         'security headers': security(base, built, folder),
         'search engines': search_engines(base, built, folder),
+        'found and shared': found_and_shared(base),
         'in a browser': {'ran': False, 'why': 'switched off with --no-browser', 'passed': None} if '--no-browser' in sys.argv else in_a_browser(base),
     }
     missed = [name for name, c in checks.items() if c['passed'] is False]

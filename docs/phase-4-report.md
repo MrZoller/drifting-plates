@@ -11,7 +11,7 @@ Phase 4 began on 25 December 2026. Its gate is that every accuracy and performan
 | 4a | The accuracy checks, run on the final data with the site's own code and wired into the build | Built |
 | 4b | The speed, device, browser and access passes | Built |
 | 5 | Hosting: the site on Cloudflare, built from this repository with the data in it, first at a private address | Built, and live at a private address |
-| 6 | Going public: the repo, the contact address, the domain, a trademark search | Not started |
+| 6 | Going public: the repo, the contact address, the domain, a trademark search | Made ready here; the steps in the accounts are still to do |
 
 Two gates from earlier phases are still open and need people: a newcomer on a real phone (Phase 1) and an outside reader of the future view (Phase 3). So does the expert read.
 
@@ -578,10 +578,62 @@ Two things Cloudflare does by itself are worth knowing, and are for part 6 to se
 
 ### What this could not check
 
-- **Real phones.** The site can now be opened on one. The 3-second target, the frame rate and Safari on an iPhone are still to be tried by a person.
+- **Real phones.** The site can now be opened on one, and on 26 December Chris opened it in Safari on an iPhone: it looks right. That is a look, not a measurement. The 3-second target and the frame rate are still to be measured on real devices.
 - **A deploy in progress.** The few seconds in which locations disagree cannot be staged. The script is there for it, and its answer was tested.
 - **Old tabs across a data rebuild.** A tab opened before a deploy that changes the bundle will find its data folder gone. It gets a clean "not found" and works again when reloaded. Keeping the old folder for a while would avoid that; it is not built.
 
 ### Left for part 6
 
 The domain, the page counter, and opening the repository. The site's links to its code and licenses lead to a private repository until then.
+
+## Part 6: going public
+
+Going public is mostly a matter of a few steps in accounts: the domain, the page counter, the contact address, and the switch that opens the repository. [The hosting guide](hosting.md) lists them in order. This part records what was made ready first, so that those steps are quick, and two pieces of homework: a sweep of the repository and a first search for the name as a trademark.
+
+### What was made ready
+
+- **A note on privacy**, on the About page, under "What it knows about you". No accounts and no cookies; nothing stored in the browser; the place and time kept in the page's address after the `#` sign, which a browser does not send to a server; the device's location used on the device only; hosted by Cloudflare; visits counted without cookies. A test holds each claim to the code: the site's scripts use no browser storage and make no request to a fixed outside address.
+- **A picture for shared links.** Every link to the site now shows the site's name and line beside its own globe of Pangaea. The spec plans a picture made for each link, a postcard from that place and time, as a Should. That needs a function on the host and is left for later; this one picture is what a link falls back to in any case.
+- **One official address for each page**, a site map, and the picture's address written out whole, since a link preview is fetched by someone else's server.
+- **A home-screen icon for Android**, drawn from the same mark as the others.
+- **HTTPS for a year.** A browser that has been to the site once is told not to use plain HTTP for it again.
+- **The host pass knows the domain.** On `driftingplates.com` it expects no "noindex", allows Cloudflare's page counter and nothing else from outside, and reads what the counter reports.
+
+### What the page counter is told
+
+The About page says the counter is not told the place or the time a visitor is looking at. That claim was checked against Cloudflare's script itself, as served on 26 December 2026 (version 2026.10.1). Before it reports an address, the page's own or the one a visitor came from, it removes everything from the `?` and the `#` on. Since Cloudflare can change its script, the host pass reads the reports on every run against the domain. Until the domain is live that check has nothing to read.
+
+### A sweep of the repository, before it opens
+
+Everything in the repository becomes public when it opens: every file, every earlier version of every file, and every pull request with its description and reviews.
+
+- **No keys, tokens or passwords**, in the files or in any earlier version of them.
+- **One email address**, `contact@driftingplates.com`. The commits carry a GitHub no-reply address and, for 42 of 93, the name Claude. The methods page already says the site was built with an AI assistant.
+- **Nothing private**: no employer, no home address, no paths from the machines it was built on.
+- **The pull requests read as a work log**, which is what they are.
+- **Cloudflare's comment on a pull request** links to the Cloudflare dashboard, and names the preview's `workers.dev` address. The links carry the account's ID. It is not a secret and opens nothing without signing in to the account, but it is there to be seen, on pull request 31 and each one after.
+- **The survey of other sites** (`docs/research/existing-sites.md`) names each site and says what it lacks. The tone is measured. It is worth a read by its owner before strangers read it.
+- **The spec describes plans that are not built**, such as narration.
+- **Three links lead to private pages**: the spec's working doc, and the mock-ups of the three visual directions, linked from the spec and from the design system. They open for their owner only. A stranger who follows one is turned away. They can be shared, left as they are, or taken out.
+- **The repository has no description and no website set.** Both are worth setting when it opens.
+
+### The name, as a trademark
+
+A first search, on 26 December 2026. It reports what is registered. It is not legal advice.
+
+- **The United States register.** The Patent and Trademark Office's search finds no filing, live or dead, whose mark holds the phrase "drifting plates", and none that holds a word beginning "drift" together with a word beginning "plate". The plain search for the two words lists 492 filings, 160 of them live. Each holds the word DRIFTING, and none is this name.
+- **The web.** No product, company or site by the name was found. The nearest name found is DrivingPlates.com, a different word.
+- **Not searched:** the registers of the states and of other countries, and names in use without being registered.
+
+### What was checked
+
+- 137 tests pass, four of them new: the tags on each page, the picture's size, the home-screen manifest and its icons, and the privacy note against the code.
+- The host pass, now nine checks, passes against Cloudflare's local server.
+- The picture, the not-found page and the new section of the About page were looked at, at phone and computer sizes.
+
+### Still to do
+
+- The steps in the accounts, in the hosting guide.
+- The host pass against `driftingplates.com`, which is the first real test of the page counter's reports.
+- A decision on going public before or after the outside readers: a newcomer on a phone, a reader of the future view, and an expert.
+

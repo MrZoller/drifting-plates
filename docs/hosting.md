@@ -17,7 +17,8 @@ How Drifting Plates is put on the internet, what the host is told to do, and the
 | `site/public/_headers` | What a browser may keep and for how long, the security headers, and "noindex" on `workers.dev` |
 | `site/public/_redirects` | Second addresses: the front page at `/`, the reading pages at `/about` and `/methods` |
 | `site/public/404.html` | The page for an address with no file |
-| `site/public/robots.txt` | Lets crawlers in, so that they can read the "noindex" where it is set |
+| `site/public/robots.txt` | Lets crawlers in, so that they can read the "noindex" where it is set, and names the site map |
+| `site/public/sitemap.xml`, `site.webmanifest`, `share.jpg` | The three pages for search engines, the home-screen icon for Android, and the picture a shared link shows |
 | `site/host/missing.js` | The one script that runs on the host. It answers for addresses that have no file |
 | `site/.node-version` | The version of Node the build uses, on Cloudflare and on GitHub alike |
 | `site/vite.config.js` | Serves the data bundle from a folder named after its contents |
@@ -29,7 +30,7 @@ How Drifting Plates is put on the internet, what the host is told to do, and the
 - **Pages are checked for a newer copy every time.** That is the host's default and is left alone.
 - **A missing address answers 404, and that answer is never kept.** This is what the script is for. A deploy takes [up to a few seconds to reach every Cloudflare location](https://developers.cloudflare.com/workers/versions-and-deployments/version-skew/), so for a moment a browser can be handed the new page by one location and ask another, still on the old site, for the new page's files. Tried on Cloudflare's local server, the "keep for a year" rule marked that "not found" answer too. One unlucky visitor would have kept a broken page until the next deploy. So every address with no file goes to `site/host/missing.js`, which sends the not-found page with `Cache-Control: no-store`.
 - **Pages keep their file names.** `about.html` is served as `about.html`, with no redirect, the same as on any other server. `/`, `/about` and `/methods` serve the same pages without sending the browser anywhere.
-- **Every answer carries the security headers.** Scripts may come only from the site itself and from Cloudflare's page counter. No inline script, no `eval`. The site may not be framed by another site. The device's location may be asked for only by the site itself.
+- **Every answer carries the security headers.** Scripts may come only from the site itself and from Cloudflare's page counter. No inline script, no `eval`. The site may not be framed by another site. The device's location may be asked for only by the site itself. A browser that has been to the site once is told to use HTTPS for a year.
 - **A `workers.dev` address is kept out of search engines.** That covers the Worker's own address and the address of every branch preview. The site's own domain never carries that header.
 - **Every other branch gets a preview.** Cloudflare builds each branch that is not `main` and serves it at an address of its own, `<branch>-drifting-plates.<your-subdomain>.workers.dev`, with a comment on the pull request. It refuses to without a `previews` block in `wrangler.jsonc`; the block is empty, because a preview is the same static files and the same script. A preview is public to anyone who has its address, and carries "noindex" like every `workers.dev` address.
 
@@ -37,7 +38,7 @@ How Drifting Plates is put on the internet, what the host is told to do, and the
 
 The spec asks for analytics without cookies. [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) uses no cookies and no local storage, and does not fingerprint visitors. For a domain that runs through Cloudflare it can be [switched on for the hostname, and Cloudflare adds its script to each page](https://developers.cloudflare.com/web-analytics/get-started/). The content policy in `_headers` already allows that one script and its reports, as [Cloudflare's own table says a policy must](https://05bf19d8.preview.developers.cloudflare.com/fundamentals/reference/policies-compliances/content-security-policies/).
 
-It is not switched on yet. It belongs with the domain, in part 6: at the private address the only visitors are the people building the site.
+It is not switched on yet. It belongs with the domain: at the private address the only visitors are the people building the site. "Going public", below, has the step, and what the counter was found to report.
 
 ## One-time setup in the Cloudflare account
 
@@ -74,7 +75,8 @@ It needs only Python for everything but its last check, which opens the site in 
 5. The second addresses serve their pages.
 6. The security headers are on pages, files and the not-found answer.
 7. A `workers.dev` address says "noindex" on every answer, and any other address never does.
-8. In a browser: the globe draws, a pin drops, time runs, the reading pages open, nothing is refused by the content policy, and no request goes to any other host.
+8. Each page names its official address and the picture for shared links, and that picture, the site map and the home-screen icons are all there.
+9. In a browser: the globe draws, a pin drops, time runs, the reading pages open, nothing is refused by the content policy, and no request goes to any other host. On the site's own domain the page counter is allowed, and what it reports is read.
 
 The record names the kind of address that was asked, never the address.
 
@@ -95,10 +97,25 @@ GitHub does this on every pull request, without the browser check.
 - **Old previews.** A preview stays after its branch is merged. Delete it in the dashboard, under the Worker's previews, or with `npx wrangler preview delete --name <branch>`.
 - **What it costs.** Static files are free to serve. The script runs only for addresses with no file, which counts against the free plan's daily allowance of Worker requests. If that ran out, missing addresses would get Cloudflare's own error page. Every real file would still be served.
 
+## Going public
+
+Part 6. The repository's side is done: the pages name their official address, a shared link has a picture, there is a site map and a home-screen icon, HTTPS is asked for by header, and the About page says what the site knows about a visitor. These steps are in the accounts and need their owner. The order matters only in that the domain comes before the page counter.
+
+1. **The contact address.** In Google Workspace, add `driftingplates.com` as a domain of the existing account, and give it the address `contact@driftingplates.com`. Google's setup lists the mail records it wants. Add them in Cloudflare, under the domain's DNS records, with the proxy off. Then send a message to the address and reply from it.
+2. **The domain.** In Cloudflare, open **Workers & Pages**, then the `drifting-plates` Worker, then **Settings**, **Domains & Routes**, **Add**, **Custom Domain**, and enter `driftingplates.com`. Cloudflare [makes the DNS record and the certificate itself](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/). The site is public from this moment.
+3. **The page counter.** In Cloudflare, open **Web Analytics**, choose **Add a site**, and pick `driftingplates.com`. Cloudflare then adds its script to each page.
+4. **Failure reports.** For a domain of its own, Cloudflare's `report-to` and `nel` headers [have a switch](https://developers.cloudflare.com/network-error-logging/get-started/): on the account's home page, under **Network**, **Network Error Logging Monitoring**. Off is the simpler thing to describe on the About page, and the site has no use for the reports.
+5. **Check it.** `python3 passes/host.py https://driftingplates.com`. On the site's own domain the pass expects no "noindex", allows the page counter and nothing else from outside, and reads what the counter reports.
+6. **The repository.** On GitHub, under the repository's settings, change its visibility to public. Before that, read the sweep in the Phase 4 report.
+
+`www.driftingplates.com` is not set up. It can be added later as a second custom domain with a redirect to the bare name.
+
+### What the page counter is told
+
+The About page says the counter is not told the place or the time a visitor is looking at. Both live in the page's address after the `#` sign. That is true of Cloudflare's script as it stood on 26 December 2026 (version 2026.10.1): before it reports an address, its own or the one a visitor came from, it removes everything from the `?` and the `#` on. Cloudflare can change its script, so the host pass reads the reports themselves on each run against the domain and fails if an address in one carries a `?` or a `#`.
+
 ## Not done here
 
-- The domain, the public launch and the page counter: part 6.
-- Two things Cloudflare does by itself, to settle when the domain is set up. It adds `report-to` and `nel` headers, which ask a browser to tell Cloudflare when a connection to the site fails. And it sends no `Strict-Transport-Security` header at a `workers.dev` address; the site's own domain should have one.
-- A privacy note on the About page: that the site keeps nothing about its visitors, where it is hosted and how visits are counted. It goes in with the page counter, so that it is written once and is true when it appears.
-- A link-preview picture for shared links. The spec plans a small function at the edge for it. The script added here is the place it would go.
+- A link-preview picture made for each shared link. Every link shows the same picture for now.
+- The spec plans a small function at the edge to draw that picture for each link. The script that answers for missing addresses is the place it would go.
 - The repository is still private, so the links on the site to its code and its licenses lead nowhere for a visitor until part 6.
