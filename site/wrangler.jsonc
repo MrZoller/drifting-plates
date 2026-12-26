@@ -14,5 +14,9 @@
     "not_found_handling": "none",
     // Serve each page under its file's name and never redirect: about.html stays about.html.
     "html_handling": "none"
-  }
+  },
+  // Cloudflare builds a preview of every other branch, at an address of its own, and will not
+  // without this block. It is empty because a preview needs no settings of its own: it is the same
+  // static files and the same script.
+  "previews": {}
 }

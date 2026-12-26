@@ -92,7 +92,8 @@ test('the host config: static files, one script for what is missing, pages under
   assert.match(config.compatibility_date, /^\d{4}-\d{2}-\d{2}$/);
   assert.ok(fs.existsSync(path.join(site, config.main)));
   assert.deepEqual(config.assets, { directory: './dist', binding: 'ASSETS', not_found_handling: 'none', html_handling: 'none' });
-  assert.deepEqual(Object.keys(config).sort(), ['assets', 'compatibility_date', 'main', 'name'], 'nothing else: no routes, no stores, no secrets');
+  assert.deepEqual(config.previews, {}, 'a preview of a branch is the same site: Cloudflare\'s preview command refuses a config without this block');
+  assert.deepEqual(Object.keys(config).sort(), ['assets', 'compatibility_date', 'main', 'name', 'previews'], 'nothing else: no routes, no stores, no secrets');
 });
 
 test('files named after their contents may be kept for a year; nothing else is told to be kept', () => {
