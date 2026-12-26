@@ -91,11 +91,17 @@
     <p>The plate model is run once, ahead of time, with <a href="https://www.gplates.org/" rel="noopener">pyGPlates</a>, the software such models are published for. Each plate’s rotation is sampled every quarter of a million years, and the site keeps the fewest samples that hold every position in between to within 1 km of the model. Your browser then moves each piece of crust itself, which is why any place can be followed, not just a list of cities.</p>
 
     <h3>What was checked</h3>
+    <p>Four checks run whenever the data is built, with the same code that moves a visitor’s pin. The build stops if any of them finds a miss.</p>
     <ul>
-      <li>The site’s own arithmetic against pyGPlates: 400 cities, each moved back to as many as six ages between 20 and 600 million years ago, wherever its ground existed then. A test fails if any lands more than 10 km from where pyGPlates puts it. On 25 December 2026 the worst of 1,994 comparisons was 0.9 km.</li>
+      <li><strong>The point test.</strong> The site pins 500 places and moves each to as many as 60 ages: 20 whole ages, 20 half-way between, and 20 just beside moments where a plate changes course. The 300 hardest plate-moments, found by scanning every plate, are added. pyGPlates works out the same answers from the model’s own files. No pair may be more than 10 km apart. On 25 December 2026 the worst of 23,505 pairs was 3.8 km. Four of the 500 places lie within 3 km of a plate’s edge, where the site’s simplified outlines put them on the neighboring plate; those are counted, not compared.</li>
+      <li><strong>Known events.</strong> Twelve textbook facts must hold on the globe, such as South America and Africa fitting together 150 million years ago. All twelve do.</li>
+      <li><strong>An independent check.</strong> The site’s answers for 20 cities at five ages are compared with the <a href="https://gws.gplates.org/" rel="noopener">GPlates Web Service</a>, which shares no code or files with this site. The worst of 85 was 0.9 km.</li>
+      <li><strong>The picture test.</strong> The globe is drawn at 12 key ages and compared with the pictures kept from the build before, so a tint that drifts or a layer that stops drawing is caught.</li>
+    </ul>
+    <p>Two more run with the site’s own tests:</p>
+    <ul>
       <li>The four scenarios against pyGPlates reading the files their authors published: five places, carried ahead to several ages down each of the four, 80 comparisons in all. A test fails if any lands more than half a kilometer out.</li>
       <li>Every named moment and every step of a story against the data: a test reads what the globe draws at that age and fails if the words no longer match it.</li>
-      <li>All of these run again on every change to the site.</li>
     </ul>
 
     <h3>What each layer is made from</h3>

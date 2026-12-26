@@ -22,17 +22,19 @@ The site needs a data bundle, which is built from the published datasets and is 
 
 ```
 python3 phase0/fetch.py          # download the datasets (about 300 MB, 3 GB unpacked) into phase0/data
-python3 pipeline/build.py        # build the bundle into site/public/data/v1
+(cd site && npm install)         # the site's packages; the build's last step uses them
+python3 pipeline/build.py        # build the bundle into site/public/data/v1, then run the accuracy checks on it
 cd site
-npm install
 npm run dev                      # the site, at the address Vite prints
 npm test                         # the site's own checks, including against pyGPlates
 npm run build                    # the static site, in site/dist
 ```
 
-The pipeline needs Python with pygplates, numpy, shapely, mapbox_earcut, opencv, netCDF4 and Pillow. To keep the datasets somewhere else, set `DRIFTING_PLATES_DATA`.
+The pipeline needs Python with pygplates, numpy, shapely, mapbox_earcut, opencv, netCDF4 and Pillow, and Node for its last step. To keep the datasets somewhere else, set `DRIFTING_PLATES_DATA`.
 
-Every pull request, and every push to `main`, runs the site's tests and build on GitHub (`.github/workflows/ci.yml`). The twenty-four tests that read the data bundle, two against pyGPlates, two of the sea and ice history, two of the globe's pictures, three of the plates view, ten of the future scenarios, one of the named moments and four of the stories' steps, run only on a machine that has built it.
+The build ends with the accuracy checks (`pipeline/check.py`), run with the site's own code on the bundle just built, and fails on any miss: the point test against pyGPlates, twelve known events, a comparison with the GPlates Web Service, and a picture test at 12 key ages. The picture test needs Playwright (`pip install playwright`, then `playwright install chromium`); without it, or without a network for the web service, that one check is recorded as not run. What the last build found is kept in `pipeline/results/accuracy.json`. When a picture is meant to change, look at the new ones and run `python3 pipeline/check.py --accept-pictures`.
+
+Every pull request, and every push to `main`, runs the site's tests and build on GitHub (`.github/workflows/ci.yml`). The twenty-seven tests that read the data bundle, two against pyGPlates, three of the accuracy checks, two of the sea and ice history, two of the globe's pictures, three of the plates view, ten of the future scenarios, one of the named moments and four of the stories' steps, run only on a machine that has built it.
 
 ## Read first
 

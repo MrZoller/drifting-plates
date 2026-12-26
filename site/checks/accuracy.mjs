@@ -1,0 +1,118 @@
+// The accuracy checks, run with the site's own code on the data bundle the site ships.
+//
+// Nothing here knows pyGPlates. A place is put on its crust, and moved through time, by the same
+// functions the page calls for a visitor's pin (src/pin.js). The answers to compare with come from
+// outside: pyGPlates for the point test, a list of textbook facts for the known events.
+//
+// Used by run.mjs, which the data build calls as its last step, and by tests/accuracy.test.js.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { kmBetween, loadMotion, lonLatToVec, plateRotation, rotate, vecToLonLat } from '../src/geo/rotate.js';
+import { loadMesh } from '../src/geo/mesh.js';
+import { crustToday, makePin, pinPosition } from '../src/pin.js';
+
+export const LIMIT_KM = 10;          // the spec's rule: no pair may differ by more
+export const SAME_PLATE = 0.98;      // of the places, the share the site must put on the plate pyGPlates does
+
+export function loadBundle(dir) {
+  const bytes = (name) => { const b = fs.readFileSync(path.join(dir, name)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
+  const json = (name) => JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
+  const motion = loadMotion(json('motion.json'), bytes('motion.bin'));
+  const mesh = loadMesh(json('mesh.json'), bytes('mesh.bin'));
+  return { motion, mesh, manifest: json('manifest.json') };
+}
+
+// A place as the page would pin it: found on the mesh as drawn today, then followed on its plate.
+export function pinAt({ mesh, motion }, lon, lat) {
+  const crust = crustToday(mesh, motion, lonLatToVec(lon, lat));
+  return crust ? makePin(motion, crust) : null;
+}
+
+function summary(rows) {
+  const km = rows.map((r) => r.km).sort((a, b) => a - b);
+  const at = (p) => (km.length ? km[Math.min(km.length - 1, Math.floor(p * km.length))] : 0);
+  const worst = rows.reduce((w, r) => (r.km > w.km ? r : w), { km: 0 });
+  const round = (v) => Math.round(v * 1000) / 1000;
+  return { pairs: rows.length, median_km: round(at(0.5)), p99_km: round(at(0.99)), worst_km: round(worst.km), worst: worst.what ?? null };
+}
+
+// The point test. reference: { places, whole_ages, half_ages, odd_ages, cases: [[place, age, lon, lat]], hard: [{ plate, age, lon, lat, pygplates }] }
+//
+// Each place is pinned by the site. Where the site puts it on the plate pyGPlates does, every age is
+// compared, and none may be more than the limit apart. A place the site puts on a neighboring plate
+// is counted, not compared: it lies where two outlines meet, and the two answers are about different crust.
+export function pointTest(bundle, reference, limit = LIMIT_KM) {
+  const { motion } = bundle;
+  const kinds = new Map([...reference.whole_ages.map((a) => [a, 'whole']), ...reference.half_ages.map((a) => [a, 'half']), ...reference.odd_ages.map((a) => [a, 'beside a change of course'])]);
+  const pins = reference.places.map((p) => pinAt(bundle, p.lon, p.lat));
+  const same = reference.places.map((p, i) => Boolean(pins[i]) && pins[i].plateId === p.plate);
+  const rows = { whole: [], half: [], 'beside a change of course': [] };
+  const unanswered = [];
+  for (const [index, age, lon, lat] of reference.cases) {
+    if (!same[index]) continue;
+    const place = reference.places[index];
+    const what = `${place.name} at ${age} Ma`;
+    const there = pinPosition(motion, pins[index], age);
+    if (!there) { unanswered.push(what); continue; }
+    rows[kinds.get(age)].push({ km: kmBetween(there, lonLatToVec(lon, lat)), what });
+  }
+  // the hardest plate-moments name their plate, so they test the stored motion alone
+  const hard = [];
+  for (const c of reference.hard) {
+    const what = `plate ${c.plate} at ${c.age} Ma`;
+    const q = plateRotation(motion, c.plate, c.age);
+    if (!q) { unanswered.push(what); continue; }
+    hard.push({ km: kmBetween(rotate(q, lonLatToVec(c.lon, c.lat)), lonLatToVec(c.pygplates[0], c.pygplates[1])), what });
+  }
+  const sets = { whole_ages: summary(rows.whole), half_way_ages: summary(rows.half), ages_beside_a_change_of_course: summary(rows['beside a change of course']), hardest_plate_moments: summary(hard) };
+  const worst = Math.max(...Object.values(sets).map((s) => s.worst_km));
+  const onSamePlate = same.filter(Boolean).length;
+  const elsewhere = reference.places.flatMap((p, i) => (same[i] ? [] : [{ name: p.name, lon: p.lon, lat: p.lat, pygplates_plate: p.plate, site_plate: pins[i]?.plateId ?? null }]));
+  return {
+    limit_km: limit,
+    places: reference.places.length,
+    ages: kinds.size,
+    pairs: Object.values(sets).reduce((n, s) => n + s.pairs, 0),
+    worst_km: worst,
+    sets,
+    places_on_the_same_plate: onSamePlate,
+    places_on_a_neighboring_plate: elsewhere,
+    unanswered,
+    passed: worst <= limit && unanswered.length === 0 && onSamePlate / reference.places.length >= SAME_PLATE
+      && sets.hardest_plate_moments.pairs === reference.hard.length,
+  };
+}
+
+// The known events. Each is a fact about where one place was, or how far apart two were.
+export function knownEvents(bundle, { places, events }) {
+  const { motion } = bundle;
+  const pins = new Map(Object.entries(places).map(([name, [lon, lat]]) => [name, pinAt(bundle, lon, lat)]));
+  const then = (name, age) => { const pin = pins.get(name); return pin ? pinPosition(motion, pin, age) : null; };
+  const rows = events.map((e) => {
+    const [[rule, bound]] = Object.entries(e.rule);
+    if (e.between) {
+      const [a, b] = e.between;
+      const [pa, pb, ta, tb] = [then(a, e.age), then(b, e.age), then(a, 0), then(b, 0)];
+      if (!pa || !pb) return { fact: e.fact, measure: `${a} to ${b}`, holds: false, why: 'the globe has no ground for one of them at that age' };
+      const km = kmBetween(pa, pb);
+      const today = kmBetween(ta, tb);
+      const holds = rule === 'at_most_of_today' ? km <= bound * today : rule === 'at_least_of_today' ? km >= bound * today : false;
+      return { fact: e.fact, measure: `${a} to ${b}`, value: Math.round(km), unit: 'km', today_km: Math.round(today), rule: e.rule, holds };
+    }
+    const p = then(e.latitude_of, e.age);
+    if (!p) return { fact: e.fact, measure: `${e.latitude_of} latitude`, holds: false, why: 'the globe has no ground for it at that age' };
+    const lat = vecToLonLat(p)[1];
+    const holds = rule === 'south_of' ? lat < bound : rule === 'within_of_equator' ? Math.abs(lat) < bound : false;
+    return { fact: e.fact, measure: `${e.latitude_of} latitude`, value: Math.round(lat * 10) / 10, unit: 'degrees', rule: e.rule, holds };
+  });
+  return { events: rows, held: rows.filter((r) => r.holds).length, passed: rows.every((r) => r.holds) };
+}
+
+// Where the site puts a list of places at a list of ages, for the comparison with an outside service.
+export function positions(bundle, places, ages) {
+  return places.map(([name, lon, lat]) => {
+    const pin = pinAt(bundle, lon, lat);
+    return { name, lon, lat, at: Object.fromEntries(ages.map((age) => { const p = pin && pinPosition(bundle.motion, pin, age); return [age, p ? vecToLonLat(p).map((v) => Math.round(v * 1e5) / 1e5) : null]; })) };
+  });
+}

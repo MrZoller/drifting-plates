@@ -1,16 +1,16 @@
-"""Build the data bundle the site loads, then write its manifest.
+"""Build the data bundle the site loads, write its manifest, then check it.
 
 Steps, in order:
-  1. the sampled rotations and keyframes from Phase 0 (run here if they are missing);
-  2. mesh.py     the plate mesh;
-  3. motion.py   the keyframes, packed, and the plate speed check;
-  4. relief.py   the present-day relief picture;
-  5. places.py   the bundled place list and the pyGPlates test fixture;
-  6. sea.py      every place's history of land and sea, 540 Ma to today;
-  7. manifest.json: every file with its size and checksum, and the sources behind each layer.
+  1. the sampled rotations, keyframes and the point test's places from Phase 0 (run here if they are missing);
+  2. mesh.py, motion.py, relief.py, places.py, sea.py, paleo.py, base.py, outlines.py, plates.py,
+     future.py, future_lines.py: one layer of the bundle each;
+  3. manifest.json: every file with its size and checksum, and the sources behind each layer;
+  4. check.py: the accuracy checks, run with the site's own code on the bundle just built. The build
+     fails here, with a non-zero exit, on any miss. Its flags pass through: --accept-pictures,
+     --no-pictures, --no-service.
 
 Datasets must already be in $DRIFTING_PLATES_DATA (python3 phase0/fetch.py).
-Usage: python3 pipeline/build.py
+Usage: python3 pipeline/build.py [--accept-pictures] [--no-pictures] [--no-service]
 """
 import datetime
 import json
@@ -53,9 +53,13 @@ def main():
         run('phase0/blend_error.py', MODEL)
     if not (BUILD / MODEL / 'keyframes.bin').exists():
         run('phase0/keyframes.py', MODEL)
+    if not (BUILD / MODEL / 'cases.json').exists():
+        run('phase0/export_rotations.py', MODEL)          # the 500 places of the point test
     for step in ('mesh.py', 'motion.py', 'relief.py', 'places.py', 'sea.py', 'paleo.py', 'base.py', 'outlines.py', 'plates.py', 'future.py', 'future_lines.py'):
         run(f'pipeline/{step}')
     manifest()
+    # Last, the accuracy checks, on the bundle just built. A miss stops the build here, with a non-zero exit.
+    run('pipeline/check.py', *sys.argv[1:])
 
 
 if __name__ == '__main__':

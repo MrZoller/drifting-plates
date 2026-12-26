@@ -1,0 +1,38 @@
+{
+  "note": "Twelve textbook facts the globe must show. From the Phase 0 report, section 4, where each was first measured. A fact about two places compares how far apart they were then with how far apart they are today. One pair differs from Phase 0: West Africa is measured at Bissau, not Dakar, because the model's ground under Dakar is only 154 million years old and the globe draws none there before that. Awaits a geoscientist's check.",
+  "places": {
+    "Natal": [-35.21, -5.79],
+    "Douala": [9.70, 4.05],
+    "Miami": [-80.19, 25.76],
+    "Bissau": [-15.60, 11.86],
+    "Halifax": [-63.57, 44.65],
+    "Casablanca": [-7.59, 33.57],
+    "Mumbai": [72.88, 19.08],
+    "Lhasa": [91.10, 29.65],
+    "Hobart": [147.33, -42.88],
+    "Oates Coast, Antarctica": [160.0, -70.0],
+    "Scoresbysund, Greenland": [-22.0, 70.5],
+    "Trondheim": [10.40, 63.43],
+    "London": [-0.13, 51.51],
+    "San Antonio": [-98.49, 29.42],
+    "Antananarivo": [47.52, -18.88],
+    "Nairobi": [36.82, -1.29],
+    "Cape Town": [18.42, -33.92],
+    "Dronning Maud Land, Antarctica": [0.0, -72.0],
+    "New York": [-74.01, 40.71]
+  },
+  "events": [
+    { "fact": "South America and Africa fit together at 150 Ma", "age": 150, "between": ["Natal", "Douala"], "rule": { "at_most_of_today": 0.25 } },
+    { "fact": "Florida lay against West Africa inside Pangaea at 250 Ma", "age": 250, "between": ["Miami", "Bissau"], "rule": { "at_most_of_today": 0.25 } },
+    { "fact": "Nova Scotia and Morocco were joined at 200 Ma", "age": 200, "between": ["Halifax", "Casablanca"], "rule": { "at_most_of_today": 0.25 } },
+    { "fact": "India was deep in the southern hemisphere at 100 Ma", "age": 100, "latitude_of": "Mumbai", "rule": { "south_of": -20 } },
+    { "fact": "India was still far south of Asia at 60 Ma", "age": 60, "between": ["Mumbai", "Lhasa"], "rule": { "at_least_of_today": 2 } },
+    { "fact": "Australia was joined to Antarctica at 100 Ma", "age": 100, "between": ["Hobart", "Oates Coast, Antarctica"], "rule": { "at_most_of_today": 0.25 } },
+    { "fact": "Greenland and Norway were joined at 60 Ma", "age": 60, "between": ["Scoresbysund, Greenland", "Trondheim"], "rule": { "at_most_of_today": 0.6 } },
+    { "fact": "Britain was south of the equator at 400 Ma", "age": 400, "latitude_of": "London", "rule": { "south_of": 0 } },
+    { "fact": "Texas was near the equator at 250 Ma", "age": 250, "latitude_of": "San Antonio", "rule": { "within_of_equator": 12 } },
+    { "fact": "Madagascar was joined to Africa at 200 Ma", "age": 200, "between": ["Antananarivo", "Nairobi"], "rule": { "at_most_of_today": 0.6 } },
+    { "fact": "Africa and Antarctica were joined at 200 Ma", "age": 200, "between": ["Cape Town", "Dronning Maud Land, Antarctica"], "rule": { "at_most_of_today": 0.5 } },
+    { "fact": "North America straddled the equator at 500 Ma", "age": 500, "latitude_of": "New York", "rule": { "within_of_equator": 30 } }
+  ]
+}

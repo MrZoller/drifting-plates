@@ -8,7 +8,8 @@ Phase 4 began on 25 December 2026. Its gate is that every accuracy and performan
 | 2 | Two guided stories: "Pangaea breaks apart" and "How we know" | Built |
 | 2b | Two more stories before launch: "Four futures" and "A sea across Texas" | Built |
 | 3 | The methods page, the About page, the footer credit and the licenses line | Built |
-| 4 | The accuracy checks run on the final data and wired into the build; the speed, device, browser and access passes | Not started |
+| 4a | The accuracy checks, run on the final data with the site's own code and wired into the build | Built |
+| 4b | The speed, device, browser and access passes | Not started |
 | 5 | Hosting: the site on Cloudflare, the data in R2 under a version number, first at a private address | Not started |
 | 6 | Going public: the repo, the contact address, the domain, a trademark search | Not started |
 
@@ -339,3 +340,60 @@ The reading pages are a sheet of paper on the same table: the card's paper, ink 
 - A real phone, a screen reader, and Safari. The mail link on a device with no mail app.
 - Whether the About page says what its subject wants said. It carries his name, so the wording is his to change.
 - The pages on the real host. On Cloudflare the addresses may lose their `.html`; the links between pages are relative and should follow, but that is for part 5.
+
+## Part 4a: the accuracy checks, wired into the build
+
+Phase 4's gate is that every accuracy and performance check passes. The spec lists five accuracy checks. Four of them now run as the last step of the data build, on the bundle just built, and the build fails on any miss. The fifth, a geoscientist's read, needs a person.
+
+Phase 0 ran the point test once, with a small copy of the math written for the purpose. What runs now is the site's own code: a place is put on its crust and moved through time by the functions the page calls for a visitor's pin (`crustToday`, `makePin` and `pinPosition` in `site/src/pin.js`), reading the bundle the site ships.
+
+### What runs
+
+| Check | What it does | Fails the build when |
+| --- | --- | --- |
+| Point test | The site pins 500 places and moves each to as many as 60 ages: 20 whole ages, 20 half-way between, 20 just beside moments where a plate changes course. The 300 hardest plate-moments found by scanning every plate are added. pyGPlates works out the same answers afresh from the model's files | Any pair is more than 10 km apart; the site has no answer where pyGPlates has one; fewer than 98% of places land on the plate pyGPlates gives; or a place on a neighboring plate lies more than 5 km from its plate's edge |
+| Known events | Twelve textbook facts, in `site/checks/known-events.json`, each measured on the globe as a pin would be | Any fact does not hold, or the globe has no ground for a place at that age |
+| Independent check | The site's answers for 20 cities at five ages, against the GPlates Web Service, which shares no code or files with this build | Any pair is more than 10 km apart. If the service cannot be reached the check is recorded as not run |
+| Picture test | The site is built and opened in headless Chromium with software drawing. The globe is drawn at 12 key ages and each picture is compared with the one kept from the build before, in `pipeline/results/pictures/` | More than 0.2% of a picture's pixels moved by more than 24 levels of 255, or its average moved by more than 1. Without Playwright the check is recorded as not run |
+
+`python3 pipeline/build.py` now ends with `pipeline/check.py`. The record of the last run is `pipeline/results/accuracy.json`.
+
+### What it found on the final data
+
+| Ages | Pairs | Worst | 99 in 100 within |
+| --- | --- | --- | --- |
+| Whole ages | 7,287 | 0.992 km | 0.931 km |
+| Half-way ages | 7,287 | 0.971 km | 0.92 km |
+| Ages beside a change of course | 8,631 | 3.817 km | 1.609 km |
+| The 300 hardest plate-moments | 300 | 0.283 km | 0.128 km |
+
+- **Point test: passes.** The worst of 23,505 pairs is 3.817 km, against a limit of 10. These are Phase 0's figures to within a rounding, which is what should happen: the site ships Phase 0's keyframes unchanged, and the page's code is the same arithmetic.
+- **496 of the 500 places land on the plate pyGPlates gives.** The other 4 lie between 1.68 and 2.42 km from the edge of their plate. The site's outlines are simplified by up to 2 km and grown by 3 km so that no gaps open, so a point that close to an edge can fall on either side. They are counted and held to the 5 km rule, not compared.
+- **Known events: all twelve hold**, after one change, below.
+- **Independent check: passes.** The service placed 85 of the 100 city-ages; the rest it does not place that far back. The worst difference from the site's answer is 0.87 km. Phase 0 measured 0.07 km between the service and pyGPlates; the rest is the keyframes' own 1 km allowance.
+- **Picture test: twelve pictures kept.** A second run found all twelve identical to the first, to the pixel.
+
+![The twelve views of the picture test](img/picture-test.webp)
+
+The twelve views use every way the globe draws: today's relief, the maps of each age, the ground before the maps begin, the plates view, the fork and a future sketch. Tried against small changes, the test caught each: the same view one million years off (4.7% of pixels), half a million years off (1.4%), turned one degree (9.8%), and the whole globe 2% brighter (an average shift of 2.2 levels).
+
+### A known event that the globe could not show
+
+Run with the site's own code, one of the twelve failed at first: "Florida lay against West Africa inside Pangaea at 250 Ma", measured from Miami to Dakar. Phase 0 measured it by turning each city with its plate, and got 872 km. But the model's ground under Dakar is only 154 million years old, a young basin at the continent's edge, and the globe draws no ground there before that. A visitor who pins Dakar is told the same.
+
+The fact is now measured from Miami to Bissau, about 380 km down the same coast, on ground the model carries back 600 million years: 768 km apart at 250 Ma, against 6,908 km today. The rule is unchanged: under a quarter of today's distance. A fact the globe cannot show counts as a miss, not a pass, and a test holds it to that.
+
+### What runs where
+
+- **On the machine that builds the data:** all four checks, and 106 tests, 27 of which read the bundle. Three are new tests of the checks themselves: that the known events hold, that the point test fails a pair too far apart, a plate it cannot answer and a place on the wrong plate, and that the record is of the bundle on that machine.
+- **On GitHub:** pyGPlates and the datasets are not there, so the checks themselves do not run. A test of the record does: a pull request whose `accuracy.json` shows a miss, or fewer than 500 places, 60 ages or 300 hard cases, fails. Another holds the figures on the methods page to that record.
+
+### The methods page
+
+"What was checked" now gives the four checks and the figures above, dated. A test reads them back from the record.
+
+### Not checked
+
+- A geoscientist's read of the twelve facts and their thresholds, which the spec asks for.
+- The picture test on another machine. Software drawing should give the same pixels anywhere, but that is untried. If it does not, the pictures are accepted once on the new machine.
+- The picture test covers the globe, not the page around it.
