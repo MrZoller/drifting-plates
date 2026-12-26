@@ -9,7 +9,8 @@ __pycache__/
 phase0/data/
 __pycache__/
 
-# Site: installed packages, the built site, and the data bundle (python3 pipeline/build.py makes it)
+# Site: installed packages and the built site. The data bundle (site/public/data/) is committed:
+# python3 pipeline/build.py makes it, and the host builds the site from this repository.
 site/node_modules/
 site/dist/
-site/public/data/
+site/.wrangler/
