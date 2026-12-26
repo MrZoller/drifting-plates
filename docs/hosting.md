@@ -7,7 +7,7 @@ How Drifting Plates is put on the internet, what the host is told to do, and the
 - **Where.** Cloudflare, as a Worker that serves static files. Cloudflare [recommends this over Pages for new projects](https://developers.cloudflare.com/workers/best-practices/workers-best-practices/), and requests for static files [are free](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/).
 - **How it gets there.** Cloudflare builds the site from this repository on every push to `main` and deploys it. Nothing is uploaded by hand, and no key is stored on GitHub.
 - **The data.** The data bundle is in the repository, in `site/public/data/v1`, and is deployed with the site. The spec first put it in a separate store (R2). At 7 MB in 25 files that bought nothing, and it would have meant a second address, an upload key and a way for code and data to fall out of step.
-- **Private first.** Until the domain is pointed at it, the site lives at the `workers.dev` address Cloudflare gives every Worker. That address is linked from nowhere and tells search engines to stay away. Anyone who has the address can open it.
+- **Two addresses.** The site is at `driftingplates.com` since 26 December 2026. Before that it lived only at the `workers.dev` address Cloudflare gives every Worker. That address still works. It is linked from nowhere and tells search engines to stay away.
 
 ## What is in the repository
 
@@ -38,7 +38,7 @@ How Drifting Plates is put on the internet, what the host is told to do, and the
 
 The spec asks for analytics without cookies. [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) uses no cookies and no local storage, and does not fingerprint visitors. For a domain that runs through Cloudflare it can be [switched on for the hostname, and Cloudflare adds its script to each page](https://developers.cloudflare.com/web-analytics/get-started/). The content policy in `_headers` already allows that one script and its reports, as [Cloudflare's own table says a policy must](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/content-security-policies/).
 
-It is not switched on yet. It belongs with the domain: at the private address the only visitors are the people building the site. "Going public", below, has the step, and what the counter is told.
+It was switched on with the domain, on 26 December 2026, and runs only there. "Going public", below, has the step, and what the counter is told.
 
 ## One-time setup in the Cloudflare account
 
@@ -74,10 +74,11 @@ It needs only Python for everything but its last two checks, which open the site
 4. Six addresses with no file, asked three ways each, answer 404 and `no-store`. The files that only instruct the host are not served.
 5. The second addresses serve their pages.
 6. The security headers are on pages, files and the not-found answer.
-7. A `workers.dev` address says "noindex" on every answer, and any other address never does.
-8. Each page names its official address and the picture for shared links, and that picture, the site map and the home-screen icons are all there.
-9. In a browser: the globe draws, a pin drops, time runs, the reading pages open, nothing is refused by the content policy, and no request goes to any other host. On the site's own domain the page counter is allowed.
-10. The page counter. Away from the site's own domain it must not run, and the check is recorded as not run. On the domain its reports are read: a page is reported when it is opened and not when its address changes, and no report holds what follows the `?` or the `#` of an address, or any piece of it. If a report cannot be read, or there is none, the check fails.
+7. Plain HTTP. On the site's own domain the same address without the `s` must send the browser to HTTPS. Elsewhere what it answers is only recorded.
+8. A `workers.dev` address says "noindex" on every answer, and any other address never does.
+9. Each page names its official address and the picture for shared links, and that picture, the site map and the home-screen icons are all there.
+10. In a browser: the globe draws, a pin drops, time runs, the reading pages open, nothing is refused by the content policy, and no request goes to any other host. On the site's own domain the page counter is allowed.
+11. The page counter. Away from the site's own domain it must not run, and the check is recorded as not run. On the domain its reports are read: a page is reported when it is opened and not when its address changes, and no report holds what follows the `?` or the `#` of an address, or any piece of it. If a report cannot be read, or there is none, the check fails.
 
 The record names the kind of address that was asked, never the address.
 
@@ -101,14 +102,15 @@ GitHub does this on every pull request, without the browser check.
 
 ## Going public
 
-Part 6. The repository's side is done: the pages name their official address, a shared link has a picture, there is a site map and a home-screen icon, HTTPS is asked for by header, and the About page says what the site knows about a visitor. These steps are in the accounts and need their owner. The order matters only in that the domain comes before the page counter.
+Done on 26 December 2026, but for the last step. The steps are kept here for the record, and for anyone who hosts a copy. They are in the accounts and need their owner.
 
-1. **The contact address.** In Google Workspace, add `driftingplates.com` as a domain of the existing account, and give it the address `contact@driftingplates.com`. Google's setup lists the mail records it wants. Add them in Cloudflare, under the domain's DNS records, with the proxy off. Then send a message to the address and reply from it.
+1. **The contact address.** In Google Workspace, add `driftingplates.com` to the existing account, and give it the address `contact@driftingplates.com`. A secondary domain, with the address as an alternate one of an existing user, costs nothing more. In Cloudflare, under the domain's DNS records and with the proxy off, add the records [Cloudflare's guide for Google Workspace](https://developers.cloudflare.com/dns/manage-dns-records/how-to/set-up-google-workspace/) lists: the verification record, the mail record, SPF and DKIM. Then send a message to the address and reply from it.
 2. **The domain.** In Cloudflare, open **Workers & Pages**, then the `drifting-plates` Worker, then **Settings**, **Domains & Routes**, **Add**, **Custom Domain**, and enter `driftingplates.com`. Cloudflare [makes the DNS record and the certificate itself](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/). The site is public from this moment.
-3. **The page counter.** In Cloudflare, open **Web Analytics**, choose **Add a site**, and pick `driftingplates.com`. Cloudflare then adds its script to each page.
-4. **Failure reports.** For a domain of its own, Cloudflare's `report-to` and `nel` headers [have a switch](https://developers.cloudflare.com/network-error-logging/get-started/): on the account's home page, under **Network**, **Network Error Logging Monitoring**. Off is the simpler thing to describe on the About page, and the site has no use for the reports.
-5. **Check it.** `python3 passes/host.py https://driftingplates.com`. On the site's own domain the pass expects no "noindex", allows the page counter and nothing else from outside, and reads what the counter reports. It fails there until the counter is on.
-6. **The repository.** On GitHub, under the repository's settings, change its visibility to public. Before that, read the sweep in the Phase 4 report.
+3. **The page counter.** In Cloudflare, open **Web Analytics**, choose **Add a site**, and pick `driftingplates.com`. Cloudflare then adds its script to each page. Leave the setup automatic.
+4. **Failure reports.** For a domain of its own, Cloudflare's `report-to` and `nel` headers [have a switch](https://developers.cloudflare.com/network-error-logging/get-started/): **Network**, **Network Error Logging Monitoring**. It is off, so the About page has nothing to say about it.
+5. **HTTPS only.** With the domain added, `http://driftingplates.com` showed the site over plain HTTP. The header that asks for HTTPS is only ever seen by a browser that is already there. [**Always Use HTTPS**](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/always-use-https/) is under the domain's **SSL/TLS**, **Edge Certificates**. It is on, and plain HTTP now answers with a move to HTTPS.
+6. **Check it.** `python3 passes/host.py https://driftingplates.com`. On the site's own domain the pass expects no "noindex", expects plain HTTP to be sent to HTTPS, allows the page counter and nothing else from outside, and reads what the counter reports. On 26 December 2026 all eleven checks passed there.
+7. **The repository.** Still to do. On GitHub, under the repository's settings, change its visibility to public. Before that, read the sweep in the Phase 4 report.
 
 `www.driftingplates.com` is not set up. It can be added later as a second custom domain with a redirect to the bare name.
 
@@ -119,12 +121,14 @@ The About page says the counter records which page was opened, and is not told t
 - **Cloudflare's script drops what follows the `?` and the `#`** of every address it reports: the page's own, and the one a visitor came from.
 - **The site asks the script to report a page once, when it is opened.** Left alone, the script [also reports each time a page's address changes](https://developers.cloudflare.com/web-analytics/get-started/web-analytics-spa/), which suits a site that is one page with many views. Here the address changes whenever the place, the time or the view does. So each move a visitor made would be reported: not where to, but that it happened. In the pass's short visit that was 17 reports, against 7 once it is switched off. `site/src/counter.js` switches it off.
 
-Cloudflare documents that switch, `spa: false`, for a tag that a site writes into its own pages. For a tag the host adds, the site sets the same option in the object the script takes its options from. Cloudflare's pages do not describe that route, so it is checked, not assumed:
+Cloudflare documents that switch, `spa: false`, for a tag that a site writes into its own pages. For a tag the host adds, the site sets the same option in the object the script takes its options from. Cloudflare's pages do not describe that route. And the host's own tag asks for the opposite: as written on `driftingplates.com` it carries `"spa": 2`. The site's setting wins because the script reads the page's object last. So it is checked, not assumed:
 
-- **A rehearsal, before the domain is live.** `python3 passes/counter.py http://127.0.0.1:8787` opens the built site from Cloudflare's local server, adds Cloudflare's tag to each page the way the host does, lets the browser fetch Cloudflare's script as it is served that day, and catches every report before it leaves the machine. On 26 December 2026, with script version 2026.10.1: six pages opened and seven reports, one for each page and one as a page was left. The address changed three times with a page open, and nothing was reported while it did. A page opened from a link with a place and a time in it was reported as the front page. No piece of a place or a time was anywhere in any report. With the switch taken out, the same rehearsal fails.
-- **The host pass, on the domain.** It reads the real reports and asks the same questions. It fails if any report cannot be read, or if there is none: the About page says visits are counted, and a report nobody read is not a checked one.
+- **The host pass, on the domain.** On 26 December 2026, with Cloudflare's tag as the host wrote it and script version 2026.10.1: six pages opened and seven reports, one for each page and one as a page was left. The address changed four times with a page open, and nothing was reported while it did. A page opened from a link with a place and a time in it was reported as the front page. No piece of a place or a time was anywhere in any report. The pass fails if any report cannot be read, or if there is none.
+- **A rehearsal, on this machine.** `python3 passes/counter.py http://127.0.0.1:8787` opens the built site from Cloudflare's local server, adds the host's tag to each page as the host writes it, lets the browser fetch Cloudflare's script as it is served that day, and asks the same questions. It gives the same answers. With the site's switch taken out it fails, so it can tell the difference. It is the check to run before a change to how the site keeps its address.
 
-One thing the rehearsal cannot show is where in a page the host puts its tag. The option has to be set before Cloudflare's script starts. The site's own script runs first if the tag comes after it in the page, which is where the rehearsal puts it. If the host pass ever finds reports sent while only the address changed, the documented route is the fallback: a tag written into the three pages by hand, with `spa: false` in it.
+Both stop each report at the browser's door to read it. A report stopped there can always be read, which one sent as a page is left otherwise cannot. It also means the pass's own visits are not counted as visitors'.
+
+The host puts its tag last in the page, as a module script, after the site's own. That order is what lets the site's setting be in place before Cloudflare's script starts. If the host pass ever finds reports sent while only the address changed, the documented route is the fallback: a tag written into the three pages by hand, with `spa: false` in it.
 
 ## Not done here
 

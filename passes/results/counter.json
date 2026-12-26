@@ -1,7 +1,7 @@
 {
  "asked": "this machine",
  "on": "2026-12-26",
- "how": "a rehearsal: Cloudflare's tag added to each page as its host adds it, Cloudflare's script as served that day, every report caught before it left",
+ "how": "a rehearsal: the host's own tag, as it writes it on the site's own domain, added to each page; Cloudflare's script as served that day; every report stopped before it left",
  "the page counter": {
   "ran": true,
   "belongs here": true,

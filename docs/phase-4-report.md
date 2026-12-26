@@ -11,7 +11,7 @@ Phase 4 began on 25 December 2026. Its gate is that every accuracy and performan
 | 4a | The accuracy checks, run on the final data with the site's own code and wired into the build | Built |
 | 4b | The speed, device, browser and access passes | Built |
 | 5 | Hosting: the site on Cloudflare, built from this repository with the data in it, first at a private address | Built, and live at a private address |
-| 6 | Going public: the repo, the contact address, the domain, a trademark search | Made ready here; the steps in the accounts are still to do |
+| 6 | Going public: the repo, the contact address, the domain, a trademark search | Live at driftingplates.com since 26 December 2026. Opening the repository is still to do |
 
 Two gates from earlier phases are still open and need people: a newcomer on a real phone (Phase 1) and an outside reader of the future view (Phase 3). So does the expert read.
 
@@ -588,7 +588,7 @@ The domain, the page counter, and opening the repository. The site's links to it
 
 ## Part 6: going public
 
-Going public is mostly a matter of a few steps in accounts: the domain, the page counter, the contact address, and the switch that opens the repository. [The hosting guide](hosting.md) lists them in order. This part records what was made ready first, so that those steps are quick, and two pieces of homework: a sweep of the repository and a first search for the name as a trademark.
+The site went live at [driftingplates.com](https://driftingplates.com) on 26 December 2026. Going public was mostly a matter of a few steps in accounts: the domain, the page counter, the contact address, and the switch that opens the repository, which is the one step left. [The hosting guide](hosting.md) lists them in order. This part records what was made ready first, two pieces of homework, a sweep of the repository and a first search for the name as a trademark, and then what the live site was found to do.
 
 ### What was made ready
 
@@ -653,9 +653,56 @@ A first search, on 26 December 2026. It reports what is registered. It is not le
 - The counter rehearsal passes, and fails with the switch taken out.
 - The picture was looked at, and the new section of the About page at a phone's size and a computer's.
 
+### Live
+
+On 26 December 2026 Chris did the steps in the accounts, and the site answered at `driftingplates.com`.
+
+| Step | What was found |
+|---|---|
+| The contact address | Mail to `contact@driftingplates.com` arrives, and a reply can be sent from it. Tried by Chris |
+| The domain | The site answers at the bare name, with its certificate |
+| The page counter | On, and running on the domain only |
+| Failure reports | Off: no `report-to` or `nel` header is sent |
+| HTTPS only | Not on at first: plain HTTP showed the site. Switched on the same hour, and plain HTTP now answers with a move to HTTPS |
+
+Then the host pass was run against the domain. All eleven checks pass. Two of them could not be asked before today.
+
+**Search engines.** No answer says "noindex", `robots.txt` lets crawlers in and names the site map, and the three pages of the site map answer.
+
+**The page counter, read for real.** These are the reports of Cloudflare's script as Cloudflare's host adds it:
+
+| | |
+|---|---|
+| Script version | 2026.10.1 |
+| Pages opened | 6 |
+| Reports sent | 7: one for each page, and one as a page was left |
+| Reports read | 7 |
+| Times the address changed with a page open | 4 |
+| Reports sent while it did | 0 |
+| A page opened from a link with a place and a time | Reported as the front page |
+| Reports read as a page was left, with a place and a time in its address | 1 |
+| Addresses in any report with a `?` or a `#` | None |
+| Pieces of a place or a time anywhere in a report | None |
+| Requests to any other host | None but Cloudflare's script |
+
+So the About page's claim holds on the real site: the counter is told which page was opened, and nothing about the place, the time or the moves.
+
+Three things were learned from the real host and fed back:
+
+- **The host's tag asks for the opposite of the site's switch.** It carries `"spa": 2`, which tells the script to follow address changes. The site's setting wins, because the script reads the page's own options last. The rehearsal now uses the host's tag exactly as written, with only the token changed, and still passes with the switch and fails without it.
+- **The host puts its tag where the rehearsal guessed**: last in the page, after the site's own script. That limit of the rehearsal is settled.
+- **A report sent as a page is left could not be read off the wire.** The pass failed on it, as its rule says: an unread report is an unchecked one. Both the pass and the rehearsal now stop each report at the browser's door, where it can always be read. That also keeps the pass's own visits out of the visitor count.
+
+The pass gained one check from the day: plain HTTP. On the site's own domain it must send the browser to HTTPS, and the pass failed on it until the switch was on.
+
+### Decided on the way
+
+- **Public before the expert read.** No geoscientist is on hand, so that review comes after launch. The methods page says under its title that it has not been reviewed by one.
+- **The Shoulds wait.** Every Must is built. The Shoulds not yet built come after launch: speed and distance for a pin, the sea floor by age, cross-section cards, why cards, more pins, narration, a postcard for each link, and the two evidence layers.
+
 ### Still to do
 
-- The steps in the accounts, in the hosting guide.
-- The host pass against `driftingplates.com`, which is the first reading of the page counter's real reports.
-- A decision on going public before or after the outside readers: a newcomer on a phone, a reader of the future view, and an expert.
-
+- **Open the repository.** Before that, a decision on the three links to private pages in the sweep above.
+- **A picture for replies.** A reply from the contact address shows the picture of the Google account behind it, which belongs to another site. To settle before the first reply.
+- **Outside readers**, now after launch: a newcomer on a phone, a reader of the future view, and an expert.
+- **Real devices.** The 3-second target and the frame rate are still to be measured on real phones.

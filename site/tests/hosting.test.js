@@ -259,6 +259,12 @@ test('the host pass found the site served as these files say', () => {
   assert.ok(c['the files']['packed files sent as they are'] && c['the files']['text files compressed on the way']);
   assert.ok(c['what is missing'].rows.length >= 12 && c['what is missing'].rows.every((r) => r.status === 404 && r.kept === 'no-store'));
   assert.ok(c['what a browser may keep'].passed && c['second addresses'].passed && c['security headers'].passed && c['search engines'].passed);
+  if (record.asked === 'driftingplates.com') {
+    assert.equal(c['plain http'].passed, true, 'on its own domain, plain HTTP sends the browser to HTTPS');
+    assert.deepEqual(record.not_run, [], 'and every check was run there');
+  } else {
+    assert.equal(c['plain http'].passed, null, 'away from the site\'s own domain, what plain HTTP answers is only recorded');
+  }
   assert.ok(c['found and shared'].passed, 'each page names its official address and the picture for shared links, and both are there');
   assert.equal(c['search engines']['this address should be'], record.asked === 'driftingplates.com' ? 'findable' : record.asked === 'a workers.dev address' ? 'kept out of search engines' : c['search engines']['this address should be']);
   if (c['the first visit'].ran) assert.ok(c['the first visit']['on the wire, MB'] <= c['the first visit']['budget, MB']);
@@ -275,7 +281,7 @@ test('the host pass found the site served as these files say', () => {
       assert.deepEqual(counter['pieces of a place or time anywhere in a report'], []);
     } else {
       assert.equal(counter.ran, false, 'the page counter runs only on the site\'s own domain');
-      assert.deepEqual(record.not_run, ['the page counter'], 'and away from it, that check is recorded as not run, not as passed');
+      assert.deepEqual(record.not_run, ['plain http', 'the page counter'], 'and away from it, that check is recorded as not run, not as passed');
     }
     assert.deepEqual(counter['addresses with a place or time in them'], [], 'and is never told the place or the time');
   }
