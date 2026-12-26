@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lonLatToVec, vecToLonLat, slerp, rotate, unrotate, loadMotion, fillRotations, plateRotation, kmBetween } from '../src/geo/rotate.js';
 import { loadMesh, findCrust } from '../src/geo/mesh.js';
+import { bundleBytes } from '../checks/bundle.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const bundle = path.join(here, '..', 'public', 'data', 'v1');
@@ -47,8 +48,8 @@ test('fillRotations matches plateRotation for every plate, and flags ages a plat
 
 test('the bundle places cities on the plates pyGPlates does, and moves them the same way', { skip }, () => {
   const read = (name) => fs.readFileSync(path.join(bundle, name));
-  const kf = loadMotion(JSON.parse(read('motion.json')), read('motion.bin'));
-  const meshBytes = read('mesh.bin');
+  const kf = loadMotion(JSON.parse(read('motion.json')), bundleBytes(path.join(bundle, 'motion.bin')));
+  const meshBytes = bundleBytes(path.join(bundle, 'mesh.bin'));
   const mesh = loadMesh(JSON.parse(read('mesh.json')), new Uint8Array(meshBytes).buffer);
   const fixture = JSON.parse(fs.readFileSync(path.join(here, 'fixtures', 'cities_pygplates.json'), 'utf8'));
   const today = fillRotations(kf, 0, new Float32Array(kf.ids.length * 4));
@@ -77,8 +78,8 @@ test('the bundle places cities on the plates pyGPlates does, and moves them the 
 
 test('a tap in the past finds the crust drawn there', { skip }, () => {
   const read = (name) => fs.readFileSync(path.join(bundle, name));
-  const kf = loadMotion(JSON.parse(read('motion.json')), read('motion.bin'));
-  const mesh = loadMesh(JSON.parse(read('mesh.json')), new Uint8Array(read('mesh.bin')).buffer);
+  const kf = loadMotion(JSON.parse(read('motion.json')), bundleBytes(path.join(bundle, 'motion.bin')));
+  const mesh = loadMesh(JSON.parse(read('mesh.json')), bundleBytes(path.join(bundle, 'mesh.bin')));
   const fixture = JSON.parse(fs.readFileSync(path.join(here, 'fixtures', 'cities_pygplates.json'), 'utf8'));
   const rot = fillRotations(kf, 150, new Float32Array(kf.ids.length * 4));
   // Where two plates overlap at that age the tap finds the one drawn on top, as the picture shows.

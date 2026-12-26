@@ -464,6 +464,9 @@ export class Globe {
     this.scene.add(this.sketch);
     this.scratch = new Vector3();
     this.mapsWanted = 0;
+    this.heightsWanted = 0;
+    this.heightsIn = 0;         // how far the heights of the age on screen have been brought in
+    this.pastAtAge = 0;
     this.platesWanted = 0;
     this.outlines = null;
     this.outlinesOn = true;
@@ -543,6 +546,7 @@ export class Globe {
     this.drawOutlines(age);
     const past = this.paleo?.at(age);
     this.mapsWanted = past ? 1 : 0;
+    this.heightsWanted = past?.heights ? 1 : 0;
     if (!past) {
       u.uMaps.value = 0;
       return;
@@ -555,8 +559,11 @@ export class Globe {
     u.uPixel.value.set(1 / width, 1 / height);
     u.uZMax.value = this.paleo.meta.z_max;
     u.uLayers.value.set(past.lower, past.upper, past.between);
-    // Today is the painted relief, which is sharper. The old heights take over within the first few million years.
-    u.uPast.value = smoothstep(0, PAST_BY_MYR, age);
+    // Today is the painted relief, which is sharper. The old heights take over within the first few
+    // million years, once this age's own pictures are in; until then only its ice is drawn (easeMaps).
+    this.pastAtAge = smoothstep(0, PAST_BY_MYR, age);
+    if (!this.heightsWanted) this.heightsIn = 0;
+    u.uPast.value = this.pastAtAge * this.heightsIn;
   }
 
   // The blocks the future scenarios move. masks: from blockMasks, one picture per block.
@@ -604,13 +611,17 @@ export class Globe {
     return u.value !== this.platesWanted;
   }
 
-  // The old maps arrive after the first view. They are brought in over a moment, not switched on.
+  // The old maps arrive after the first view: first the ice, then, when the visitor first uses the
+  // page, the heights of each age. Each is brought in over a moment, not switched on.
   // Returns true while there is more to do.
   easeMaps(dt) {
     const u = this.uniforms.uMaps;
-    if (u.value === this.mapsWanted) return false;
-    u.value = this.mapsWanted ? Math.min(1, u.value + dt / MAPS_IN_S) : 0;
-    return u.value !== this.mapsWanted;
+    if (u.value !== this.mapsWanted) u.value = this.mapsWanted ? Math.min(1, u.value + dt / MAPS_IN_S) : 0;
+    if (this.heightsIn !== this.heightsWanted) {
+      this.heightsIn = this.heightsWanted ? Math.min(1, this.heightsIn + dt / MAPS_IN_S) : 0;
+      this.uniforms.uPast.value = this.pastAtAge * this.heightsIn;
+    }
+    return u.value !== this.mapsWanted || this.heightsIn !== this.heightsWanted;
   }
 
   resize(width, height, ratio) {

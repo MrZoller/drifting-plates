@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { kmBetween, loadMotion, lonLatToVec, vecToLonLat } from '../src/geo/rotate.js';
 import { bodyRotation, inRing, loadPlates, outlinesAt, outsideOf, stretchesAt, travel } from '../src/globe/plates.js';
+import { bundleBytes } from '../checks/bundle.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const bundle = path.join(here, '../public/data/v1');
@@ -14,7 +15,7 @@ const results = JSON.parse(fs.readFileSync(path.join(here, '../../pipeline/resul
 
 function load() {
   const json = (name) => JSON.parse(fs.readFileSync(path.join(bundle, name), 'utf8'));
-  const bytes = (name) => { const b = fs.readFileSync(path.join(bundle, name)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
+  const bytes = (name) => bundleBytes(path.join(bundle, name));
   return loadPlates(json('plates.json'), bytes('plates.bin'), loadMotion(json('motion.json'), new Uint8Array(bytes('motion.bin'))));
 }
 

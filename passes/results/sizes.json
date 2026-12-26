@@ -1,0 +1,360 @@
+{
+ "screens_measured": 33,
+ "views": 13,
+ "stories_walked": true,
+ "measured": 489,
+ "rule": {
+  "globe_at_least": 170,
+  "one_screen_from": [
+   360,
+   600
+  ],
+  "never_sideways": true
+ },
+ "missed": [],
+ "passed": true,
+ "screens": [
+  {
+   "screen": "320x568",
+   "kind": "phone",
+   "views": 17,
+   "one_screen": false,
+   "page_past_the_screen_by": 198,
+   "globe_at_least": 170,
+   "card_scrolls_inside_itself": {}
+  },
+  {
+   "screen": "360x640",
+   "kind": "phone",
+   "views": 17,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 170,
+   "card_scrolls_inside_itself": {
+    "the deep past with a pin": 9,
+    "the plates view with a pin": 4,
+    "the fork with a pin": 40,
+    "a scenario with a pin": 17
+   }
+  },
+  {
+   "screen": "360x680",
+   "kind": "phone",
+   "views": 17,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 171,
+   "card_scrolls_inside_itself": {}
+  },
+  {
+   "screen": "375x667",
+   "kind": "phone",
+   "views": 17,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 170,
+   "card_scrolls_inside_itself": {
+    "the fork with a pin": 13
+   }
+  },
+  {
+   "screen": "390x664",
+   "kind": "phone",
+   "views": 17,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 177,
+   "card_scrolls_inside_itself": {}
+  },
+  {
+   "screen": "393x659",
+   "kind": "phone",
+   "views": 17,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 172,
+   "card_scrolls_inside_itself": {}
+  },
+  {
+   "screen": "384x700",
+   "kind": "phone",
+   "views": 17,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 180,
+   "card_scrolls_inside_itself": {}
+  },
+  {
+   "screen": "414x719",
+   "kind": "phone",
+   "views": 17,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 203,
+   "card_scrolls_inside_itself": {}
+  },
+  {
+   "screen": "360x740",
+   "kind": "phone",
+   "views": 17,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 180,
+   "card_scrolls_inside_itself": {
+    "the fork with a pin": 2,
+    "a scenario with a pin": 2
+   }
+  },
+  {
+   "screen": "390x760",
+   "kind": "phone",
+   "views": 17,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 215,
+   "card_scrolls_inside_itself": {}
+  },
+  {
+   "screen": "412x780",
+   "kind": "phone",
+   "views": 17,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 202,
+   "card_scrolls_inside_itself": {}
+  },
+  {
+   "screen": "430x740",
+   "kind": "phone",
+   "views": 17,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 196,
+   "card_scrolls_inside_itself": {}
+  },
+  {
+   "screen": "390x844",
+   "kind": "phone",
+   "views": 17,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 244,
+   "card_scrolls_inside_itself": {}
+  },
+  {
+   "screen": "412x915",
+   "kind": "phone",
+   "views": 17,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 315,
+   "card_scrolls_inside_itself": {}
+  },
+  {
+   "screen": "430x932",
+   "kind": "phone",
+   "views": 17,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 332,
+   "card_scrolls_inside_itself": {}
+  },
+  {
+   "screen": "568x320",
+   "kind": "phone on its side",
+   "views": 13,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 181,
+   "card_scrolls_inside_itself": {
+    "on arrival": 25,
+    "a place pinned today": 102,
+    "the past with a pin": 43,
+    "the deep past with a pin": 103,
+    "before the maps, with a pin": 17,
+    "the plates view with a pin": 43,
+    "the fork": 62,
+    "the fork with a pin": 125,
+    "a scenario with a pin": 101,
+    "a scenario in the plates view": 62
+   }
+  },
+  {
+   "screen": "667x375",
+   "kind": "phone on its side",
+   "views": 13,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 236,
+   "card_scrolls_inside_itself": {
+    "a place pinned today": 47,
+    "the deep past with a pin": 48,
+    "the fork": 7,
+    "the fork with a pin": 70,
+    "a scenario with a pin": 46,
+    "a scenario in the plates view": 7
+   }
+  },
+  {
+   "screen": "740x360",
+   "kind": "phone on its side",
+   "views": 13,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 221,
+   "card_scrolls_inside_itself": {
+    "a place pinned today": 62,
+    "the past with a pin": 3,
+    "the deep past with a pin": 63,
+    "the plates view with a pin": 3,
+    "the fork": 22,
+    "the fork with a pin": 85,
+    "a scenario with a pin": 61,
+    "a scenario in the plates view": 22
+   }
+  },
+  {
+   "screen": "844x390",
+   "kind": "phone on its side",
+   "views": 13,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 251,
+   "card_scrolls_inside_itself": {
+    "a place pinned today": 32,
+    "the deep past with a pin": 33,
+    "the fork with a pin": 55,
+    "a scenario with a pin": 31
+   }
+  },
+  {
+   "screen": "932x430",
+   "kind": "phone on its side",
+   "views": 13,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 291,
+   "card_scrolls_inside_itself": {
+    "the fork with a pin": 15,
+    "a scenario with a pin": 15
+   }
+  },
+  {
+   "screen": "768x1024",
+   "kind": "tablet",
+   "views": 13,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 478,
+   "card_scrolls_inside_itself": {}
+  },
+  {
+   "screen": "1024x768",
+   "kind": "tablet",
+   "views": 13,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 538,
+   "card_scrolls_inside_itself": {}
+  },
+  {
+   "screen": "820x1180",
+   "kind": "tablet",
+   "views": 13,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 634,
+   "card_scrolls_inside_itself": {}
+  },
+  {
+   "screen": "1180x820",
+   "kind": "tablet",
+   "views": 13,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 590,
+   "card_scrolls_inside_itself": {}
+  },
+  {
+   "screen": "900x600",
+   "kind": "computer",
+   "views": 13,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 409,
+   "card_scrolls_inside_itself": {}
+  },
+  {
+   "screen": "1024x600",
+   "kind": "computer",
+   "views": 13,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 409,
+   "card_scrolls_inside_itself": {}
+  },
+  {
+   "screen": "1280x650",
+   "kind": "computer",
+   "views": 13,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 420,
+   "card_scrolls_inside_itself": {}
+  },
+  {
+   "screen": "1366x650",
+   "kind": "computer",
+   "views": 13,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 420,
+   "card_scrolls_inside_itself": {}
+  },
+  {
+   "screen": "1280x720",
+   "kind": "computer",
+   "views": 13,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 490,
+   "card_scrolls_inside_itself": {}
+  },
+  {
+   "screen": "1366x768",
+   "kind": "computer",
+   "views": 13,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 538,
+   "card_scrolls_inside_itself": {}
+  },
+  {
+   "screen": "1440x900",
+   "kind": "computer",
+   "views": 13,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 670,
+   "card_scrolls_inside_itself": {}
+  },
+  {
+   "screen": "1536x864",
+   "kind": "computer",
+   "views": 13,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 634,
+   "card_scrolls_inside_itself": {}
+  },
+  {
+   "screen": "1920x1080",
+   "kind": "computer",
+   "views": 13,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 850,
+   "card_scrolls_inside_itself": {}
+  }
+ ]
+}

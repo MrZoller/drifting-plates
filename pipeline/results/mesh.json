@@ -10,5 +10,6 @@
  "simplify_deg": 0.02,
  "grow_deg": 0.03,
  "flat_area_over_true_area": 1.03984,
- "bytes": 2048964
+ "bytes": 793550,
+ "unpacked_bytes": 2048964
 }

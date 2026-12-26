@@ -1,0 +1,108 @@
+{
+ "screen": {
+  "width": 1280,
+  "height": 800
+ },
+ "the wait for the list, s": 0.9,
+ "close, degrees": 0.3,
+ "checks": {
+  "with time running, a tap pins the ground that was under it": {
+   "taps": [
+    {
+     "list late by, ms": 0,
+     "tapped at, Ma": 62.4,
+     "pin landed at, Ma": 88.4,
+     "pin": [
+      19.06,
+      15.99
+     ],
+     "the same tap with time standing still": [
+      19.06,
+      15.99
+     ],
+     "apart, degrees": 0.0,
+     "passed": true
+    },
+    {
+     "list late by, ms": 700,
+     "tapped at, Ma": 55.1,
+     "pin landed at, Ma": 92.1,
+     "pin": [
+      19.35,
+      15.31
+     ],
+     "the same tap with time standing still": [
+      19.35,
+      15.31
+     ],
+     "apart, degrees": 0.0,
+     "passed": true
+    },
+    {
+     "list late by, ms": 3000,
+     "tapped at, Ma": 68.1,
+     "pin landed at, Ma": 112.4,
+     "pin": [
+      18.75,
+      16.4
+     ],
+     "the same tap with time standing still": [
+      18.75,
+      16.4
+     ],
+     "apart, degrees": 0.0,
+     "passed": true
+    }
+   ],
+   "time moved on while the late ones waited, Myr": [
+    37,
+    44
+   ],
+   "passed": true
+  },
+  "of two taps while the list is slow, the later one is the pin": {
+   "first tap alone": [
+    -7.51,
+    46.65
+   ],
+   "second tap alone": [
+    27.51,
+    46.65
+   ],
+   "pin after both": [
+    27.51,
+    46.65
+   ],
+   "from the second, degrees": 0.0,
+   "from the first, degrees": 35.02,
+   "named once the list came": "Near Bac\u0103u",
+   "as the second alone is named": "Near Bac\u0103u",
+   "passed": true
+  },
+  "a pin named late is only renamed": {
+   "named at first": "29.4\u00b0 N, 98.5\u00b0 W",
+   "named once the list came": "San Antonio",
+   "shown on the card": "San Antonio",
+   "pin moved, degrees": 0.0,
+   "passed": true,
+   "following the pin, before and after": [
+    true,
+    true
+   ],
+   "time, before and after, Ma": [
+    22.4,
+    109.3
+   ],
+   "still running": true
+  },
+  "and the same ahead of today": {
+   "named at first": "29.5\u00b0 N, 98.4\u00b0 W",
+   "named once the list came": "Near San Antonio",
+   "shown on the card": "Near San Antonio",
+   "pin moved, degrees": 0.0,
+   "passed": true
+  }
+ },
+ "errors": [],
+ "passed": true
+}

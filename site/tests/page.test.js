@@ -112,7 +112,7 @@ test('the methods page points only at pages the site already cites, its own code
   const { STORIES } = await import('../src/stories.js');
   const known = new Set(STORIES.flatMap((s) => s.steps.map((step) => step.from[1])));
   for (const [, href] of methods.matchAll(/href="(https?:[^"]+)"/g)) {
-    assert.ok(known.has(href) || href.startsWith(REPO) || href === 'https://www.gplates.org/' || href === 'https://zenodo.org/records/5460860', href);
+    assert.ok(known.has(href) || href.startsWith(REPO) || ['https://www.gplates.org/', 'https://gws.gplates.org/', 'https://zenodo.org/records/5460860'].includes(href), href);
   }
 });
 
@@ -148,4 +148,32 @@ test('a dataset is credited in one line, and each dataset appears once in the ve
   assert.equal(longDate('2026-12-02'), '2 December 2026');
   const once = datasetsOf([{ record: 'a', title: 'A' }, { record: 'b', title: 'B' }, { record: 'a', title: 'A' }]);
   assert.deepEqual(once.map((d) => d.title), ['A', 'B']);
+});
+
+test('the methods page gives the accuracy checks the figures the build recorded', () => {
+  const record = JSON.parse(read('../../pipeline/results/accuracy.json'));
+  const text = words(methods);
+  const p = record.point_test;
+  const said = /the worst of ([\d,]+) pairs was ([\d.]+) km/.exec(text);
+  assert.ok(said, 'the point test gives its worst case');
+  assert.equal(Number(said[1].replace(/,/g, '')), p.pairs);
+  assert.equal(Number(said[2]), Math.round(p.worst_km * 10) / 10);
+  assert.ok(text.includes(`pins ${p.places} places`) && text.includes(`as many as ${p.ages} ages`) && text.includes(`The ${p.sets.hardest_plate_moments.pairs} hardest plate-moments`));
+  assert.ok(text.includes(`more than ${p.limit_km} km apart`));
+  const numbers = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+  assert.ok(text.includes(`${numbers[p.places_on_a_neighboring_plate.length]} of the ${p.places} places lie within 3 km of a plate’s edge`));
+  assert.ok(p.places_on_a_neighboring_plate.every((place) => place.km_from_the_edge_of_its_plate <= 3));
+  assert.ok(text.includes(`${['', '', '', '', '', '', '', '', '', '', '', '', 'Twelve'][record.known_events.events.length]} textbook facts`) && record.known_events.passed);
+  // the two checks that need other tools may not have run on the machine that built last; the page then keeps the figures of the run before
+  const service = record.independent_check;
+  const outside = /The worst of (\d+) was ([\d.]+) km/.exec(text);
+  assert.ok(outside, 'the independent check gives its worst case');
+  if (service.ran) {
+    assert.equal(Number(outside[1]), service.compared);
+    assert.equal(Number(outside[2]), Math.round(service.worst_km * 10) / 10);
+  }
+  if (record.picture_test.ran) assert.ok(text.includes(`at ${record.picture_test.views} key ages`));
+  const [y, m, d] = record.checked.split('-').map(Number);
+  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  assert.ok(text.includes(`On ${d} ${months[m - 1]} ${y} the worst of`), 'and the day they were measured');
 });

@@ -25,6 +25,30 @@ export class Controls {
     el.addEventListener('pointerup', (e) => this.up(e));
     el.addEventListener('pointercancel', (e) => this.up(e, true));
     el.addEventListener('wheel', (e) => this.wheel(e), { passive: false });
+    el.addEventListener('keydown', (e) => this.key(e));
+  }
+
+  // With the globe in focus: the arrow keys turn it, by less the closer it is; plus and minus bring it
+  // nearer and farther; Enter is a tap on its middle. Shift turns it three times as far.
+  key(e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const step = (e.shiftKey ? 30 : 10) / this.view.zoom;
+    const turns = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] };
+    if (turns[e.key]) {
+      this.stop();
+      this.on.grab?.();
+      this.turn(...turns[e.key]);
+    } else if (e.key === '+' || e.key === '=') {
+      this.on.grab?.();
+      this.zoomBy(1.25);
+    } else if (e.key === '-' || e.key === '_') {
+      this.on.grab?.();
+      this.zoomBy(0.8);
+    } else if (e.key === 'Enter') {
+      const r = this.el.getBoundingClientRect();
+      this.on.tap?.(r.width / 2, r.height / 2, true);
+    } else return;
+    e.preventDefault();
   }
 
   local(e) {

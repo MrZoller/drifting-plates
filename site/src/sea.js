@@ -7,6 +7,8 @@
 // is for. Ice sheets are not in those maps: the pipeline reads them off the painted atlas maps
 // of the same reconstructions, and a place under one reads as ice whatever lies beneath.
 
+import { unpack } from './unpack.js';
+
 import { ageWords } from './time.js';
 
 export const NONE = 0;
@@ -19,13 +21,7 @@ export const SEA_WORDS = ['no record', 'dry land', 'near the shoreline', 'shallo
 
 const wet = (code) => code === SHALLOW || code === DEEP;
 
-// The file is packed with gzip by the pipeline, whatever the host does on top of that.
-export async function unpack(buffer) {
-  const bytes = new Uint8Array(buffer);
-  if (bytes[0] !== 0x1f || bytes[1] !== 0x8b) return bytes;
-  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-  return new Uint8Array(await new Response(stream).arrayBuffer());
-}
+export { unpack };
 
 export class Sea {
   constructor(base) {

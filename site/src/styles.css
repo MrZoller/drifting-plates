@@ -206,12 +206,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font: 500 16px var(--text); color: var(--ink);
   box-shadow: inset 0 2px 0 rgba(27, 29, 30, 0.12);
 }
-#place::placeholder { color: var(--muted); opacity: 1; }
+#place::placeholder { color: #736e63; opacity: 1; }       /* the example in the box is words too: 5 to 1 on its white */
 .primary, .quiet {
   height: 44px; padding: 0 14px; border: 1px solid var(--ink); border-radius: 3px;
   font-weight: 700; font-size: 15px; white-space: nowrap; box-shadow: 0 3px 0 var(--ink);
 }
-.primary { background: var(--pin); }
+/* The pin's color, a shade lighter: ink on it then has the contrast a button's words need (4.7 to 1). */
+.primary { background: #e55a32; }
 .quiet { background: var(--paper); font-weight: 600; font-size: 14px; height: 40px; padding: 0 12px; box-shadow: 0 2px 0 var(--ink); }
 .primary:active, .quiet:active, .round:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
 
@@ -460,11 +461,48 @@ dialog::backdrop { background: rgba(27, 29, 30, 0.45); }
   /* and the line that says whose project this is leaves the foot: the Sources sheet opens with it */
   .who { display: none; }
 }
-/* The smallest phones: a story about a place adds its strip under the timeline, and the globe gives
-   up a few points of height so that the timeline's foot stays on the screen. */
-@media (max-width: 859px) and (max-height: 659px) {
-  #app.in-story { grid-template-rows: auto auto minmax(172px, 1fr) auto auto auto; }
-  .in-story .stage { min-height: 172px; }
+/* A phone held upright: the page is one screen, and nothing on it is reached by scrolling the page.
+   Where the screen is too short for a view, the card gives: it keeps its place and scrolls inside
+   itself, so the globe keeps its floor and the timeline never leaves the screen. While the place box
+   is being typed in the page goes back to growing, so the list of matches is never boxed in. And on
+   the very smallest phones, under 600 points tall, the page grows as it always did: there the card
+   would be left too little to show the place box. */
+@media (max-width: 859px) and (min-height: 600px) {
+  #app:not(:has(#place:focus)) {
+    height: 100dvh;
+    grid-template-rows: auto auto minmax(180px, 1fr) minmax(112px, auto) auto auto;
+  }
+  #app:not(:has(#place:focus)) .stage { min-height: 180px; }
+  #app:not(:has(#place:focus)) .card { min-height: 0; overflow: auto; overscroll-behavior: contain; }
+}
+/* A short phone asks each part to give a little first, so the card seldom has to: the gaps, the
+   globe's floor, the card's own margins, the line under the name once a place is pinned, the card's
+   opening line once time has moved, and, ahead of today, the strip of a pinned place's past, which
+   stops at today. */
+@media (max-width: 859px) and (min-height: 520px) and (max-height: 739px) {
+  #app { gap: 7px; padding-top: max(10px, env(safe-area-inset-top)); grid-template-rows: auto auto minmax(170px, 1fr) auto auto auto; }
+  .stage { min-height: 170px; }
+  .card { padding: 11px 14px 6px; }
+  #app:has(.track.has-pin) .tagline { display: none; }
+  .time-moved .lede { display: none; }
+  .ahead-of-today .track.has-pin { height: 52px; }
+  .ahead-of-today .sea { display: none; }
+  /* and while the plates view shows its own key, the key to the line under the timeline waits */
+  .legends:has(#plates-legend:not([hidden])) #sure-legend span { display: none; }
+}
+/* A narrow phone: the key to the line under the timeline and the speed keep to one row. */
+@media (max-width: 379px) {
+  .legend { gap: 0 7px; font-size: 11px; }
+  .legend .link { font-size: 11px; min-width: 0; }
+  .legend .line { width: 15px; }
+}
+@media (max-width: 859px) and (min-height: 600px) and (max-height: 739px) {
+  #app:not(:has(#place:focus)) { grid-template-rows: auto auto minmax(170px, 1fr) minmax(112px, auto) auto auto; }
+  #app:not(:has(#place:focus)) .stage { min-height: 170px; }
+}
+/* On a shorter one still, the time in words is set a size down. It stays the largest type on the screen. */
+@media (max-width: 859px) and (min-height: 520px) and (max-height: 699px) {
+  .when-words { font-size: 30px; }
 }
 
 /* Room to spare: the card docks at the side and the globe takes the rest. */
@@ -498,8 +536,27 @@ dialog::backdrop { background: rgba(27, 29, 30, 0.45); }
   .credit-more { display: inline; }
 }
 
+/* A wide window that is not tall, as on most laptops: each part gives a little, so the card seldom
+   has to scroll inside itself. The line under the name steps aside once time moves, the time in
+   words is set a size down, and the margins close up. */
+@media (min-width: 860px) and (min-height: 520px) and (max-height: 799px) {
+  .time-moved .tagline { display: none; }
+  .when { margin-top: 16px; }
+  .when-words { font-size: 48px; letter-spacing: -1.4px; }
+  .card { margin-top: 10px; }
+}
+@media (min-width: 860px) and (min-height: 520px) and (max-height: 699px) {
+  .when { margin-top: 10px; }
+  .when-words { font-size: 42px; letter-spacing: -1.2px; }
+  .card { margin-top: 8px; padding-top: 12px; }
+}
+/* In a wide window shorter still, the foot of the page steps aside, as it does on a short phone. */
+@media (min-width: 860px) and (min-height: 520px) and (max-height: 639px) {
+  .foot { display: none; }
+}
+
 /* Room to spare upward as well: the period's note is always there, under its name. */
-@media (min-width: 860px) and (min-height: 760px) {
+@media (min-width: 860px) and (min-height: 800px) {
   .period-name { color: var(--ink-soft); font-weight: 500; text-decoration: none; cursor: default; }
   .period-name:hover { color: var(--ink-soft); }
   .period-note {
@@ -509,7 +566,7 @@ dialog::backdrop { background: rgba(27, 29, 30, 0.45); }
 }
 
 /* A phone on its side: the same docking, tighter. */
-@media (min-width: 620px) and (max-height: 519px) {
+@media (min-width: 540px) and (max-height: 519px) {
   #app {
     grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
     grid-template-rows: auto auto minmax(0, 1fr) auto;

@@ -6,7 +6,7 @@ Drifting Plates is a planned 3D globe for driftingplates.com. Pick a place and w
 
 ## Status
 
-Phase 4, the launch, has begun. Its first part is built: a Share control, a link that also keeps which way the globe is turned, and a sheet of ten named moments to jump to, from Rodinia to the fork in the future. So is its second: two guided stories, "Pangaea breaks apart" and "How we know", each in eight steps. Two more stories planned before launch are built as well: "Four futures" and "A sea across Texas". Its third part is built too: a methods page, "How we know, and how this was made", an About page, and a footer line that says whose project this is. Still to build: the accuracy and speed checks wired into the build, and the hosting. See the [Phase 4 report](docs/phase-4-report.md).
+Phase 4, the launch, has begun. Its first part is built: a Share control, a link that also keeps which way the globe is turned, and a sheet of ten named moments to jump to, from Rodinia to the fork in the future. So is its second: two guided stories, "Pangaea breaks apart" and "How we know", each in eight steps. Two more stories planned before launch are built as well: "Four futures" and "A sea across Texas". Its third part is built too: a methods page, "How we know, and how this was made", an About page, and a footer line that says whose project this is. So is its fourth. The accuracy checks now run as the last step of the data build, with the site's own code, and fail it on any miss: on the final data the site is within 3.8 km of pyGPlates at 500 places and 60 ages. Four passes, for speed, screen sizes, accessibility and other browser engines, found and fixed what they could without real devices: a first visit now downloads 2.2 MB by itself, every view fits its screen on 33 screens, and the globe can be turned from the keyboard. Still to do: the hosting, and going public. See the [Phase 4 report](docs/phase-4-report.md).
 
 Phase 2 is built. With a pin placed, the site shows when that place was land, shallow sea, deep ocean or under an ice sheet over the last 540 million years. The globe draws the land, sea and ice of each age on its moving plates, with today's coastlines and borders over them to find places by. The seam test that gates the phase meets its rule at 108 of 109 map ages and misses by a point at one, and the globe has been watched on a phone and a computer. A plates view fades the terrain and shows each plate, its boundaries by kind and streaks of its motion; it is checked against pyGPlates. The sea floor's ridges, seamount chains and trenches show through the water, today and, on floor that still exists, back in time. See the [Phase 2 report](docs/phase-2-report.md).
 
@@ -22,22 +22,26 @@ The site needs a data bundle, which is built from the published datasets and is 
 
 ```
 python3 phase0/fetch.py          # download the datasets (about 300 MB, 3 GB unpacked) into phase0/data
-python3 pipeline/build.py        # build the bundle into site/public/data/v1
+(cd site && npm install)         # the site's packages; the build's last step uses them
+python3 pipeline/build.py        # build the bundle into site/public/data/v1, then run the accuracy checks on it
 cd site
-npm install
 npm run dev                      # the site, at the address Vite prints
 npm test                         # the site's own checks, including against pyGPlates
 npm run build                    # the static site, in site/dist
 ```
 
-The pipeline needs Python with pygplates, numpy, shapely, mapbox_earcut, opencv, netCDF4 and Pillow. To keep the datasets somewhere else, set `DRIFTING_PLATES_DATA`.
+The pipeline needs Python with pygplates, numpy, shapely, mapbox_earcut, opencv, netCDF4 and Pillow, and Node for its last step. To keep the datasets somewhere else, set `DRIFTING_PLATES_DATA`.
 
-Every pull request, and every push to `main`, runs the site's tests and build on GitHub (`.github/workflows/ci.yml`). The twenty-four tests that read the data bundle, two against pyGPlates, two of the sea and ice history, two of the globe's pictures, three of the plates view, ten of the future scenarios, one of the named moments and four of the stories' steps, run only on a machine that has built it.
+The build ends with the accuracy checks (`pipeline/check.py`), run with the site's own code on the bundle just built, and fails on any miss: the point test against pyGPlates, twelve known events, a comparison with the GPlates Web Service, and a picture test at 12 key ages. The picture test needs Playwright (`pip install playwright`, then `playwright install chromium`); without it, or without a network for the web service, that one check is recorded as not run. What the last build found is kept in `pipeline/results/accuracy.json`. When a picture is meant to change, look at the new ones and run `python3 pipeline/check.py --accept-pictures`.
+
+Five passes stand in for people with real devices: `python3 passes/run.py --stories` opens the built site in headless browsers and checks its speed, its fit on 33 screens, its accessibility, two more browser engines, and what a tap does while the place list is still on its way. They need Playwright (`playwright install chromium firefox webkit`). Each keeps a record in `passes/results/`, and each says in its own header what it cannot see.
+
+Every pull request, and every push to `main`, runs the site's tests and build on GitHub (`.github/workflows/ci.yml`). The twenty-eight tests that read the data bundle, two against pyGPlates, three of the accuracy checks, one of how the bundle is packed, two of the sea and ice history, two of the globe's pictures, three of the plates view, ten of the future scenarios, one of the named moments and four of the stories' steps, run only on a machine that has built it.
 
 ## Read first
 
 - [Product spec](docs/spec.md): what the site is, why it can beat the existing options, the v1 features, data sources, phases and open decisions.
-- [Phase 4 report](docs/phase-4-report.md): the launch phase, part by part: sharing, the named moments, four guided stories, and the methods and About pages so far.
+- [Phase 4 report](docs/phase-4-report.md): the launch phase, part by part: sharing, the named moments, four guided stories, the methods and About pages, the accuracy checks, and the speed, device, access and browser passes.
 - [Phase 3 report](docs/phase-3-report.md): the four future scenarios as data, a correction to Phase 0, and the future on the site: the forked timeline, the sketch on the globe, and pins that follow their block.
 - [Phase 2 report](docs/phase-2-report.md): the sea history and the globe's picture of the past, how they are made, the seam test, and what they cannot say.
 - [Phase 1 report](docs/phase-1-report.md): what was built, what was measured, and what the gate still needs.
@@ -96,13 +100,24 @@ pipeline/                    builds the data bundle the site loads
   outlines.py                today's coastlines and borders, as a picture of distances the globe draws lines from
   plates.py                  plates, their boundaries by kind and how each moves, for the plates view
   future.py                  the four future scenarios: where each puts each continent, and which continent a place rides
-  measure.py                 what a first visit downloads
+  check.py                   the accuracy checks, the build's last step: the point test, known events, the web service, the pictures
+  pictures.py                the picture test: the globe at 12 key ages against the pictures kept from the build before
+  service.py                 how the comparison with the web service is judged, and test_service.py, its tests
   sources.json               what each layer is made from
-  results/                   numbers from the last build
+  results/                   numbers from the last build, the record of its accuracy checks, and the kept pictures
+passes/                      the speed, device, access, browser and tap passes, run in real browser engines
+  run.py                     runs all five
+  speed.py                   what a first visit downloads, and how long before the globe can be used
+  sizes.py                   every view on every screen: the page is one screen, never taller or wider
+  access.py                  an audit of every view, a walk with the keyboard alone, color blindness and contrast
+  browsers.py                the same short visit in Firefox and in WebKit
+  taps.py                    a tap on the globe while the place list is slow: only the pin's name may wait
+  results/                   the record of the last run of each
 site/                        the site: plain JavaScript modules, Three.js, built with Vite
   src/geo/                   plate-motion math and the crust lookup
   src/globe/                 renderer, controls, the pin and trail overlay
   src/                       time, readout sentences, place search, sea history, the page itself
+  checks/                    the accuracy checks' side that runs the site's own code, and the list of known events
   tests/                     run with npm test
   mark/make.py               draws the mark and the tab and home-screen icons made from it
 ```

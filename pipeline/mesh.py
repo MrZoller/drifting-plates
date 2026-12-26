@@ -24,7 +24,7 @@ import shapely
 from shapely.geometry import Polygon, box
 
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
-from lib import MODEL, OUT, RESULTS, SPAN_MA, keyframe_table, model_files, write_json  # noqa: E402
+from lib import MODEL, OUT, RESULTS, SPAN_MA, keyframe_table, model_files, write_json, write_packed  # noqa: E402
 
 CELL_DEG = 4.0
 SIMPLIFY_DEG = 0.02
@@ -165,20 +165,22 @@ def main():
     blocks.append(b'\0' * pad)
     blocks.append(T.tobytes())
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / 'mesh.bin').write_bytes(b''.join(blocks))
+    raw = b''.join(blocks)
+    packed_bytes = write_packed(OUT / 'mesh.bin', raw)
     meta = {
         'vertices': int(len(V)), 'triangles': int(len(T)), 'plates': len(plates), 'age_scale': AGE_SCALE,
         'layout': 'little-endian: int16 xyz/32767 per vertex, uint16 plate, uint16 until, uint16 since, '
                   'padding to 4 bytes, uint32 triangle indices',
         'index_offset': head + pad,
         'plate_triangles': ranges,
+        'packed': 'gzip', 'unpacked_bytes': len(raw),
     }
     write_json(OUT / 'mesh.json', meta)
     RESULTS.mkdir(parents=True, exist_ok=True)
     summary = {'polygons': len(pieces), 'skipped': skipped, 'vertices': meta['vertices'], 'triangles': meta['triangles'],
                'cell_deg': CELL_DEG, 'simplify_deg': SIMPLIFY_DEG, 'grow_deg': GROW_DEG,
                'flat_area_over_true_area': round(float(flat_area / true_area), 5),
-               'bytes': (OUT / 'mesh.bin').stat().st_size}
+               'bytes': packed_bytes, 'unpacked_bytes': len(raw)}
     write_json(RESULTS / 'mesh.json', summary)
     print(summary)
 
