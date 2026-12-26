@@ -11,6 +11,7 @@ import { CERTAINTY, SPAN, certaintyAt } from '../src/time.js';
 import { KIND, loadPlates, stretchesAt } from '../src/globe/plates.js';
 import { kmBetween, loadMotion, lonLatToVec, vecToLonLat } from '../src/geo/rotate.js';
 import { loadMesh } from '../src/geo/mesh.js';
+import { bundleBytes } from '../checks/bundle.mjs';
 import { crustToday, makePin, pinPosition } from '../src/pin.js';
 import { DEEP, ICE, LAND, NONE, SHALLOW, SHORE, Sea, readingAt, spans, unpack } from '../src/sea.js';
 
@@ -75,7 +76,7 @@ test('Pangaea breaks apart runs forward in time and ends today', () => {
 });
 
 test('each step of Pangaea breaks apart is true of what this globe draws at that age', { skip }, async () => {
-  const read = (name) => { const b = fs.readFileSync(path.join(bundle, name)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
+  const read = (name) => bundleBytes(path.join(bundle, name));
   const json = (name) => JSON.parse(fs.readFileSync(path.join(bundle, name), 'utf8'));
   const mesh = loadMesh(json('mesh.json'), read('mesh.bin'));
   const motion = loadMotion(json('motion.json'), read('motion.bin'));
@@ -139,7 +140,7 @@ test('How we know walks the timeline\'s own line: solid, then dashed where the s
 });
 
 test('each step of How we know is true of what this globe draws at that age', { skip }, () => {
-  const read = (name) => { const b = fs.readFileSync(path.join(bundle, name)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
+  const read = (name) => bundleBytes(path.join(bundle, name));
   const json = (name) => JSON.parse(fs.readFileSync(path.join(bundle, name), 'utf8'));
   const mesh = loadMesh(json('mesh.json'), read('mesh.bin'));
   const motion = loadMotion(json('motion.json'), read('motion.bin'));
@@ -234,7 +235,7 @@ test('each step of Four futures is true of where the scenarios put the continent
 });
 
 test('each step of A sea across Texas is true of the sea history this site holds for San Antonio', { skip }, async () => {
-  const read = (name) => { const b = fs.readFileSync(path.join(bundle, name)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
+  const read = (name) => bundleBytes(path.join(bundle, name));
   const meta = JSON.parse(fs.readFileSync(path.join(bundle, 'sea.json'), 'utf8'));
   const sea = new Sea('').use(meta, await unpack(read('sea.bin')));
   const story = storyNamed('texas-sea');

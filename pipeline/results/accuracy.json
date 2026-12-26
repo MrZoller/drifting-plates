@@ -3,8 +3,8 @@
  "bundle": {
   "version": "v1",
   "built": "2026-12-25",
-  "motion_sha256": "6ee31d302bb31c6fb8d2571e58626c9431741ab935f5c4d94c06b3985ee4404e",
-  "mesh_sha256": "cd64ebb56e7c83df07067379e2acf938e43d9af835d236caecd6ff42bb6cf200"
+  "motion_sha256": "35b5803341157476a8daaa08725dffeb0bb47fbab23abab1abe71d69457efbad",
+  "mesh_sha256": "30f3cb9940dc6fcae054b523b65a9f134d0f4a33cb995705d8af6c999a981e76"
  },
  "passed": true,
  "missed": [],
@@ -750,8 +750,8 @@
   "rows": [
    {
     "view": "today",
-    "share_of_pixels_changed": 0.0,
-    "mean_difference_levels": 0.0,
+    "share_of_pixels_changed": 0.00061,
+    "mean_difference_levels": 0.955,
     "same": true
    },
    {

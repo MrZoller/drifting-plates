@@ -12,14 +12,13 @@ Writes motion.bin and motion.json to the bundle and results/motion.json.
 Usage: python3 pipeline/motion.py
 """
 import collections
-import shutil
 import sys
 
 import numpy as np
 import pygplates
 
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
-from lib import BUILD, EARTH_RADIUS_KM, MODEL, OUT, RESULTS, keyframe_table, model_files, write_json  # noqa: E402
+from lib import BUILD, EARTH_RADIUS_KM, MODEL, OUT, RESULTS, keyframe_table, model_files, write_json, write_packed  # noqa: E402
 
 FINE = 0.25
 
@@ -86,14 +85,15 @@ def speeds(plates, rows):
 def main():
     plates, rows, table = keyframe_table()
     OUT.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(BUILD / MODEL / 'keyframes.bin', OUT / 'motion.bin')
+    raw = (BUILD / MODEL / 'keyframes.bin').read_bytes()
+    packed_bytes = write_packed(OUT / 'motion.bin', raw)
     write_json(OUT / 'motion.json', {
-        'model': MODEL, 'layout': table['layout'], 'tolerance_km': table['tolerance_km'],
+        'model': MODEL, 'layout': table['layout'], 'tolerance_km': table['tolerance_km'], 'packed': 'gzip', 'unpacked_bytes': len(raw),
         'ids': plates, 'offset': [rows[p]['offset'] for p in plates], 'count': [rows[p]['count'] for p in plates],
         'reaches': [rows[p]['reaches_ma'] for p in plates],
     })
     summary = {'plates': len(plates), 'keyframes': int(sum(rows[p]['count'] for p in plates)),
-               'bytes': (OUT / 'motion.bin').stat().st_size, 'speeds': speeds(plates, rows)}
+               'bytes': packed_bytes, 'unpacked_bytes': len(raw), 'speeds': speeds(plates, rows)}
     write_json(RESULTS / 'motion.json', summary)
     print({k: v for k, v in summary.items() if k != 'speeds'})
     print('ground speed', summary['speeds']['ground_speed_km_per_myr'], '| faster than 400:', summary['speeds']['faster_than_400'])

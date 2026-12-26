@@ -77,6 +77,18 @@ def as_kept(png):
     return packed.getvalue(), np.asarray(Image.open(io.BytesIO(packed.getvalue())).convert('RGB'), np.int16)
 
 
+# The page is usable before everything a view is drawn from has arrived: today's outlines, the mask of
+# ice, and, for an age in the past, the maps of that age all follow the first view, and until they do
+# the globe shows today's surface carried back. A picture taken then would be of the wrong thing. This
+# is true once every layer the age on screen is drawn from is in and has been brought fully in.
+LAYERS_IN = """() => {
+  const { state, globe } = window.driftingPlates;
+  if (!globe.outlines || !globe.paleo?.started) return false;
+  if (state.age > 0 && !globe.paleo.loaded.every(Boolean)) return false;
+  return globe.uniforms.uMaps.value === globe.mapsWanted && globe.heightsIn === globe.heightsWanted;
+}"""
+
+
 def take(page, base, link, plates):
     page.goto('about:blank')
     page.goto(base + link)
@@ -84,9 +96,10 @@ def take(page, base, link, plates):
     if plates:
         page.click('#plates')
     page.add_style_tag(content=QUIET)
+    page.wait_for_function(LAYERS_IN, timeout=120000)
     stage = page.locator('#stage')
     last, steady = None, 0
-    for _ in range(40):                       # the pictures of an age load after the page is ready: wait until the stage stops changing
+    for _ in range(40):                       # then wait until the stage stops changing: a camera move or a fade may still be running
         page.wait_for_timeout(500)
         shot = stage.screenshot()
         steady = steady + 1 if shot == last else 0

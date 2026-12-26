@@ -29,7 +29,7 @@ import pygplates
 from scipy.spatial import cKDTree
 
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
-from lib import BUILD, EARTH_RADIUS_KM, FIXTURES, MODEL, OUT, RESULTS, SPAN_MA, keyframe_table, model_files, write_json  # noqa: E402
+from lib import BUILD, EARTH_RADIUS_KM, FIXTURES, MODEL, OUT, RESULTS, SPAN_MA, keyframe_table, model_files, write_json, write_packed  # noqa: E402
 
 FINE = 0.5            # how finely a body's rotations are sampled before thinning
 TOL_KM = 1.0          # thinning keeps a blend between stored rotations within this
@@ -442,9 +442,9 @@ def main():
         directory[name] = [a.dtype.str.lstrip('<|'), len(blob), int(a.size)]
         blob += a.tobytes()
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / 'plates.bin').write_bytes(blob)
+    packed_bytes = write_packed(OUT / 'plates.bin', blob)
     write_json(OUT / 'plates.json', {
-        'model': MODEL, 'kinds': KINDS, 'tints': COLORS, 'link_deg': LINK_DEG, 'streak_myr': STREAK_MYR, 'arrays': directory,
+        'model': MODEL, 'packed': 'gzip', 'unpacked_bytes': len(blob), 'kinds': KINDS, 'tints': COLORS, 'link_deg': LINK_DEG, 'streak_myr': STREAK_MYR, 'arrays': directory,
         'layout': 'rows: [age_ma, x, y, z, w]. points: [lon, lat] in hundredths of a degree. stretch_plates: the two bodies a stretch '
                   'parts, 65535 for none. stretch_ages: the youngest and oldest whole age it is listed at; it is drawn from just after '
                   'the youngest minus one. keys: [age_ma, from, to], positions along the line as a share of its length out of 65535, '
@@ -549,7 +549,7 @@ def main():
         'share_of_boundary_length_over_all_ages': {k: round(v / total_km, 3) for k, v in kinds_km.most_common()},
         'tints': COLORS, 'pairs_of_plates_that_touch': len(together), 'pairs_that_touch_in_the_same_tint': int(clashes),
         'share_of_touching_time_in_the_same_tint': round(clash_ages / max(1, sum(together.values())), 4),
-        'bytes': {'plates.bin': len(blob), 'by_part': {name: int(a.nbytes) for name, a in arrays.items()}},
+        'bytes': {'plates.bin': packed_bytes, 'unpacked': len(blob), 'by_part': {name: int(a.nbytes) for name, a in arrays.items()}},
         'against_pygplates': checks,
     }
     write_json(RESULTS / 'plates.json', summary)

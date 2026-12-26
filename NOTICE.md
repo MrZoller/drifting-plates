@@ -38,6 +38,7 @@ The scenario data is licensed for non-commercial use. Anything built from it, in
 
 - Bricolage Grotesque and Instrument Sans, through Fontsource: SIL Open Font License 1.1.
 - three.js and Vite: MIT.
+- axe-core, used by the access pass and not shipped with the site: Mozilla Public License 2.0.
 
 ## The name
 

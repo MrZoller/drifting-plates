@@ -34,6 +34,17 @@ def gzip_size(path):
     return len(gzip.compress(pathlib.Path(path).read_bytes(), 9))
 
 
+def write_packed(path, raw):
+    """Write a binary file of the bundle packed with gzip. The site unpacks it itself.
+
+    Hosts compress text on the way out, but few compress a file of plain bytes: Cloudflare's list of
+    types it compresses leaves out application/octet-stream. Packed here, the file is the same size
+    on the wire whatever serves it. mtime=0 keeps the packed bytes the same from one build to the next."""
+    packed = gzip.compress(raw, 9, mtime=0)
+    pathlib.Path(path).write_bytes(packed)
+    return len(packed)
+
+
 def keyframe_table():
     """Plate ids in the order the site numbers them, with each plate's keyframe rows."""
     table = json.loads((BUILD / MODEL / 'keyframes.json').read_text())

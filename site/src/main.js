@@ -29,6 +29,7 @@ import { shareWords } from './share.js';
 import { REWIND_SECONDS, STEP_SECONDS, STORIES } from './stories.js';
 import { fillLimits } from './limits.js';
 import { creditLine } from './manifest.js';
+import { unpacked } from './unpack.js';
 
 const DATA = new URL('data/v1/', document.baseURI).href;
 const PANGAEA = 250;           // a run back from today rests here, with most of the land in one continent: a new pin's first run, and every run after it
@@ -132,7 +133,7 @@ async function start() {
     homeView = { ...globe.view };
     const pictures = globe.loadPictures(`${DATA}relief.webp`, `${DATA}water.webp`);
     const [meshMeta, meshBytes, motionMeta, motionBytes, manifest] = await Promise.all([
-      get('mesh.json', 'json'), get('mesh.bin', 'arrayBuffer'), get('motion.json', 'json'), get('motion.bin', 'arrayBuffer'),
+      get('mesh.json', 'json'), get('mesh.bin', 'arrayBuffer').then(unpacked), get('motion.json', 'json'), get('motion.bin', 'arrayBuffer').then(unpacked),
       get('manifest.json', 'json'), pictures,
     ]);
     motion = loadMotion(motionMeta, motionBytes);
@@ -171,18 +172,40 @@ async function start() {
   linkRestored = true;
   setAgeUi(state.age);
   requestFrame();
-  // The place list is not needed for the first picture; fetch it once that is up. The time limit
-  // matters on a slow device, where drawing the globe can leave no idle moment at all.
+  // What a first visit downloads by itself stays small: today's globe, and then, once that is up, its
+  // outlines and the scenarios' few kilobytes. The time limit matters on a slow device, where drawing
+  // the globe can leave no idle moment at all.
   const whenIdle = window.requestIdleCallback ? (f) => window.requestIdleCallback(f, { timeout: 1500 }) : (f) => setTimeout(f, 300);
-  whenIdle(() => places.load().then(fillContext).catch(() => {}));
-  // Nor are today's outlines, which only help once the globe has left today.
   whenIdle(() => loadOutlines(DATA).then((outlines) => { globe.setOutlines(outlines, state.outlines); requestFrame(); })
     .catch((error) => console.warn("Today's outlines did not load.", error)));
-  // Nor are the future scenarios, which nobody reaches in the first second.
   whenIdle(() => loadAhead().catch((error) => console.warn('The future scenarios did not load.', error)));
-  // Nor are the ancient shorelines: until they arrive the globe carries today's surface back.
+  // And the small mask that says where ice lay at each age: today's ice sheets are drawn from it.
   globe.setPaleo(paleo);
-  whenIdle(() => paleo.load(() => layersAt(paleo.meta.ages, state.age).lower).catch((error) => console.warn('The ancient maps did not load.', error)));
+  whenIdle(() => paleo.first().catch((error) => console.warn('The ancient maps did not load.', error)));
+  // The heavy rest waits for the visitor: the place list, and the maps of each age, which
+  // together weigh more than the first view. They are fetched at the first sign of use (a touch, a
+  // key, a turn of the wheel), so they are usually there before they are needed, and a visitor who
+  // only looks pays for nothing more. A link that already names a place or a time asks for its part
+  // at once. A browser set to save data waits for the need itself: the list when the place box is
+  // used, the maps when time first moves (frame() asks). Until the maps arrive the globe carries
+  // today's surface back, under the ice of the age on screen.
+  if (state.pin) places.load().then(fillContext).catch(() => {});
+  if (navigator.connection?.saveData !== true) {
+    const signs = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+    const used = () => {
+      for (const sign of signs) removeEventListener(sign, used, true);
+      whenIdle(() => { places.load().then(fillContext).catch(() => {}); wantPast(); });
+    };
+    for (const sign of signs) addEventListener(sign, used, { capture: true, passive: true });
+  }
+}
+
+// The maps of each age: asked for once, when they are first wanted.
+let pastAsked = false;
+function wantPast() {
+  if (pastAsked) return;
+  pastAsked = true;
+  paleo.load(() => layersAt(paleo.meta.ages, state.age).lower).catch((error) => console.warn('The ancient maps did not load.', error));
 }
 
 // No blank screens: a device that cannot draw the globe gets a still picture of it and a plain reason.
@@ -203,7 +226,7 @@ function loadPlatesData() {
     if (!r.ok) throw new Error(`${name}: ${r.status}`);
     return r[kind]();
   });
-  plates.loading ??= Promise.all([get('plates.json', 'json'), get('plates.bin', 'arrayBuffer')]).then(([meta, bytes]) => {
+  plates.loading ??= Promise.all([get('plates.json', 'json'), get('plates.bin', 'arrayBuffer').then(unpacked)]).then(([meta, bytes]) => {
     plates.data = loadPlates(meta, bytes, motion);
     plates.map = new PlateMap();
   }).catch((error) => {
@@ -389,6 +412,7 @@ function frame(time) {
     drawnAge = state.age;
     setReadout(now);
   }
+  if (!pastAsked && (state.age > 0 || state.target > 0)) wantPast();
 
   // If frames run slow while things move, draw at a lower resolution once, and stay there.
   if (moving && dt > 0.04 && pixelRatio > 1 && (slowFrames += 1) > 20) {
@@ -1173,10 +1197,18 @@ function drawSea() {
 // by name, which is a choice and not a search, still gets it at once.
 const TAPPED = { run: false, stay: true };
 
-function onTap(x, y) {
+// The place list is fetched at the first touch of the page, so the first tap can come before it is
+// in. The tap waits for it, briefly: a pin named "Near Austin" is worth a third of a second.
+const placesSoon = () => (places.rows.length ? Promise.resolve()
+  : Promise.race([places.load().catch(() => {}), new Promise((done) => { setTimeout(done, 900); })]));
+
+async function onTap(x, y) {
   touched();
   const world = globe.fromScreen(x, y);
   if (!world) return;
+  const asked = placeChoice;
+  await placesSoon();
+  if (asked !== placeChoice) return;          // another place was chosen while this tap waited
   if (state.age < 0) {
     // ahead of today the ground under a finger is a block's: turn it back to find the place it is today
     const under = ahead.turns ? blockUnder(ahead.data, ahead.turns, world) : null;
@@ -1198,6 +1230,14 @@ function onTap(x, y) {
   const near = places.rows.length ? places.nearest(lat, lon) : null;
   const [name, options] = spotName(near, lat, lon, TAPPED);
   dropPin(hit, name, options);       // the crust that was tapped, not a second lookup at today's positions
+  if (!places.rows.length) {
+    // The list is slow today, and the pin is named by its coordinates. Name it properly when the list arrives.
+    const choice = placeChoice;
+    places.load().then(() => {
+      const found = choice === placeChoice ? places.nearest(lat, lon) : null;
+      if (found) dropPin(hit, ...spotName(found, lat, lon, TAPPED));
+    }).catch(() => {});
+  }
 }
 
 // A tag for a pin that was not picked by name, how a sentence should refer to it, and the state
@@ -1345,7 +1385,7 @@ function bindUi() {
 
   // The period's name opens and closes its note. On a screen with room the note is always shown,
   // and the name is plain text.
-  const roomy = window.matchMedia('(min-width: 860px) and (min-height: 760px)');
+  const roomy = window.matchMedia('(min-width: 860px) and (min-height: 800px)');
   const setNoteOpen = (open) => {
     el.whenPeriod.classList.toggle('open', open);
     el.periodButton.setAttribute('aria-expanded', String(open));
@@ -1380,6 +1420,7 @@ function bindUi() {
   const onKey = (e) => {
     if (e.target instanceof HTMLInputElement || e.target instanceof HTMLButtonElement && e.key === ' ' || el.sources.open || el.futures.open || el.moments.open) return;
     if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target.id === 'overlay' && e.key.startsWith('Arrow')) return;       // with the globe in focus the arrows turn it (controls.js)
     const big = e.shiftKey ? 10 : 1;
     if (e.key === 'ArrowLeft') stepTime(big);
     else if (e.key === 'ArrowRight') stepTime(-big);

@@ -27,7 +27,8 @@
  "pairs_that_touch_in_the_same_tint": 13,
  "share_of_touching_time_in_the_same_tint": 0.0029,
  "bytes": {
-  "plates.bin": 914866,
+  "plates.bin": 657535,
+  "unpacked": 914866,
   "by_part": {
    "rows": 313960,
    "points": 164956,

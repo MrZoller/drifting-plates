@@ -56,6 +56,8 @@ test('the bundle holds a picture for every map age, and the sheets add up', { sk
     assert.ok(f.count <= f.cols * f.rows);
     assert.ok(fs.existsSync(path.join(bundle, f.file)));
   });
+  // the mask of where ice lay is small enough to send with the first view, which draws today's ice from it
+  assert.ok(fs.statSync(path.join(bundle, meta.known.file)).size < 80_000);
   assert.ok(meta.known.cols * meta.known.rows >= meta.ages.length);
   assert.ok(meta.base.cols * meta.base.rows >= meta.ages.length);
   for (const name of [meta.known.file, meta.base.file, meta.base.ice]) assert.ok(fs.existsSync(path.join(bundle, name)), name);

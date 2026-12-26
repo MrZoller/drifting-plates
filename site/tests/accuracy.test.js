@@ -8,7 +8,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LIMIT_KM, knownEvents, loadBundle, pointTest } from '../checks/accuracy.mjs';
+import { LIMIT_KM, knownEvents, loadBundle, pinAt, pointTest } from '../checks/accuracy.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const bundle = path.join(here, '..', 'public', 'data', 'v1');
@@ -49,6 +49,14 @@ test('the point test fails a pair that is too far apart, a plate-moment the bund
   assert.equal(pointTest(b, { ...ages, places, cases: [[0, 100, -53.6, 32.7377]], hard }).passed, false, '22 km off');
   assert.equal(pointTest(b, { ...ages, places, cases: [[0, 100, -53.8401, 32.7377]], hard: [{ ...hard[0], plate: 999999 }] }).passed, false, 'no such plate');
   assert.equal(pointTest(b, { ...ages, places: [{ ...places[0], plate: 201 }], cases: [], hard }).passed, false, 'pinned on another plate');
+  // A place the globe has no ground for is a miss in its own right, never one of the few allowed on a
+  // neighboring plate. Here 60 good places hide one that cannot be pinned (a mesh with a hole in it would do this).
+  const sixty = Array.from({ length: 60 }, () => places[0]);
+  const holed = (bundle, lon, lat) => (lon === 0 && lat === 0 ? null : pinAt(bundle, lon, lat));
+  const lost = pointTest(b, { ...ages, places: [...sixty, { name: 'nowhere', lon: 0, lat: 0, plate: 1, appears: 600 }], cases: [], hard }, LIMIT_KM, holed);
+  assert.equal(lost.passed, false);
+  assert.deepEqual(lost.unanswered, ['nowhere: the globe has no ground there today']);
+  assert.deepEqual(lost.places_on_a_neighboring_plate, []);
 });
 
 test('the build\'s record of its accuracy checks shows every check that ran passing, to the spec\'s rules', () => {

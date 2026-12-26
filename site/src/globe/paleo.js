@@ -84,37 +84,66 @@ export class Paleo {
     this.changed = changed;
     this.meta = null;
     this.loaded = [];
+    this.started = false;       // today's part is in
+    this.starting = null;
+    this.loading = null;
   }
 
-  // Fetch everything, a sheet at a time. `layer` says which age is on screen, so its sheet comes first.
-  async load(layer) {
-    this.meta = await (await fetch(`${this.base}paleo.json`)).json();
-    const { size: [width, height], ages, files, known, base } = this.meta;
-    this.heights = stack(width, height, ages.length);
-    this.known = stack(known.size[0], known.size[1], ages.length);
-    this.loaded = files.map(() => false);
-    unpack(await grays(this.base + known.file), this.known, 0, ages.length, known.cols);
-    // what lies between and beyond the plates: one picture per age, in the globe's own frame
-    this.fill = stack(base.size[0], base.size[1], ages.length);
-    this.fillIce = stack(base.size[0], base.size[1], ages.length);
-    unpack(await grays(this.base + base.file), this.fill, 0, ages.length, base.cols);
-    unpack(await grays(this.base + base.ice), this.fillIce, 0, ages.length, base.cols);
-    for (;;) {
-      const n = nextSheet(files, this.loaded, layer());
-      if (n < 0) break;
-      unpack(await grays(this.base + files[n].file), this.heights, files[n].first, files[n].count, files[n].cols);
-      this.loaded[n] = true;
+  // Today's part: the index, and the small picture of where the maps are used and where ice lay.
+  // The globe's first picture needs it, because today's ice sheets are drawn from it; the heights
+  // themselves are not used at today, where the painted relief is sharper.
+  first() {
+    this.starting ??= (async () => {
+      this.meta = await (await fetch(`${this.base}paleo.json`)).json();
+      const { size: [width, height], ages, files, known, base } = this.meta;
+      this.heights = stack(width, height, ages.length);
+      this.known = stack(known.size[0], known.size[1], ages.length);
+      // what lies between and beyond the plates: one picture per age, in the globe's own frame
+      this.fill = stack(base.size[0], base.size[1], ages.length);
+      this.fillIce = stack(base.size[0], base.size[1], ages.length);
+      this.loaded = files.map(() => false);
+      unpack(await grays(this.base + known.file), this.known, 0, ages.length, known.cols);
+      this.started = true;
       this.changed();
-      await new Promise((done) => setTimeout(done, 60));       // let a frame or two through between sheets
-    }
+    })();
+    this.starting.catch(() => { this.starting = null; });        // a failed start can be tried again
+    return this.starting;
   }
 
-  // What the shader needs for an age, or null while that age's pictures have not arrived.
+  async sheet(n) {
+    const f = this.meta.files[n];
+    unpack(await grays(this.base + f.file), this.heights, f.first, f.count, f.cols);
+    this.loaded[n] = true;
+    this.changed();
+  }
+
+  // Everything else: the pictures of what lies between the plates, then the heights, a sheet at a
+  // time. `layer` says which age is on screen, so its sheet comes first.
+  load(layer) {
+    this.loading ??= (async () => {
+      await this.first();
+      const { ages, files, base } = this.meta;
+      unpack(await grays(this.base + base.file), this.fill, 0, ages.length, base.cols);
+      unpack(await grays(this.base + base.ice), this.fillIce, 0, ages.length, base.cols);
+      for (;;) {
+        const n = nextSheet(files, this.loaded, layer());
+        if (n < 0) break;
+        await this.sheet(n);
+        await new Promise((done) => { setTimeout(done, 60); });       // let a frame or two through between sheets
+      }
+    })();
+    this.loading.catch(() => { this.loading = null; });
+    return this.loading;
+  }
+
+  // What the shader needs for an age, or null until today's part is in. `heights` says whether that
+  // age's own pictures have arrived: until they have, the globe can draw the ice of that age, and
+  // carries today's land and sea back under it.
   at(age) {
-    if (!this.meta) return null;
+    if (!this.started) return null;
     const { ages, files } = this.meta;
     const { lower, upper, between } = layersAt(ages, age);
     const has = (layer) => this.loaded[files.findIndex((f) => layer >= f.first && layer < f.first + f.count)];
-    return has(lower) && has(upper) ? { lower, upper, between } : null;
+    return { lower, upper, between, heights: Boolean(has(lower) && has(upper)) };
   }
 }

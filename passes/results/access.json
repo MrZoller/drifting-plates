@@ -1,0 +1,455 @@
+{
+ "audit": {
+  "rules": [
+   "wcag2a",
+   "wcag2aa",
+   "wcag21a",
+   "wcag21aa",
+   "wcag22aa"
+  ],
+  "views": 29,
+  "with_violations": 0,
+  "passed": true,
+  "rows": [
+   {
+    "view": "on arrival",
+    "screen": "phone",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "a place pinned today",
+    "screen": "phone",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "the past with a pin",
+    "screen": "phone",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "the plates view",
+    "screen": "phone",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "the period note open",
+    "screen": "phone",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "the fork",
+    "screen": "phone",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "a scenario with a pin",
+    "screen": "phone",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "a story step",
+    "screen": "phone",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "the list of matches",
+    "screen": "phone",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "the Sources sheet",
+    "screen": "phone",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "the moments sheet",
+    "screen": "phone",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "the four futures sheet",
+    "screen": "phone",
+    "violations": [],
+    "could_not_tell": []
+   },
+   {
+    "view": "About",
+    "screen": "phone",
+    "violations": [],
+    "could_not_tell": []
+   },
+   {
+    "view": "Methods",
+    "screen": "phone",
+    "violations": [],
+    "could_not_tell": []
+   },
+   {
+    "view": "on arrival",
+    "screen": "computer",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "a place pinned today",
+    "screen": "computer",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "the past with a pin",
+    "screen": "computer",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "the plates view",
+    "screen": "computer",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "the period note open",
+    "screen": "computer",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "the fork",
+    "screen": "computer",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "a scenario with a pin",
+    "screen": "computer",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "a story step",
+    "screen": "computer",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "the list of matches",
+    "screen": "computer",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "the Sources sheet",
+    "screen": "computer",
+    "violations": [],
+    "could_not_tell": []
+   },
+   {
+    "view": "the moments sheet",
+    "screen": "computer",
+    "violations": [],
+    "could_not_tell": []
+   },
+   {
+    "view": "the four futures sheet",
+    "screen": "computer",
+    "violations": [],
+    "could_not_tell": []
+   },
+   {
+    "view": "About",
+    "screen": "computer",
+    "violations": [],
+    "could_not_tell": []
+   },
+   {
+    "view": "Methods",
+    "screen": "computer",
+    "violations": [],
+    "could_not_tell": []
+   },
+   {
+    "view": "without WebGL",
+    "screen": "phone",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ],
+    "words": "This device cannot draw the globe\n\nDrifting Plates needs WebGL 2, which this bro",
+    "picture": true
+   }
+  ]
+ },
+ "keyboard": {
+  "passed": true,
+  "checks": {
+   "tab reaches every control on show": {
+    "controls": 20,
+    "reached": 20,
+    "missed": [],
+    "passed": true
+   },
+   "each shows where the focus is": {
+    "without a ring": [],
+    "passed": true
+   },
+   "arrow keys move time": {
+    "steps": [
+     0,
+     0.5,
+     11
+    ],
+    "home": 1000,
+    "end": 0,
+    "said": "11 million years ago, Neogene.",
+    "passed": true
+   },
+   "space plays and stops": {
+    "passed": true
+   },
+   "with the globe in focus the keys turn it, zoom it and drop a pin": {
+    "turned": [
+     10,
+     10
+    ],
+    "zoom": [
+     1,
+     1.25
+    ],
+    "time kept": true,
+    "pin": "Near Columbus",
+    "said": "Today, Quaternary. This spot near Columbus today, about 32\u00b0 north of the equator.",
+    "passed": true
+   },
+   "a sheet opens, closes on Escape and gives the focus back": {
+    "sheets": {
+     "#sources": {
+      "opened": true,
+      "focus moved inside": true,
+      "closed by Escape": true,
+      "focus back on its opener": true
+     },
+     "#moments": {
+      "opened": true,
+      "focus moved inside": true,
+      "closed by Escape": true,
+      "focus back on its opener": true
+     }
+    },
+    "passed": true
+   }
+  }
+ },
+ "colors": {
+  "tints": {
+   "land": "#e9dfbd",
+   "shallow sea": "#9fd6ca",
+   "deep ocean": "#1a6074",
+   "ice sheet": "#ffffff"
+  },
+  "pin": "#e2522c",
+  "apart_at_least": 12.0,
+  "closest": 14.3,
+  "rows": [
+   {
+    "pair": "land and shallow sea",
+    "full sight": 26.3,
+    "protanopia": 15.7,
+    "deuteranopia": 21.6,
+    "tritanopia": 33.0
+   },
+   {
+    "pair": "land and deep ocean",
+    "full sight": 63.4,
+    "protanopia": 58.5,
+    "deuteranopia": 65.2,
+    "tritanopia": 60.3
+   },
+   {
+    "pair": "land and ice sheet",
+    "full sight": 21.2,
+    "protanopia": 21.7,
+    "deuteranopia": 21.1,
+    "tritanopia": 14.3
+   },
+   {
+    "pair": "shallow sea and deep ocean",
+    "full sight": 47.9,
+    "protanopia": 47.1,
+    "deuteranopia": 48.1,
+    "tritanopia": 43.0
+   },
+   {
+    "pair": "shallow sea and ice sheet",
+    "full sight": 27.2,
+    "protanopia": 17.0,
+    "deuteranopia": 19.5,
+    "tritanopia": 30.2
+   },
+   {
+    "pair": "deep ocean and ice sheet",
+    "full sight": 66.3,
+    "protanopia": 62.1,
+    "deuteranopia": 66.9,
+    "tritanopia": 66.4
+   },
+   {
+    "pair": "the pin on land",
+    "full sight": 73.5,
+    "protanopia": 47.5,
+    "deuteranopia": 47.4,
+    "tritanopia": 81.8
+   },
+   {
+    "pair": "the pin on shallow sea",
+    "full sight": 93.8,
+    "protanopia": 52.6,
+    "deuteranopia": 60.2,
+    "tritanopia": 109.7
+   },
+   {
+    "pair": "the pin on deep ocean",
+    "full sight": 97.7,
+    "protanopia": 55.8,
+    "deuteranopia": 77.6,
+    "tritanopia": 109.3
+   }
+  ],
+  "passed": true,
+  "note": "Near the shoreline is drawn hatched, not as a tint of its own. The certainty of an age is a line style, the plates view's tints mean nothing, and each period is named in words wherever its color shows."
+ },
+ "contrast": {
+  "at_least": 4.5,
+  "lowest": 4.71,
+  "rows": [
+   {
+    "words": "ink",
+    "on": "the table",
+    "ratio": 12.94
+   },
+   {
+    "words": "ink",
+    "on": "the front of the table",
+    "ratio": 10.84
+   },
+   {
+    "words": "ink",
+    "on": "paper",
+    "ratio": 16.21
+   },
+   {
+    "words": "soft ink",
+    "on": "the table",
+    "ratio": 9.66
+   },
+   {
+    "words": "soft ink",
+    "on": "the front of the table",
+    "ratio": 8.09
+   },
+   {
+    "words": "soft ink",
+    "on": "paper",
+    "ratio": 12.1
+   },
+   {
+    "words": "a link",
+    "on": "the table",
+    "ratio": 6.09
+   },
+   {
+    "words": "a link",
+    "on": "the front of the table",
+    "ratio": 5.1
+   },
+   {
+    "words": "a link",
+    "on": "paper",
+    "ratio": 7.63
+   },
+   {
+    "words": "a link under the pointer",
+    "on": "the table",
+    "ratio": 9.39
+   },
+   {
+    "words": "a link under the pointer",
+    "on": "the front of the table",
+    "ratio": 7.87
+   },
+   {
+    "words": "a link under the pointer",
+    "on": "paper",
+    "ratio": 11.76
+   },
+   {
+    "words": "a note in the form",
+    "on": "paper",
+    "ratio": 5.46
+   },
+   {
+    "words": "ink",
+    "on": "the main button",
+    "ratio": 4.71
+   },
+   {
+    "words": "the example in the place box",
+    "on": "white",
+    "ratio": 5.07
+   }
+  ],
+  "passed": true
+ },
+ "passed": true
+}

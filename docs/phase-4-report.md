@@ -9,7 +9,7 @@ Phase 4 began on 25 December 2026. Its gate is that every accuracy and performan
 | 2b | Two more stories before launch: "Four futures" and "A sea across Texas" | Built |
 | 3 | The methods page, the About page, the footer credit and the licenses line | Built |
 | 4a | The accuracy checks, run on the final data with the site's own code and wired into the build | Built |
-| 4b | The speed, device, browser and access passes | Not started |
+| 4b | The speed, device, browser and access passes | Built |
 | 5 | Hosting: the site on Cloudflare, the data in R2 under a version number, first at a private address | Not started |
 | 6 | Going public: the repo, the contact address, the domain, a trademark search | Not started |
 
@@ -385,7 +385,7 @@ The fact is now measured from Miami to Bissau, about 380 km down the same coast,
 
 ### What runs where
 
-- **On the machine that builds the data:** all four checks, and 106 tests, 27 of which read the bundle. Three are new tests of the checks themselves: that the known events hold, that the point test fails a pair too far apart, a plate it cannot answer and a place on the wrong plate, and that the record is of the bundle on that machine.
+- **On the machine that builds the data:** all four checks, and the site's tests, 27 of which read the bundle when this part was written. Three are new tests of the checks themselves: that the known events hold, that the point test fails a pair too far apart, a plate it cannot answer and a place on the wrong plate, and that the record is of the bundle on that machine.
 - **On GitHub:** pyGPlates and the datasets are not there, so the checks themselves do not run. A test of the record does: a pull request whose `accuracy.json` shows a miss, or fewer than 500 places, 60 ages or 300 hard cases, fails. Another holds the figures on the methods page to that record.
 
 ### The methods page
@@ -397,3 +397,122 @@ The fact is now measured from Miami to Bissau, about 380 km down the same coast,
 - A geoscientist's read of the twelve facts and their thresholds, which the spec asks for.
 - The picture test on another machine. Software drawing should give the same pixels anywhere, but that is untried. If it does not, the pictures are accepted once on the new machine.
 - The picture test covers the globe, not the page around it.
+
+## Part 4b: the speed, device, browser and access passes
+
+Four passes stand in for people with real devices. Each opens the built site in a real browser engine, measures, and keeps a record in `passes/results/`. `python3 passes/run.py --stories` runs all four. Each found something, and each thing found is fixed here.
+
+| Pass | What it does | Result |
+| --- | --- | --- |
+| Speed, `passes/speed.py` | Counts everything a first visit downloads by itself, at its size on the wire, and times the first interactive view on a throttled connection | 2.17 MB by itself, against a budget of 2.5 MB. Usable in 2.29 seconds on a good mobile connection, against a target of 3 |
+| Device, `passes/sizes.py` | Opens 13 views on 33 screens, and every step of every story on the phones: 489 measurements. The page must never be taller or wider than the screen, and the globe never under 170 points | All fit |
+| Access, `passes/access.py` | Runs the axe-core audit on 29 views against WCAG 2.2 A and AA, walks the page with the keyboard alone, and works out contrast and color-blind separation | No violations. Lowest contrast 4.71 to 1 |
+| Browser, `passes/browsers.py` | The same short visit in Firefox and in WebKit, the engine under Safari | Both passed. WebKit drew the globe; Firefox has no WebGL 2 on this machine and showed the still picture |
+
+### Speed
+
+**The binary files were going out uncompressed.** The first-view budget assumed a host would compress the plate mesh and the motion table on the way out. Hosts compress text. Cloudflare's [list of types it compresses](https://developers.cloudflare.com/speed/optimization/content/compression/) does not include plain bytes, so on the planned host the first view would have been 3.69 MB, not under 2.5. The pipeline now packs `mesh.bin`, `motion.bin` and `plates.bin` with gzip itself, as it already did the sea history, and the page unpacks them. The first view is 1.95 MB whatever serves it.
+
+| File | Before | Packed |
+| --- | --- | --- |
+| `mesh.bin` | 2.05 MB | 0.79 MB |
+| `motion.bin` | 0.89 MB | 0.40 MB |
+| `plates.bin` | 0.91 MB | 0.66 MB |
+
+**"Deep-time data loaded on demand" was not true.** The spec asks for it. The page fetched everything in the background as soon as it was idle: 4.63 MB for a visitor who only looked. Now:
+
+- By the first view: 1.95 MB in 14 files.
+- Then, by itself: today's outlines, the scenarios' few kilobytes and the small mask that says where ice lay. 2.17 MB in all.
+- At the first sign of use, a touch, a key or a turn of the wheel: the place list and the maps of each age, 2.46 MB more. They are usually in before they are needed.
+- A browser set to save data waits for the need itself: the list when the place box is used, the maps when time first moves.
+
+Two things had leaned on the old eager loading, and both are handled:
+
+- **Today's ice.** Greenland's ice sheet is drawn from the maps. Held back, it left Greenland bare on the first view. The picture test caught this the first time it ran against a change: 11 of 12 pictures unchanged, "today" changed. The ice needs only the 49 kB mask, not the heights, so the mask now comes with the first view. And while an age's heights are still on their way, the globe draws that age's ice over today's surface carried back, then brings the heights in over half a second.
+- **The first tap's name.** A tap on the globe names its pin after the nearest town, which needs the place list. The first tap now waits up to 0.9 seconds for the list. If the list is slower than that, the pin is named by its coordinates and renamed when the list arrives.
+
+**Time to use.** From the start of loading to the first interactive view, in headless Chromium at a phone's size:
+
+| Connection | Seconds |
+| --- | --- |
+| Good mobile: 9 Mbit/s down, 165 ms delay | 2.29 (three runs: 2.3, 2.28, 2.29) |
+| The same, processor slowed four times | 2.49 |
+| Poor mobile: 1.6 Mbit/s down, 560 ms delay | 11.57 |
+
+The spec's target is 3 seconds "on a mid-range phone on mobile data". It is met on the good connection and missed on the poor one, where 1.95 MB cannot arrive in 3 seconds at any speed of code. Getting there would mean a smaller first view, which is a design change, not a fix.
+
+**Frames a second: not measured.** This machine has no graphics chip. The page already lowers its drawing detail once when frames run slow. Whether that holds 30 frames a second on an older phone needs the phone.
+
+### Device
+
+The first run measured the layout as it was: 75 of 364 views ran past the screen, on seven of 28 screens. All were phones 740 points tall or less, plus the smallest phone on its side. Three of these were known from Part 2. The rest were not, and one of the screens was 393 by 659, which is a current iPhone in Safari with its toolbars showing.
+
+![Five views on a 393 by 659 screen, each fitting it](img/short-phone.webp)
+
+What changed:
+
+- **One screen is now a rule the layout keeps.** On an upright phone at least 600 points tall the page is exactly one screen high. A view too tall for it is fitted in two steps. First each part gives a little: under 740 points the gaps and the card's margins close up, the globe's floor drops to 170 points, the line under the name goes once a place is pinned, the card's opening line goes once time has moved, and ahead of today the strip of a place's past goes. Under 700 points the time in words is set at 30 px. If that is not enough the card gives the rest, by scrolling inside itself, so the timeline never leaves the screen.
+- **Laptops.** A wide window under 800 points tall had the docked card scrolling in most views: by up to 104 points at 1280 by 720, and 52 at 1366 by 768. The time in words is now set a size down there and the line under the name steps aside once time moves. No laptop-sized window measured scrolls the card now. The period's note sits under its name from 800 points up, not 760.
+- **A narrow phone** keeps the key under the timeline to one row.
+- **The smallest phone on its side**, 568 by 320, gets the side-by-side layout the larger ones had.
+
+Where the card still scrolls inside itself:
+
+| Screen | Views | By at most |
+| --- | --- | --- |
+| 360x640, phone | 4 of 17 | 40 points |
+| 375x667, phone | 1 of 17 | 13 points |
+| 360x740, phone | 2 of 17 | 2 points |
+| 568x320, phone on its side | 10 of 13 | 125 points |
+| 667x375, phone on its side | 6 of 13 | 70 points |
+| 740x360, phone on its side | 8 of 13 | 85 points |
+| 844x390, phone on its side | 4 of 13 | 55 points |
+| 932x430, phone on its side | 2 of 13 | 15 points |
+
+A dozen points is the card's own margin, so on the upright phones only 360 by 640 loses anything to see: part of a button, ahead of today with a place pinned. On their sides, phones scroll the card as they were designed to. A phone under 360 by 600 is too small for one screen. There the page scrolls down, by up to 198 points at 320 by 568, and never sideways.
+
+**No blank screens.** With WebGL switched off, the page shows the still picture and says why. That view is in the audit, and it is what Firefox showed here.
+
+**Not built:** the spec's larger-type setting for a projector. The browser's own zoom does the job: at 150% a 1080p projector gets the 1280 by 720 layout, which fits.
+
+### Access
+
+**The audit** found one violation, on 12 of the 29 views: ink on the main button had a contrast of 4.41 to 1, and the rule is 4.5. The button is now the pin's color a shade lighter, `#e55a32`, at 4.71. The audit cannot always tell what is behind a word, because the table is a gradient and a sheet lies over the page, so the pass also works out every color words are set in against every ground. That found one more: the example in the place box was 3.45 to 1, and is now 5.07.
+
+**The keyboard.**
+
+- Tab reaches all 20 controls on the arrival view, and each shows a focus ring.
+- The arrow keys move time. Home and End go to the oldest age and to today. Space plays and stops.
+- **The globe could not be turned without a pointer.** With the globe in focus the arrow keys now turn it, by less the nearer it is, plus and minus zoom it, and Enter drops a pin at its middle. Its role tells a screen reader to hand it the keys, and its label names them.
+- A sheet opens with the focus inside it, closes on Escape, and gives the focus back to what opened it.
+- A step in time, a pin and a removed pin are each put into words for a screen reader.
+
+**Colors.** Under each of the three common kinds of color blindness, simulated, the sea strip's four tints stay at least 14.3 apart in CIE L\*a\*b\*, where 12 reads at a glance. The pin stays at least 47 from land and sea. Nothing else relies on color alone: "near the shoreline" is hatched, the certainty of an age is a line style, the plates view's tints mean nothing, and each period is named wherever its color shows.
+
+### Browsers
+
+| Engine | What happened |
+| --- | --- |
+| WebKit 26.6 | The globe drew. A place was found by typing, the maps of a past age arrived on demand, the sea history unpacked, a story took two steps, the Sources sheet listed its nine layers, and both reading pages filled in. No errors |
+| Firefox 155 | No WebGL 2 on this machine, so the page showed the still picture and the reason, as designed. Both reading pages filled in and a link into the methods page landed on its section. No errors |
+| Chromium | Every other pass |
+
+These are Playwright's builds, not the browsers people install. Edge shares Chromium.
+
+### On GitHub
+
+The passes need real browser engines and the data bundle, so they do not run there. Tests of their records do: a pull request whose record shows a first visit over 2.5 MB, a view that does not fit, an audit violation or a failed keyboard check fails. Eleven tests are new, among them the globe's keys, the unpacking, and the contrast of every text color, worked out from the stylesheet. 117 tests pass with the bundle, 28 of which read it.
+
+### Also changed
+
+- `pipeline/measure.py`, which estimated the first download from file sizes, is gone. `passes/speed.py` counts what the page really fetches.
+- `axe-core` is a development dependency of the site. It is not shipped.
+
+### Not checked
+
+All of it by a person. In particular:
+
+- **A real phone:** the 3-second target and the frame rate on a mid-range Android and an older iPhone, which the spec names as test devices.
+- **Safari on an iPhone, Firefox with WebGL, Edge**, and the previous major version of each.
+- **A screen reader**: VoiceOver, TalkBack or NVDA. The pass checks that names, roles and announcements exist, not how they sound in use.
+- **The packed files on the real host.** If a host compresses them a second time nothing breaks, but that is for Part 5.

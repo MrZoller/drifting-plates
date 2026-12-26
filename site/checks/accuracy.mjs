@@ -11,12 +11,13 @@ import path from 'node:path';
 import { kmBetween, loadMotion, lonLatToVec, plateRotation, rotate, vecToLonLat } from '../src/geo/rotate.js';
 import { loadMesh } from '../src/geo/mesh.js';
 import { crustToday, makePin, pinPosition } from '../src/pin.js';
+import { bundleBytes } from './bundle.mjs';
 
 export const LIMIT_KM = 10;          // the spec's rule: no pair may differ by more
 export const SAME_PLATE = 0.98;      // of the places, the share the site must put on the plate pyGPlates does
 
 export function loadBundle(dir) {
-  const bytes = (name) => { const b = fs.readFileSync(path.join(dir, name)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
+  const bytes = (name) => bundleBytes(path.join(dir, name));
   const json = (name) => JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
   const motion = loadMotion(json('motion.json'), bytes('motion.bin'));
   const mesh = loadMesh(json('mesh.json'), bytes('mesh.bin'));
@@ -42,13 +43,15 @@ function summary(rows) {
 // Each place is pinned by the site. Where the site puts it on the plate pyGPlates does, every age is
 // compared, and none may be more than the limit apart. A place the site puts on a neighboring plate
 // is counted, not compared: it lies where two outlines meet, and the two answers are about different crust.
-export function pointTest(bundle, reference, limit = LIMIT_KM) {
+// A place the site finds no ground for at all is neither: it is a miss.
+// pin: how a place is pinned. It is the page's own way unless a test of this check says otherwise.
+export function pointTest(bundle, reference, limit = LIMIT_KM, pin = pinAt) {
   const { motion } = bundle;
   const kinds = new Map([...reference.whole_ages.map((a) => [a, 'whole']), ...reference.half_ages.map((a) => [a, 'half']), ...reference.odd_ages.map((a) => [a, 'beside a change of course'])]);
-  const pins = reference.places.map((p) => pinAt(bundle, p.lon, p.lat));
+  const pins = reference.places.map((p) => pin(bundle, p.lon, p.lat));
   const same = reference.places.map((p, i) => Boolean(pins[i]) && pins[i].plateId === p.plate);
   const rows = { whole: [], half: [], 'beside a change of course': [] };
-  const unanswered = [];
+  const unanswered = reference.places.filter((_, i) => !pins[i]).map((p) => `${p.name}: the globe has no ground there today`);
   for (const [index, age, lon, lat] of reference.cases) {
     if (!same[index]) continue;
     const place = reference.places[index];
@@ -68,7 +71,7 @@ export function pointTest(bundle, reference, limit = LIMIT_KM) {
   const sets = { whole_ages: summary(rows.whole), half_way_ages: summary(rows.half), ages_beside_a_change_of_course: summary(rows['beside a change of course']), hardest_plate_moments: summary(hard) };
   const worst = Math.max(...Object.values(sets).map((s) => s.worst_km));
   const onSamePlate = same.filter(Boolean).length;
-  const elsewhere = reference.places.flatMap((p, i) => (same[i] ? [] : [{ name: p.name, lon: p.lon, lat: p.lat, pygplates_plate: p.plate, site_plate: pins[i]?.plateId ?? null }]));
+  const elsewhere = reference.places.flatMap((p, i) => (same[i] || !pins[i] ? [] : [{ name: p.name, lon: p.lon, lat: p.lat, pygplates_plate: p.plate, site_plate: pins[i].plateId }]));
   return {
     limit_km: limit,
     places: reference.places.length,

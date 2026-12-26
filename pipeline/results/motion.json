@@ -1,7 +1,8 @@
 {
  "plates": 497,
  "keyframes": 44268,
- "bytes": 885360,
+ "bytes": 398056,
+ "unpacked_bytes": 885360,
  "speeds": {
   "measured_on": "each plate's own outline, every 0.25 Myr, while that crust exists",
   "ground_speed_km_per_myr": {

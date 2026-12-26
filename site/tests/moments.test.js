@@ -10,6 +10,7 @@ import { FORK, FUTURE, SPAN, ageWords } from '../src/time.js';
 import { NOT_A_FORECAST } from '../src/scenarios.js';
 import { kmBetween, loadMotion, lonLatToVec, vecToLonLat } from '../src/geo/rotate.js';
 import { loadMesh } from '../src/geo/mesh.js';
+import { bundleBytes } from '../checks/bundle.mjs';
 import { crustToday, makePin, pinPosition } from '../src/pin.js';
 import { ICE, SHALLOW, Sea, readingAt, unpack } from '../src/sea.js';
 
@@ -80,7 +81,7 @@ test('a shared link describes the view it opens, and never a place found by devi
 // What each line claims, checked against the data the globe draws from. If the model or the maps
 // change and a line stops being true of this globe, this is where it shows.
 test('each moment\'s line is true of what this globe draws at that age', { skip }, async () => {
-  const read = (name) => { const b = fs.readFileSync(path.join(bundle, name)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
+  const read = (name) => bundleBytes(path.join(bundle, name));
   const json = (name) => JSON.parse(fs.readFileSync(path.join(bundle, name), 'utf8'));
   const mesh = loadMesh(json('mesh.json'), read('mesh.bin'));
   const motion = loadMotion(json('motion.json'), read('motion.bin'));
