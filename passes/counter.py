@@ -11,15 +11,14 @@ This runs the same check ahead of time, on this machine:
 
 Nothing reaches Cloudflare but the request for the script itself. The token in the tag is made up.
 
-What it cannot show: where on a page the host really puts its tag, and what the host adds to a report
-on the way. The host pass settles both on the site's own domain.
+The tag is the host's own, copied from driftingplates.com with the token changed. If the host changes
+how it writes its tag, the host pass on the site's own domain is what notices.
 
 Usage: cd site && npm run build && npm run host       (Cloudflare's local server, with the site's content policy)
        python3 passes/counter.py http://127.0.0.1:8787
 Writes passes/results/counter.json. Exits 1 on a miss.
 """
 import datetime
-import re
 import sys
 import urllib.parse
 
@@ -28,8 +27,10 @@ from common import RESULTS, write_json  # noqa: E402
 from host import in_a_browser  # noqa: E402
 
 SCRIPT = 'https://static.cloudflareinsights.com/beacon.min.js'
-# As the host writes it: a version and a token. With a version given, the script reports to the site's own address.
-TAG = f'<script defer src="{SCRIPT}" data-cf-beacon=\'{{"version":"rehearsal","token":"{"0" * 32}","r":1}}\' crossorigin="anonymous"></script>'
+# As the host wrote it on driftingplates.com on 26 December 2026: a module script, last in the page, with a version, a
+# token, and "spa": 2, which asks the script to follow address changes within a page. With a version given, the script
+# reports to the site's own address. Only the token here is made up.
+TAG = f'<script type="module" src="{SCRIPT}" data-cf-beacon=\'{{"version":"2024.11.0","token":"{"0" * 32}","r":1,"spa":2}}\' crossorigin="anonymous"></script>'
 
 
 def rehearsal(base):
@@ -42,7 +43,6 @@ def rehearsal(base):
 
     def prepare(context):
         context.route(lambda url: url.startswith(base) and urllib.parse.urlsplit(url).path.rsplit('/', 1)[-1].rsplit('.', 1)[-1] in ('', 'html', 'about', 'methods', 'no-such-page'), with_the_tag)
-        context.route(re.compile(r'/cdn-cgi/rum'), lambda route: route.fulfill(status=204, body=''))     # caught: it goes no further
     return in_a_browser(base, counted=True, prepare=prepare)
 
 
@@ -58,7 +58,7 @@ if __name__ == '__main__':
     write_json(RESULTS / 'counter.json', {
         'asked': 'this machine',
         'on': datetime.date.today().isoformat(),
-        'how': 'a rehearsal: Cloudflare\'s tag added to each page as its host adds it, Cloudflare\'s script as served that day, every report caught before it left',
+        'how': 'a rehearsal: the host\'s own tag, as it writes it on the site\'s own domain, added to each page; Cloudflare\'s script as served that day; every report stopped before it left',
         'the page counter': counter, 'in a browser': browser, 'passed': passed})
     print(f'script version {", ".join(counter["script version"]) or "unknown"}: {counter["reports"]} reports, {counter["reports read"]} read')
     print(f'pages it reported: {", ".join(counter["pages it reported"]) or "none"}')

@@ -12,7 +12,9 @@ address where the site is hosted, and asks the host itself:
    says why that matters). The files that only instruct the host are not served.
 4. Second addresses. The front page at the root and the reading pages under their short names,
    without sending the browser anywhere.
-5. The security headers, on pages and on files.
+5. The security headers, on pages and on files. And plain HTTP: on the site's own domain the
+   same address without the s must send the browser to HTTPS. Elsewhere what it answers is only
+   recorded, since an address lent by the host has no switch for it.
 6. Search engines. Any workers.dev address says "noindex" on every answer; the site's own domain
    never does.
 7. Found and shared. Each page names its one official address and the picture a shared link shows,
@@ -26,7 +28,8 @@ address where the site is hosted, and asks the host itself:
    ? or the # of an address, which is where the place and the time are. That is asked of a page
    opened from a link with a place and time in it, and of a page being left with them in its
    address. Every report must be read, and with none to read the check fails there: an unread
-   counter is not a checked one. passes/counter.py rehearses the
+   counter is not a checked one. Reports are stopped at the browser's door to be read, so the
+   pass's own visit is not counted as a visitor's. passes/counter.py rehearses the
    same check on this machine before the domain is live.
 
 Needs only Python for 1 to 7. Parts 8 and 9 need Playwright and are recorded as not run without it.
@@ -205,6 +208,24 @@ def security(base, built, folder):
             'passed': all(not r['lacks'] for r in rows) and bool(scripts) and not loose}
 
 
+def plain_http(base):
+    """What the same address answers without the s. On the site's own domain it must send the browser to HTTPS:
+    the header that asks for HTTPS is only ever seen by a browser that is already there."""
+    url = urllib.parse.urlsplit(base)
+    if url.scheme != 'https' or url.hostname in ('127.0.0.1', 'localhost'):
+        return {'ran': False, 'why': 'asked of an address that is plain HTTP already', 'passed': None}
+    try:
+        status, headers, _ = ask('http://' + url.netloc + '/')
+    except OSError as err:
+        return {'status': None, 'error': str(err)[:120], 'passed': False if base == HOME else None}
+    to = headers.get('location', '')
+    sent = status in (301, 302, 307, 308) and to.startswith('https://' + url.netloc + '/')
+    out = {'status': status, 'sent to https': sent, 'passed': sent if base == HOME else None}
+    if not sent:
+        out['why'] = 'plain HTTP shows the site instead of sending the browser to HTTPS' if status == 200 else f'plain HTTP answers {status}'
+    return out
+
+
 def search_engines(base, built, folder):
     host = urllib.parse.urlsplit(base).hostname
     hidden = host.endswith('.workers.dev')
@@ -282,12 +303,19 @@ def in_a_browser(base, counted=None, prepare=None):
         url = urllib.parse.urlsplit(request.url)
         if url.scheme in ('http', 'https') and url.netloc != home:
             elsewhere.add(url.netloc)
-        if url.path.endswith('/cdn-cgi/rum') and request.method == 'POST':
-            try:
-                body = request.post_data
-            except Exception:                    # a body that is not text cannot be read, and is counted as unread
-                body = None
-            reports.append({'body': body, **now})
+
+    def caught(route):
+        # A report is stopped here, before it leaves the browser. Stopped, its body can always be read, which a
+        # report sent as a page is left otherwise cannot. And the pass's own visit is not counted as a visitor's.
+        request = route.request
+        if request.method != 'POST':
+            return route.continue_()
+        try:
+            body = request.post_data
+        except Exception:                        # a body that is not text cannot be read, and is counted as unread
+            body = None
+        reports.append({'body': body, **now})
+        route.fulfill(status=204, body='', headers={'access-control-allow-origin': request.headers.get('origin', '*'), 'access-control-allow-credentials': 'true'})
 
     def wait_for_a_report(page, after, seconds=15):
         for _ in range(seconds * 5):
@@ -298,6 +326,7 @@ def in_a_browser(base, counted=None, prepare=None):
     with sync_playwright() as p:
         browser = p.chromium.launch(args=SOFTWARE)
         context = browser.new_context(viewport={'width': 1280, 'height': 800})
+        context.route(re.compile(r'/cdn-cgi/rum(\?|$)'), caught)
         if prepare:
             prepare(context)
         page = context.new_page()
@@ -464,6 +493,7 @@ if __name__ == '__main__':
         'what is missing': missing(base, folder),
         'second addresses': second_addresses(base),
         'security headers': security(base, built, folder),
+        'plain http': plain_http(base),
         'search engines': search_engines(base, built, folder),
         'found and shared': found_and_shared(base),
     }
@@ -480,6 +510,8 @@ if __name__ == '__main__':
     v = checks['the first visit']
     if v.get('ran'):
         print(f'  a first visit fetches {v["on the wire, MB"]} MB by itself from this host; the speed pass measured {v["by the speed pass, MB"]} MB (budget {v["budget, MB"]})')
+    if checks['plain http']['passed'] is False:
+        print('  plain http: ' + checks['plain http'].get('why', ''))
     for line in checks['the page counter'].get('wrong', []):
         print('  the page counter: ' + line)
     print('host pass: ' + ('passed' if not missed else 'MISSED: ' + ', '.join(missed)))
