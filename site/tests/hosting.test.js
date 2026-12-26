@@ -268,8 +268,11 @@ test('the host pass found the site served as these files say', () => {
     const counter = c['the page counter'];
     if (record.asked === 'driftingplates.com') {
       assert.equal(counter.passed, true, 'on its own domain the counter ran, its reports were read, and they are as the About page says');
-      assert.ok(counter['reports read'] >= 1 && counter['the address changed with the page still open'] >= 2);
+      assert.ok(counter['reports read'] >= 1 && counter['reports read'] === counter.reports, 'every report was read');
+      assert.ok(counter['the address changed with the page still open'] >= 2);
       assert.equal(counter['reports sent while only the address changed'], 0);
+      assert.ok(counter['reports read as the page was left, with a place and time in its address'] >= 1);
+      assert.deepEqual(counter['pieces of a place or time anywhere in a report'], []);
     } else {
       assert.equal(counter.ran, false, 'the page counter runs only on the site\'s own domain');
       assert.deepEqual(record.not_run, ['the page counter'], 'and away from it, that check is recorded as not run, not as passed');
@@ -298,6 +301,8 @@ test('a rehearsal with Cloudflare\'s own script found the counter told only whic
   assert.equal(counter['reports sent while only the address changed'], 0, 'and nothing was reported while they did');
   const asLink = counter['a page opened at a place and time was reported as'].map((a) => new URL(a));
   assert.ok(asLink.length === 1 && asLink[0].pathname === '/' && !asLink[0].hash && !asLink[0].search, 'a shared link is reported as the front page, without its place and time');
+  assert.ok(counter['reports read as the page was left, with a place and time in its address'] >= 1, 'the report a counter sends as a page is left was read too');
   assert.deepEqual(counter['addresses with a place or time in them'], []);
+  assert.deepEqual(counter['pieces of a place or time anywhere in a report'], [], 'no piece of the place or the time is anywhere in any report');
   assert.deepEqual(record['in a browser']['refused by the content policy'], [], 'the content policy lets the counter run');
 });

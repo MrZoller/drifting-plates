@@ -603,22 +603,25 @@ Going public is mostly a matter of a few steps in accounts: the domain, the page
 
 The About page says the counter records which page was opened, and is not told the place or the time a visitor is looking at. To check that before the domain is live, the counter was rehearsed: Cloudflare's own script, fetched from Cloudflare, running on the built site on this machine, with every report caught before it left and read (`passes/counter.py`).
 
-The first rehearsal found something the About page did not say. The script drops what follows the `?` and the `#` of every address it reports, so the place and the time never left. But it [also reports each time a page's address changes](https://developers.cloudflare.com/web-analytics/get-started/web-analytics-spa/), and here the address changes whenever the place, the time or the view does. A short visit sent 16 reports where 6 pages were opened. Cloudflare would not have learned where a visitor went. It would have learned each time they moved.
+The first rehearsal found something the About page did not say. The script drops what follows the `?` and the `#` of every address it reports, so the place and the time never left. But it [also reports each time a page's address changes](https://developers.cloudflare.com/web-analytics/get-started/web-analytics-spa/), and here the address changes whenever the place, the time or the view does. A short visit sent 17 reports where 6 pages were opened. Cloudflare would not have learned where a visitor went. It would have learned each time they moved.
 
 The site now asks the script to report a page once, when it is opened (`site/src/counter.js`). With that in place, on 26 December 2026 and script version 2026.10.1:
 
 | | |
 |---|---|
 | Pages opened | 6 |
-| Reports sent | 6, one for each page |
-| Times the address changed with a page open | 4 |
+| Reports sent | 7: one for each page, and one as a page was left |
+| Reports read | 7 |
+| Times the address changed with a page open | 3 |
 | Reports sent while it did | 0 |
 | A page opened from a link with a place and a time | Reported as the front page |
+| Reports read as a page was left, with a place and a time in its address | 1 |
 | Addresses in any report with a `?` or a `#` | None |
+| Pieces of a place or a time anywhere in a report | None |
 
 With the switch taken out, the same rehearsal fails, so it can tell the difference.
 
-Two limits. Cloudflare documents this switch for a tag a site writes itself, and the site uses it for a tag the host adds, through the object the script takes its options from. And the rehearsal puts the tag where the host is expected to put it, last in the page. The host pass asks the same questions of the real reports on the domain, and it fails if there is no report to read. [The hosting guide](hosting.md) has the fallback if that check ever fails.
+Two limits. Cloudflare documents this switch for a tag a site writes itself, and the site uses it for a tag the host adds, through the object the script takes its options from. And the rehearsal puts the tag where the host is expected to put it, last in the page. The host pass asks the same questions of the real reports on the domain, and it fails if any report cannot be read or there is none. [The hosting guide](hosting.md) has the fallback if that check ever fails.
 
 ### A sweep of the repository, before it opens
 
@@ -645,7 +648,7 @@ A first search, on 26 December 2026. It reports what is registered. It is not le
 ### What was checked
 
 - 139 tests pass, six of them new: the tags on each page, the picture's size, the home-screen manifest and its icons, the privacy note against the code, the counter's switch, and the rehearsal's record.
-- Nine new tests try the host pass's judgment of the counter on made-up reports: a place in a report, a report sent while only the address changed, reports that cannot be read, and no counter at all are each a miss.
+- Thirteen new tests try the host pass's judgment of the counter on made-up reports. Each of these is a miss: a place in a report, in an address or in any other field; a report sent while only the address changed; one report that cannot be read; no counter at all.
 - The host pass, now ten checks, passes against this branch's preview address. Its tenth, the page counter, is recorded there as not run, since the counter belongs on the domain.
 - The counter rehearsal passes, and fails with the switch taken out.
 - The picture was looked at, and the new section of the About page at a phone's size and a computer's.

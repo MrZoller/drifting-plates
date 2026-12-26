@@ -37,7 +37,7 @@
     {
      "file": "mesh.json",
      "bytes": 12815,
-     "on the wire": 2927,
+     "on the wire": 2956,
      "wrapped in": "zstd",
      "type": "application/json",
      "as the manifest describes": true
@@ -141,7 +141,7 @@
     {
      "file": "places-1.json",
      "bytes": 318461,
-     "on the wire": 136802,
+     "on the wire": 136823,
      "wrapped in": "zstd",
      "type": "application/json",
      "as the manifest describes": true
@@ -685,10 +685,12 @@
    "reports read": 0,
    "script version": [],
    "pages it reported": [],
-   "the address changed with the page still open": 4,
+   "the address changed with the page still open": 3,
    "reports sent while only the address changed": 0,
+   "reports read as the page was left, with a place and time in its address": 0,
    "a page opened at a place and time was reported as": [],
    "addresses with a place or time in them": [],
+   "pieces of a place or time anywhere in a report": [],
    "why": "the page counter belongs on the site's own domain, and this is not it",
    "passed": null
   }

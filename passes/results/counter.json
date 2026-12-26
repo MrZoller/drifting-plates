@@ -5,8 +5,8 @@
  "the page counter": {
   "ran": true,
   "belongs here": true,
-  "reports": 6,
-  "reports read": 6,
+  "reports": 7,
+  "reports read": 7,
   "script version": [
    "2026.10.1"
   ],
@@ -17,12 +17,14 @@
    "http://127.0.0.1:8799/methods.html",
    "http://127.0.0.1:8799/no-such-page"
   ],
-  "the address changed with the page still open": 4,
+  "the address changed with the page still open": 3,
   "reports sent while only the address changed": 0,
+  "reports read as the page was left, with a place and time in its address": 1,
   "a page opened at a place and time was reported as": [
    "http://127.0.0.1:8799/"
   ],
   "addresses with a place or time in them": [],
+  "pieces of a place or time anywhere in a report": [],
   "wrong": [],
   "passed": true
  },

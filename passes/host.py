@@ -23,8 +23,10 @@ address where the site is hosted, and asks the host itself:
 9. The page counter. It belongs on the site's own domain and nowhere else. There, the About page
    says what it is told, and this reads its reports to see that it is so: a page is reported when
    it is opened and not when its address changes afterwards, and no report holds what follows the
-   ? or the # of an address, which is where the place and the time are. With no report to read,
-   the check fails there: an unread counter is not a checked one. passes/counter.py rehearses the
+   ? or the # of an address, which is where the place and the time are. That is asked of a page
+   opened from a link with a place and time in it, and of a page being left with them in its
+   address. Every report must be read, and with none to read the check fails there: an unread
+   counter is not a checked one. passes/counter.py rehearses the
    same check on this machine before the domain is live.
 
 Needs only Python for 1 to 7. Parts 8 and 9 need Playwright and are recorded as not run without it.
@@ -274,7 +276,7 @@ def in_a_browser(base, counted=None, prepare=None):
     home = urllib.parse.urlsplit(base).netloc
     counted = base == HOME if counted is None else counted
     errors, refused, elsewhere, failed, reports = [], [], set(), [], []
-    now = {'only the address is changing': False, 'opened at a place and time': False}
+    now = {'only the address is changing': False, 'the page is being left': False, 'opened at a place and time': False}
 
     def seen(request):
         url = urllib.parse.urlsplit(request.url)
@@ -335,6 +337,12 @@ def in_a_browser(base, counted=None, prepare=None):
         linger(1500 if counted else 0)                      # a late report still counts against this minute
         now['only the address is changing'] = False
         refused += page.evaluate('window.__refused')
+        if counted:
+            # The visitor turns to another tab, with a place and a time in the address. A counter reports once more then.
+            now['the page is being left'] = True
+            page.evaluate("Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' }); document.dispatchEvent(new Event('visibilitychange'))")
+            page.wait_for_timeout(1500)
+            now['the page is being left'] = False
         for name in ('methods.html', 'about.html', 'methods'):
             page.goto(base + name)
             page.wait_for_load_state('networkidle')
@@ -360,7 +368,7 @@ def in_a_browser(base, counted=None, prepare=None):
     browser_saw = {'ran': True, 'steps': steps, 'refused by the content policy': sorted(set(refused)), 'requests to other hosts': strangers,
                    'answers of 400 or more': failed, 'errors': errors[:10],
                    'passed': all(steps.values()) and not refused and not strangers and not failed and not errors}
-    return browser_saw, page_counter(counted, bool(elsewhere & COUNTER), reports, len(addresses) - 1, base)
+    return browser_saw, page_counter(counted, bool(elsewhere & COUNTER), reports, addresses, base)
 
 
 def addresses_in(said):
@@ -372,11 +380,27 @@ def addresses_in(said):
     return [said] if isinstance(said, str) and re.match(r'https?://', said) else []
 
 
-def page_counter(counted, script_came, reports, address_changes, base):
+def kept_after_the_hash(addresses):
+    """What the addresses hold after the # sign, as the pieces a report must never hold: each
+    name=value pair, and by themselves the place's coordinates and its name."""
+    pieces = set()
+    for address in addresses:
+        for pair in urllib.parse.urlsplit(address).fragment.split('&'):
+            name, _, value = pair.partition('=')
+            if not value:
+                continue
+            pieces.add(pair)
+            if name in ('p', 'n') and len(value) >= 6:       # a short name could be found by chance, inside another word
+                pieces |= {value, urllib.parse.unquote(value)}
+    return pieces
+
+
+def page_counter(counted, script_came, reports, addresses, base):
     """What the page counter did and what it was told, judged against what the About page says of it.
 
-    reports: one per report the browser sent, as {'body', 'only the address is changing', 'opened at a
-    place and time'}. address_changes: how often the page's address changed while it stayed open."""
+    reports: one per report the browser sent, as {'body', 'only the address is changing', 'the page is
+    being left', 'opened at a place and time'}. addresses: each address the page had while it stayed
+    open, in turn; the first is the address it was opened at."""
     home = urllib.parse.urlsplit(base).netloc
     read = []
     for r in reports:
@@ -385,15 +409,20 @@ def page_counter(counted, script_came, reports, address_changes, base):
         except (TypeError, ValueError):
             pass
     told = sorted({a for r in read for a in addresses_in(r['said']) if '#' in a or '?' in a})
+    # Whatever shape a report takes, nothing the page kept after the # sign may be anywhere in it.
+    pieces = kept_after_the_hash(list(addresses) + [base + PLACE_AND_TIME])
+    held = sorted({piece for piece in pieces for r in reports if piece in (r['body'] or '')})
     as_link = sorted({a for r in read if r['opened at a place and time'] for a in addresses_in(r['said']) if urllib.parse.urlsplit(a).netloc == home})
     out = {'ran': bool(script_came or reports), 'belongs here': counted,
            'reports': len(reports), 'reports read': len(read),
            'script version': sorted({str((r['said'].get('versions') or {}).get('js')) for r in read if isinstance(r['said'], dict)}),
            'pages it reported': sorted({a for r in read for a in addresses_in(r['said']) if urllib.parse.urlsplit(a).netloc == home}),
-           'the address changed with the page still open': address_changes,
+           'the address changed with the page still open': len(addresses) - 1,
            'reports sent while only the address changed': sum(r['only the address is changing'] for r in reports),
+           'reports read as the page was left, with a place and time in its address': sum(r['the page is being left'] for r in read),
            'a page opened at a place and time was reported as': as_link,
-           'addresses with a place or time in them': told}
+           'addresses with a place or time in them': told,
+           'pieces of a place or time anywhere in a report': held}
     if not counted:
         out['why'] = 'the page counter ran here, and it belongs on the site\'s own domain only' if out['ran'] else 'the page counter belongs on the site\'s own domain, and this is not it'
         out['passed'] = False if out['ran'] else None
@@ -401,16 +430,20 @@ def page_counter(counted, script_came, reports, address_changes, base):
     wrong = []
     if not out['ran']:
         wrong.append('no page counter ran, and the About page says visits are counted')
-    elif not read:
-        wrong.append('the page counter ran, and none of its reports could be read')
+    elif len(read) < len(reports):
+        wrong.append(f'{len(reports) - len(read)} of its {len(reports)} reports could not be read, and an unread report is an unchecked one')
     if told:
         wrong.append('a report holds an address with a place or time in it')
+    if held:
+        wrong.append('a report holds a piece of what the page kept after the # sign')
     if out['reports sent while only the address changed']:
         wrong.append('it reported while only the address changed: the place, the time or the view')
-    if read and address_changes < 2:
+    if read and len(addresses) < 3:
         wrong.append('the address did not change while the page was open, so nothing was learned about that')
     if read and base not in as_link:
         wrong.append('no report was read that names the page opened at an address with a place and time in it')
+    if read and not out['reports read as the page was left, with a place and time in its address']:
+        wrong.append('no report was read as the page was left with a place and time in its address')
     out['wrong'] = wrong
     out['passed'] = not wrong
     return out
