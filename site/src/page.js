@@ -5,6 +5,7 @@
 import '@fontsource-variable/bricolage-grotesque/index.css';
 import '@fontsource-variable/instrument-sans/index.css';
 import './pages.css';
+import './counter.js';
 import { DATA_DIR } from './data-dir.js';
 import { fillLimits } from './limits.js';
 import { creditLine, datasetsOf, longDate } from './manifest.js';

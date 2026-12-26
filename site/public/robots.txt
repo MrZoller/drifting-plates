@@ -2,3 +2,5 @@
 # say so in a header on each response, which a crawler can only see if it is allowed to ask.
 User-agent: *
 Allow: /
+
+Sitemap: https://driftingplates.com/sitemap.xml

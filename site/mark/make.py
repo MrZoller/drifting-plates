@@ -9,6 +9,8 @@ Writes:
   site/public/icon.svg              the plain drawing, for a browser tab at any size
   site/public/favicon-32.png        the same as a picture, for browsers that want one
   site/public/apple-touch-icon.png  180 px, for a phone's home screen: the full drawing on the site's table
+  site/public/icon-192.png, icon-512.png   the same drawing for an Android home screen (site.webmanifest).
+                                    The mark sits inside the middle four fifths, so a round mask cuts none of it
   docs/img/mark.svg                 the full drawing
 
 Usage: python3 site/mark/make.py
@@ -74,8 +76,10 @@ def main():
         page = browser.new_context(device_scale_factor=1).new_page()
         png(page, plain, 32, ROOT / 'site/public/favicon-32.png', clear=True)
         png(page, home, 180, ROOT / 'site/public/apple-touch-icon.png', clear=False)
+        png(page, home, 192, ROOT / 'site/public/icon-192.png', clear=False)
+        png(page, home, 512, ROOT / 'site/public/icon-512.png', clear=False)
         browser.close()
-    print('wrote icon.svg, favicon-32.png, apple-touch-icon.png and docs/img/mark.svg')
+    print('wrote icon.svg, favicon-32.png, apple-touch-icon.png, icon-192.png, icon-512.png and docs/img/mark.svg')
 
 
 if __name__ == '__main__':

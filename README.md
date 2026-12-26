@@ -6,7 +6,7 @@ Drifting Plates is a planned 3D globe for driftingplates.com. Pick a place and w
 
 ## Status
 
-Phase 4, the launch, has begun. Its first part is built: a Share control, a link that also keeps which way the globe is turned, and a sheet of ten named moments to jump to, from Rodinia to the fork in the future. So is its second: two guided stories, "Pangaea breaks apart" and "How we know", each in eight steps. Two more stories planned before launch are built as well: "Four futures" and "A sea across Texas". Its third part is built too: a methods page, "How we know, and how this was made", an About page, and a footer line that says whose project this is. So is its fourth. The accuracy checks now run as the last step of the data build, with the site's own code, and fail it on any miss: on the final data the site is within 3.8 km of pyGPlates at 500 places and 60 ages. Four passes, for speed, screen sizes, accessibility and other browser engines, found and fixed what they could without real devices: a first visit now downloads 2.2 MB by itself, every view fits its screen on 33 screens, and the globe can be turned from the keyboard. Its fifth part is built too: the site is hosted on Cloudflare, which builds it from this repository with the data bundle now committed here, and it is live at a private address. A host pass asks that address whether it serves the site as the repository says, and it does. The [hosting guide](docs/hosting.md) has the setup. Still to do: going public. See the [Phase 4 report](docs/phase-4-report.md).
+Phase 4, the launch, has begun. Its first part is built: a Share control, a link that also keeps which way the globe is turned, and a sheet of ten named moments to jump to, from Rodinia to the fork in the future. So is its second: two guided stories, "Pangaea breaks apart" and "How we know", each in eight steps. Two more stories planned before launch are built as well: "Four futures" and "A sea across Texas". Its third part is built too: a methods page, "How we know, and how this was made", an About page, and a footer line that says whose project this is. So is its fourth. The accuracy checks now run as the last step of the data build, with the site's own code, and fail it on any miss: on the final data the site is within 3.8 km of pyGPlates at 500 places and 60 ages. Four passes, for speed, screen sizes, accessibility and other browser engines, found and fixed what they could without real devices: a first visit now downloads 2.2 MB by itself, every view fits its screen on 33 screens, and the globe can be turned from the keyboard. Its fifth part is built too: the site is hosted on Cloudflare, which builds it from this repository with the data bundle now committed here, and it is live at a private address. A host pass asks that address whether it serves the site as the repository says, and it does. The [hosting guide](docs/hosting.md) has the setup. Its sixth part, going public, is made ready: a privacy note, a picture for shared links, and what search engines expect. The steps left are in the accounts: the domain, the page counter, the contact address and opening this repository. See the [Phase 4 report](docs/phase-4-report.md).
 
 Phase 2 is built. With a pin placed, the site shows when that place was land, shallow sea, deep ocean or under an ice sheet over the last 540 million years. The globe draws the land, sea and ice of each age on its moving plates, with today's coastlines and borders over them to find places by. The seam test that gates the phase meets its rule at 108 of 109 map ages and misses by a point at one, and the globe has been watched on a phone and a computer. A plates view fades the terrain and shows each plate, its boundaries by kind and streaks of its motion; it is checked against pyGPlates. The sea floor's ridges, seamount chains and trenches show through the water, today and, on floor that still exists, back in time. See the [Phase 2 report](docs/phase-2-report.md).
 
@@ -123,12 +123,15 @@ passes/                      the speed, device, access, browser and tap passes, 
   access.py                  an audit of every view, a walk with the keyboard alone, color blindness and contrast
   browsers.py                the same short visit in Firefox and in WebKit
   taps.py                    a tap on the globe while the place list is slow: only the pin's name may wait
-  host.py                    a deployed address: files, what may be kept, what is missing, headers, search engines
+  host.py                    a deployed address: files, what may be kept, what is missing, headers, search engines,
+                             and on the site's own domain what the page counter is told; test_host.py, its tests
+  counter.py                 a rehearsal of the page counter with Cloudflare's own script, its reports caught and read
   results/                   the record of the last run of each
 site/                        the site: plain JavaScript modules, Three.js, built with Vite
   src/geo/                   plate-motion math and the crust lookup
   src/globe/                 renderer, controls, the pin and trail overlay
-  src/                       time, readout sentences, place search, sea history, the page itself
+  src/                       time, readout sentences, place search, sea history, the page itself,
+                             and the one thing the site asks of the page counter (counter.js)
   checks/                    the accuracy checks' side that runs the site's own code, and the list of known events
   public/data/v1/            the data bundle, built by the pipeline and committed
   public/_headers            what the host tells browsers: what to keep, the security headers (and _redirects, 404.html, robots.txt)
@@ -136,6 +139,7 @@ site/                        the site: plain JavaScript modules, Three.js, built
   wrangler.jsonc             what Cloudflare deploys
   tests/                     run with npm test
   mark/make.py               draws the mark and the tab and home-screen icons made from it
+  mark/share.py              draws the picture a shared link shows, from the built site's own globe
 ```
 
 ## Licenses

@@ -112,6 +112,7 @@ test('the methods page points only at pages the site already cites, its own code
   const { STORIES } = await import('../src/stories.js');
   const known = new Set(STORIES.flatMap((s) => s.steps.map((step) => step.from[1])));
   for (const [, href] of methods.matchAll(/href="(https?:[^"]+)"/g)) {
+    if (href === 'https://driftingplates.com/methods.html') continue;       // the page's own official address, in its head
     assert.ok(known.has(href) || href.startsWith(REPO) || ['https://www.gplates.org/', 'https://gws.gplates.org/', 'https://zenodo.org/records/5460860'].includes(href), href);
   }
 });
