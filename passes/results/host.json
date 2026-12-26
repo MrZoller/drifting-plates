@@ -1,5 +1,5 @@
 {
- "asked": "this machine",
+ "asked": "a workers.dev address",
  "checks": {
   "the files": {
    "data folder": "data/a003e8894d94b9d1/",
@@ -8,21 +8,21 @@
    "packed files sent as they are": true,
    "text files compressed on the way": true,
    "all data, MB": 7.1,
-   "all data on the wire, MB": 6.09,
+   "all data on the wire, MB": 5.94,
    "rows": [
     {
      "file": "future-lines.json",
      "bytes": 160319,
-     "on the wire": 26852,
-     "wrapped in": "gzip",
+     "on the wire": 20061,
+     "wrapped in": "zstd",
      "type": "application/json",
      "as the manifest describes": true
     },
     {
      "file": "future.json",
      "bytes": 53327,
-     "on the wire": 8941,
-     "wrapped in": "gzip",
+     "on the wire": 8142,
+     "wrapped in": "zstd",
      "type": "application/json",
      "as the manifest describes": true
     },
@@ -37,8 +37,8 @@
     {
      "file": "mesh.json",
      "bytes": 12815,
-     "on the wire": 2854,
-     "wrapped in": "gzip",
+     "on the wire": 2927,
+     "wrapped in": "zstd",
      "type": "application/json",
      "as the manifest describes": true
     },
@@ -53,16 +53,16 @@
     {
      "file": "motion.json",
      "bytes": 16036,
-     "on the wire": 4145,
-     "wrapped in": "gzip",
+     "on the wire": 4417,
+     "wrapped in": "zstd",
      "type": "application/json",
      "as the manifest describes": true
     },
     {
      "file": "outlines.json",
      "bytes": 293,
-     "on the wire": 238,
-     "wrapped in": "gzip",
+     "on the wire": 227,
+     "wrapped in": "zstd",
      "type": "application/json",
      "as the manifest describes": true
     },
@@ -133,24 +133,24 @@
     {
      "file": "paleo.json",
      "bytes": 1722,
-     "on the wire": 689,
-     "wrapped in": "gzip",
+     "on the wire": 659,
+     "wrapped in": "zstd",
      "type": "application/json",
      "as the manifest describes": true
     },
     {
      "file": "places-1.json",
      "bytes": 318461,
-     "on the wire": 159467,
-     "wrapped in": "gzip",
+     "on the wire": 136792,
+     "wrapped in": "zstd",
      "type": "application/json",
      "as the manifest describes": true
     },
     {
      "file": "places-2.json",
      "bytes": 1235007,
-     "on the wire": 632333,
-     "wrapped in": "gzip",
+     "on the wire": 512606,
+     "wrapped in": "zstd",
      "type": "application/json",
      "as the manifest describes": true
     },
@@ -165,8 +165,8 @@
     {
      "file": "plates.json",
      "bytes": 59030,
-     "on the wire": 9274,
-     "wrapped in": "gzip",
+     "on the wire": 10459,
+     "wrapped in": "zstd",
      "type": "application/json",
      "as the manifest describes": true
     },
@@ -189,8 +189,8 @@
     {
      "file": "sea.json",
      "bytes": 1376,
-     "on the wire": 526,
-     "wrapped in": "gzip",
+     "on the wire": 450,
+     "wrapped in": "zstd",
      "type": "application/json",
      "as the manifest describes": true
     },
@@ -209,7 +209,7 @@
    "ran": true,
    "files": 19,
    "not on the host": [],
-   "on the wire, MB": 2.23,
+   "on the wire, MB": 2.18,
    "by the speed pass, MB": 2.17,
    "budget, MB": 2.5,
    "passed": true
@@ -560,27 +560,27 @@
    "passed": true
   },
   "search engines": {
-   "this address should be": "findable",
+   "this address should be": "kept out of search engines",
    "rows": [
     {
      "address": "/",
-     "x-robots-tag": null
+     "x-robots-tag": "noindex"
     },
     {
      "address": "about.html",
-     "x-robots-tag": null
+     "x-robots-tag": "noindex"
     },
     {
      "address": "assets/main-BOX1uBVb.css",
-     "x-robots-tag": null
+     "x-robots-tag": "noindex"
     },
     {
      "address": "data/a003e8894d94b9d1/manifest.json",
-     "x-robots-tag": null
+     "x-robots-tag": "noindex"
     },
     {
      "address": "no-such-page",
-     "x-robots-tag": null
+     "x-robots-tag": "noindex"
     }
    ],
    "robots.txt": {
