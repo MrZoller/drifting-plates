@@ -999,6 +999,7 @@ function dropPin(crust, name, { run = true, stay = false, personal = false, subj
   refreshPinAhead();
   const { lon, lat } = state.pin;
   showCard();
+  el.status.textContent = '';          // "Pin removed." is no longer true
   el.pinName.textContent = name;
   el.pinWhere.textContent = context;
   if (!context) fillContext();
@@ -1015,6 +1016,7 @@ function dropPin(crust, name, { run = true, stay = false, personal = false, subj
     // a camera move still under way belongs to the place picked before, and so does the run it was to set off
     cancelFlight();
     state.follow = !stay;
+    announce();          // no run follows to say where the place is, so say it now
   }
   requestFrame();
   return true;
@@ -1022,6 +1024,7 @@ function dropPin(crust, name, { run = true, stay = false, personal = false, subj
 
 const pinToday = (lon, lat, name, options, plateId = null) => dropPin(crustToday(mesh, motion, lonLatToVec(lon, lat), plateId), name, options);
 
+// Removes the pin. Nothing is selected afterwards, and the card goes back to the form for picking a place.
 function clearPin() {
   placeChoice += 1;
   cancelFlight();
@@ -1034,7 +1037,10 @@ function clearPin() {
   showMatches([]);
   drawnAge = NaN;
   requestFrame();
-  el.input.focus({ preventScroll: true });
+  // With a mouse and keyboard the cursor lands in the box, ready for the next place. On a touch screen
+  // that would bring the keyboard up, as if another place had to be typed, so the card takes the focus.
+  (window.matchMedia('(pointer: coarse)').matches ? el.card : el.input).focus({ preventScroll: true });
+  el.status.textContent = 'Pin removed.';
 }
 
 function setReadout(now) {
@@ -1387,7 +1393,7 @@ function bindUi() {
     state.follow = false;
     flyTo(lon, lat, () => { state.follow = false; });
   });
-  $('change-place').addEventListener('click', clearPin);
+  $('remove-pin').addEventListener('click', clearPin);
 
   // Place search
   let active = -1;

@@ -39,3 +39,10 @@ test('the tab icon keeps to the 16-pixel grid, so it stays sharp at its smallest
     }
   }
 });
+
+test('a pin is dropped and removed in the same words', () => {
+  assert.match(page, /<button type="submit" class="primary">Drop a pin<\/button>/, 'the form drops a pin');
+  assert.match(page, /<button type="button" class="link" id="remove-pin">Remove pin<\/button>/, 'the pinned card removes it');
+  assert.ok(!/Change place/.test(page), 'no label says a place can only be swapped for another');
+});
+
