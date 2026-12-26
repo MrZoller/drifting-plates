@@ -13,6 +13,11 @@
 //   plates true to show the step in the plates view: ridges, trenches and how each plate is moving.
 //          The view goes back to how the visitor had it at the next step that does not ask for it
 //
+// A story about one place carries a `pin`: its name, the state or country, and where it is today.
+// The story drops that pin while it runs, so the strip under the timeline shows the place's own sea
+// history, and its steps face the place unless they say otherwise. The visitor's own pin, or none, is
+// put back when the story is left.
+//
 // A step ahead of today has a negative age and, past the fork, names the scenario it shows. It needs
 // no place: the globe turns to wherever that scenario has gathered the most land. Its words keep the
 // conditional, as the scenario cards do: a scenario says what would happen if its assumption held.
@@ -29,6 +34,8 @@ const USGS_SEA_FLOOR = ['U.S. Geological Survey', 'https://pubs.usgs.gov/gip/dyn
 // the scenarios' own authors, for general readers, and their paper: the two sources the scenario cards rest on
 const FUTURES_SUMMARY = ['Green, Davies and Duarte, 2018', 'https://www.weforum.org/stories/2018/12/what-planet-earth-might-look-like-when-the-next-supercontinent-forms-four-scenarios/'];
 const FUTURES_PAPER = ['Davies, Green and Duarte, 2018', 'https://doi.org/10.1016/j.gloplacha.2018.07.015'];
+// written from the Bureau of Economic Geology's account of the state's rocks
+const TEXAS_ALMANAC = ['Texas Almanac', 'https://www.texasalmanac.com/articles/geology-of-texas'];
 
 export const STORIES = [
   {
@@ -170,6 +177,55 @@ export const STORIES = [
       },
     ],
     after: { label: 'Pick one yourself', moment: 'fork' },
+  },
+  {
+    key: 'texas-sea',
+    title: 'A sea across Texas',
+    lead: 'When San Antonio lay under the sea, and when it did not.',
+    pin: { name: 'San Antonio', context: 'Texas, United States', at: [-98.494, 29.424] },
+    steps: [
+      {
+        age: 0,
+        text: 'Start in San Antonio, on dry land. The strip under the timeline is this spot’s past: teal where the sea covered it, tan where it was land.',
+        from: ['Scotese and Wright, 2018', 'https://doi.org/10.5281/zenodo.5460860'],
+      },
+      {
+        age: 50,
+        text: '50 million years ago the Gulf shore is close by. Rivers have since built the coastal plain seaward, pushing the shore to where it is now.',
+        from: TEXAS_ALMANAC,
+      },
+      {
+        age: 90,
+        text: '90 million years ago San Antonio is under the sea. Chalk settles on its floor: the Austin Chalk, which runs through the city today.',
+        from: TEXAS_ALMANAC,
+      },
+      {
+        age: 105,
+        text: '105 million years ago the sea is here too, warm and shallow. Its shells and coral become the limestone of the Edwards Aquifer.',
+        from: ['Edwards Aquifer Authority', 'https://edwardsaquifer.org/education/learn-about-the-aquifer/'],
+      },
+      {
+        age: 160,
+        text: '160 million years ago the Gulf of Mexico is new. It opened as Pangaea came apart, and San Antonio is near its first shore.',
+        from: ['University of Texas at Austin', 'https://www.jsg.utexas.edu/npl/links/texas-geologic-history/'],
+      },
+      {
+        age: 250,
+        text: '250 million years ago there is no Gulf. San Antonio lies deep inside Pangaea, and is dry land for about 125 million years.',
+        from: TEXAS_ALMANAC,
+      },
+      {
+        age: 450,
+        text: 'Before that, sea again. From about 500 to 340 million years ago San Antonio is under the sea, as much of Texas is, time after time.',
+        from: TEXAS_ALMANAC,
+      },
+      {
+        age: 0,
+        text: 'The shore still moves: it reached today’s line only about 3,000 years ago. Whether the sea returns, no scenario on this globe can say.',
+        from: TEXAS_ALMANAC,
+      },
+    ],
+    after: { label: 'See what may come next', moment: 'fork' },
   },
 ];
 

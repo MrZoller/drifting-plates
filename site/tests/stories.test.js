@@ -12,7 +12,7 @@ import { KIND, loadPlates, stretchesAt } from '../src/globe/plates.js';
 import { kmBetween, loadMotion, lonLatToVec, vecToLonLat } from '../src/geo/rotate.js';
 import { loadMesh } from '../src/geo/mesh.js';
 import { crustToday, makePin, pinPosition } from '../src/pin.js';
-import { ICE, Sea, readingAt, unpack } from '../src/sea.js';
+import { DEEP, ICE, LAND, NONE, SHALLOW, SHORE, Sea, readingAt, spans, unpack } from '../src/sea.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const bundle = path.join(here, '..', 'public', 'data', 'v1');
@@ -39,8 +39,9 @@ test('a story is a short run of steps, each one thing to see, in plain words, wi
         if (step.scenario) assert.ok(/\bwould\b/.test(step.text) && step.text.startsWith(`${scenarioNamed(step.scenario).name}: `), `${name} names its scenario and keeps the conditional`);
       } else {
         assert.equal(step.scenario, undefined, `${name}: only a step ahead of today has a scenario`);
-        // a place to follow back, or a way to face: one or the other
-        assert.ok(Boolean(step.at) !== Boolean(step.look), `${name} has one place to face`);
+        // a place to follow back, or a way to face: one or the other. A story about a place faces that place unless a step says otherwise
+        if (story.pin) assert.ok(!(step.at && step.look), `${name} has at most one place to face`);
+        else assert.ok(Boolean(step.at) !== Boolean(step.look), `${name} has one place to face`);
       }
       const [lon, lat] = step.at ?? step.look ?? [0, 0];
       assert.ok(Math.abs(lon) <= 180 && Math.abs(lat) <= 70, `${name} faces somewhere the globe can turn to`);
@@ -50,6 +51,11 @@ test('a story is a short run of steps, each one thing to see, in plain words, wi
       assert.ok(step.text.length <= 140 && step.text.endsWith('.'), `${name}: ${step.text.length} characters`);
       assert.ok(!/\b(Ma|Myr|mya|Ga)\b/.test(step.text) && !/—/.test(step.text), `${name} keeps to plain words`);
       assert.ok(step.from[0].length > 3 && step.from[1].startsWith('https://'), `${name} names a page`);
+    }
+    if (story.pin) {
+      assert.ok(story.pin.name.length > 2 && story.pin.context.length > 2, `${story.title}: its place has a name and a state or country`);
+      assert.ok(Math.abs(story.pin.at[0]) <= 180 && Math.abs(story.pin.at[1]) <= 85);
+      assert.ok(story.steps.every((x) => x.age >= 0), `${story.title}: a place's sea history stops at today, so its story does too`);
     }
     // what the last step offers is a moment that exists
     assert.ok(story.after.label.length <= 24, 'the last button fits beside Back on a phone');
@@ -225,5 +231,52 @@ test('each step of Four futures is true of where the scenarios put the continent
   for (const place of [sydney, [-77, -12], [-70.6, -33.4], [115.86, -31.95]]) assert.ok(lat('amasia', place, 200) > 35, 'the southern continents have gone north');
   for (const place of [newYork, tokyo, [10.75, 59.9], [-97.1, 49.9]]) assert.ok(lat('amasia', place, 200) > 35);
   assert.ok(lat('amasia', vostok, 200) < -70, 'all but Antarctica');
+});
+
+test('each step of A sea across Texas is true of the sea history this site holds for San Antonio', { skip }, async () => {
+  const read = (name) => { const b = fs.readFileSync(path.join(bundle, name)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
+  const meta = JSON.parse(fs.readFileSync(path.join(bundle, 'sea.json'), 'utf8'));
+  const sea = new Sea('').use(meta, await unpack(read('sea.bin')));
+  const story = storyNamed('texas-sea');
+  const [lon, lat] = story.pin.at;
+  const here = sea.history(lat, lon);
+  const at = (age) => readingAt(here, meta.ages, age);
+  const [today, shore, chalk, aquifer, gulf, pangaea, before, back] = story.steps;
+  const isSea = (code) => code === SHALLOW || code === DEEP;
+
+  assert.equal(at(today.age), LAND, 'dry land today');
+  assert.equal(at(shore.age), SHORE, 'near the shoreline when the Gulf shore is close by');
+  assert.equal(at(chalk.age), SHALLOW, 'under a shallow sea when the chalk settles');
+  assert.equal(at(aquifer.age), SHALLOW, 'and when the aquifer\'s limestone forms');
+  assert.equal(at(gulf.age), SHORE, 'near the first shore of the new Gulf');
+  assert.equal(at(pangaea.age), LAND, 'dry land inside Pangaea');
+  assert.ok(isSea(at(before.age)), 'under the sea before that');
+  assert.equal(back.age, 0);
+
+  // "dry land for about 125 million years": the stretch of land around the Pangaea step
+  const stretches = spans(here, meta.ages);
+  const dry = stretches.find((x) => x.code === LAND && x.from <= pangaea.age && x.to >= pangaea.age);
+  assert.ok(Math.abs(dry.to - dry.from - 125) <= 10, `${dry.to - dry.from} million years of land`);
+  assert.match(pangaea.text, /about 125 million years/);
+  // "from about 500 to 340 million years ago": the run of sea around the earlier step, shallow and deep together
+  const wet = stretches.filter((x) => isSea(x.code));
+  let from = before.age;
+  let to = before.age;
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const x of wet) {
+      if (x.from <= from && x.to >= from && x.from < from) { from = x.from; grew = true; }
+      if (x.from <= to && x.to >= to && x.to > to) { to = x.to; grew = true; }
+    }
+  }
+  assert.ok(Math.abs(from - 340) <= 10 && Math.abs(to - 500) <= 10, `under the sea from ${to} to ${from}`);
+  assert.match(before.text, /about 500 to 340 million years ago/);
+  // "as much of Texas is": Dallas, El Paso and Midland too
+  for (const [la, lo] of [[32.78, -96.8], [31.76, -106.49], [32.0, -102.08]]) assert.ok(isSea(readingAt(sea.history(la, lo), meta.ages, before.age)));
+  // "there is no Gulf": the ground of the Gulf coast has no record that far back, because it was not there
+  for (const [la, lo] of [[29.76, -95.37], [27.8, -97.4]]) {
+    assert.equal(readingAt(sea.history(la, lo), meta.ages, pangaea.age), NONE);
+    assert.notEqual(readingAt(sea.history(la, lo), meta.ages, 150), NONE, 'and has one once the Gulf has opened');
+  }
 });
 
