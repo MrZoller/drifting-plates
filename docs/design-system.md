@@ -2,7 +2,7 @@
 
 Drifting Plates looks like a relief model on a table: one bold object, lit like a thing you could pick up, with quiet paper around it. This file records the look and the voice so that a new screen matches the old ones. The tokens live in `site/src/styles.css`, and the globe's own colors in `pipeline/relief.py` and `site/src/globe/renderer.js`.
 
-The direction, Relief model, was chosen on 22 December 2026 from [three mock-ups](https://claude.ai/artifact/8Chimwqi4xXc3sfntCUgxC). One thing is borrowed from the Map sheet direction: the line language below.
+The direction, Relief model, was chosen on 22 December 2026 from three mock-ups. One thing is borrowed from the Map sheet direction: the line language below.
 
 ## Principles
 

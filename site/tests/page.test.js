@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 
 const page = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const attr = (tag, name) => new RegExp(`${name}="([^"]*)"`).exec(tag)?.[1];
@@ -177,4 +177,17 @@ test('the methods page gives the accuracy checks the figures the build recorded'
   const [y, m, d] = record.checked.split('-').map(Number);
   const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   assert.ok(text.includes(`On ${d} ${months[m - 1]} ${y} the worst of`), 'and the day they were measured');
+});
+
+test('nothing the repository publishes links to a page only its author can open', () => {
+  // The working doc and the mock-ups are private pages. A link to one turns every other reader away.
+  const root = new URL('../../', import.meta.url);
+  const files = ['README.md', 'NOTICE.md',
+    ...readdirSync(new URL('docs/', root)).filter((f) => f.endsWith('.md')).map((f) => `docs/${f}`),
+    ...readdirSync(new URL('docs/research/', root)).filter((f) => f.endsWith('.md')).map((f) => `docs/research/${f}`),
+    ...readdirSync(new URL('site/', root)).filter((f) => f.endsWith('.html')).map((f) => `site/${f}`)];
+  assert.ok(files.length >= 12, `${files.length} documents read`);
+  for (const file of files) {
+    assert.doesNotMatch(readFileSync(new URL(file, root), 'utf8'), /claude\.ai\/(artifact|chat|code)\//, file);
+  }
 });

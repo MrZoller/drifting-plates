@@ -634,7 +634,8 @@ Everything in the repository becomes public when it opens: every file, every ear
 - **Cloudflare's comment on a pull request** links to the Cloudflare dashboard, and names the preview's `workers.dev` address. The links carry the account's ID. It is not a secret and opens nothing without signing in to the account, but it is there to be seen, on pull request 31 and each one after.
 - **The survey of other sites** (`docs/research/existing-sites.md`) names each site and says what it lacks. The tone is measured. It is worth a read by its owner before strangers read it.
 - **The spec describes plans that are not built**, such as narration.
-- **Three links lead to private pages**: the spec's working doc, and the mock-ups of the three visual directions, linked from the spec and from the design system. They open for their owner only. A stranger who follows one is turned away. They can be shared, left as they are, or taken out.
+- **Three links led to private pages**: the spec's working doc, and the mock-ups of the three visual directions, linked from the spec and from the design system. Those pages stay private, so the links were taken out on 26 December 2026, and a test keeps them out. Earlier versions of the files still hold the addresses. They open for their owner only.
+- **Each pull request's description ends with a line that links to the private chat it was written in.** That link opens for its owner only, too.
 - **The repository has no description and no website set.** Both are worth setting when it opens.
 
 ### The name, as a trademark
@@ -702,7 +703,7 @@ The pass gained one check from the day: plain HTTP. On the site's own domain it 
 
 ### Still to do
 
-- **Open the repository.** Before that, a decision on the three links to private pages in the sweep above.
+- **Open the repository.**
 - **A picture for replies.** A reply from the contact address shows the picture of the Google account behind it, which belongs to another site. To settle before the first reply.
 - **Outside readers**, now after launch: a newcomer on a phone, a reader of the future view, and an expert.
 - **Real devices.** The 3-second target and the frame rate are still to be measured on real phones.
