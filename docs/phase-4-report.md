@@ -400,7 +400,7 @@ The fact is now measured from Miami to Bissau, about 380 km down the same coast,
 
 ## Part 4b: the speed, device, browser and access passes
 
-Four passes stand in for people with real devices. Each opens the built site in a real browser engine, measures, and keeps a record in `passes/results/`. `python3 passes/run.py --stories` runs all four. Each found something, and each thing found is fixed here.
+Five passes stand in for people with real devices. Each opens the built site in a real browser engine, measures, and keeps a record in `passes/results/`. `python3 passes/run.py --stories` runs all five. Four found something, and each thing found is fixed here. The fifth was written after a review of the pull request found three faults in how a tap behaves while the place list is loading, to hold what unit tests cannot reach.
 
 | Pass | What it does | Result |
 | --- | --- | --- |
@@ -408,6 +408,7 @@ Four passes stand in for people with real devices. Each opens the built site in 
 | Device, `passes/sizes.py` | Opens 13 views on 33 screens, and every step of every story on the phones: 489 measurements. The page must never be taller or wider than the screen, and the globe never under 170 points | All fit |
 | Access, `passes/access.py` | Runs the axe-core audit on 29 views against WCAG 2.2 A and AA, walks the page with the keyboard alone, and works out contrast and color-blind separation | No violations. Lowest contrast 4.71 to 1 |
 | Browser, `passes/browsers.py` | The same short visit in Firefox and in WebKit, the engine under Safari | Both passed. WebKit drew the globe; Firefox has no WebGL 2 on this machine and showed the still picture |
+| Tap, `passes/taps.py` | Holds the place list back by 0, 0.7 and 3 seconds and taps the globe: with time running, twice in a row, and ahead of today | The pin lands on the ground that was tapped, 0.0 degrees from the same tap with time standing still. The later of two taps is the pin. A late name changes only the name |
 
 ### Speed
 
@@ -429,15 +430,16 @@ Four passes stand in for people with real devices. Each opens the built site in 
 Two things had leaned on the old eager loading, and both are handled:
 
 - **Today's ice.** Greenland's ice sheet is drawn from the maps. Held back, it left Greenland bare on the first view. The picture test caught this the first time it ran against a change: 11 of 12 pictures unchanged, "today" changed. The ice needs only the 49 kB mask, not the heights, so the mask now comes with the first view. And while an age's heights are still on their way, the globe draws that age's ice over today's surface carried back, then brings the heights in over half a second.
-- **The first tap's name.** A tap on the globe names its pin after the nearest town, which needs the place list. The first tap now waits up to 0.9 seconds for the list. If the list is slower than that, the pin is named by its coordinates and renamed when the list arrives. Which ground was tapped is settled before the wait, at the age on screen: time may be running, and 0.9 seconds of play is about 110 million years. A review of the pull request caught the first version doing this the other way round. Tried with the list on time, 0.7 seconds late and 3 seconds late, the pin landed where the same tap lands with time standing still.
+- **The first tap's name.** A tap on the globe names its pin after the nearest town, which needs the place list. The first tap now waits up to 0.9 seconds for the list. If the list is slower than that, the pin is named by its coordinates and renamed when the list arrives.
+- **A tap while the list is on its way.** A review of the pull request found three faults in the first version of that wait, and all three are fixed. The ground under the finger was looked up after the wait, and with time running 37 to 44 million years went by in it; it is now settled first, at the age on screen, and only the name waits. Of two taps made during the wait the earlier one won; a tap is now the choice of place from the moment it is made. And a pin named late was dropped a second time, which stopped the globe following it if time had been set running in between; it is now renamed where it stands. `passes/taps.py` holds all three, in the past and ahead of today.
 
 **Time to use.** From the start of loading to the first interactive view, in headless Chromium at a phone's size:
 
 | Connection | Seconds |
 | --- | --- |
-| Good mobile: 9 Mbit/s down, 165 ms delay | 2.29 (three runs: 2.3, 2.28, 2.29) |
-| The same, processor slowed four times | 2.49 |
-| Poor mobile: 1.6 Mbit/s down, 560 ms delay | 11.57 |
+| Good mobile: 9 Mbit/s down, 165 ms delay | 2.29 (three runs: 2.29, 2.28, 2.29) |
+| The same, processor slowed four times | 2.48 |
+| Poor mobile: 1.6 Mbit/s down, 560 ms delay | 11.58 |
 
 The spec's target is 3 seconds "on a mid-range phone on mobile data". It is met on the good connection and missed on the poor one, where 1.95 MB cannot arrive in 3 seconds at any speed of code. Getting there would mean a smaller first view, which is a design change, not a fix.
 
@@ -502,7 +504,7 @@ These are Playwright's builds, not the browsers people install. Edge shares Chro
 
 ### On GitHub
 
-The passes need real browser engines and the data bundle, so they do not run there. Tests of their records do: a pull request whose record shows a first visit over 2.5 MB, a view that does not fit, an audit violation or a failed keyboard check fails. Twelve tests are new, among them the globe's keys, the unpacking, the order a tap does its work in, and the contrast of every text color, worked out from the stylesheet. 118 tests pass with the bundle, 28 of which read it.
+The passes need real browser engines and the data bundle, so they do not run there. Tests of their records do: a pull request whose record shows a first visit over 2.5 MB, a view that does not fit, an audit violation or a failed keyboard check fails. Fourteen tests are new, among them the globe's keys, the unpacking, the order a tap does its work in, and the contrast of every text color, worked out from the stylesheet. 120 tests pass with the bundle, 28 of which read it.
 
 ### Also changed
 

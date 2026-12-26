@@ -3,11 +3,11 @@
   "budget_bytes": 2500000,
   "by_the_first_view": {
    "files": 14,
-   "bytes": 1950519
+   "bytes": 1950517
   },
   "by_itself_in_all": {
    "files": 19,
-   "bytes": 2170647
+   "bytes": 2170645
   },
   "heavy_files_fetched_unasked": [],
   "on_first_use": {
@@ -27,7 +27,7 @@
   "files": [
    {
     "file": "index.html",
-    "bytes": 3544,
+    "bytes": 3543,
     "when": "by the first view"
    },
    {
@@ -46,8 +46,8 @@
     "when": "by the first view"
    },
    {
-    "file": "assets/main-CtbUNjwv.js",
-    "bytes": 173443,
+    "file": "assets/main-D-1racO5.js",
+    "bytes": 173442,
     "when": "by the first view"
    },
    {
@@ -76,13 +76,13 @@
     "when": "by the first view"
    },
    {
-    "file": "data/v1/motion.bin",
-    "bytes": 398056,
+    "file": "data/v1/manifest.json",
+    "bytes": 4070,
     "when": "by the first view"
    },
    {
-    "file": "data/v1/manifest.json",
-    "bytes": 4070,
+    "file": "data/v1/motion.bin",
+    "bytes": 398056,
     "when": "by the first view"
    },
    {
@@ -150,9 +150,9 @@
     },
     "processor_slowed": 1,
     "seconds": [
-     11.57
+     11.58
     ],
-    "middle": 11.57
+    "middle": 11.58
    },
    {
     "connection": {

@@ -1199,12 +1199,14 @@ const TAPPED = { run: false, stay: true };
 
 // The place list is fetched at the first touch of the page, so the first tap can come before it is
 // in. The tap waits for it, briefly: a pin named "Near Austin" is worth a third of a second.
-// Resolves to false if another place was chosen while this one waited: the tap has been overtaken.
+// A tap on ground is the choice of place from the moment it is made, not from when its pin lands: of
+// two taps waiting here the later one wins, and a slow answer to an earlier search gives way to both.
+// Resolves to false for a tap that was overtaken while it waited.
 async function placesSoon() {
-  if (places.rows.length) return true;
-  const asked = placeChoice;
-  await Promise.race([places.load().catch(() => {}), new Promise((done) => { setTimeout(done, 900); })]);
-  return asked === placeChoice;
+  placeChoice += 1;
+  const mine = placeChoice;
+  if (!places.rows.length) await Promise.race([places.load().catch(() => {}), new Promise((done) => { setTimeout(done, 900); })]);
+  return mine === placeChoice;
 }
 
 async function onTap(x, y, byKey = false) {
@@ -1213,48 +1215,47 @@ async function onTap(x, y, byKey = false) {
   // turned it may have come since the last frame was drawn: put the camera there before reading it.
   if (byKey) globe.place();
   const world = globe.fromScreen(x, y);
-  if (!world) return;
-  // What was tapped is settled here, at the age on screen. The wait further down is only for its
-  // name: time may be running, and by the end of the wait other ground would lie under the finger.
+  // What was tapped is settled here, at the age on screen. The wait below is only for its name:
+  // time may be running, and by the end of the wait other ground would lie under the finger.
+  const crust = world ? tappedCrust(world) : null;
+  if (!crust) return;
+  const [lon, lat] = vecToLonLat(crust.present);
+  if (!await placesSoon()) return;
+  const near = places.rows.length ? places.nearest(lat, lon) : null;
+  dropPin(crust, ...spotName(near, lat, lon, TAPPED));
+  nameLater(state.pin, lat, lon);
+}
+
+// The ground under a tap at the age on screen, as dropPin takes it. Null, with a word to the visitor,
+// where there is nothing a pin could hold on to.
+function tappedCrust(world) {
   if (state.age < 0) {
     // ahead of today the ground under a finger is a block's: turn it back to find the place it is today
     const under = ahead.turns ? blockUnder(ahead.data, ahead.turns, world) : null;
-    if (!under) {
-      toast('The scenarios move ten blocks of continent. Tap one of them.');
-      return;
-    }
-    const [lon, lat] = vecToLonLat(under.present);
-    if (!await placesSoon()) return;
-    const near = places.rows.length ? places.nearest(lat, lon) : null;
-    if (!pinToday(lon, lat, ...spotName(near, lat, lon, TAPPED))) toast('The scenarios move ten blocks of continent. Tap one of them.');
-    else nameLater(lat, lon, (...named) => pinToday(lon, lat, ...named));
-    return;
+    const crust = under ? crustToday(mesh, motion, under.present) : null;
+    if (!crust) toast('The scenarios move ten blocks of continent. Tap one of them.');
+    return crust;
   }
   const hit = findCrust(mesh, globe.rotations, state.age, world);
-  if (!hit) {
-    toast('That sea floor has since sunk into the mantle. Tap ground that still exists today.');
-    return;
-  }
-  if (hit.since > 0) {
-    toast('That piece of crust is gone today. Tap ground that still exists.');
-    return;
-  }
-  const [lon, lat] = vecToLonLat(hit.present);
-  if (!await placesSoon()) return;
-  const near = places.rows.length ? places.nearest(lat, lon) : null;
-  const [name, options] = spotName(near, lat, lon, TAPPED);
-  dropPin(hit, name, options);       // the crust that was tapped, not a second lookup at today's positions
-  nameLater(lat, lon, (...named) => dropPin(hit, ...named));
+  if (!hit) toast('That sea floor has since sunk into the mantle. Tap ground that still exists today.');
+  else if (hit.since > 0) toast('That piece of crust is gone today. Tap ground that still exists.');
+  return hit && !(hit.since > 0) ? hit : null;     // the crust that was tapped, not a second lookup at today's positions
 }
 
-// When the list is slow, a tapped pin is named by its coordinates. This names it properly once the
-// list arrives, unless another place has been chosen by then.
-function nameLater(lat, lon, pinAgain) {
+// When the list is slow, a tapped pin is named by its coordinates. This gives it its proper name once
+// the list arrives, if it is still the pin. Only the name changes: by then the visitor may have set
+// time running or the globe turning, and neither is this late answer's to undo.
+function nameLater(pin, lat, lon) {
   if (places.rows.length) return;
-  const choice = placeChoice;
   places.load().then(() => {
-    const found = choice === placeChoice ? places.nearest(lat, lon) : null;
-    if (found) pinAgain(...spotName(found, lat, lon, TAPPED));
+    const found = pin && state.pin === pin ? places.nearest(lat, lon) : null;
+    if (!found) return;
+    const [name, { subject, context }] = spotName(found, lat, lon);
+    Object.assign(pin, { name, subject, context });
+    el.pinName.textContent = name;
+    el.pinWhere.textContent = context;
+    drawnAge = NaN;          // the readout's sentence and the tag on the globe both name the pin
+    requestFrame();
   }).catch(() => {});
 }
 

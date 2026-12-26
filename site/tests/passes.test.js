@@ -111,14 +111,46 @@ test('a tap settles which ground it is on before it waits for the place list', (
   // The list arrives at the first touch, so the first tap may wait for it. Time can be running while
   // it waits, so everything read from the age on screen is read first; only the name comes after.
   const main = read('..', 'src', 'main.js');
-  const tap = main.slice(main.indexOf('async function onTap'), main.indexOf('// A tag for a pin that was not picked by name'));
-  const waits = [...tap.matchAll(/await placesSoon\(\)/g)].map((m) => m.index);
-  assert.equal(waits.length, 2, 'one wait ahead of today, one in the past');
-  assert.ok(tap.indexOf('blockUnder(') < waits[0] && tap.indexOf('findCrust(') < waits[1] && tap.indexOf('findCrust(') > waits[0]);
-  for (const reads of ['state.age', 'globe.rotations', 'ahead.turns', 'globe.fromScreen']) {
-    assert.ok(tap.lastIndexOf(reads) < waits[tap.lastIndexOf(reads) < waits[0] ? 0 : 1], `${reads} is not read after a wait`);
+  const tap = main.slice(main.indexOf('async function onTap'), main.indexOf('// The ground under a tap at the age on screen'));
+  const wait = tap.indexOf('await placesSoon()');
+  assert.ok(wait > 0 && tap.indexOf('await', wait + 1) < 0, 'one wait');
+  assert.ok(tap.indexOf('tappedCrust(world)') > 0 && tap.indexOf('tappedCrust(world)') < wait, 'the ground is found before it');
+  for (const reads of ['state.age', 'globe.rotations', 'ahead.turns', 'globe.fromScreen', 'findCrust', 'blockUnder', 'crustToday', 'tappedCrust']) {
+    assert.ok(!tap.slice(wait).includes(reads), `${reads} is not read after the wait`);
   }
-  assert.match(main, /async function placesSoon\(\) \{[\s\S]*?return asked === placeChoice;/, 'and a tap overtaken by another choice of place is dropped');
+  const lookup = main.slice(main.indexOf('function tappedCrust'), main.indexOf('// When the list is slow'));
+  assert.ok(!/\b(await|async)\b/.test(lookup), 'and finding it does not wait for anything');
+  for (const does of ['blockUnder(', 'findCrust(', 'crustToday(']) assert.ok(lookup.includes(does));
+});
+
+test('a tap is the choice of place from the moment it is made, and a late name is only a name', () => {
+  const main = read('..', 'src', 'main.js');
+  // of two taps waiting for the list, the later one has to win: each takes its number before it waits
+  assert.match(main, /async function placesSoon\(\) \{\s*placeChoice \+= 1;\s*const mine = placeChoice;[\s\S]*?await [\s\S]*?return mine === placeChoice;\s*\}/);
+  // a pin named after the wait is renamed in place: dropping it again would stop the globe following
+  // it and cancel a camera move begun in between
+  const later = main.slice(main.indexOf('function nameLater'), main.indexOf('// A tag for a pin that was not picked by name'));
+  assert.ok(later.includes('state.pin === pin'), 'only if it is still the pin');
+  for (const not of ['dropPin(', 'pinToday(', 'cancelFlight', 'state.follow', 'placeChoice', 'flyTo(', 'play(']) {
+    assert.ok(!later.includes(not), `the late name does not touch ${not}`);
+  }
+});
+
+test('the tap pass: with the place list held back, only the name of a pin ever waits', () => {
+  const taps = record('taps');
+  assert.ok(taps.passed && taps.errors.length === 0);
+  const running = taps.checks['with time running, a tap pins the ground that was under it'];
+  assert.deepEqual(running.taps.map((r) => r['list late by, ms']), [0, 700, 3000], 'on time, inside the wait, and past it');
+  for (const r of running.taps) assert.ok(r['apart, degrees'] <= taps['close, degrees'], `list ${r['list late by, ms']} ms late: the pin is on the ground that was tapped`);
+  assert.ok(Math.min(...running['time moved on while the late ones waited, Myr']) > 30, 'and time really did move on while the taps waited');
+  const two = taps.checks['of two taps while the list is slow, the later one is the pin'];
+  assert.ok(two['from the second, degrees'] <= taps['close, degrees'] && two['from the first, degrees'] > 1);
+  const late = taps.checks['a pin named late is only renamed'];
+  assert.match(late['named at first'], /°/);
+  assert.doesNotMatch(late['named once the list came'], /°/);
+  assert.deepEqual(late['following the pin, before and after'], [true, true]);
+  assert.ok(late['still running'] && late['pin moved, degrees'] === 0);
+  assert.ok(taps.checks['and the same ahead of today'].passed);
 });
 
 // ---- the words on a button, and the example in the place box, against what is behind them

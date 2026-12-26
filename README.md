@@ -34,7 +34,7 @@ The pipeline needs Python with pygplates, numpy, shapely, mapbox_earcut, opencv,
 
 The build ends with the accuracy checks (`pipeline/check.py`), run with the site's own code on the bundle just built, and fails on any miss: the point test against pyGPlates, twelve known events, a comparison with the GPlates Web Service, and a picture test at 12 key ages. The picture test needs Playwright (`pip install playwright`, then `playwright install chromium`); without it, or without a network for the web service, that one check is recorded as not run. What the last build found is kept in `pipeline/results/accuracy.json`. When a picture is meant to change, look at the new ones and run `python3 pipeline/check.py --accept-pictures`.
 
-Four passes stand in for people with real devices: `python3 passes/run.py --stories` opens the built site in headless browsers and checks its speed, its fit on 33 screens, its accessibility and two more browser engines. They need Playwright (`playwright install chromium firefox webkit`). Each keeps a record in `passes/results/`, and each says in its own header what it cannot see.
+Five passes stand in for people with real devices: `python3 passes/run.py --stories` opens the built site in headless browsers and checks its speed, its fit on 33 screens, its accessibility, two more browser engines, and what a tap does while the place list is still on its way. They need Playwright (`playwright install chromium firefox webkit`). Each keeps a record in `passes/results/`, and each says in its own header what it cannot see.
 
 Every pull request, and every push to `main`, runs the site's tests and build on GitHub (`.github/workflows/ci.yml`). The twenty-eight tests that read the data bundle, two against pyGPlates, three of the accuracy checks, one of how the bundle is packed, two of the sea and ice history, two of the globe's pictures, three of the plates view, ten of the future scenarios, one of the named moments and four of the stories' steps, run only on a machine that has built it.
 
@@ -104,12 +104,13 @@ pipeline/                    builds the data bundle the site loads
   pictures.py                the picture test: the globe at 12 key ages against the pictures kept from the build before
   sources.json               what each layer is made from
   results/                   numbers from the last build, the record of its accuracy checks, and the kept pictures
-passes/                      the speed, device, access and browser passes, run in real browser engines
-  run.py                     runs all four
+passes/                      the speed, device, access, browser and tap passes, run in real browser engines
+  run.py                     runs all five
   speed.py                   what a first visit downloads, and how long before the globe can be used
   sizes.py                   every view on every screen: the page is one screen, never taller or wider
   access.py                  an audit of every view, a walk with the keyboard alone, color blindness and contrast
   browsers.py                the same short visit in Firefox and in WebKit
+  taps.py                    a tap on the globe while the place list is slow: only the pin's name may wait
   results/                   the record of the last run of each
 site/                        the site: plain JavaScript modules, Three.js, built with Vite
   src/geo/                   plate-motion math and the crust lookup

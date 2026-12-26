@@ -10,8 +10,8 @@
 # The full accuracy checks (the point test against pyGPlates, the known events, the outside web
 # service and the picture test) run as the last step of that build and need pyGPlates, so they do
 # not run here. What does run here is a test of the record they leave, pipeline/results/accuracy.json:
-# a pull request whose record shows a miss fails. The same holds for the speed, device, access and
-# browser passes (passes/*.py), which need real browser engines: their records are in passes/results/.
+# a pull request whose record shows a miss fails. The same holds for the speed, device, access,
+# browser and tap passes (passes/*.py), which need real browser engines: their records are in passes/results/.
 
 name: CI
 
