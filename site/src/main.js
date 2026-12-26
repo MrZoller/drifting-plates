@@ -4,6 +4,7 @@ import '@fontsource-variable/bricolage-grotesque/index.css';
 import '@fontsource-variable/instrument-sans/index.css';
 import './styles.css';
 
+import './counter.js';
 import { DATA_DIR } from './data-dir.js';
 import { Globe, webglAvailable } from './globe/renderer.js';
 import { Controls } from './globe/controls.js';

@@ -597,11 +597,28 @@ Going public is mostly a matter of a few steps in accounts: the domain, the page
 - **One official address for each page**, a site map, and the picture's address written out whole, since a link preview is fetched by someone else's server.
 - **A home-screen icon for Android**, drawn from the same mark as the others.
 - **HTTPS for a year.** A browser that has been to the site once is told not to use plain HTTP for it again.
-- **The host pass knows the domain.** On `driftingplates.com` it expects no "noindex", allows Cloudflare's page counter and nothing else from outside, and reads what the counter reports.
+- **The host pass knows the domain.** On `driftingplates.com` it expects no "noindex", allows Cloudflare's page counter and nothing else from outside, and reads what the counter reports. If it can read no report there, it fails.
 
 ### What the page counter is told
 
-The About page says the counter is not told the place or the time a visitor is looking at. That claim was checked against Cloudflare's script itself, as served on 26 December 2026 (version 2026.10.1). Before it reports an address, the page's own or the one a visitor came from, it removes everything from the `?` and the `#` on. Since Cloudflare can change its script, the host pass reads the reports on every run against the domain. Until the domain is live that check has nothing to read.
+The About page says the counter records which page was opened, and is not told the place or the time a visitor is looking at. To check that before the domain is live, the counter was rehearsed: Cloudflare's own script, fetched from Cloudflare, running on the built site on this machine, with every report caught before it left and read (`passes/counter.py`).
+
+The first rehearsal found something the About page did not say. The script drops what follows the `?` and the `#` of every address it reports, so the place and the time never left. But it [also reports each time a page's address changes](https://developers.cloudflare.com/web-analytics/get-started/web-analytics-spa/), and here the address changes whenever the place, the time or the view does. A short visit sent 16 reports where 6 pages were opened. Cloudflare would not have learned where a visitor went. It would have learned each time they moved.
+
+The site now asks the script to report a page once, when it is opened (`site/src/counter.js`). With that in place, on 26 December 2026 and script version 2026.10.1:
+
+| | |
+|---|---|
+| Pages opened | 6 |
+| Reports sent | 6, one for each page |
+| Times the address changed with a page open | 4 |
+| Reports sent while it did | 0 |
+| A page opened from a link with a place and a time | Reported as the front page |
+| Addresses in any report with a `?` or a `#` | None |
+
+With the switch taken out, the same rehearsal fails, so it can tell the difference.
+
+Two limits. Cloudflare documents this switch for a tag a site writes itself, and the site uses it for a tag the host adds, through the object the script takes its options from. And the rehearsal puts the tag where the host is expected to put it, last in the page. The host pass asks the same questions of the real reports on the domain, and it fails if there is no report to read. [The hosting guide](hosting.md) has the fallback if that check ever fails.
 
 ### A sweep of the repository, before it opens
 
@@ -627,13 +644,15 @@ A first search, on 26 December 2026. It reports what is registered. It is not le
 
 ### What was checked
 
-- 137 tests pass, four of them new: the tags on each page, the picture's size, the home-screen manifest and its icons, and the privacy note against the code.
-- The host pass, now nine checks, passes against Cloudflare's local server.
-- The picture, the not-found page and the new section of the About page were looked at, at phone and computer sizes.
+- 139 tests pass, six of them new: the tags on each page, the picture's size, the home-screen manifest and its icons, the privacy note against the code, the counter's switch, and the rehearsal's record.
+- Nine new tests try the host pass's judgment of the counter on made-up reports: a place in a report, a report sent while only the address changed, reports that cannot be read, and no counter at all are each a miss.
+- The host pass, now ten checks, passes against this branch's preview address. Its tenth, the page counter, is recorded there as not run, since the counter belongs on the domain.
+- The counter rehearsal passes, and fails with the switch taken out.
+- The picture was looked at, and the new section of the About page at a phone's size and a computer's.
 
 ### Still to do
 
 - The steps in the accounts, in the hosting guide.
-- The host pass against `driftingplates.com`, which is the first real test of the page counter's reports.
+- The host pass against `driftingplates.com`, which is the first reading of the page counter's real reports.
 - A decision on going public before or after the outside readers: a newcomer on a phone, a reader of the future view, and an expert.
 

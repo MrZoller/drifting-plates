@@ -1,5 +1,5 @@
 {
- "asked": "a workers.dev address",
+ "asked": "this machine",
  "checks": {
   "the files": {
    "data folder": "data/a003e8894d94b9d1/",
@@ -8,21 +8,21 @@
    "packed files sent as they are": true,
    "text files compressed on the way": true,
    "all data, MB": 7.1,
-   "all data on the wire, MB": 5.94,
+   "all data on the wire, MB": 6.09,
    "rows": [
     {
      "file": "future-lines.json",
      "bytes": 160319,
-     "on the wire": 20061,
-     "wrapped in": "zstd",
+     "on the wire": 26852,
+     "wrapped in": "gzip",
      "type": "application/json",
      "as the manifest describes": true
     },
     {
      "file": "future.json",
      "bytes": 53327,
-     "on the wire": 8142,
-     "wrapped in": "zstd",
+     "on the wire": 8941,
+     "wrapped in": "gzip",
      "type": "application/json",
      "as the manifest describes": true
     },
@@ -37,8 +37,8 @@
     {
      "file": "mesh.json",
      "bytes": 12815,
-     "on the wire": 2927,
-     "wrapped in": "zstd",
+     "on the wire": 2854,
+     "wrapped in": "gzip",
      "type": "application/json",
      "as the manifest describes": true
     },
@@ -53,16 +53,16 @@
     {
      "file": "motion.json",
      "bytes": 16036,
-     "on the wire": 4417,
-     "wrapped in": "zstd",
+     "on the wire": 4145,
+     "wrapped in": "gzip",
      "type": "application/json",
      "as the manifest describes": true
     },
     {
      "file": "outlines.json",
      "bytes": 293,
-     "on the wire": 227,
-     "wrapped in": "zstd",
+     "on the wire": 238,
+     "wrapped in": "gzip",
      "type": "application/json",
      "as the manifest describes": true
     },
@@ -133,24 +133,24 @@
     {
      "file": "paleo.json",
      "bytes": 1722,
-     "on the wire": 659,
-     "wrapped in": "zstd",
+     "on the wire": 689,
+     "wrapped in": "gzip",
      "type": "application/json",
      "as the manifest describes": true
     },
     {
      "file": "places-1.json",
      "bytes": 318461,
-     "on the wire": 136792,
-     "wrapped in": "zstd",
+     "on the wire": 159467,
+     "wrapped in": "gzip",
      "type": "application/json",
      "as the manifest describes": true
     },
     {
      "file": "places-2.json",
      "bytes": 1235007,
-     "on the wire": 512606,
-     "wrapped in": "zstd",
+     "on the wire": 632333,
+     "wrapped in": "gzip",
      "type": "application/json",
      "as the manifest describes": true
     },
@@ -165,8 +165,8 @@
     {
      "file": "plates.json",
      "bytes": 59030,
-     "on the wire": 10459,
-     "wrapped in": "zstd",
+     "on the wire": 9274,
+     "wrapped in": "gzip",
      "type": "application/json",
      "as the manifest describes": true
     },
@@ -189,8 +189,8 @@
     {
      "file": "sea.json",
      "bytes": 1376,
-     "on the wire": 450,
-     "wrapped in": "zstd",
+     "on the wire": 526,
+     "wrapped in": "gzip",
      "type": "application/json",
      "as the manifest describes": true
     },
@@ -209,13 +209,22 @@
    "ran": true,
    "files": 19,
    "not on the host": [],
-   "on the wire, MB": 2.18,
+   "on the wire, MB": 2.23,
    "by the speed pass, MB": 2.17,
    "budget, MB": 2.5,
    "passed": true
   },
   "what a browser may keep": {
    "rows": [
+    {
+     "address": "assets/main-BFRg3XAs.js",
+     "status": 200,
+     "header": "public, max-age=31536000, immutable",
+     "seconds": 31536000,
+     "immutable": true,
+     "never": false,
+     "right": true
+    },
     {
      "address": "assets/main-BOX1uBVb.css",
      "status": 200,
@@ -226,16 +235,7 @@
      "right": true
     },
     {
-     "address": "assets/main-C0-aEWPx.js",
-     "status": 200,
-     "header": "public, max-age=31536000, immutable",
-     "seconds": 31536000,
-     "immutable": true,
-     "never": false,
-     "right": true
-    },
-    {
-     "address": "assets/manifest-CVB9Etkm.js",
+     "address": "assets/manifest-CFIEQWVj.js",
      "status": 200,
      "header": "public, max-age=31536000, immutable",
      "seconds": 31536000,
@@ -540,7 +540,7 @@
      "lacks": []
     },
     {
-     "address": "assets/main-BOX1uBVb.css",
+     "address": "assets/main-BFRg3XAs.js",
      "lacks": []
     },
     {
@@ -560,27 +560,27 @@
    "passed": true
   },
   "search engines": {
-   "this address should be": "kept out of search engines",
+   "this address should be": "findable",
    "rows": [
     {
      "address": "/",
-     "x-robots-tag": "noindex"
+     "x-robots-tag": null
     },
     {
      "address": "about.html",
-     "x-robots-tag": "noindex"
+     "x-robots-tag": null
     },
     {
-     "address": "assets/main-BOX1uBVb.css",
-     "x-robots-tag": "noindex"
+     "address": "assets/main-BFRg3XAs.js",
+     "x-robots-tag": null
     },
     {
      "address": "data/a003e8894d94b9d1/manifest.json",
-     "x-robots-tag": "noindex"
+     "x-robots-tag": null
     },
     {
      "address": "no-such-page",
-     "x-robots-tag": "noindex"
+     "x-robots-tag": null
     }
    ],
    "robots.txt": {
@@ -674,19 +674,28 @@
    },
    "refused by the content policy": [],
    "requests to other hosts": [],
-   "the page counter": {
-    "belongs here": false,
-    "ran": false,
-    "reports read": 0,
-    "a place and time were in the page address": true,
-    "addresses with a place or time in them": []
-   },
    "answers of 400 or more": [],
    "errors": [],
    "passed": true
+  },
+  "the page counter": {
+   "ran": false,
+   "belongs here": false,
+   "reports": 0,
+   "reports read": 0,
+   "script version": [],
+   "pages it reported": [],
+   "the address changed with the page still open": 4,
+   "reports sent while only the address changed": 0,
+   "a page opened at a place and time was reported as": [],
+   "addresses with a place or time in them": [],
+   "why": "the page counter belongs on the site's own domain, and this is not it",
+   "passed": null
   }
  },
  "missed": [],
- "not_run": [],
+ "not_run": [
+  "the page counter"
+ ],
  "passed": true
 }

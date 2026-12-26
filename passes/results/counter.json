@@ -1,0 +1,49 @@
+{
+ "asked": "this machine",
+ "on": "2026-12-26",
+ "how": "a rehearsal: Cloudflare's tag added to each page as its host adds it, Cloudflare's script as served that day, every report caught before it left",
+ "the page counter": {
+  "ran": true,
+  "belongs here": true,
+  "reports": 6,
+  "reports read": 6,
+  "script version": [
+   "2026.10.1"
+  ],
+  "pages it reported": [
+   "http://127.0.0.1:8799/",
+   "http://127.0.0.1:8799/about.html",
+   "http://127.0.0.1:8799/methods",
+   "http://127.0.0.1:8799/methods.html",
+   "http://127.0.0.1:8799/no-such-page"
+  ],
+  "the address changed with the page still open": 4,
+  "reports sent while only the address changed": 0,
+  "a page opened at a place and time was reported as": [
+   "http://127.0.0.1:8799/"
+  ],
+  "addresses with a place or time in them": [],
+  "wrong": [],
+  "passed": true
+ },
+ "in a browser": {
+  "ran": true,
+  "steps": {
+   "the globe draws": true,
+   "a tap drops a pin": true,
+   "time runs into the past, with its maps": true,
+   "the plates view opens": true,
+   "methods.html opens": true,
+   "about.html opens": true,
+   "methods opens": true,
+   "the methods page fills in from the data": true,
+   "a wrong address shows the not-found page": true
+  },
+  "refused by the content policy": [],
+  "requests to other hosts": [],
+  "answers of 400 or more": [],
+  "errors": [],
+  "passed": true
+ },
+ "passed": true
+}

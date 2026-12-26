@@ -265,8 +265,39 @@ test('the host pass found the site served as these files say', () => {
   if (c['in a browser'].ran) {
     assert.deepEqual(c['in a browser']['refused by the content policy'], []);
     assert.deepEqual(c['in a browser']['requests to other hosts'], [], 'the site asks nothing of any other host but, on its own domain, the page counter');
-    const counter = c['in a browser']['the page counter'];
-    assert.equal(counter.ran && !counter['belongs here'], false, 'the page counter runs only on the site\'s own domain');
+    const counter = c['the page counter'];
+    if (record.asked === 'driftingplates.com') {
+      assert.equal(counter.passed, true, 'on its own domain the counter ran, its reports were read, and they are as the About page says');
+      assert.ok(counter['reports read'] >= 1 && counter['the address changed with the page still open'] >= 2);
+      assert.equal(counter['reports sent while only the address changed'], 0);
+    } else {
+      assert.equal(counter.ran, false, 'the page counter runs only on the site\'s own domain');
+      assert.deepEqual(record.not_run, ['the page counter'], 'and away from it, that check is recorded as not run, not as passed');
+    }
     assert.deepEqual(counter['addresses with a place or time in them'], [], 'and is never told the place or the time');
   }
+});
+
+// ---- the page counter
+
+test('the site asks the page counter to report a page once, not each time its address changes', () => {
+  const src = fs.readFileSync(path.join(site, 'src', 'counter.js'), 'utf8');
+  assert.match(src, /window\.__cfBeacon = \{ \.\.\.window\.__cfBeacon, spa: false \}/);
+  for (const entry of ['main.js', 'page.js']) {
+    assert.match(fs.readFileSync(path.join(site, 'src', entry), 'utf8'), /^import '\.\/counter\.js';$/m, `${entry} is on every page it serves, and brings the switch with it`);
+  }
+});
+
+test('a rehearsal with Cloudflare\'s own script found the counter told only which page was opened', () => {
+  const record = JSON.parse(fs.readFileSync(path.join(site, '..', 'passes', 'results', 'counter.json'), 'utf8'));
+  const counter = record['the page counter'];
+  assert.equal(record.passed, true, 'python3 passes/counter.py http://127.0.0.1:8787');
+  assert.ok(counter['script version'].length === 1 && counter['script version'][0] !== 'None', 'the record names the version of the script it ran');
+  assert.ok(counter['reports read'] >= 4 && counter['reports read'] === counter.reports, 'every report was read');
+  assert.ok(counter['the address changed with the page still open'] >= 2, 'the place and the time changed during the visit');
+  assert.equal(counter['reports sent while only the address changed'], 0, 'and nothing was reported while they did');
+  const asLink = counter['a page opened at a place and time was reported as'].map((a) => new URL(a));
+  assert.ok(asLink.length === 1 && asLink[0].pathname === '/' && !asLink[0].hash && !asLink[0].search, 'a shared link is reported as the front page, without its place and time');
+  assert.deepEqual(counter['addresses with a place or time in them'], []);
+  assert.deepEqual(record['in a browser']['refused by the content policy'], [], 'the content policy lets the counter run');
 });

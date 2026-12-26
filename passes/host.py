@@ -18,11 +18,16 @@ address where the site is hosted, and asks the host itself:
 7. Found and shared. Each page names its one official address and the picture a shared link shows,
    and that picture, the site map and the home-screen icons are all there.
 8. In a browser: the globe draws, a pin drops, the reading pages open, nothing is refused by the
-   content policy, and no request goes anywhere but to the site itself. The one exception is the
-   page counter, on the site's own domain only: there it may run, and what it reports is read to
-   see that it is told a page, never the place or time in the page's address.
+   content policy, and no request goes anywhere but to the site itself, or on the site's own domain
+   to the page counter.
+9. The page counter. It belongs on the site's own domain and nowhere else. There, the About page
+   says what it is told, and this reads its reports to see that it is so: a page is reported when
+   it is opened and not when its address changes afterwards, and no report holds what follows the
+   ? or the # of an address, which is where the place and the time are. With no report to read,
+   the check fails there: an unread counter is not a checked one. passes/counter.py rehearses the
+   same check on this machine before the domain is live.
 
-Needs only Python for 1 to 7. Part 8 needs Playwright and is recorded as not run without it.
+Needs only Python for 1 to 7. Parts 8 and 9 need Playwright and are recorded as not run without it.
 
 To try the rules before a deploy, serve the built site with Cloudflare's own local server:
     cd site && npm run build && npx wrangler dev
@@ -253,24 +258,47 @@ def until(page, expression, seconds=90):
     return False
 
 
-def in_a_browser(base):
+PLACE_AND_TIME = '#t=90&p=29.424,-98.494&c=101&n=San%20Antonio'      # an address as a shared link has it
+
+
+def in_a_browser(base, counted=None, prepare=None):
+    """Uses the site as a visitor would. Returns what the browser saw, and what the page counter did.
+
+    counted says whether the page counter belongs at this address; left out, only the site's own domain.
+    prepare is given the browser context before any page opens: the rehearsal uses it."""
     try:
         from playwright.sync_api import sync_playwright
     except ImportError as err:
-        return {'ran': False, 'why': f'Playwright is not installed ({err.name})', 'passed': None}
+        not_run = {'ran': False, 'why': f'Playwright is not installed ({err.name})', 'passed': None}
+        return not_run, dict(not_run)
     home = urllib.parse.urlsplit(base).netloc
-    counted = base == HOME                 # the page counter belongs on the site's own domain and nowhere else
+    counted = base == HOME if counted is None else counted
     errors, refused, elsewhere, failed, reports = [], [], set(), [], []
+    now = {'only the address is changing': False, 'opened at a place and time': False}
 
     def seen(request):
         url = urllib.parse.urlsplit(request.url)
         if url.scheme in ('http', 'https') and url.netloc != home:
             elsewhere.add(url.netloc)
         if url.path.endswith('/cdn-cgi/rum') and request.method == 'POST':
-            reports.append(request.post_data or '')
+            try:
+                body = request.post_data
+            except Exception:                    # a body that is not text cannot be read, and is counted as unread
+                body = None
+            reports.append({'body': body, **now})
+
+    def wait_for_a_report(page, after, seconds=15):
+        for _ in range(seconds * 5):
+            if len(reports) > after:
+                return True
+            page.wait_for_timeout(200)
+        return False
     with sync_playwright() as p:
         browser = p.chromium.launch(args=SOFTWARE)
-        page = browser.new_context(viewport={'width': 1280, 'height': 800}).new_page()
+        context = browser.new_context(viewport={'width': 1280, 'height': 800})
+        if prepare:
+            prepare(context)
+        page = context.new_page()
         page.add_init_script("window.__refused = []; addEventListener('securitypolicyviolation', (e) => window.__refused.push(e.violatedDirective + ' ' + (e.blockedURI || 'inline')));")
         page.on('console', lambda m: errors.append(m.text[:200]) if m.type == 'error' else None)
         page.on('pageerror', lambda e: errors.append(str(e)[:200]))
@@ -280,17 +308,32 @@ def in_a_browser(base):
         page.goto(base)
         until(page, "document.getElementById('app').dataset.state !== 'loading'")
         steps['the globe draws'] = page.evaluate("document.getElementById('app').dataset.state") == 'ready'
+        if counted:
+            wait_for_a_report(page, 0)           # the report of the page being opened comes first, or the next minute cannot be read
+        # From here until the page is left, nothing loads: the visitor only moves, and only the address changes.
+        now['only the address is changing'] = True
+        addresses = [page.evaluate('location.href')]
+
+        def linger(ms):
+            for _ in range(ms // 250):
+                page.wait_for_timeout(250)
+                here = page.evaluate('location.href')
+                if here != addresses[-1]:
+                    addresses.append(here)
         box = page.locator('#stage').bounding_box()
         page.mouse.click(box['x'] + box['width'] / 2, box['y'] + box['height'] / 2)
-        page.wait_for_timeout(2500)
+        linger(2500)
         steps['a tap drops a pin'] = page.evaluate('Boolean(window.driftingPlates.state.pin)')
-        address = page.evaluate('location.href')            # by now the pin and the time are in the address, after the # sign
+        page.mouse.click(box['x'] + box['width'] / 2 + 90, box['y'] + box['height'] / 2 + 30)
+        linger(2000)                                        # a second place: by now the address has changed twice, after the # sign
         page.click('#play-past')
-        page.wait_for_timeout(4000)
+        linger(4000)
         steps['time runs into the past, with its maps'] = page.evaluate('window.driftingPlates.state.age > 20 && window.driftingPlates.globe.heightsIn > 0')
         page.click('#plates')
-        page.wait_for_timeout(1500)
+        linger(1500)
         steps['the plates view opens'] = page.evaluate("document.getElementById('plates').getAttribute('aria-pressed')") == 'true'
+        linger(1500 if counted else 0)                      # a late report still counts against this minute
+        now['only the address is changing'] = False
         refused += page.evaluate('window.__refused')
         for name in ('methods.html', 'about.html', 'methods'):
             page.goto(base + name)
@@ -303,15 +346,74 @@ def in_a_browser(base):
         steps['a wrong address shows the not-found page'] = page.locator('h1').inner_text() == 'No page at this address'
         failed = [f for f in failed if not f.endswith('/no-such-page')]
         errors[so_far:] = [e for e in errors[so_far:] if '404' not in e]     # the browser's own note that the address was not found
+        if counted:
+            # Last, a page opened the way a shared link opens it, with a place and a time in its address.
+            before = len(reports)
+            now['opened at a place and time'] = True
+            page.goto(base + PLACE_AND_TIME)
+            until(page, "document.getElementById('app').dataset.state !== 'loading'")
+            wait_for_a_report(page, before)
+            page.wait_for_timeout(1000)
+            refused += page.evaluate('window.__refused')
         browser.close()
-    # What the counter was told. Every address in a report must stop before the ? and the #: the place and the time live after them.
-    told = sorted({word for body in reports for word in re.findall(r'https?:[^"\s]+', body.replace('\\/', '/')) if '#' in word or '?' in word})
-    counter = {'belongs here': counted, 'ran': bool(elsewhere & COUNTER) or bool(reports), 'reports read': len(reports),
-               'a place and time were in the page address': '#' in address, 'addresses with a place or time in them': told}
     strangers = sorted(elsewhere - COUNTER) if counted else sorted(elsewhere)
-    return {'ran': True, 'steps': steps, 'refused by the content policy': sorted(set(refused)), 'requests to other hosts': strangers,
-            'the page counter': counter, 'answers of 400 or more': failed, 'errors': errors[:10],
-            'passed': all(steps.values()) and not refused and not strangers and not failed and not errors and not told}
+    browser_saw = {'ran': True, 'steps': steps, 'refused by the content policy': sorted(set(refused)), 'requests to other hosts': strangers,
+                   'answers of 400 or more': failed, 'errors': errors[:10],
+                   'passed': all(steps.values()) and not refused and not strangers and not failed and not errors}
+    return browser_saw, page_counter(counted, bool(elsewhere & COUNTER), reports, len(addresses) - 1, base)
+
+
+def addresses_in(said):
+    """Every web address anywhere in a report, whatever Cloudflare calls the field it is in."""
+    if isinstance(said, dict):
+        return [a for v in said.values() for a in addresses_in(v)]
+    if isinstance(said, list):
+        return [a for v in said for a in addresses_in(v)]
+    return [said] if isinstance(said, str) and re.match(r'https?://', said) else []
+
+
+def page_counter(counted, script_came, reports, address_changes, base):
+    """What the page counter did and what it was told, judged against what the About page says of it.
+
+    reports: one per report the browser sent, as {'body', 'only the address is changing', 'opened at a
+    place and time'}. address_changes: how often the page's address changed while it stayed open."""
+    home = urllib.parse.urlsplit(base).netloc
+    read = []
+    for r in reports:
+        try:
+            read.append({**r, 'said': json.loads(r['body'])})
+        except (TypeError, ValueError):
+            pass
+    told = sorted({a for r in read for a in addresses_in(r['said']) if '#' in a or '?' in a})
+    as_link = sorted({a for r in read if r['opened at a place and time'] for a in addresses_in(r['said']) if urllib.parse.urlsplit(a).netloc == home})
+    out = {'ran': bool(script_came or reports), 'belongs here': counted,
+           'reports': len(reports), 'reports read': len(read),
+           'script version': sorted({str((r['said'].get('versions') or {}).get('js')) for r in read if isinstance(r['said'], dict)}),
+           'pages it reported': sorted({a for r in read for a in addresses_in(r['said']) if urllib.parse.urlsplit(a).netloc == home}),
+           'the address changed with the page still open': address_changes,
+           'reports sent while only the address changed': sum(r['only the address is changing'] for r in reports),
+           'a page opened at a place and time was reported as': as_link,
+           'addresses with a place or time in them': told}
+    if not counted:
+        out['why'] = 'the page counter ran here, and it belongs on the site\'s own domain only' if out['ran'] else 'the page counter belongs on the site\'s own domain, and this is not it'
+        out['passed'] = False if out['ran'] else None
+        return out
+    wrong = []
+    if not out['ran']:
+        wrong.append('no page counter ran, and the About page says visits are counted')
+    elif not read:
+        wrong.append('the page counter ran, and none of its reports could be read')
+    if told:
+        wrong.append('a report holds an address with a place or time in it')
+    if out['reports sent while only the address changed']:
+        wrong.append('it reported while only the address changed: the place, the time or the view')
+    if read and address_changes < 2:
+        wrong.append('the address did not change while the page was open, so nothing was learned about that')
+    if read and base not in as_link:
+        wrong.append('no report was read that names the page opened at an address with a place and time in it')
+    out['wrong'] = wrong
+    out['passed'] = not wrong
+    return out
 
 
 if __name__ == '__main__':
@@ -331,8 +433,9 @@ if __name__ == '__main__':
         'security headers': security(base, built, folder),
         'search engines': search_engines(base, built, folder),
         'found and shared': found_and_shared(base),
-        'in a browser': {'ran': False, 'why': 'switched off with --no-browser', 'passed': None} if '--no-browser' in sys.argv else in_a_browser(base),
     }
+    off = {'ran': False, 'why': 'switched off with --no-browser', 'passed': None}
+    checks['in a browser'], checks['the page counter'] = (off, dict(off)) if '--no-browser' in sys.argv else in_a_browser(base)
     missed = [name for name, c in checks.items() if c['passed'] is False]
     not_run = [name for name, c in checks.items() if c['passed'] is None]
     # The address itself stays out of the record: a workers.dev address is unlisted, and names the account.
@@ -344,5 +447,7 @@ if __name__ == '__main__':
     v = checks['the first visit']
     if v.get('ran'):
         print(f'  a first visit fetches {v["on the wire, MB"]} MB by itself from this host; the speed pass measured {v["by the speed pass, MB"]} MB (budget {v["budget, MB"]})')
+    for line in checks['the page counter'].get('wrong', []):
+        print('  the page counter: ' + line)
     print('host pass: ' + ('passed' if not missed else 'MISSED: ' + ', '.join(missed)))
     sys.exit(1 if missed else 0)

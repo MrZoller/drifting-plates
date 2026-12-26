@@ -123,12 +123,15 @@ passes/                      the speed, device, access, browser and tap passes, 
   access.py                  an audit of every view, a walk with the keyboard alone, color blindness and contrast
   browsers.py                the same short visit in Firefox and in WebKit
   taps.py                    a tap on the globe while the place list is slow: only the pin's name may wait
-  host.py                    a deployed address: files, what may be kept, what is missing, headers, search engines
+  host.py                    a deployed address: files, what may be kept, what is missing, headers, search engines,
+                             and on the site's own domain what the page counter is told; test_host.py, its tests
+  counter.py                 a rehearsal of the page counter with Cloudflare's own script, its reports caught and read
   results/                   the record of the last run of each
 site/                        the site: plain JavaScript modules, Three.js, built with Vite
   src/geo/                   plate-motion math and the crust lookup
   src/globe/                 renderer, controls, the pin and trail overlay
-  src/                       time, readout sentences, place search, sea history, the page itself
+  src/                       time, readout sentences, place search, sea history, the page itself,
+                             and the one thing the site asks of the page counter (counter.js)
   checks/                    the accuracy checks' side that runs the site's own code, and the list of known events
   public/data/v1/            the data bundle, built by the pipeline and committed
   public/_headers            what the host tells browsers: what to keep, the security headers (and _redirects, 404.html, robots.txt)
