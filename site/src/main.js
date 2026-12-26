@@ -27,6 +27,8 @@ import { decodeLink, encodeLink } from './link.js';
 import { MOMENTS, momentAt } from './moments.js';
 import { shareWords } from './share.js';
 import { REWIND_SECONDS, STEP_SECONDS, STORIES } from './stories.js';
+import { fillLimits } from './limits.js';
+import { creditLine } from './manifest.js';
 
 const DATA = new URL('data/v1/', document.baseURI).href;
 const PANGAEA = 250;           // a run back from today rests here, with most of the land in one continent: a new pin's first run, and every run after it
@@ -1600,19 +1602,8 @@ function bindUi() {
     if (here) rows.get(here.key).scrollIntoView({ block: 'nearest' });
   };
   $('open-moments').addEventListener('click', () => openMoments());
-  // The Sources sheet says where each moment's date comes from.
-  const cited = MOMENTS.filter((m) => m.more);
-  const sourced = document.createElement('li');
-  sourced.append('The lines under “Jump to a moment” were written for this site. Each was checked against what this globe draws at that age, and its date against a page: ');
-  cited.forEach((m, i) => {
-    const page = Object.assign(document.createElement('a'), { href: m.more[1], textContent: m.more[0], target: '_blank', rel: 'noopener' });
-    sourced.append(`${i === 0 ? '' : i === cited.length - 1 ? ' and ' : ', '}${m.name} (`, page, ')');
-  });
-  sourced.append('. None of these have yet been reviewed by a geoscientist.');
-  el.sources.querySelector('.limits').append(sourced);
-  const told = document.createElement('li');
-  told.append(`The ${STORIES.length > 1 ? 'stories were' : 'story “' + STORIES[0].title + '” was'} written for this site. Each step names the pages its facts come from, and was checked against what this globe draws at that age. Not yet reviewed by a geoscientist.`);
-  el.sources.querySelector('.limits').append(told);
+  // The Sources sheet ends its list of limits with where the site's own words come from.
+  fillLimits($('limits'));
   $('close-moments').addEventListener('click', () => el.moments.close());
   el.moments.addEventListener('click', (e) => { if (e.target === el.moments) el.moments.close(); });
   $('share').addEventListener('click', share);
@@ -1687,7 +1678,6 @@ function buildSources(sources) {
   el.sourceList.replaceChildren(...sources.map((s) => {
     const div = document.createElement('div');
     div.className = 'source';
-    const version = s.version ? `, version ${s.version}` : '';
     const part = (tag, text, className) => {
       const node = document.createElement(tag);
       if (className) node.className = className;
@@ -1699,7 +1689,7 @@ function buildSources(sources) {
     a.href = s.record;
     a.rel = 'noopener';
     title.append(a);
-    div.append(part('h3', s.label), title, part('p', `${s.authors.replace(/\.$/, '')}${version}. License: ${s.license}.`),
+    div.append(part('h3', s.label), title, part('p', creditLine(s)),
       part('p', s.processing, 'what'));
     return div;
   }));

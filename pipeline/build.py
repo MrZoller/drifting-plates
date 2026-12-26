@@ -35,7 +35,8 @@ def manifest():
         d = datasets[layer['dataset']]
         layers.append({'key': layer['key'], 'label': layer['label'], 'short': layer['short'], 'title': d['title'],
                        'authors': d['authors'], 'license': d['license'], 'record': d['record'],
-                       'version': d.get('version', ''), 'processing': layer['processing']})
+                       'version': d.get('version', ''), 'doi': d.get('doi', ''), 'retrieved': d.get('retrieved', ''),
+                       'processing': layer['processing']})
     files = {}
     for p in sorted(OUT.iterdir()):
         if p.name != 'manifest.json':

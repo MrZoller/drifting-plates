@@ -1,0 +1,19 @@
+/* The colors and faces every page of the site shares: the globe's page and the two reading pages. */
+:root {
+  --table: #dde2e3;
+  --table-front: #cad0d1;
+  --ink: #1b1d1e;
+  --ink-soft: #2e3437;
+  --muted: #8f8a7c;
+  --paper: #fbfaf7;
+  --land: #e6dfcf;
+  --shallow: #8fcfc2;
+  --deep: #1a6074;
+  --link: #14586b;
+  --link-hover: #0b3a47;
+  --pin: #e2522c;
+  --pin-dark: #b93a1a;
+  --display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Arial Narrow', system-ui, sans-serif;
+  --text: 'Instrument Sans Variable', 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --horizon: 46%;
+}

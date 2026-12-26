@@ -1,0 +1,93 @@
+/* The reading pages: About and Methods. A sheet of paper lying on the same table as the globe, in the
+   same ink, faces and hard shadow as the globe's card. Rules are described in docs/design-system.md. */
+@import './tokens.css';
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 16.5px;
+  line-height: 1.5;
+  background: var(--table);
+  -webkit-text-size-adjust: 100%;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+
+a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { color: var(--link-hover); }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+
+.page {
+  max-width: 47rem;
+  margin: 0 auto;
+  padding: max(14px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+}
+
+/* The same name, in the same place and face, as on the globe's page: it is the way back to the globe. */
+.page-bar { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding: 10px 0 18px; }
+.wordmark { font-family: var(--display); font-size: 20px; font-weight: 800; letter-spacing: -0.3px; color: var(--ink); text-decoration: none; }
+.wordmark:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.page-nav { display: flex; gap: 18px; font-size: 15px; font-weight: 600; }
+.page-nav [aria-current='page'] { color: var(--ink); text-decoration: none; }
+
+.sheet-page {
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  box-shadow: 0 3px 0 var(--ink);
+  padding: clamp(20px, 5vw, 44px) clamp(18px, 5vw, 48px) clamp(24px, 5vw, 48px);
+}
+
+.sheet-page h1 { font-family: var(--display); font-size: clamp(34px, 8vw, 52px); font-weight: 800; letter-spacing: -1.4px; line-height: 0.98; text-wrap: balance; }
+.sheet-page .standfirst { font-size: 19px; line-height: 1.4; font-weight: 500; color: var(--ink-soft); margin-top: 14px; max-width: 34em; text-wrap: pretty; }
+.sheet-page h2 { font-family: var(--display); font-size: 27px; font-weight: 800; letter-spacing: -0.6px; line-height: 1.05; margin-top: 44px; padding-top: 16px; border-top: 2px solid var(--ink); scroll-margin-top: 12px; }
+.sheet-page h3 { font-size: 17px; font-weight: 700; line-height: 1.3; margin-top: 26px; scroll-margin-top: 12px; }
+.sheet-page p, .sheet-page ul, .sheet-page ol { margin-top: 12px; max-width: 38em; }
+.sheet-page ul, .sheet-page ol { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.sheet-page .from { font-size: 14px; color: var(--ink-soft); margin-top: 6px; }
+
+/* On this page: the page's own parts, as a short list to jump from. */
+.contents { margin-top: 22px; padding: 12px 0 0; border-top: 1px solid var(--ink); list-style: none; display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 15px; font-weight: 600; max-width: none; }
+.sheet-page .contents { padding-left: 0; flex-direction: row; }
+
+/* How sure, by age: each row leads with the line the timeline draws under that stretch. */
+.sure-rows { margin-top: 16px; border-top: 1px solid var(--ink); }
+.sure-row { display: grid; grid-template-columns: 11.5em 1fr; gap: 4px 20px; padding: 12px 0; border-bottom: 1px solid var(--ink); }
+.sure-row dt { font-weight: 700; line-height: 1.3; }
+.sure-row dt .line { display: block; width: 64px; height: 0; margin: 9px 0 8px; border-top: 3px solid var(--ink); }
+.sure-row dt .line.dashed { border-top-style: dashed; }
+.sure-row dt .line.dotted { border-top-style: dotted; }
+.sure-row dt .line.fork { border-top: 0; height: 12px; margin: 3px 0 5px; }
+.sure-row dt small { display: block; font-size: 13.5px; font-weight: 500; color: var(--ink-soft); }
+.sure-row dd { max-width: 34em; }
+@media (max-width: 560px) {
+  .sure-row { grid-template-columns: 1fr; }
+}
+
+/* What each layer is made from, and the versions: built from the data bundle's own manifest. */
+.layer { border-top: 1px solid var(--ink); margin-top: 16px; padding-top: 12px; }
+.layer h3 { margin-top: 0; }
+.layer p { margin-top: 4px; }
+.layer .what { color: var(--ink-soft); margin-top: 8px; }
+.versions { margin-top: 14px; border-collapse: collapse; width: 100%; font-size: 15px; }
+.versions th, .versions td { text-align: left; vertical-align: top; padding: 8px 14px 8px 0; border-top: 1px solid var(--ink); }
+.versions th { font-weight: 700; }
+.versions tr:last-child td { border-bottom: 1px solid var(--ink); }
+@media (max-width: 560px) {
+  .versions, .versions tbody, .versions tr, .versions td { display: block; }
+  .versions thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .versions tr { border-top: 1px solid var(--ink); padding: 8px 0; }
+  .versions td { border: 0; padding: 0; }
+  .versions tr:last-child td { border-bottom: 0; }
+  .versions td[data-label]::before { content: attr(data-label) ': '; font-weight: 600; }
+  .versions td:first-child { font-weight: 700; }
+}
+
+.page-foot { margin-top: 22px; font-size: 14px; color: var(--ink-soft); display: flex; flex-direction: column; gap: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
