@@ -569,6 +569,8 @@ The repository was connected and Cloudflare built and deployed `main`. The host 
 - **Search engines.** Every answer carries "noindex", the not-found one included.
 - **In a browser.** The globe draws, a tap drops a pin, time runs into the past with its maps, the plates view opens, and both reading pages open and fill in from the data. Nothing is refused by the content policy, and no request goes to any other host.
 
+One thing failed on the real host that could not have failed here. Cloudflare builds every branch that is not `main` as a preview, with a different command from the one that deploys `main`, and that command [requires a `previews` block in the config](https://developers.cloudflare.com/workers/previews/configuration/), which may be empty. The config had none, so the first pull request after the connection got a failed build where `main` had passed. With the block added, the branch built and was served at an address of its own, and the host pass passes there as well.
+
 Two things Cloudflare does by itself are worth knowing, and are for part 6 to settle with the domain:
 
 - It adds two headers, `report-to` and `nel`, that ask a browser to tell Cloudflare when a connection to the site fails. Nothing is sent when things work.
