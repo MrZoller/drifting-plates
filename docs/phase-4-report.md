@@ -11,7 +11,7 @@ Phase 4 began on 25 December 2026. Its gate is that every accuracy and performan
 | 4a | The accuracy checks, run on the final data with the site's own code and wired into the build | Built |
 | 4b | The speed, device, browser and access passes | Built |
 | 5 | Hosting: the site on Cloudflare, built from this repository with the data in it, first at a private address | Built, and live at a private address |
-| 6 | Going public: the repo, the contact address, the domain, a trademark search | Live at driftingplates.com since 26 December 2026. Opening the repository is still to do |
+| 6 | Going public: the repo, the contact address, the domain, a trademark search | Live at driftingplates.com since 26 December 2026, and the repository opened the same day |
 
 Two gates from earlier phases are still open and need people: a newcomer on a real phone (Phase 1) and an outside reader of the future view (Phase 3). So does the expert read.
 
@@ -588,7 +588,7 @@ The domain, the page counter, and opening the repository. The site's links to it
 
 ## Part 6: going public
 
-The site went live at [driftingplates.com](https://driftingplates.com) on 26 December 2026. Going public was mostly a matter of a few steps in accounts: the domain, the page counter, the contact address, and the switch that opens the repository, which is the one step left. [The hosting guide](hosting.md) lists them in order. This part records what was made ready first, two pieces of homework, a sweep of the repository and a first search for the name as a trademark, and then what the live site was found to do.
+The site went live at [driftingplates.com](https://driftingplates.com) on 26 December 2026. Going public was mostly a matter of a few steps in accounts: the domain, the page counter, the contact address, and the switch that opens the repository. [The hosting guide](hosting.md) lists them in order. This part records what was made ready first, two pieces of homework, a sweep of the repository and a first search for the name as a trademark, and then what the live site was found to do.
 
 ### What was made ready
 
@@ -665,6 +665,7 @@ On 26 December 2026 Chris did the steps in the accounts, and the site answered a
 | The page counter | On, and running on the domain only |
 | Failure reports | Off: no `report-to` or `nel` header is sent |
 | HTTPS only | Not on at first: plain HTTP showed the site. Switched on the same hour, and plain HTTP now answers with a move to HTTPS |
+| The repository | Public, with the site's line as its description and the site as its website. Every link from the site to it opens without signing in |
 
 Then the host pass was run against the domain. All eleven checks pass. Two of them could not be asked before today.
 
@@ -703,7 +704,6 @@ The pass gained one check from the day: plain HTTP. On the site's own domain it 
 
 ### Still to do
 
-- **Open the repository.**
 - **A picture for replies.** A reply from the contact address shows the picture of the Google account behind it, which belongs to another site. To settle before the first reply.
 - **Outside readers**, now after launch: a newcomer on a phone, a reader of the future view, and an expert.
 - **Real devices.** The 3-second target and the frame rate are still to be measured on real phones.

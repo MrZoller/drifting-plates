@@ -102,7 +102,7 @@ GitHub does this on every pull request, without the browser check.
 
 ## Going public
 
-Done on 26 December 2026, but for the last step. The steps are kept here for the record, and for anyone who hosts a copy. They are in the accounts and need their owner.
+Done on 26 December 2026. The steps are kept here for the record, and for anyone who hosts a copy. They are in the accounts and need their owner.
 
 1. **The contact address.** In Google Workspace, add `driftingplates.com` to the existing account, and give it the address `contact@driftingplates.com`. A secondary domain, with the address as an alternate one of an existing user, costs nothing more. In Cloudflare, under the domain's DNS records and with the proxy off, add the records [Cloudflare's guide for Google Workspace](https://developers.cloudflare.com/dns/manage-dns-records/how-to/set-up-google-workspace/) lists: the verification record, the mail record, SPF and DKIM. Then send a message to the address and reply from it.
 2. **The domain.** In Cloudflare, open **Workers & Pages**, then the `drifting-plates` Worker, then **Settings**, **Domains & Routes**, **Add**, **Custom Domain**, and enter `driftingplates.com`. Cloudflare [makes the DNS record and the certificate itself](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/). The site is public from this moment.
@@ -110,7 +110,7 @@ Done on 26 December 2026, but for the last step. The steps are kept here for the
 4. **Failure reports.** For a domain of its own, Cloudflare's `report-to` and `nel` headers [have a switch](https://developers.cloudflare.com/network-error-logging/get-started/): **Network**, **Network Error Logging Monitoring**. It is off, so the About page has nothing to say about it.
 5. **HTTPS only.** With the domain added, `http://driftingplates.com` showed the site over plain HTTP. The header that asks for HTTPS is only ever seen by a browser that is already there. [**Always Use HTTPS**](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/always-use-https/) is under the domain's **SSL/TLS**, **Edge Certificates**. It is on, and plain HTTP now answers with a move to HTTPS.
 6. **Check it.** `python3 passes/host.py https://driftingplates.com`. On the site's own domain the pass expects no "noindex", expects plain HTTP to be sent to HTTPS, allows the page counter and nothing else from outside, and reads what the counter reports. On 26 December 2026 all eleven checks passed there.
-7. **The repository.** Still to do. On GitHub, under the repository's settings, change its visibility to public. Before that, read the sweep in the Phase 4 report.
+7. **The repository.** On GitHub, under the repository's settings, change its visibility to public, and give it a description and the site's address. Before that, read the sweep in the Phase 4 report.
 
 `www.driftingplates.com` is not set up. It can be added later as a second custom domain with a redirect to the bare name.
 
