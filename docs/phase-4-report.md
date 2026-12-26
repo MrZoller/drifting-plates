@@ -6,7 +6,7 @@ Phase 4 began on 25 December 2026. Its gate is that every accuracy and performan
 | --- | --- | --- |
 | 1 | A Share control, the globe's facing in the link, and named moments to jump to | Built |
 | 2 | Two guided stories: "Pangaea breaks apart" and "How we know" | Built |
-| 2b | Two more stories before launch: "Four futures" and "A sea across Texas" | "Four futures" is built |
+| 2b | Two more stories before launch: "Four futures" and "A sea across Texas" | Built |
 | 3 | The methods page, the About page, the footer credit and the licenses line | Not started |
 | 4 | The accuracy checks run on the final data and wired into the build; the speed, device, browser and access passes | Not started |
 | 5 | Hosting: the site on Cloudflare, the data in R2 under a version number, first at a private address | Not started |
@@ -239,4 +239,50 @@ On 25 December 2026 the question came up whether a place, once picked, can be cl
 A screen reader is told "Pin removed." A pin dropped with no run to follow it, as by a tap, is now announced with its place at that time, so that line does not linger.
 
 Checked in a headless browser as a phone and as a computer: after "Remove pin" there is no pin, no trail and no place in the link; the phone's focus is on the card and the computer's is in the box. One new test holds the two labels together.
+
+## Part 2b, continued: "A sea across Texas"
+
+The question the project started from: when was south Texas under the sea? The story answers it for one place, San Antonio, from the sea history the site already holds for every place, and it is the first story to show the strip under the timeline.
+
+It runs backward from today, as the question does, and comes back to today at the end.
+
+| Step | Age | Says | From | This site's reading for San Antonio |
+| --- | --- | --- | --- | --- |
+| 1 | Today | Dry land; the strip under the timeline is this spot's past | [Scotese and Wright, 2018](https://doi.org/10.5281/zenodo.5460860), the maps the strip is read from | Dry land |
+| 2 | 50 Ma | The Gulf shore is close by; rivers have since built the coastal plain seaward | [Texas Almanac](https://www.texasalmanac.com/articles/geology-of-texas), from the Bureau of Economic Geology | Near the shoreline, 47 to 57 Ma |
+| 3 | 90 Ma | Under the sea; the Austin Chalk settles, which runs through the city today | Texas Almanac | Shallow sea, 77 to 107 Ma |
+| 4 | 105 Ma | Under the sea here too; shells and coral become the limestone of the Edwards Aquifer | [Edwards Aquifer Authority](https://edwardsaquifer.org/education/learn-about-the-aquifer/): a shallow sea 105 million years ago | Shallow sea, the same stretch |
+| 5 | 160 Ma | The Gulf of Mexico is new, opened as Pangaea came apart; San Antonio is near its first shore | [University of Texas at Austin](https://www.jsg.utexas.edu/npl/links/texas-geologic-history/) | Near the shoreline, 152 to 177 Ma |
+| 6 | 250 Ma | No Gulf; inside Pangaea, and dry land for about 125 million years | Texas Almanac: by the late Permian the seas had withdrawn | Dry land from 312 to 187 Ma, which is 125 million years. Houston and Corpus Christi have no record that far back: their ground was not there |
+| 7 | 450 Ma | Under the sea from about 500 to 340 million years ago, as much of Texas is, time after time | Texas Almanac: shallow seas over much of Texas again and again in the early Paleozoic | Sea from 497 to 342 Ma. Dallas, El Paso and Midland are under it at 450 Ma too |
+| 8 | Today | The shore reached today's line only about 3,000 years ago; whether the sea returns, no scenario on this globe can say | Texas Almanac | The strip stops at today: the scenarios move the continents and map no shores |
+
+### What the player gained
+
+| Piece | What it does |
+| --- | --- |
+| A story can pin its place | A story about one place carries that place. It is pinned while the story runs, so the strip under the timeline is the place's own history and its trail shows on the globe, and each step faces it |
+| The visitor's pin comes back | A pin the visitor had before the story is put back when the story is left, or when another story replaces it. With none before, none is left behind |
+| A pin of their own | A tap on the globe during such a story drops the visitor's own pin. The card then says "You have moved away", since the strip is no longer San Antonio's. Return pins San Antonio again, and the tapped pin is the one that comes back on leaving |
+| A located pin stays private | A pin placed by device location is held back the same way. The globe faces Texas when the story is left, which gives nothing away, and the facing goes private again as soon as the globe turns back to that pin |
+
+![On a phone: the list of four stories, San Antonio under the sea 90 million years ago, and inside Pangaea](img/story-texas-sea.webp)
+
+The first step says what the strip's colors mean, so on a phone under 780 points tall the strip's key steps aside during a story, as the other keys already did on shorter ones. On the smallest phones, under 660 points tall, the globe may give up as much as 18 points of height during a story so that the timeline stays on the screen. At 360×640 it gives up 12.
+
+### Left out
+
+- The reef and the sea of the Permian Basin in west Texas. San Antonio was dry land then, and a step about another part of the state under a strip that says "land" would confuse more than it told. It could be a step of a later story, or a named moment.
+- The seaway's reach to the Arctic. It is a named moment already, and the globe shows it behind steps 3 and 4.
+
+### Checked
+
+- 89 tests pass with the data bundle, one of them new: it holds each of the eight steps to the sea history for San Antonio, including the "about 125 million years" and the "about 500 to 340 million years ago". Twenty-four tests now read the bundle.
+- In a headless browser, all four stories at 360×640, 375×667, 390×664, 360×740, 390×760, 412×780 and 390×844, with the page never taller than the screen.
+- The pin: with Paris pinned before, San Antonio is pinned during the story and Paris is back afterwards. A tap during the story, Return, and leaving. No pin before and none after. Switching to another story. A device-location pin held back and returned, with the facing private again once the globe goes back to it. Keyboard and reduced motion.
+- The checks for the first three stories were run again against this build.
+
+### Not checked
+
+- A real phone, a screen reader, and a geoscientist's reading of the eight steps. A Texas geologist would be the right reader for this one.
 

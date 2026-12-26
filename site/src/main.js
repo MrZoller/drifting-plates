@@ -816,6 +816,7 @@ async function startStory(story) {
     if (asked !== storyAsked || place !== placeChoice) return;
   }
   if (state.playing) stopPlaying();
+  restorePin();          // a story being replaced hands the visitor's pin back first
   // platesWas, scenarioWas: how the visitor had the plates view and which scenario they had picked, to
   // go back to after a step that sets its own. A story picked from the sheet while another is running
   // takes over that story's record: the view may be on only because the step being left turned it on.
@@ -836,10 +837,18 @@ function goToStep(index) {
   if (state.playing) stopPlaying();
   hideToast();
   setPlatesView(Boolean(step.plates) || s.platesWas);
+  // A story about a place pins it, so the strip under the timeline is that place's own history. If the
+  // visitor has dropped a pin of their own since, that one is now theirs to get back.
+  const place = s.story.pin;
+  if (place && state.pin !== s.pin) {
+    s.pinWas = state.pin;
+    pinToday(place.at[0], place.at[1], place.name, { run: false, stay: true, context: place.context });
+    s.pin = state.pin;
+  }
   s.legs = legsTo(step);
   runLeg();
   renderStory();
-  const facing = step.look ?? (step.age < 0 ? landAhead(step) : placeThen(step.at, step.age));
+  const facing = step.look ?? (step.age < 0 ? landAhead(step) : placeThen(step.at ?? place.at, step.age));
   if (facing) flyTo(facing[0], Math.max(-70, Math.min(70, facing[1])), undefined, { clears: true, slow: true });
   requestFrame();
 }
@@ -883,6 +892,26 @@ function landAhead(step) {
   return landView(ahead.data, turnsAhead(ahead.data, scenario, -step.age));
 }
 
+// Puts back the pin the visitor had before a story about a place dropped its own, or none. If they have
+// dropped another since, that one stays.
+function restorePin() {
+  const s = state.story;
+  if (!s?.pin || state.pin !== s.pin) return;
+  const pin = s.pinWas ?? null;
+  s.pin = null;
+  placeChoice += 1;
+  state.pin = pin;
+  if (pin) {
+    el.pinName.textContent = pin.name;
+    el.pinWhere.textContent = pin.context ?? '';
+    refreshPinAhead();
+  }
+  el.status.textContent = '';
+  attachSea();
+  drawnAge = NaN;
+  requestFrame();
+}
+
 function restoreScenario() {
   const s = state.story;
   if (!s || state.scenario === s.scenarioWas || state.target < 0) return;
@@ -916,7 +945,8 @@ function markStory(force = false) {
   const s = state.story;
   const step = s.story.steps[s.index];
   // off the step's time, or looking at another scenario than the one its words are about
-  const away = !s.running && (Math.abs(state.target - step.age) >= 0.5 || (step.age < 0 && Boolean(step.scenario) && state.scenario !== step.scenario));
+  // or, in a story about a place, at a pin the visitor has dropped somewhere else
+  const away = !s.running && (Math.abs(state.target - step.age) >= 0.5 || (step.age < 0 && Boolean(step.scenario) && state.scenario !== step.scenario) || (Boolean(s.pin) && state.pin !== s.pin));
   if (away === s.away && !force) return;
   // a press on the face that is about to go keeps the keyboard's place in the card
   const held = (away ? el.storyStep : el.storyAway).contains(document.activeElement);
@@ -934,6 +964,7 @@ function leaveStory() {
   cancelFlight();
   setPlatesView(state.story.platesWas);
   restoreScenario();          // unless time is ahead of today: there the scenario on show stays, with the view
+  restorePin();
   state.story = null;
   state.follow = false;
   showCard();
