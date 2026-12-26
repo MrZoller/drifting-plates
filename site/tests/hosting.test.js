@@ -194,6 +194,7 @@ test('the host pass found the site served as these files say', () => {
   assert.ok(c['the files']['packed files sent as they are'] && c['the files']['text files compressed on the way']);
   assert.ok(c['what is missing'].rows.length >= 12 && c['what is missing'].rows.every((r) => r.status === 404 && r.kept === 'no-store'));
   assert.ok(c['what a browser may keep'].passed && c['second addresses'].passed && c['security headers'].passed && c['search engines'].passed);
+  assert.equal(c['search engines']['this address should be'], record.asked === 'driftingplates.com' ? 'findable' : record.asked === 'a workers.dev address' ? 'kept out of search engines' : c['search engines']['this address should be']);
   if (c['the first visit'].ran) assert.ok(c['the first visit']['on the wire, MB'] <= c['the first visit']['budget, MB']);
   if (c['in a browser'].ran) {
     assert.deepEqual(c['in a browser']['refused by the content policy'], []);

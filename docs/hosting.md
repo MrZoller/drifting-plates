@@ -40,17 +40,18 @@ It is not switched on yet. It belongs with the domain, in part 6: at the private
 
 ## One-time setup in the Cloudflare account
 
-These steps need the account's owner. They follow [Cloudflare's guide to connecting a repository](https://developers.cloudflare.com/workers/ci-cd/builds/).
+Done on 26 December 2026. The steps are kept here for the record, and for anyone who hosts a copy. They need the account's owner, and follow [Cloudflare's guide to connecting a repository](https://developers.cloudflare.com/workers/ci-cd/builds/).
 
 1. In the Cloudflare dashboard, open **Workers & Pages** and choose **Create application**.
 2. Choose **GitHub**. If asked, sign in to GitHub and give Cloudflare's app access to the `drifting-plates` repository. The repository is private, so it has to be granted by name.
 3. Pick the `drifting-plates` repository.
 4. Fill in the settings:
    - **Project name:** `drifting-plates`. It has to match the name in `site/wrangler.jsonc`, or the build fails.
-   - **Production branch:** `main`.
-   - **Root directory:** `site`.
+   - **Production branch:** `main`. The form may not ask: `main` is what it uses when it does not.
+   - **Root directory:** `site`. The form labels it **Path**.
    - **Build command:** `npm run build`.
    - **Deploy command:** leave it as `npx wrangler deploy`.
+   - **API token:** let Cloudflare create one. It stays inside Cloudflare.
    - **Preview command:** leave it as it is. If builds for other branches are offered, turn them on: each pull request then gets its own address.
 5. Choose **Save and Deploy**. The first build takes a minute or two.
 6. Note the address it ends with: `drifting-plates.<your-subdomain>.workers.dev`.
@@ -95,6 +96,7 @@ GitHub does this on every pull request, without the browser check.
 ## Not done here
 
 - The domain, the public launch and the page counter: part 6.
+- Two things Cloudflare does by itself, to settle when the domain is set up. It adds `report-to` and `nel` headers, which ask a browser to tell Cloudflare when a connection to the site fails. And it sends no `Strict-Transport-Security` header at a `workers.dev` address; the site's own domain should have one.
 - A privacy note on the About page: that the site keeps nothing about its visitors, where it is hosted and how visits are counted. It goes in with the page counter, so that it is written once and is true when it appears.
 - A link-preview picture for shared links. The spec plans a small function at the edge for it. The script added here is the place it would go.
 - The repository is still private, so the links on the site to its code and its licenses lead nowhere for a visitor until part 6.
