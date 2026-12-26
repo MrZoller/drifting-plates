@@ -2,7 +2,7 @@
 
 26 December 2026 · Chris Zoller
 
-> Exported on 26 December 2026 from the [working doc](https://claude.ai/artifact/RFPGhy4KrVAuWaSzKoCz1j). Re-export this file when the doc changes.
+> Exported on 26 December 2026 from the working doc, which is kept privately. Re-export this file when the doc changes.
 
 ## Summary
 
@@ -368,7 +368,7 @@ Drifting Plates should be recognizable from a cropped screenshot and from a sing
 - Three tests decide. No-logo: is a cropped screenshot recognizable? Swap: could this interface wrap any other globe site unchanged? Read-aloud: does every sentence sound like one person talking?
 - The chosen direction becomes a short design system file in the repo: color, type, line language, motion and voice, with example sentences.
 
-**Chosen: Relief model.** Decided on 22 December 2026, after all three were mocked up on the same four screens ([mock-ups](https://claude.ai/artifact/8Chimwqi4xXc3sfntCUgxC)). It suits the see-through oceans and the plates view best. One thing is taken from Map sheet: lines on the timeline, on plate boundaries and on trails are solid where known, dashed where approximate and dotted where inferred. The globe’s surface still steps from finished relief to smooth clay to a bare frame. The three tests are still to run on the built site.
+**Chosen: Relief model.** Decided on 22 December 2026, after all three were mocked up on the same four screens. It suits the see-through oceans and the plates view best. One thing is taken from Map sheet: lines on the timeline, on plate boundaries and on trails are solid where known, dashed where approximate and dotted where inferred. The globe’s surface still steps from finished relief to smooth clay to a bare frame. The three tests are still to run on the built site.
 
 ## Technical approach
 
