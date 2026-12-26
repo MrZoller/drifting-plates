@@ -117,7 +117,7 @@ FOCUSED = """() => { const e = document.activeElement;
   // the globe's ring is drawn on the stage that holds it, so that the globe's faded edge cannot hide it
   const ring = [e, e.parentElement].some((n) => { const s = getComputedStyle(n); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0; });
   return e === document.body ? null : { name: e.id || e.textContent.trim().slice(0, 30), ring }; }"""
-STATE = "(() => { const s = window.driftingPlates.state, v = window.driftingPlates.globe.view; return { target: s.target, playing: Boolean(s.playing), pin: s.pin ? s.pin.name : null, lon: v.lon, lat: v.lat, zoom: v.zoom, said: document.getElementById('status').textContent }; })()"
+STATE = "(() => { const s = window.driftingPlates.state, v = window.driftingPlates.globe.view; return { target: s.target, playing: Boolean(s.playing), pin: s.pin ? s.pin.name : null, pinAt: s.pin ? [s.pin.lon, s.pin.lat] : null, lon: v.lon, lat: v.lat, zoom: v.zoom, said: document.getElementById('status').textContent }; })()"
 
 
 def keyboard(browser, base):
@@ -176,9 +176,24 @@ def keyboard(browser, base):
     page.keyboard.press('Enter')
     page.wait_for_timeout(1500)
     d = page.evaluate(STATE)
+    # The pin belongs at the middle of the view as the keys left it, however soon Enter came after them.
+    # The second go sends the keys with no frame drawn in between, which a quick hand on a slow device can do.
+    off = lambda s: None if not s['pinAt'] else round(max(abs((s['pinAt'][0] - c['lon'] + 180) % 360 - 180), abs(s['pinAt'][1] - c['lat'])), 2)
+    page.goto('about:blank')
+    page.goto(base + '#v=20,5')
+    ready(page)
+    page.wait_for_timeout(800)
+    page.focus('#overlay')
+    page.evaluate("""() => { const el = document.getElementById('overlay');
+        for (const key of ['ArrowRight', 'ArrowUp', 'Enter']) el.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })); }""")
+    page.wait_for_timeout(1500)
+    e = page.evaluate(STATE)
+    quick = None if not e['pinAt'] else round(max(abs(e['pinAt'][0] - e['lon']), abs(e['pinAt'][1] - e['lat'])), 2)
     checks['with the globe in focus the keys turn it, zoom it and drop a pin'] = {
         'turned': [round(b['lon'] - a['lon'], 1), round(b['lat'] - a['lat'], 1)], 'zoom': [a['zoom'], round(c['zoom'], 2)], 'time kept': b['target'] == a['target'], 'pin': d['pin'], 'said': d['said'],
-        'passed': b['lon'] != a['lon'] and b['lat'] != a['lat'] and b['target'] == a['target'] and c['zoom'] > a['zoom'] and bool(d['pin']) and bool(d['said'])}
+        'pin off the middle of the view, in degrees': off(d), 'and with the keys sent at once': quick,
+        'passed': b['lon'] != a['lon'] and b['lat'] != a['lat'] and b['target'] == a['target'] and c['zoom'] > a['zoom'] and bool(d['pin']) and bool(d['said'])
+                  and off(d) is not None and off(d) < 0.5 and quick is not None and quick < 0.5}
     # 4. a sheet closes on Escape and gives the focus back
     sheets = {}
     for opener, sheet in (('#open-sources', '#sources'), ('#open-moments', '#moments')):

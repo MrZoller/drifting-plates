@@ -270,6 +270,8 @@
     "time kept": true,
     "pin": "Near Columbus",
     "said": "Today, Quaternary. This spot near Columbus today, about 32\u00b0 north of the equator.",
+    "pin off the middle of the view, in degrees": 0.0,
+    "and with the keys sent at once": 0.0,
     "passed": true
    },
    "a sheet opens, closes on Escape and gives the focus back": {

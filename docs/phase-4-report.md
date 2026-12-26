@@ -429,7 +429,7 @@ Four passes stand in for people with real devices. Each opens the built site in 
 Two things had leaned on the old eager loading, and both are handled:
 
 - **Today's ice.** Greenland's ice sheet is drawn from the maps. Held back, it left Greenland bare on the first view. The picture test caught this the first time it ran against a change: 11 of 12 pictures unchanged, "today" changed. The ice needs only the 49 kB mask, not the heights, so the mask now comes with the first view. And while an age's heights are still on their way, the globe draws that age's ice over today's surface carried back, then brings the heights in over half a second.
-- **The first tap's name.** A tap on the globe names its pin after the nearest town, which needs the place list. The first tap now waits up to 0.9 seconds for the list. If the list is slower than that, the pin is named by its coordinates and renamed when the list arrives.
+- **The first tap's name.** A tap on the globe names its pin after the nearest town, which needs the place list. The first tap now waits up to 0.9 seconds for the list. If the list is slower than that, the pin is named by its coordinates and renamed when the list arrives. Which ground was tapped is settled before the wait, at the age on screen: time may be running, and 0.9 seconds of play is about 110 million years. A review of the pull request caught the first version doing this the other way round. Tried with the list on time, 0.7 seconds late and 3 seconds late, the pin landed where the same tap lands with time standing still.
 
 **Time to use.** From the start of loading to the first interactive view, in headless Chromium at a phone's size:
 
@@ -484,6 +484,7 @@ A dozen points is the card's own margin, so on the upright phones only 360 by 64
 - Tab reaches all 20 controls on the arrival view, and each shows a focus ring.
 - The arrow keys move time. Home and End go to the oldest age and to today. Space plays and stops.
 - **The globe could not be turned without a pointer.** With the globe in focus the arrow keys now turn it, by less the nearer it is, plus and minus zoom it, and Enter drops a pin at its middle. Its role tells a screen reader to hand it the keys, and its label names them.
+- **Enter straight after an arrow key pinned the wrong spot.** The camera moves when a frame is drawn, so Enter read the middle of the frame before the turn. The pass's record gave it away: the same keys named a different pin from one run to the next. Enter now reads the view as the keys left it, and the pass sends the keys with no frame in between to check that the pin lands on the middle.
 - A sheet opens with the focus inside it, closes on Escape, and gives the focus back to what opened it.
 - A step in time, a pin and a removed pin are each put into words for a screen reader.
 
@@ -501,7 +502,7 @@ These are Playwright's builds, not the browsers people install. Edge shares Chro
 
 ### On GitHub
 
-The passes need real browser engines and the data bundle, so they do not run there. Tests of their records do: a pull request whose record shows a first visit over 2.5 MB, a view that does not fit, an audit violation or a failed keyboard check fails. Eleven tests are new, among them the globe's keys, the unpacking, and the contrast of every text color, worked out from the stylesheet. 117 tests pass with the bundle, 28 of which read it.
+The passes need real browser engines and the data bundle, so they do not run there. Tests of their records do: a pull request whose record shows a first visit over 2.5 MB, a view that does not fit, an audit violation or a failed keyboard check fails. Twelve tests are new, among them the globe's keys, the unpacking, the order a tap does its work in, and the contrast of every text color, worked out from the stylesheet. 118 tests pass with the bundle, 28 of which read it.
 
 ### Also changed
 

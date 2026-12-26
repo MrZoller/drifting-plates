@@ -107,6 +107,20 @@ test('the browser pass: every engine that ran got through the visit', () => {
   assert.ok(ran.some((e) => e.globe_passed), 'and at least one of them drew the globe');
 });
 
+test('a tap settles which ground it is on before it waits for the place list', () => {
+  // The list arrives at the first touch, so the first tap may wait for it. Time can be running while
+  // it waits, so everything read from the age on screen is read first; only the name comes after.
+  const main = read('..', 'src', 'main.js');
+  const tap = main.slice(main.indexOf('async function onTap'), main.indexOf('// A tag for a pin that was not picked by name'));
+  const waits = [...tap.matchAll(/await placesSoon\(\)/g)].map((m) => m.index);
+  assert.equal(waits.length, 2, 'one wait ahead of today, one in the past');
+  assert.ok(tap.indexOf('blockUnder(') < waits[0] && tap.indexOf('findCrust(') < waits[1] && tap.indexOf('findCrust(') > waits[0]);
+  for (const reads of ['state.age', 'globe.rotations', 'ahead.turns', 'globe.fromScreen']) {
+    assert.ok(tap.lastIndexOf(reads) < waits[tap.lastIndexOf(reads) < waits[0] ? 0 : 1], `${reads} is not read after a wait`);
+  }
+  assert.match(main, /async function placesSoon\(\) \{[\s\S]*?return asked === placeChoice;/, 'and a tap overtaken by another choice of place is dropped');
+});
+
 // ---- the words on a button, and the example in the place box, against what is behind them
 
 function contrast(a, b) {
@@ -137,7 +151,7 @@ test('with the globe in focus the arrow keys turn it, plus and minus zoom it, an
   let grabs = 0;
   const el = { addEventListener() {}, getBoundingClientRect: () => ({ width: 400, height: 300, left: 0, top: 0 }) };
   const view = { lon: 0, lat: 0, zoom: 1 };
-  const controls = new Controls(el, view, () => 100, { change: () => { changes += 1; }, grab: () => { grabs += 1; }, tap: (x, y) => taps.push([x, y]) });
+  const controls = new Controls(el, view, () => 100, { change: () => { changes += 1; }, grab: () => { grabs += 1; }, tap: (...at) => taps.push(at) });
   const press = (key, more = {}) => { let stopped = false; controls.key({ key, preventDefault() { stopped = true; }, ...more }); return stopped; };
   assert.ok(press('ArrowRight'));
   assert.deepEqual([view.lon, view.lat], [10, 0]);
@@ -153,7 +167,7 @@ test('with the globe in focus the arrow keys turn it, plus and minus zoom it, an
   press('-');
   assert.equal(view.zoom, 1, 'no farther than its resting size');
   press('Enter');
-  assert.deepEqual(taps, [[200, 150]]);
+  assert.deepEqual(taps, [[200, 150, true]], 'the middle, marked as a key\'s tap');
   assert.equal(press('a'), false, 'other keys are left alone');
   assert.equal(press('ArrowRight', { ctrlKey: true }), false, 'and so are the browser\'s own shortcuts');
   assert.ok(changes >= 6 && grabs >= 5);
@@ -166,6 +180,10 @@ test('the globe says what it is and which keys work it', () => {
   assert.match(globe, /aria-label="The globe\. Arrow keys turn it, plus and minus zoom, and Enter drops a pin at its middle\."/);
   const main = read('..', 'src', 'main.js');
   assert.match(main, /if \(e\.target\.id === 'overlay' && e\.key\.startsWith\('Arrow'\)\) return;/, 'there the arrows turn the globe, and do not also move time');
+  // Enter means the middle of the view as the keys have left it. The camera is only moved when a frame
+  // is drawn, so Enter straight after an arrow key would otherwise pin the middle of the frame before.
+  const tap = main.slice(main.indexOf('async function onTap'), main.indexOf('// When the list is slow'));
+  assert.match(tap, /if \(byKey\) globe\.place\(\);\s*const world = globe\.fromScreen\(x, y\);/);
 });
 
 // ---- one screen

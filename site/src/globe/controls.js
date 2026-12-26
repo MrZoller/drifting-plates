@@ -46,7 +46,7 @@ export class Controls {
       this.zoomBy(0.8);
     } else if (e.key === 'Enter') {
       const r = this.el.getBoundingClientRect();
-      this.on.tap?.(r.width / 2, r.height / 2);
+      this.on.tap?.(r.width / 2, r.height / 2, true);
     } else return;
     e.preventDefault();
   }
