@@ -1,0 +1,246 @@
+{
+ "version": "v1",
+ "built": "2026-12-25",
+ "model": "cao2024",
+ "files": {
+  "future-lines.json": {
+   "bytes": 160319,
+   "gzip_bytes": 21013,
+   "sha256": "6b17b5c4afa322897f04a914f207a75a68f7eec85807a88cd605664b6c0cc3c7"
+  },
+  "future.json": {
+   "bytes": 53327,
+   "gzip_bytes": 7988,
+   "sha256": "579c5609173d41c13fc7ad066c15b8a6e1ae82efae933a4f1f27a3665164b029"
+  },
+  "mesh.bin": {
+   "bytes": 793550,
+   "gzip_bytes": 743138,
+   "sha256": "30f3cb9940dc6fcae054b523b65a9f134d0f4a33cb995705d8af6c999a981e76"
+  },
+  "mesh.json": {
+   "bytes": 12815,
+   "gzip_bytes": 2852,
+   "sha256": "3866023ceb2eab470211ac7ab875bcae2825f1e55e26ed873f89059431d697dc"
+  },
+  "motion.bin": {
+   "bytes": 398056,
+   "gzip_bytes": 397484,
+   "sha256": "35b5803341157476a8daaa08725dffeb0bb47fbab23abab1abe71d69457efbad"
+  },
+  "motion.json": {
+   "bytes": 16036,
+   "gzip_bytes": 4247,
+   "sha256": "e8d29c2575f748f2d8af3f4e89bc4235037b911069cedbe416c0dbc8d2da8099"
+  },
+  "outlines.json": {
+   "bytes": 293,
+   "gzip_bytes": 232,
+   "sha256": "66215f298f8dcb7cb923c70837ce57d73d62e6d01233d3ecfd62b8ef064e7827"
+  },
+  "outlines.webp": {
+   "bytes": 161934,
+   "gzip_bytes": 155868,
+   "sha256": "b43efff5d6c4e5af5a847ab6b3e303629452c4797c1dbd28771b6ee36bfa9128"
+  },
+  "paleo-0.webp": {
+   "bytes": 436928,
+   "gzip_bytes": 437081,
+   "sha256": "be5153de9124b29f94703d830923210c0c4b1fd144bf7447f1b085a0103e1379"
+  },
+  "paleo-1.webp": {
+   "bytes": 362522,
+   "gzip_bytes": 362655,
+   "sha256": "ad1c584b5c94b43939b369faaa08f04541ce603c03ca70bbda1c3ffcba63539b"
+  },
+  "paleo-2.webp": {
+   "bytes": 278374,
+   "gzip_bytes": 278353,
+   "sha256": "335204f77834d5f89f85562a8bbb3011b77b877424c1fd1f2d36e8d05b714f54"
+  },
+  "paleo-3.webp": {
+   "bytes": 223820,
+   "gzip_bytes": 223127,
+   "sha256": "85c6b52a45c6e71fd9bd34fa8b08be976e8f864110288d5a77debf18575706e2"
+  },
+  "paleo-base-ice.webp": {
+   "bytes": 53160,
+   "gzip_bytes": 52065,
+   "sha256": "2e08a26f827d40c2aa3783eb9b07e8689443afea8dc5cd8b472106a46a9f6faa"
+  },
+  "paleo-base.webp": {
+   "bytes": 449806,
+   "gzip_bytes": 449426,
+   "sha256": "e64f5940ad794ecffa292f5b3926953d2ee3951a49fc827c8b56d2343deddf15"
+  },
+  "paleo-known.webp": {
+   "bytes": 49230,
+   "gzip_bytes": 48180,
+   "sha256": "1e646858c75c45c12fba7c7cc279b1e239cc60ef426813abf8222ba8bba834c5"
+  },
+  "paleo.json": {
+   "bytes": 1722,
+   "gzip_bytes": 677,
+   "sha256": "5ff66c73c5cce5121447e97d8f974ab02647699f79d32ef704990e1153f01566"
+  },
+  "places-1.json": {
+   "bytes": 318461,
+   "gzip_bytes": 135366,
+   "sha256": "de4abea261e24e14f8c9c62339f36ae74e6b0d2de964adcb67c21c992adb6fc5"
+  },
+  "places-2.json": {
+   "bytes": 1235007,
+   "gzip_bytes": 515640,
+   "sha256": "91f352f506f348caf61caba138624f898428298cd7930510dd66e97720f41c00"
+  },
+  "plates.bin": {
+   "bytes": 657535,
+   "gzip_bytes": 655408,
+   "sha256": "272257d52afcd0bbd1dd57c1fbe95694868eac632600157c75d3f511e2f016cb"
+  },
+  "plates.json": {
+   "bytes": 59030,
+   "gzip_bytes": 9506,
+   "sha256": "d8f1ffc4835cfb40823808abb6da23bf6111964d6602eb6d1764d90535580d2f"
+  },
+  "relief.webp": {
+   "bytes": 436994,
+   "gzip_bytes": 437147,
+   "sha256": "0fa3656e9d5fb130418912419adb76de0eea767fc2d3bcf465b221f48cfd8f02"
+  },
+  "sea.bin": {
+   "bytes": 889209,
+   "gzip_bytes": 883022,
+   "sha256": "1453f9efb84dbfb1a8577b5a13170a5d982c320d13ba87204bc1e09e54ee0569"
+  },
+  "sea.json": {
+   "bytes": 1376,
+   "gzip_bytes": 523,
+   "sha256": "c634ce34dbe4fb57bb94ec61f3eef0a5f663aeeb8c23d3a29c93e5612a3d8c13"
+  },
+  "water.webp": {
+   "bytes": 49026,
+   "gzip_bytes": 49059,
+   "sha256": "1a51edd5e1fd3d583d998ffb13f74993ce36b68e4d3f7444e5e6602c52018374"
+  }
+ },
+ "sources": [
+  {
+   "key": "motion",
+   "label": "Plate motion",
+   "short": "Cao and others, 2024",
+   "title": "Earth's tectonic and plate boundary evolution over 1.8 billion years",
+   "authors": "Cao, X., Collins, A. S., Pisarevsky, S., Flament, N., Li, S., Hasterok, D., M\u00fcller, R. D.",
+   "license": "CC BY 4.0",
+   "record": "https://zenodo.org/records/13628813",
+   "version": "2.4",
+   "doi": "10.5281/zenodo.13628813",
+   "retrieved": "2026-12-22",
+   "processing": "Each plate's rotation was sampled every 0.25 million years with pyGPlates. The site stores the fewest of those that keep every blend within 1 km of the model."
+  },
+  {
+   "key": "plates",
+   "label": "Plate shapes",
+   "short": "Cao and others, 2024",
+   "title": "Earth's tectonic and plate boundary evolution over 1.8 billion years",
+   "authors": "Cao, X., Collins, A. S., Pisarevsky, S., Flament, N., Li, S., Hasterok, D., M\u00fcller, R. D.",
+   "license": "CC BY 4.0",
+   "record": "https://zenodo.org/records/13628813",
+   "version": "2.4",
+   "doi": "10.5281/zenodo.13628813",
+   "retrieved": "2026-12-22",
+   "processing": "The model's present-day plate polygons, with outlines simplified by up to 2 km and grown by 3 km so no gaps open between neighbors. Each piece of crust is drawn only for the ages at which the model says it exists."
+  },
+  {
+   "key": "relief",
+   "label": "Today's land and sea floor",
+   "short": "Scotese and Wright, 2018",
+   "title": "PALEOMAP Paleodigital Elevation Models (PaleoDEMS) for the Phanerozoic",
+   "authors": "Scotese, C. R., Wright, N.",
+   "license": "CC BY 4.0",
+   "record": "https://zenodo.org/records/5460860",
+   "version": "2",
+   "doi": "10.5281/zenodo.5460860",
+   "retrieved": "2026-12-22",
+   "processing": "The present-day map from the set, tinted by height and depth and shaded as if lit from the north-west. The sea floor is tinted lighter where it stands above the floor around it and darker where it lies below, so that ridges, seamount chains and trenches show through the water. It is what the globe shows today, and what it keeps wherever the older maps say nothing."
+  },
+  {
+   "key": "past",
+   "label": "Ancient land, sea and ice",
+   "short": "Scotese and Wright, 2018",
+   "title": "PALEOMAP Paleodigital Elevation Models (PaleoDEMS) for the Phanerozoic",
+   "authors": "Scotese, C. R., Wright, N.",
+   "license": "CC BY 4.0",
+   "record": "https://zenodo.org/records/5460860",
+   "version": "2",
+   "doi": "10.5281/zenodo.5460860",
+   "retrieved": "2026-12-22",
+   "processing": "All 109 maps in the set, back to 540 million years ago. These maps were drawn with the PALEOMAP plate model, not the one that moves this globe, so each was first brought back to where its ground is today: every spot of a present-day grid was moved back with the PALEOMAP model and the map's height read there. The globe then carries that picture on its own plates, and blends the heights of the two nearest maps for any moment in between. Where the two models disagree about a continent's edge, the nearest reading within 400 km is continued. Cracks between plates are filled from the same maps for up to 300 km. Ice sheets come from the painted PALEOMAP PaleoAtlas maps in the same record."
+  },
+  {
+   "key": "boundaries",
+   "label": "Plates and their boundaries",
+   "short": "Cao and others, 2024",
+   "title": "Earth's tectonic and plate boundary evolution over 1.8 billion years",
+   "authors": "Cao, X., Collins, A. S., Pisarevsky, S., Flament, N., Li, S., Hasterok, D., M\u00fcller, R. D.",
+   "license": "CC BY 4.0",
+   "record": "https://zenodo.org/records/13628813",
+   "version": "2.4",
+   "doi": "10.5281/zenodo.13628813",
+   "retrieved": "2026-12-22",
+   "processing": "The model describes each plate as a loop of boundary lines: ridges, trenches and faults. pyGPlates worked out, at every million years, which stretch of which line bounds which plates. The site stores each line once and moves it as the model does: a trench or a fault with the plate it belongs to, a ridge halfway between the two plates it parts. Checked against pyGPlates at 25 ages, at least 97% of the model's boundary length lies within 25 km of where the site draws it."
+  },
+  {
+   "key": "outlines",
+   "label": "Today's coastlines and borders",
+   "short": "Natural Earth",
+   "title": "Natural Earth 1:50m countries, version 4.1.0",
+   "authors": "Natural Earth",
+   "license": "Public domain",
+   "record": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/",
+   "version": "4.1.0, as packed in world-atlas 2.0.2",
+   "doi": "",
+   "retrieved": "2026-12-24",
+   "processing": "The outlines of today's land and the borders between countries, turned into a picture that says how far each spot is from the nearest line. The globe draws a thin line where that distance is small and carries it on the plates with the land. Coasts finer than about 20 km are smoothed. Borders are as Natural Earth draws them."
+  },
+  {
+   "key": "future",
+   "label": "Future scenarios",
+   "short": "Davies, Green and Duarte, 2018",
+   "title": "Data for: Back to the Future: Testing different scenarios for the next Supercontinent gathering",
+   "authors": "Davies, H. S., Green, J. A. M., Duarte, J. C.",
+   "license": "CC BY-NC 3.0",
+   "record": "https://data.mendeley.com/datasets/342zcbtvw9/1",
+   "version": "1",
+   "doi": "10.17632/342zcbtvw9.1",
+   "retrieved": "2026-12-23",
+   "processing": "Four published scenarios for the next supercontinent, each drawn as its authors published it. Their files move ten rigid blocks of continent and give each block's position 25 and 50 million years ahead and then every 50, to 200 or 250. pyGPlates read those positions; the small offset each block has at the present in the files was removed, so every place starts where it is today. Between two stored positions the site turns a block steadily from one to the other. Which block each spot rides was read from the scenarios' own block outlines onto a half-degree grid, and ground within 300 km of an outline counts as that block's. The site's reading of its own bundle matches pyGPlates within 0.01 km. Beside each scenario's motion its authors sketched ridges and trenches, one set for each stretch of 25 or 50 million years; the plates view draws them ahead of today, thinned to within 19 km of the published lines. Licensed for non-commercial use, which this site is."
+  },
+  {
+   "key": "sea",
+   "label": "Sea and ice history",
+   "short": "Scotese and Wright, 2018",
+   "title": "PALEOMAP Paleodigital Elevation Models (PaleoDEMS) for the Phanerozoic",
+   "authors": "Scotese, C. R., Wright, N.",
+   "license": "CC BY 4.0",
+   "record": "https://zenodo.org/records/5460860",
+   "version": "2",
+   "doi": "10.5281/zenodo.5460860",
+   "retrieved": "2026-12-22",
+   "processing": "All 109 maps in the set, one about every 5 million years back to 540 million years ago. Each place on a half-degree grid of today's Earth was moved back with the PALEOMAP plate model, the one the maps were drawn with, and the map was read at that spot: land above sea level, shallow sea down to 1,000 m, deep ocean below. Where land and sea both fall within about 100 km, the reading is \"near the shoreline\". Ice sheets are not in these maps. They were read by color from the painted PALEOMAP PaleoAtlas maps that come in the same record, and counted only where the white area is not over deep ocean, reaches within 15 degrees of a pole and covers at least 0.2% of the globe."
+  },
+  {
+   "key": "places",
+   "label": "Place names",
+   "short": "GeoNames",
+   "title": "GeoNames cities15000",
+   "authors": "GeoNames",
+   "license": "CC BY 4.0",
+   "record": "https://download.geonames.org/export/dump/",
+   "version": "",
+   "doi": "",
+   "retrieved": "2026-12-24",
+   "processing": "Every place with at least 15,000 people. The list ships with the site, so nothing typed into search leaves the device."
+  }
+ ]
+}

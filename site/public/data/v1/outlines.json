@@ -1,0 +1,1 @@
+{"file":"outlines.webp","size":[2048,1024],"max_km":64.0,"layout":"three pictures side by side: coast, then the two border fields; each north to south from 180 W","encoding":"kilometers to the nearest line = (byte - 128) / 127 * max_km; negative on land (coast) or inside the field (borders)"}

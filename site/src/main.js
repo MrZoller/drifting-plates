@@ -4,6 +4,7 @@ import '@fontsource-variable/bricolage-grotesque/index.css';
 import '@fontsource-variable/instrument-sans/index.css';
 import './styles.css';
 
+import { DATA_DIR } from './data-dir.js';
 import { Globe, webglAvailable } from './globe/renderer.js';
 import { Controls } from './globe/controls.js';
 import { Overlay } from './globe/overlay.js';
@@ -31,7 +32,7 @@ import { fillLimits } from './limits.js';
 import { creditLine } from './manifest.js';
 import { unpacked } from './unpack.js';
 
-const DATA = new URL('data/v1/', document.baseURI).href;
+const DATA = new URL(DATA_DIR, document.baseURI).href;
 const PANGAEA = 250;           // a run back from today rests here, with most of the land in one continent: a new pin's first run, and every run after it
 const FIRST_RUN_SECONDS = 8;
 const PLAY_RATE = PANGAEA / FIRST_RUN_SECONDS;      // million years per second

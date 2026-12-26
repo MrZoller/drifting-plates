@@ -24,8 +24,8 @@ def build_site():
         done = subprocess.run(['npm', 'run', 'build'], cwd=SITE, capture_output=True, text=True)
         if done.returncode:
             raise SystemExit('the site did not build:\n' + (done.stderr or done.stdout)[-600:])
-    if not (DIST / 'data' / 'v1' / 'manifest.json').exists():
-        raise SystemExit('the built site has no data bundle: run python3 pipeline/build.py first')
+    if not any(DIST.glob('data/*/manifest.json')):        # the build names the folder after the bundle's contents
+        raise SystemExit('the built site has no data bundle: site/public/data/v1 should hold it (python3 pipeline/build.py makes it)')
 
 
 class Host(http.server.SimpleHTTPRequestHandler):

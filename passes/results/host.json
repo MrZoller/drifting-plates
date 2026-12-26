@@ -1,0 +1,615 @@
+{
+ "asked": "this machine",
+ "checks": {
+  "the files": {
+   "data folder": "data/a003e8894d94b9d1/",
+   "data files": 24,
+   "not as the manifest describes": [],
+   "packed files sent as they are": true,
+   "text files compressed on the way": true,
+   "all data, MB": 7.1,
+   "all data on the wire, MB": 6.09,
+   "rows": [
+    {
+     "file": "future-lines.json",
+     "bytes": 160319,
+     "on the wire": 26852,
+     "wrapped in": "gzip",
+     "type": "application/json",
+     "as the manifest describes": true
+    },
+    {
+     "file": "future.json",
+     "bytes": 53327,
+     "on the wire": 8941,
+     "wrapped in": "gzip",
+     "type": "application/json",
+     "as the manifest describes": true
+    },
+    {
+     "file": "mesh.bin",
+     "bytes": 793550,
+     "on the wire": 793550,
+     "wrapped in": null,
+     "type": "application/octet-stream",
+     "as the manifest describes": true
+    },
+    {
+     "file": "mesh.json",
+     "bytes": 12815,
+     "on the wire": 2854,
+     "wrapped in": "gzip",
+     "type": "application/json",
+     "as the manifest describes": true
+    },
+    {
+     "file": "motion.bin",
+     "bytes": 398056,
+     "on the wire": 398056,
+     "wrapped in": null,
+     "type": "application/octet-stream",
+     "as the manifest describes": true
+    },
+    {
+     "file": "motion.json",
+     "bytes": 16036,
+     "on the wire": 4145,
+     "wrapped in": "gzip",
+     "type": "application/json",
+     "as the manifest describes": true
+    },
+    {
+     "file": "outlines.json",
+     "bytes": 293,
+     "on the wire": 238,
+     "wrapped in": "gzip",
+     "type": "application/json",
+     "as the manifest describes": true
+    },
+    {
+     "file": "outlines.webp",
+     "bytes": 161934,
+     "on the wire": 161934,
+     "wrapped in": null,
+     "type": "image/webp",
+     "as the manifest describes": true
+    },
+    {
+     "file": "paleo-0.webp",
+     "bytes": 436928,
+     "on the wire": 436928,
+     "wrapped in": null,
+     "type": "image/webp",
+     "as the manifest describes": true
+    },
+    {
+     "file": "paleo-1.webp",
+     "bytes": 362522,
+     "on the wire": 362522,
+     "wrapped in": null,
+     "type": "image/webp",
+     "as the manifest describes": true
+    },
+    {
+     "file": "paleo-2.webp",
+     "bytes": 278374,
+     "on the wire": 278374,
+     "wrapped in": null,
+     "type": "image/webp",
+     "as the manifest describes": true
+    },
+    {
+     "file": "paleo-3.webp",
+     "bytes": 223820,
+     "on the wire": 223820,
+     "wrapped in": null,
+     "type": "image/webp",
+     "as the manifest describes": true
+    },
+    {
+     "file": "paleo-base-ice.webp",
+     "bytes": 53160,
+     "on the wire": 53160,
+     "wrapped in": null,
+     "type": "image/webp",
+     "as the manifest describes": true
+    },
+    {
+     "file": "paleo-base.webp",
+     "bytes": 449806,
+     "on the wire": 449806,
+     "wrapped in": null,
+     "type": "image/webp",
+     "as the manifest describes": true
+    },
+    {
+     "file": "paleo-known.webp",
+     "bytes": 49230,
+     "on the wire": 49230,
+     "wrapped in": null,
+     "type": "image/webp",
+     "as the manifest describes": true
+    },
+    {
+     "file": "paleo.json",
+     "bytes": 1722,
+     "on the wire": 689,
+     "wrapped in": "gzip",
+     "type": "application/json",
+     "as the manifest describes": true
+    },
+    {
+     "file": "places-1.json",
+     "bytes": 318461,
+     "on the wire": 159467,
+     "wrapped in": "gzip",
+     "type": "application/json",
+     "as the manifest describes": true
+    },
+    {
+     "file": "places-2.json",
+     "bytes": 1235007,
+     "on the wire": 632333,
+     "wrapped in": "gzip",
+     "type": "application/json",
+     "as the manifest describes": true
+    },
+    {
+     "file": "plates.bin",
+     "bytes": 657535,
+     "on the wire": 657535,
+     "wrapped in": null,
+     "type": "application/octet-stream",
+     "as the manifest describes": true
+    },
+    {
+     "file": "plates.json",
+     "bytes": 59030,
+     "on the wire": 9274,
+     "wrapped in": "gzip",
+     "type": "application/json",
+     "as the manifest describes": true
+    },
+    {
+     "file": "relief.webp",
+     "bytes": 436994,
+     "on the wire": 436994,
+     "wrapped in": null,
+     "type": "image/webp",
+     "as the manifest describes": true
+    },
+    {
+     "file": "sea.bin",
+     "bytes": 889209,
+     "on the wire": 889209,
+     "wrapped in": null,
+     "type": "application/octet-stream",
+     "as the manifest describes": true
+    },
+    {
+     "file": "sea.json",
+     "bytes": 1376,
+     "on the wire": 526,
+     "wrapped in": "gzip",
+     "type": "application/json",
+     "as the manifest describes": true
+    },
+    {
+     "file": "water.webp",
+     "bytes": 49026,
+     "on the wire": 49026,
+     "wrapped in": null,
+     "type": "image/webp",
+     "as the manifest describes": true
+    }
+   ],
+   "passed": true
+  },
+  "the first visit": {
+   "ran": true,
+   "files": 19,
+   "not on the host": [],
+   "on the wire, MB": 2.23,
+   "by the speed pass, MB": 2.17,
+   "budget, MB": 2.5,
+   "passed": true
+  },
+  "what a browser may keep": {
+   "rows": [
+    {
+     "address": "assets/main-BOX1uBVb.css",
+     "status": 200,
+     "header": "public, max-age=31536000, immutable",
+     "seconds": 31536000,
+     "immutable": true,
+     "never": false,
+     "right": true
+    },
+    {
+     "address": "assets/main-C0-aEWPx.js",
+     "status": 200,
+     "header": "public, max-age=31536000, immutable",
+     "seconds": 31536000,
+     "immutable": true,
+     "never": false,
+     "right": true
+    },
+    {
+     "address": "assets/manifest-CVB9Etkm.js",
+     "status": 200,
+     "header": "public, max-age=31536000, immutable",
+     "seconds": 31536000,
+     "immutable": true,
+     "never": false,
+     "right": true
+    },
+    {
+     "address": "assets/manifest-Y-l5UOQY.css",
+     "status": 200,
+     "header": "public, max-age=31536000, immutable",
+     "seconds": 31536000,
+     "immutable": true,
+     "never": false,
+     "right": true
+    },
+    {
+     "address": "data/a003e8894d94b9d1/manifest.json",
+     "status": 200,
+     "header": "public, max-age=31536000, immutable",
+     "seconds": 31536000,
+     "immutable": true,
+     "never": false,
+     "right": true
+    },
+    {
+     "address": "data/a003e8894d94b9d1/mesh.bin",
+     "status": 200,
+     "header": "public, max-age=31536000, immutable",
+     "seconds": 31536000,
+     "immutable": true,
+     "never": false,
+     "right": true
+    },
+    {
+     "address": "data/a003e8894d94b9d1/paleo-0.webp",
+     "status": 200,
+     "header": "public, max-age=31536000, immutable",
+     "seconds": 31536000,
+     "immutable": true,
+     "never": false,
+     "right": true
+    },
+    {
+     "address": "/",
+     "status": 200,
+     "header": "public, max-age=0, must-revalidate",
+     "seconds": 0,
+     "immutable": false,
+     "never": false,
+     "right": true
+    },
+    {
+     "address": "index.html",
+     "status": 200,
+     "header": "public, max-age=0, must-revalidate",
+     "seconds": 0,
+     "immutable": false,
+     "never": false,
+     "right": true
+    },
+    {
+     "address": "about.html",
+     "status": 200,
+     "header": "public, max-age=0, must-revalidate",
+     "seconds": 0,
+     "immutable": false,
+     "never": false,
+     "right": true
+    },
+    {
+     "address": "methods.html",
+     "status": 200,
+     "header": "public, max-age=0, must-revalidate",
+     "seconds": 0,
+     "immutable": false,
+     "never": false,
+     "right": true
+    },
+    {
+     "address": "robots.txt",
+     "status": 200,
+     "header": "public, max-age=0, must-revalidate",
+     "seconds": 0,
+     "immutable": false,
+     "never": false,
+     "right": true
+    },
+    {
+     "address": "icon.svg",
+     "status": 200,
+     "header": "public, max-age=0, must-revalidate",
+     "seconds": 0,
+     "immutable": false,
+     "never": false,
+     "right": true
+    }
+   ],
+   "passed": true
+  },
+  "what is missing": {
+   "rows": [
+    {
+     "address": "assets/main-NOTBUILT.js",
+     "asked as": "navigate",
+     "status": 404,
+     "kept": "no-store",
+     "the not-found page": true,
+     "right": true
+    },
+    {
+     "address": "assets/main-NOTBUILT.js",
+     "asked as": "cors",
+     "status": 404,
+     "kept": "no-store",
+     "the not-found page": true,
+     "right": true
+    },
+    {
+     "address": "assets/main-NOTBUILT.js",
+     "asked as": "no mode named",
+     "status": 404,
+     "kept": "no-store",
+     "the not-found page": true,
+     "right": true
+    },
+    {
+     "address": "data/a003e8894d94b9d1/no-such-file.bin",
+     "asked as": "navigate",
+     "status": 404,
+     "kept": "no-store",
+     "the not-found page": true,
+     "right": true
+    },
+    {
+     "address": "data/a003e8894d94b9d1/no-such-file.bin",
+     "asked as": "cors",
+     "status": 404,
+     "kept": "no-store",
+     "the not-found page": true,
+     "right": true
+    },
+    {
+     "address": "data/a003e8894d94b9d1/no-such-file.bin",
+     "asked as": "no mode named",
+     "status": 404,
+     "kept": "no-store",
+     "the not-found page": true,
+     "right": true
+    },
+    {
+     "address": "data/0123456789abcdef/mesh.bin",
+     "asked as": "navigate",
+     "status": 404,
+     "kept": "no-store",
+     "the not-found page": true,
+     "right": true
+    },
+    {
+     "address": "data/0123456789abcdef/mesh.bin",
+     "asked as": "cors",
+     "status": 404,
+     "kept": "no-store",
+     "the not-found page": true,
+     "right": true
+    },
+    {
+     "address": "data/0123456789abcdef/mesh.bin",
+     "asked as": "no mode named",
+     "status": 404,
+     "kept": "no-store",
+     "the not-found page": true,
+     "right": true
+    },
+    {
+     "address": "data/v1/mesh.bin",
+     "asked as": "navigate",
+     "status": 404,
+     "kept": "no-store",
+     "the not-found page": true,
+     "right": true
+    },
+    {
+     "address": "data/v1/mesh.bin",
+     "asked as": "cors",
+     "status": 404,
+     "kept": "no-store",
+     "the not-found page": true,
+     "right": true
+    },
+    {
+     "address": "data/v1/mesh.bin",
+     "asked as": "no mode named",
+     "status": 404,
+     "kept": "no-store",
+     "the not-found page": true,
+     "right": true
+    },
+    {
+     "address": "no-such-page",
+     "asked as": "navigate",
+     "status": 404,
+     "kept": "no-store",
+     "the not-found page": true,
+     "right": true
+    },
+    {
+     "address": "no-such-page",
+     "asked as": "cors",
+     "status": 404,
+     "kept": "no-store",
+     "the not-found page": true,
+     "right": true
+    },
+    {
+     "address": "no-such-page",
+     "asked as": "no mode named",
+     "status": 404,
+     "kept": "no-store",
+     "the not-found page": true,
+     "right": true
+    },
+    {
+     "address": "deeper/no-such-page.html",
+     "asked as": "navigate",
+     "status": 404,
+     "kept": "no-store",
+     "the not-found page": true,
+     "right": true
+    },
+    {
+     "address": "deeper/no-such-page.html",
+     "asked as": "cors",
+     "status": 404,
+     "kept": "no-store",
+     "the not-found page": true,
+     "right": true
+    },
+    {
+     "address": "deeper/no-such-page.html",
+     "asked as": "no mode named",
+     "status": 404,
+     "kept": "no-store",
+     "the not-found page": true,
+     "right": true
+    }
+   ],
+   "files that only instruct the host": [
+    {
+     "address": "_headers",
+     "status": 404
+    },
+    {
+     "address": "_redirects",
+     "status": 404
+    },
+    {
+     "address": "wrangler.jsonc",
+     "status": 404
+    },
+    {
+     "address": "host/missing.js",
+     "status": 404
+    }
+   ],
+   "passed": true
+  },
+  "second addresses": {
+   "rows": [
+    {
+     "address": "/",
+     "status": 200,
+     "serves": "index.html",
+     "the file itself": 200,
+     "right": true
+    },
+    {
+     "address": "/about",
+     "status": 200,
+     "serves": "about.html",
+     "the file itself": 200,
+     "right": true
+    },
+    {
+     "address": "/methods",
+     "status": 200,
+     "serves": "methods.html",
+     "the file itself": 200,
+     "right": true
+    }
+   ],
+   "passed": true
+  },
+  "security headers": {
+   "rows": [
+    {
+     "address": "/",
+     "lacks": []
+    },
+    {
+     "address": "about.html",
+     "lacks": []
+    },
+    {
+     "address": "assets/main-BOX1uBVb.css",
+     "lacks": []
+    },
+    {
+     "address": "data/a003e8894d94b9d1/mesh.bin",
+     "lacks": []
+    },
+    {
+     "address": "no-such-page",
+     "lacks": []
+    }
+   ],
+   "policy": "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+   "scripts may come from": [
+    "'self'",
+    "https://static.cloudflareinsights.com"
+   ],
+   "passed": true
+  },
+  "search engines": {
+   "this address should be": "findable",
+   "rows": [
+    {
+     "address": "/",
+     "x-robots-tag": null
+    },
+    {
+     "address": "about.html",
+     "x-robots-tag": null
+    },
+    {
+     "address": "assets/main-BOX1uBVb.css",
+     "x-robots-tag": null
+    },
+    {
+     "address": "data/a003e8894d94b9d1/manifest.json",
+     "x-robots-tag": null
+    },
+    {
+     "address": "no-such-page",
+     "x-robots-tag": null
+    }
+   ],
+   "robots.txt": {
+    "status": 200,
+    "shuts crawlers out": false
+   },
+   "passed": true
+  },
+  "in a browser": {
+   "ran": true,
+   "steps": {
+    "the globe draws": true,
+    "a tap drops a pin": true,
+    "time runs into the past, with its maps": true,
+    "the plates view opens": true,
+    "methods.html opens": true,
+    "about.html opens": true,
+    "methods opens": true,
+    "the methods page fills in from the data": true,
+    "a wrong address shows the not-found page": true
+   },
+   "refused by the content policy": [],
+   "requests to other hosts": [],
+   "answers of 400 or more": [],
+   "errors": [],
+   "passed": true
+  }
+ },
+ "missed": [],
+ "not_run": [],
+ "passed": true
+}

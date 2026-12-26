@@ -10,7 +10,7 @@ Phase 4 began on 25 December 2026. Its gate is that every accuracy and performan
 | 3 | The methods page, the About page, the footer credit and the licenses line | Built |
 | 4a | The accuracy checks, run on the final data with the site's own code and wired into the build | Built |
 | 4b | The speed, device, browser and access passes | Built |
-| 5 | Hosting: the site on Cloudflare, the data in R2 under a version number, first at a private address | Not started |
+| 5 | Hosting: the site on Cloudflare, built from this repository with the data in it, first at a private address | Built here; the steps in the Cloudflare account are still to do |
 | 6 | Going public: the repo, the contact address, the domain, a trademark search | Not started |
 
 Two gates from earlier phases are still open and need people: a newcomer on a real phone (Phase 1) and an outside reader of the future view (Phase 3). So does the expert read.
@@ -519,3 +519,52 @@ All of it by a person. In particular:
 - **Safari on an iPhone, Firefox with WebGL, Edge**, and the previous major version of each.
 - **A screen reader**: VoiceOver, TalkBack or NVDA. The pass checks that names, roles and announcements exist, not how they sound in use.
 - **The packed files on the real host.** If a host compresses them a second time nothing breaks, but that is for Part 5.
+
+## Part 5: hosting
+
+The site is set up to be hosted on Cloudflare, and a pass checks a deployed address. What is left is in the Cloudflare account, and needs its owner: connecting the repository, which takes a few minutes. [The hosting guide](hosting.md) has those steps and the whole setup. This part records what was decided and what was found.
+
+### Three decisions
+
+| Question | Decided | Why |
+| --- | --- | --- |
+| Where the data lives | In the repository, deployed with the site | The spec put it in a separate store, R2. The bundle is 7 MB in 25 files. In the repository, Cloudflare can build the site from GitHub with no key stored anywhere, GitHub runs every test, and code and data cannot fall out of step. The cost is about 7 MB of history for each rebuilt bundle |
+| Which Cloudflare product | Workers, serving static files | Cloudflare [recommends it over Pages for new projects](https://developers.cloudflare.com/workers/best-practices/workers-best-practices/). The link-preview function the spec plans has a place to go |
+| How private the first address is | Unlisted | The `workers.dev` address is linked from nowhere and tells search engines to stay away. Anyone with the address can open it, which also lets the host pass be run from anywhere |
+
+### What was built
+
+- **The bundle is committed**, in `site/public/data/v1`, and marked as generated so that pull requests do not try to show it.
+- **The built site serves it from a folder named after its contents**: `data/a003e8894d94b9d1/` for the bundle of 25 December. The name is the first 16 hex digits of the SHA-256 of the manifest, which lists the SHA-256 of every other file. So a browser can be told to keep every data file for a year, a rebuilt bundle gets a new address by itself, and a deploy that changes only code leaves every data address alone.
+- **What the host is told** is in four small files, described in the guide: what may be kept, the security headers, the second addresses `/`, `/about` and `/methods`, and "noindex" on any `workers.dev` address.
+- **A content policy.** Scripts may come only from the site and from Cloudflare's cookieless page counter. No inline script and no `eval`. The site's pages already held to that.
+- **A not-found page**, in the look of the reading pages.
+- **One script on the host**, nine lines of code, for addresses with no file. The next section says why.
+- **A host pass**, `passes/host.py`, that asks a deployed address eight questions and records the answers.
+- **GitHub now runs every test**, 133 of them, and then serves the build with Cloudflare's own local server and runs the host pass against it without its browser check.
+
+### What trying it on Cloudflare's local server found
+
+Cloudflare's tool can serve the built site on this machine with the same code its network runs. The rules were tried there before anything was deployed, and four things came out of it.
+
+- **"Keep for a year" also marked the "not found" answer.** A missing file under `/assets/` or `/data/` came back 404 with `Cache-Control: public, max-age=31536000, immutable`. That matters because a deploy takes [up to a few seconds to reach every Cloudflare location](https://developers.cloudflare.com/workers/versions-and-deployments/version-skew/): a browser can get the new page from one location and ask another, still on the old site, for the new page's files. That visitor would have kept "not found" for a year in place of the site's main script. Every address with no file now goes to a script that answers 404 with `no-store`. Cloudflare serves real files without calling it.
+- **Serving pages under their own names left the root empty.** With pages served only as `about.html`, so that addresses match every other server and no link costs a redirect, `/` answered 404. Three lines in `_redirects` serve the front page at `/` and the reading pages at `/about` and `/methods` without sending the browser anywhere.
+- **The content policy stopped the test tool, not the site.** The browser check's usual way of waiting evaluates a string inside the page, which the policy refuses, as it should. The pass now asks from outside. The site itself ran clean: nothing refused, and no request to any other host.
+- **The packed files arrive as packed.** `mesh.bin`, `motion.bin`, `plates.bin` and `sea.bin` came back byte for byte, with nothing wrapped around them, and the JSON files came compressed. This is the question Part 4b left for here, answered so far only on the local server.
+
+### What was checked
+
+- `passes/host.py` against Cloudflare's local server: all eight checks pass. 24 data files, each the file its manifest describes. 18 requests for missing addresses, all 404 and `no-store`. A first visit fetches 2.23 MB by itself from that server, inside the 2.5 MB budget.
+- 133 tests pass, 13 of them new. They hold the bundle to its manifest, the folder name to the bundle, the host's rules to what this report says they are, the pages to the content policy, and the host script to its one job.
+- The speed, tap, access and browser passes and the accuracy checks were run again on the new build. All passed. On a good mobile connection the site can be used in 2.33 seconds.
+- A dry run of the deploy reads the config and bundles the script.
+
+### What this could not check
+
+- **The real host.** Everything above ran on this machine. The first thing to do after the repository is connected is `python3 passes/host.py` against the `workers.dev` address: it will show whether Cloudflare's network treats the files as its local server does, and how much smaller its compression makes the first visit.
+- **A deploy in progress.** The few seconds in which locations disagree cannot be staged. The script is there for it, and its answer was tested.
+- **Old tabs across a data rebuild.** A tab opened before a deploy that changes the bundle will find its data folder gone. It gets a clean "not found" and works again when reloaded. Keeping the old folder for a while would avoid that; it is not built.
+
+### Left for part 6
+
+The domain, the page counter, and opening the repository. The site's links to its code and licenses lead to a private repository until then.

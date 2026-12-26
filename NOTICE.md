@@ -14,7 +14,7 @@ The documents in `docs/`, this file, the README, and the site's own words (the p
 
 ## The data: each dataset's own license
 
-The MIT License does not cover data. No dataset is committed to this repository; the pipeline downloads each from its source. The site's data bundle is built from them, and a few small files here are derived from them: the numbers in `pipeline/results/`, the fixtures in `site/tests/fixtures/` and some pictures in `docs/img/`. Each derived file carries its dataset's license.
+The MIT License does not cover data. No dataset is committed to this repository as published; the pipeline downloads each from its source. What is committed is derived from them: the site's data bundle in `site/public/data/`, which the host builds the site from, the numbers in `pipeline/results/`, the fixtures in `site/tests/fixtures/` and some pictures in `docs/img/`. Each derived file carries its dataset's license.
 
 | Dataset | Used for | License | Derived files in this repository |
 | --- | --- | --- | --- |
@@ -25,9 +25,20 @@ The MIT License does not cover data. No dataset is committed to this repository;
 | [Davies, Green and Duarte, 2018](https://data.mendeley.com/datasets/342zcbtvw9/1) | The four future scenarios and their sketched ridges and trenches | **CC BY-NC 3.0** | `results/future.json`, `future-lines.json`; fixture `future.json`; `docs/img/four-futures-test.webp`, `future-view.webp`, `plates-view-ahead.webp` |
 | [Müller and others, 2022](https://zenodo.org/records/13636799), version 1.2.4 | A comparison in Phase 0 only; nothing from it ships | CC BY 4.0 | none |
 
+### In the data bundle
+
+| Files in `site/public/data/v1/` | Made from | License |
+| --- | --- | --- |
+| `mesh.bin`, `mesh.json`, `motion.bin`, `motion.json`, `plates.bin`, `plates.json` | Cao and others, 2024 | CC BY 4.0 |
+| `relief.webp`, `water.webp`, `paleo.json`, `paleo-base.webp`, `paleo-base-ice.webp`, `paleo-known.webp`, `paleo-0.webp` to `paleo-3.webp`, `sea.bin`, `sea.json` | Scotese and Wright, 2018 | CC BY 4.0 |
+| `outlines.webp`, `outlines.json` | Natural Earth | Public domain |
+| `places-1.json`, `places-2.json` | GeoNames | CC BY 4.0 |
+| `future.json`, `future-lines.json` | Davies, Green and Duarte, 2018 | **CC BY-NC 3.0** |
+| `manifest.json` | Written by the pipeline: the list of the files above, and the credit for each layer | CC BY 4.0, as the site's own words |
+
 ### The future scenarios are non-commercial
 
-The scenario data is licensed for non-commercial use. Anything built from it, in this repository or in the site's bundle, may not be used commercially without its authors' permission, whatever the code's license allows. A copy of this site that wants to be commercial must leave the future out or ask them.
+The scenario data is licensed for non-commercial use. Anything built from it, in this repository or in the site's bundle (`future.json` and `future-lines.json` there), may not be used commercially without its authors' permission, whatever the code's license allows. A copy of this site that wants to be commercial must leave the future out or ask them.
 
 ### Other sources
 
@@ -39,6 +50,7 @@ The scenario data is licensed for non-commercial use. Anything built from it, in
 - Bricolage Grotesque and Instrument Sans, through Fontsource: SIL Open Font License 1.1.
 - three.js and Vite: MIT.
 - axe-core, used by the access pass and not shipped with the site: Mozilla Public License 2.0.
+- Wrangler, Cloudflare's tool that deploys the site and serves it locally as the host would, not shipped with the site: MIT or Apache 2.0.
 
 ## The name
 

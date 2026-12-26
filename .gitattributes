@@ -1,0 +1,5 @@
+# The data bundle is built by pipeline/build.py, not written by hand. Its files are binary or
+# single-line JSON: do not diff them, and leave them out of language statistics.
+site/public/data/** -diff linguist-generated=true
+site/public/data/**/*.bin binary
+site/public/data/**/*.webp binary

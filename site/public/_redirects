@@ -1,0 +1,7 @@
+# Cloudflare is told to serve each page only under its file's name (html_handling in wrangler.jsonc),
+# so that addresses are the same there as on any other server and no link costs a redirect.
+# These three lines serve a page under a second address without sending the browser anywhere:
+# the front page at the site's root, and the two reading pages under their short names.
+/ /index.html 200
+/about /about.html 200
+/methods /methods.html 200
