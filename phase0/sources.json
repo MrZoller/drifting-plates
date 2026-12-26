@@ -17,7 +17,8 @@
      "unpack_to": "cao2024"
     }
    ],
-   "url_template": "https://zenodo.org/api/records/13628813/files/{name}/content"
+   "url_template": "https://zenodo.org/api/records/13628813/files/{name}/content",
+   "retrieved": "2026-12-22"
   },
   {
    "key": "muller2022",
@@ -35,7 +36,8 @@
      "unpack_to": "muller2022"
     }
    ],
-   "url_template": "https://zenodo.org/api/records/13636799/files/{name}/content"
+   "url_template": "https://zenodo.org/api/records/13636799/files/{name}/content",
+   "retrieved": "2026-12-22"
   },
   {
    "key": "scotese2018",
@@ -43,6 +45,7 @@
    "authors": "Scotese, C. R., Wright, N.",
    "record": "https://zenodo.org/records/5460860",
    "doi": "10.5281/zenodo.5460860",
+   "version": "2",
    "license": "CC BY 4.0",
    "files": [
     {
@@ -64,7 +67,8 @@
      "unpack_to": "paleoatlas"
     }
    ],
-   "url_template": "https://zenodo.org/api/records/5460860/files/{name}/content"
+   "url_template": "https://zenodo.org/api/records/5460860/files/{name}/content",
+   "retrieved": "2026-12-22"
   },
   {
    "key": "davies2018",
@@ -72,6 +76,7 @@
    "authors": "Davies, H. S., Green, J. A. M., Duarte, J. C.",
    "record": "https://data.mendeley.com/datasets/342zcbtvw9/1",
    "doi": "10.17632/342zcbtvw9.1",
+   "version": "1",
    "license": "CC BY-NC 3.0",
    "files": [],
    "manual": "The file downloads sit behind a browser check that a script cannot pass. Press \"Download All\" on the record page and unpack the zip to work/davies2018.",
@@ -95,7 +100,8 @@
     "LLSVPs.gpml": "3be66a2c49825d47fce50375c41958f4102b2c6edc9df2f558b4b4f775823081",
     "Matthews_Cont_Lith_extents.gpml": "a1cf5139bce379e53dfc7a35dee95d3784571a21f19c93782a40efadce7f4012",
     "ReadMe.txt": "bc6f9ace41706dc75eb801a22acd7c05911ae7bddc400de18591da1a122e220e"
-   }
+   },
+   "retrieved": "2026-12-23"
   }
  ]
 }

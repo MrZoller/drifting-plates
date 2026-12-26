@@ -46,3 +46,106 @@ test('a pin is dropped and removed in the same words', () => {
   assert.ok(!/Change place/.test(page), 'no label says a place can only be swapped for another');
 });
 
+
+// ---- the reading pages: About and Methods
+
+const read = (rel) => readFileSync(new URL(rel, import.meta.url), 'utf8');
+const about = read('../about.html');
+const methods = read('../methods.html');
+const config = read('../vite.config.js');
+const REPO = 'https://github.com/MrZoller/drifting-plates';
+const words = (markup) => markup.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+
+test('the site is three documents, and the build knows all three', () => {
+  for (const name of ['index.html', 'about.html', 'methods.html']) assert.ok(config.includes(`'${name}'`), name);
+  assert.match(about, /<title>About \| Drifting Plates<\/title>/);
+  assert.match(methods, /<title>Methods \| Drifting Plates<\/title>/);
+  for (const doc of [about, methods]) {
+    assert.match(doc, /<html lang="en">/);
+    assert.match(doc, /<a class="wordmark" href="\.\/">Drifting Plates<\/a>/, 'the name leads back to the globe');
+    assert.equal((doc.match(/<h1[\s>]/g) || []).length, 1, 'one main heading');
+    assert.equal((doc.match(/aria-current="page"/g) || []).length, 1, 'the page marks itself in its own links');
+  }
+});
+
+test('every page says whose project this is, and the line leads to the About page', () => {
+  for (const [name, doc] of [['index', page], ['about', about], ['methods', methods]]) {
+    assert.match(doc, /<a href="about\.html">A project by Chris Zoller<\/a>/i, name);
+    assert.match(doc, /<a href="methods\.html">/, `${name} links to the methods page`);
+  }
+});
+
+test('the About page says who, why, on what terms, and how to get in touch', () => {
+  const text = words(about);
+  assert.match(text, /Chris Zoller/);
+  assert.match(text, /personal project, built and run on his own time/);
+  assert.match(text, /independent of those researchers/);
+  assert.match(text, /no ads and nothing for sale/);
+  assert.match(text, /non-commercial/);
+  assert.match(about, /href="mailto:contact@driftingplates\.com"/);
+  assert.ok(about.includes(`href="${REPO}"`), 'links to the code');
+  assert.ok(about.includes(`href="${REPO}/blob/main/NOTICE.md"`), 'links to the notice of licenses');
+  assert.ok(existsSync(new URL('../../NOTICE.md', import.meta.url)), 'and that notice exists');
+});
+
+test('the methods page has both halves, the limits, the versions, a change log and a way to report an error', () => {
+  for (const [id, heading] of [['know', 'How scientists know'], ['made', 'How this site was made'], ['limits-head', 'What to keep in mind'],
+    ['versions-head', 'Versions'], ['changes', 'Changes'], ['report', 'Report an error']]) {
+    assert.ok(methods.includes(`<h2 id="${id}">${heading}</h2>`), heading);
+    assert.ok(methods.includes(`<a href="#${id}">`), `${heading} can be jumped to`);
+  }
+  // the generated parts have somewhere to land
+  for (const id of ['limits', 'layers', 'versions', 'bundle']) assert.ok(methods.includes(`id="${id}"`), id);
+  assert.match(methods, /href="mailto:contact@driftingplates\.com"/);
+  assert.ok(methods.includes(`href="${REPO}/issues/new"`));
+  assert.match(words(methods), /Not yet reviewed by a geoscientist/);
+});
+
+test('the methods page states the relief stretch the pipeline uses', () => {
+  const relief = read('../../pipeline/relief.py');
+  const value = (name) => Number(relief.match(new RegExp(`^${name} = ([\\d.]+)`, 'm'))[1]);
+  const [land, sea, floor] = ['LAND_EXAGGERATION', 'SEA_EXAGGERATION', 'FLOOR_EXAGGERATION'].map(value);
+  assert.ok(words(methods).includes(`${land} times taller than it does, and the sea floor between ${Math.min(sea, floor)} and ${Math.max(sea, floor)} times`));
+});
+
+test('the methods page points only at pages the site already cites, its own code, or the software it names', async () => {
+  const { STORIES } = await import('../src/stories.js');
+  const known = new Set(STORIES.flatMap((s) => s.steps.map((step) => step.from[1])));
+  for (const [, href] of methods.matchAll(/href="(https?:[^"]+)"/g)) {
+    assert.ok(known.has(href) || href.startsWith(REPO) || href === 'https://www.gplates.org/' || href === 'https://zenodo.org/records/5460860', href);
+  }
+});
+
+test('the Sources sheet ends with the site\'s own terms', () => {
+  const sheet = page.slice(page.indexOf('<dialog id="sources"'), page.indexOf('<dialog id="moments"'));
+  const terms = sheet.slice(sheet.indexOf('id="limits"'));
+  assert.match(words(terms), /open source under the MIT license/);
+  assert.match(words(terms), /CC BY 4\.0/);
+  assert.match(words(terms), /Each dataset keeps its own license/);
+  assert.ok(terms.includes(`href="${REPO}"`));
+  assert.ok(terms.includes(`href="${REPO}/blob/main/NOTICE.md"`));
+  assert.ok(terms.includes('href="about.html"') && terms.includes('href="methods.html#report"'));
+  assert.match(words(terms), /personal project by Chris Zoller ?, with no ads and nothing for sale/);
+});
+
+test('the Sources sheet opens with the way to both pages, for phones too short to show the foot of the page', () => {
+  const sheet = page.slice(page.indexOf('<dialog id="sources"'), page.indexOf('id="source-list"'));
+  assert.ok(sheet.includes('<a href="methods.html">') && sheet.includes('<a href="about.html">'));
+});
+
+test('the limits are one list, shared by the app and the methods page', async () => {
+  const { LIMITS } = await import('../src/limits.js');
+  assert.ok(LIMITS.length >= 20);
+  for (const text of LIMITS) assert.ok(text.length > 40 && /[.”"]$/.test(text), text.slice(0, 50));
+  assert.ok(page.includes('<ul class="limits" id="limits"></ul>'), 'the app holds no copy of its own');
+  for (const file of ['main.js', 'page.js']) assert.match(read(`../src/${file}`), /fillLimits\(/, file);
+});
+
+test('a dataset is credited in one line, and each dataset appears once in the versions', async () => {
+  const { creditLine, datasetsOf, longDate } = await import('../src/manifest.js');
+  assert.equal(creditLine({ authors: 'Cao, X., Müller, R. D.', version: '2.4', license: 'CC BY 4.0' }), 'Cao, X., Müller, R. D. Version 2.4. License: CC BY 4.0.');
+  assert.equal(creditLine({ authors: 'Natural Earth', version: '', license: 'Public domain' }), 'Natural Earth. License: Public domain.');
+  assert.equal(longDate('2026-12-02'), '2 December 2026');
+  const once = datasetsOf([{ record: 'a', title: 'A' }, { record: 'b', title: 'B' }, { record: 'a', title: 'A' }]);
+  assert.deepEqual(once.map((d) => d.title), ['A', 'B']);
+});

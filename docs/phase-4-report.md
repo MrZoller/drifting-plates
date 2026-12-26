@@ -7,7 +7,7 @@ Phase 4 began on 25 December 2026. Its gate is that every accuracy and performan
 | 1 | A Share control, the globe's facing in the link, and named moments to jump to | Built |
 | 2 | Two guided stories: "Pangaea breaks apart" and "How we know" | Built |
 | 2b | Two more stories before launch: "Four futures" and "A sea across Texas" | Built |
-| 3 | The methods page, the About page, the footer credit and the licenses line | Not started |
+| 3 | The methods page, the About page, the footer credit and the licenses line | Built |
 | 4 | The accuracy checks run on the final data and wired into the build; the speed, device, browser and access passes | Not started |
 | 5 | Hosting: the site on Cloudflare, the data in R2 under a version number, first at a private address | Not started |
 | 6 | Going public: the repo, the contact address, the domain, a trademark search | Not started |
@@ -286,3 +286,56 @@ The first step says what the strip's colors mean, so on a phone under 780 points
 
 - A real phone, a screen reader, and a geoscientist's reading of the eight steps. A Texas geologist would be the right reader for this one.
 
+## Part 3: the methods page, the About page, and whose site this is
+
+The spec asks for one plain page with two halves, "How scientists know" and "How this site was made", and for a footer line that leads to a short About page. Both are built, as real pages of their own, so each has an address that can be linked to and read without the globe.
+
+![On a phone: the About page, the top of the methods page, and its list of versions](img/pages.webp)
+
+### What was built
+
+| Piece | What it does |
+| --- | --- |
+| `about.html` | Who makes the site and why, that it is a personal project on his own time, that it is independent of the researchers whose data it shows, that it has no ads and nothing for sale, how to get in touch, and where the code and the notice of licenses are. Written in the third person, like the About page of SA Zips |
+| `methods.html` | "How we know, and how this was made". The two halves the spec names, then what to keep in mind, the versions, a change log and how to report an error. A short list at the top jumps to each |
+| How scientists know | Five rows, one for each stretch of time, each led by the line the timeline draws under that stretch: solid, dashed, dotted, and the fork. Then the evidence in the order it was found: the shapes and the fossils, the sea floor, magnetism in continental rocks, deep time, the maps of land and sea, and the future. Each part names the page it rests on, and every one of those pages is already cited by a story |
+| How this site was made | The plate model run ahead of time with pyGPlates; what was checked and how; what each layer is made from; how much the relief is stretched; how the words were written; and what the site does with a visitor's location |
+| Generated, not typed | Three parts of the methods page are filled in when it loads, so they cannot drift from the app or the data. The layers and the versions come from the data bundle's manifest, the file the Sources sheet is built from. The limits are the Sources sheet's own list, which now lives in `site/src/limits.js` and is read by both |
+| Versions | Each dataset once, with its version, DOI, the date it was fetched and its license. The fetch dates are new in `phase0/sources.json`, and so are two version numbers the records give: 2 for the PALEOMAP maps and 1 for the scenario files |
+| The foot of the page | "A project by Chris Zoller", which leads to the About page, and "How we know, and how this was made". On the globe's page it is a second line under the credits. On the two reading pages it is followed by the terms |
+| The Sources sheet | It now opens with a line that leads to both pages, and ends with a new part, "Whose this is, and on what terms": a personal project with no ads and nothing for sale, code under MIT, writing under CC BY 4.0, each dataset under its own license, with links to the code and the notice of licenses, and the way to report an error |
+
+The reading pages are a sheet of paper on the same table: the card's paper, ink border, 3 px corners and hard shadow, the same two faces, and the site's name at the top left as the way back to the globe. They carry none of the globe's code. The longer of the two is about 15 kB compressed with its script and styles, plus the two font files.
+
+### Choices made on the way
+
+- **Pages, not sheets.** The Sources sheet is already long. A methods page needs an address of its own, so that an error report, a teacher or a search engine can point at it.
+- **A phone has no room for a footer.** On a phone under 830 points tall the line that says whose project this is leaves the foot of the globe's page, and on one under 780 the credits already did. So the Sources sheet opens with the way to both pages, and that is the route on most phones.
+- **The accuracy figure is dated.** "On 25 December 2026 the worst of 1,994 comparisons was 0.9 km" stays true whatever the data does later. The rule beside it, that a test fails past 10 km, is the one that holds from now on. A new test ties the page's relief figures, 34 and 22 to 36, to the pipeline's own constants.
+- **The page says how its words were written.** The site was built with an AI assistant working to its maker's direction, and the methods page says so under "How the words were written", beside what was checked. This line is the maker's to keep, reword or drop.
+- **A dataset's credit reads as a sentence.** The Sources sheet printed "Müller, R. D, version 2.4". It and the methods page now share one writer, and both print "Müller, R. D. Version 2.4. License: CC BY 4.0."
+
+### What is not live yet
+
+- `contact@driftingplates.com` is printed on both pages and does not exist yet. It is set up in part 6, with the domain.
+- The links to the code, the notice of licenses and "open an issue" lead to a private repository until part 6.
+- The change log says nothing has been corrected, which is true. It has no machinery: a correction is a line added to the page.
+
+### Found on the way
+
+- The spec's fourth honesty rule says explainers are checked against their references by a person. So far every sentence was checked against its page by the assistant that wrote it, and read by the site's maker on the preview. A person's check of each step against its source is still to do, and belongs with the expert read.
+- In a story on a phone between 780 and 830 points tall, the page ran up to 38 points past the screen at 360 points wide. The foot of the page now steps aside during a story below 830 points, which also gives the globe more room there.
+
+### Checked
+
+- 99 tests pass with the data bundle, ten of them new: the three pages and the build's list of them; the footer line on all three; what the About page must say; the methods page's six parts and the places its generated parts land; the relief figures against the pipeline; that every outside link on the methods page is one a story already cites, the site's own code, or the software it names; the Sources sheet's opening and closing lines; the shared limits; and the credit line.
+- Read again for this page: the U.S. Geological Survey on Wegener and on satellite measurement, the summary by Green, Davies and Duarte on which scenario they think most likely, and the Zenodo record for the PALEOMAP maps' version.
+- In a headless browser, both pages from 320 to 1,920 points wide with nothing running off the side, and no line of text much past 80 characters. A link into the methods page lands on its section after the generated parts have loaded. With the manifest missing, the page says so and still reads.
+- The globe's page with its new line at fifteen sizes from 360×780 to 1920×1080, in four to six states each, and all four stories at six phone sizes: never taller than the screen.
+- Keyboard: the name, the three page links and the jump list take focus in order, each with a visible ring.
+
+### Not checked
+
+- A real phone, a screen reader, and Safari. The mail link on a device with no mail app.
+- Whether the About page says what its subject wants said. It carries his name, so the wording is his to change.
+- The pages on the real host. On Cloudflare the addresses may lose their `.html`; the links between pages are relative and should follow, but that is for part 5.
