@@ -1,28 +1,33 @@
 {
  "asked": "this machine",
- "on": "2026-12-26",
+ "on": "2026-12-27",
  "how": "a rehearsal: the host's own tag, as it writes it on the site's own domain, added to each page; Cloudflare's script as served that day; every report stopped before it left",
  "the page counter": {
   "ran": true,
   "belongs here": true,
-  "reports": 7,
-  "reports read": 7,
+  "reports": 10,
+  "reports read": 10,
   "script version": [
    "2026.10.1"
   ],
   "pages it reported": [
-   "http://127.0.0.1:8799/",
-   "http://127.0.0.1:8799/about.html",
-   "http://127.0.0.1:8799/methods",
-   "http://127.0.0.1:8799/methods.html",
-   "http://127.0.0.1:8799/no-such-page"
+   "http://127.0.0.1:8787/",
+   "http://127.0.0.1:8787/about.html",
+   "http://127.0.0.1:8787/methods",
+   "http://127.0.0.1:8787/methods.html",
+   "http://127.0.0.1:8787/no-such-page"
   ],
   "the address changed with the page still open": 3,
   "reports sent while only the address changed": 0,
   "reports read as the page was left, with a place and time in its address": 1,
   "a page opened at a place and time was reported as": [
-   "http://127.0.0.1:8799/"
+   "http://127.0.0.1:8787/"
   ],
+  "reports from a page opened by a link from Share": 2,
+  "a page opened by a link from Share was reported as": [
+   "http://127.0.0.1:8787/"
+  ],
+  "reports from that page that hold the path the link arrived at": 0,
   "addresses with a place or time in them": [],
   "pieces of a place or time anywhere in a report": [],
   "wrong": [],
@@ -39,12 +44,147 @@
    "about.html opens": true,
    "methods opens": true,
    "the methods page fills in from the data": true,
-   "a wrong address shows the not-found page": true
+   "a wrong address shows the not-found page": true,
+   "a link from Share opens its view, and the address keeps it only after the # sign": true
   },
   "refused by the content policy": [],
   "requests to other hosts": [],
   "answers of 400 or more": [],
   "errors": [],
+  "passed": true
+ },
+ "links from Share": {
+  "links": [
+   {
+    "link": "at?t=90&p=29.424,-98.494&c=101&n=San%20Antonio",
+    "status": 200,
+    "kept": "no-store",
+    "security headers": true,
+    "the site's page": true,
+    "og:title": "San Antonio, 90 million years ago",
+    "og:description": "How the continents moved, and where they may go next.",
+    "og:url": "http://127.0.0.1:8787/at?t=90&p=29.424,-98.494&c=101&n=San%20Antonio",
+    "og:image": "http://127.0.0.1:8787/previews/42340826de73/past-80-1.jpg",
+    "og:image:alt": "A relief globe of the Earth about 80 million years ago, beside the words: Drifting Plates. How the continents moved, and where they may go next.",
+    "right": true
+   },
+   {
+    "link": "at?t=250&v=20,8",
+    "status": 200,
+    "kept": "no-store",
+    "security headers": true,
+    "the site's page": true,
+    "og:title": "The Earth 250 million years ago",
+    "og:description": "How the continents moved, and where they may go next.",
+    "og:url": "http://127.0.0.1:8787/at?t=250&v=20,8",
+    "og:image": "http://127.0.0.1:8787/previews/42340826de73/past-240-2.jpg",
+    "og:image:alt": "A relief globe of the Earth about 240 million years ago, beside the words: Drifting Plates. How the continents moved, and where they may go next.",
+    "right": true
+   },
+   {
+    "link": "at?t=-150&s=aurica&p=19.076,72.878&c=501&n=Mumbai",
+    "status": 200,
+    "kept": "no-store",
+    "security headers": true,
+    "the site's page": true,
+    "og:title": "Mumbai, 150 million years ahead",
+    "og:description": "One of four published scenarios, not a forecast. Aurica: The Atlantic and the Pacific both close, and a new ocean opens through Asia. One landmass forms near the equator.",
+    "og:url": "http://127.0.0.1:8787/at?t=-150&s=aurica&p=19.076,72.878&c=501&n=Mumbai",
+    "og:image": "http://127.0.0.1:8787/previews/42340826de73/aurica-150-3.jpg",
+    "og:image:alt": "A sketched globe of the Earth about 150 million years ahead in the Aurica scenario, beside the words: Drifting Plates. How the continents moved, and where they may go next.",
+    "right": true
+   },
+   {
+    "link": "at?t=700&p=51.507,-0.128&c=315&n=London",
+    "status": 200,
+    "kept": "no-store",
+    "security headers": true,
+    "the site's page": true,
+    "og:title": "London, 700 million years ago",
+    "og:description": "How the continents moved, and where they may go next. Positions this old are inferred from sparse evidence.",
+    "og:url": "http://127.0.0.1:8787/at?t=700&p=51.507,-0.128&c=315&n=London",
+    "og:image": "http://127.0.0.1:8787/previews/42340826de73/past-700-3.jpg",
+    "og:image:alt": "A relief globe of the Earth about 700 million years ago, beside the words: Drifting Plates. How the continents moved, and where they may go next.",
+    "right": true
+   }
+  ],
+  "pictures": {
+   "http://127.0.0.1:8787/previews/42340826de73/past-80-1.jpg": {
+    "status": 200,
+    "type": "image/jpeg",
+    "bytes": 52767,
+    "kept for": {
+     "header": "public, max-age=31536000, immutable",
+     "seconds": 31536000,
+     "immutable": true,
+     "never": false
+    },
+    "right": true
+   },
+   "http://127.0.0.1:8787/previews/42340826de73/past-240-2.jpg": {
+    "status": 200,
+    "type": "image/jpeg",
+    "bytes": 60991,
+    "kept for": {
+     "header": "public, max-age=31536000, immutable",
+     "seconds": 31536000,
+     "immutable": true,
+     "never": false
+    },
+    "right": true
+   },
+   "http://127.0.0.1:8787/previews/42340826de73/aurica-150-3.jpg": {
+    "status": 200,
+    "type": "image/jpeg",
+    "bytes": 65108,
+    "kept for": {
+     "header": "public, max-age=31536000, immutable",
+     "seconds": 31536000,
+     "immutable": true,
+     "never": false
+    },
+    "right": true
+   },
+   "http://127.0.0.1:8787/previews/42340826de73/past-700-3.jpg": {
+    "status": 200,
+    "type": "image/jpeg",
+    "bytes": 51968,
+    "kept for": {
+     "header": "public, max-age=31536000, immutable",
+     "seconds": 31536000,
+     "immutable": true,
+     "never": false
+    },
+    "right": true
+   }
+  },
+  "a link that says nothing": {
+   "status": 200,
+   "og:title": "Drifting Plates",
+   "og:image": "https://driftingplates.com/share.jpg",
+   "right": true
+  },
+  "with a slash after it": {
+   "status": 308,
+   "to": "http://127.0.0.1:8787/at?t=90",
+   "right": true
+  },
+  "sent to, not asked": {
+   "status": 405,
+   "right": true
+  },
+  "a picture from an older set": {
+   "status": 200,
+   "type": "image/jpeg",
+   "kept for": {
+    "header": "public, max-age=3600",
+    "seconds": 3600,
+    "immutable": false,
+    "never": false
+   },
+   "the one picture": true,
+   "right": true
+  },
   "passed": true
  },
  "passed": true

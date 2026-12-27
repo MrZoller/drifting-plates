@@ -246,7 +246,11 @@ test('the postcard pass: a picture for every view, saved as shown, and the page 
   const saved = pass.checks['save image and copy link'];
   assert.deepEqual(saved.saved.name, saved['the sheet showed'].name);
   assert.equal(saved.saved.bytes, saved['the sheet showed'].bytes, 'the file saved is the picture shown');
-  assert.equal(saved.copied, saved['the address']);
+  // the link handed over is the page's own view, carried before the # sign for the host to read, and it opens that view again
+  const [page, view] = saved['the address'].split('#');
+  assert.equal(saved.copied, `${page}at?${view}`);
+  assert.ok(view.startsWith('t=90&p=29.424,-98.494') && !saved.copied.includes('#'));
+  assert.deepEqual(saved['opening what was copied'], { address: saved['the address'], time: 90, place: 'San Antonio' });
   const own = pass.checks['a pin placed by location'];
   assert.ok(own['the pin is the device\'s own'] && !own.copied.includes('p='), 'a place found by device location stays out of the link');
   assert.match(own['the sheet says'], /Your location is not in it\. The picture does show your pin/);

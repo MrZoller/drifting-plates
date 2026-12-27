@@ -35,6 +35,16 @@ export function encodeLink({ age, pin, scenario = null, view = null, home = null
   return parts.length ? `#${parts.join('&')}` : '';
 }
 
+// The link Share hands over, for a page at `href` whose view encodeLink wrote as `hash`. It is the one
+// address that carries the view before the # sign, at /at?…, where the host can read it: that is what
+// lets an app the link is pasted into show a preview of that place and time (host/preview.js). The page
+// that opens from it moves the view back behind the # sign (arrive.js). A view that says nothing is the
+// site's plain address.
+export function shareAddress(href, hash) {
+  const state = String(hash).replace(/^#/, '');
+  return new URL(state ? `/at?${state}` : '/', href).href;
+}
+
 // Returns { age, scenario, pin, view } where age is a number or null (negative for a time ahead),
 // scenario is a scenario's key or null, pin is null or
 // { lat, lon, name (may be empty), plateId (a number or null) }, and view is null or { lon, lat, zoom }.
