@@ -183,7 +183,7 @@ test('the Share control opens a sheet with the link and the postcard, and puts t
   assert.match(still, /finally \{\s*Object\.assign\(globe\.view, view\);[\s\S]*globe\.resize\(r\.width, r\.height, pixelRatio\);[\s\S]*overlay\.resize\(r\.width, r\.height, pixelRatio\);/, 'whatever happens, the globe is back at its size and facing');
   // a postcard is of one moment: opening the sheet stops time, and the picture waits for the frame to come to rest
   assert.match(main, /function openShare\(\) \{\s*if \(state\.playing\) stopPlaying\(\);/);
-  assert.match(main, /const atRest = !state\.playing && state\.age === state\.target && !mapsEasing/);
+  assert.match(main, /const atRest = !moving && !state\.playing && state\.age === state\.target && sketch\.shown === wantSketch && \(Boolean\(state\.pin\) \|\| !viewMoving\);/);
   // a pin placed by location: the sheet says the link leaves it out and the picture does not
   assert.match(main, /Your location is not in it\. The picture does show your pin, and it goes only where you send it\./);
 });
@@ -198,4 +198,38 @@ test('the keys that move time yield to every sheet, the Share sheet with them', 
   assert.ok(onKey.indexOf("dialog[open]") < onKey.indexOf('stepTime('), 'the sheet is asked about before any key moves time');
   assert.equal((main.match(/showModal\(\)/g) ?? []).length >= 4, true, 'every sheet is opened as a modal dialog, which is what the test above looks for');
   assert.equal(/\.show\(\)/.test(main), false);
+});
+
+test('a postcard on show is made again whenever the page asks for a frame, and time does not start under the sheet', () => {
+  const main = fs.readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
+  const body = (name) => {
+    const from = main.indexOf(`function ${name}(`);
+    assert.ok(from >= 0, name);
+    return main.slice(from, main.indexOf('\n}\n', from));
+  };
+  // One rule in one place: no arrival of late data has to remember the postcard.
+  assert.match(body('requestFrame'), /card\.fresh = false;/);
+  assert.ok(main.indexOf('const card = {') < main.indexOf('function requestFrame('), 'the card exists before anything can ask for a frame');
+  assert.equal((main.match(/card\.fresh = false/g) ?? []).length, 3, 'the rule, a frame that is not at rest, and the sheet opening: nowhere else');
+  // The loop's own next frame, asked for because something is still moving, is not a change to the picture.
+  assert.doesNotMatch(body('nextFrame'), /card\./);
+  assert.match(main, /if \(moving \|\| viewMoving\) nextFrame\(\);/);
+  // The camera is told apart from the picture: a postcard of a pinned place faces the pin and does not wait for it.
+  assert.match(main, /const atRest = !moving && [^;]*\(Boolean\(state\.pin\) \|\| !viewMoving\);/);
+  for (const turn of ['controls.step(dt)', 'state.flight && stepFlight(dt)']) assert.ok(main.includes(`if (${turn}) viewMoving = true;`), turn);
+  // One postcard is drawn at a time, and one overtaken while it was drawn is shown but not handed over.
+  assert.match(main, /if \(atRest && !card\.fresh && !card\.busy\) \{/);
+  const make = body('makePostcard');
+  assert.ok(make.indexOf('if (!card.fresh) return;') > make.indexOf('el.postcard.src = card.url;') && make.indexOf('if (!card.fresh) return;') < make.indexOf('card.file = new File('));
+  assert.match(make, /finally \{\s*card\.busy = false;\s*if \(card\.open && !card\.fresh\) nextFrame\(\);/);
+  // A postcard that no longer matches the page cannot be saved while the next is drawn.
+  assert.match(main, /if \(!card\.fresh && card\.file\) holdPostcard\(\);/);
+  assert.match(body('holdPostcard'), /card\.file = null;[\s\S]*disabled = true;/);
+  assert.match(body('savePostcard'), /if \(!file\) return;/);
+  // Time: a run set up before the sheet opened is dropped, and the untouched globe's turn holds still.
+  const play = body('play');
+  assert.ok(play.indexOf('if (card.open) return;') >= 0 && play.indexOf('if (card.open) return;') < play.indexOf('touched()'), 'before play does anything else');
+  assert.match(main, /if \(state\.idle && !reducedMotion\.matches && !card\.open\) \{/);
+  // The region under a place's name arrives late without a frame of its own.
+  assert.match(body('fillContext'), /if \(card\.open\) requestFrame\(\);/);
 });

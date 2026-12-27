@@ -114,6 +114,8 @@ const sea = new Sea(DATA);
 const paleo = new Paleo(DATA, () => { globe?.setAge(state.age); requestFrame(); });
 let frameRequested = false;
 let lastTime = 0;
+// The Share sheet's postcard. fresh: the one on show is of the picture as it now is.
+const card = { open: false, fresh: false, busy: false, making: 0, file: null, url: null, words: null, fits: null, held: false };
 let drawnAge = NaN;
 let slowFrames = 0;
 let pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
@@ -291,7 +293,17 @@ function stepAhead(dt) {
 
 // ---------- frame loop ----------
 
+// Asks for a frame because something has changed: a press, a turn, data that has arrived.
 function requestFrame() {
+  // Under the Share sheet nothing can be pressed, so what has changed is data arriving late: a map, the
+  // outlines, a place's record or its name. A postcard on show is of the picture before, so it is made
+  // again from the frame to come. No arrival has to remember to say so.
+  card.fresh = false;
+  nextFrame();
+}
+
+// Asks for a frame because the one being drawn has something still moving. That alone changes no postcard.
+function nextFrame() {
   if (!frameRequested) {
     frameRequested = true;
     requestAnimationFrame(frame);
@@ -306,6 +318,7 @@ function frame(time) {
   const dt = Math.min(0.25, lastTime ? (time - lastTime) / 1000 : 0.016);     // on a slow device time keeps its pace and the picture steps
   lastTime = time;
   let moving = false;
+  let viewMoving = false;        // the camera, which a postcard of a pinned place does not wait for: it faces the pin
 
   if (state.playing) {
     // From today to the fork is a short step on this timeline, and the globe changes from a model to a
@@ -341,12 +354,13 @@ function frame(time) {
     el.whenPeriod.classList.toggle('moving', timeMoving);
   }
 
-  if (controls.step(dt)) moving = true;
-  if (state.idle && !reducedMotion.matches) {
+  if (controls.step(dt)) viewMoving = true;
+  // The slow turn of a globe nobody has touched yet. It holds still under the Share sheet, which is of one view.
+  if (state.idle && !reducedMotion.matches && !card.open) {
     globe.view.lon = ((globe.view.lon + 2.4 * dt + 540) % 360) - 180;
     moving = true;
   }
-  if (state.flight && stepFlight(dt)) moving = true;
+  if (state.flight && stepFlight(dt)) viewMoving = true;
 
   if (state.age !== drawnAge) {
     const past = Math.max(0, state.age);        // ahead of today the plates stay where they are today, under the sketch
@@ -385,14 +399,14 @@ function frame(time) {
     // Coming back to a place found by device location, as after a story has turned the globe elsewhere,
     // makes the facing private again from the first frame of the move.
     if (state.pin.personal) state.viewPrivate = true;
-    if (easeView(lon, Math.max(-70, Math.min(70, lat * 0.85)), dt, 0.4)) moving = true;
+    if (easeView(lon, Math.max(-70, Math.min(70, lat * 0.85)), dt, 0.4)) viewMoving = true;
     else if (!state.pin.personal) state.viewPrivate = false;      // at rest on a place that was named: the facing says nothing private now
   } else if (state.follow && !state.pin && !state.flight && wasAhead && ahead.turns) {
     // With no pin to follow, a run ahead of today keeps land in view. When the continents drift out
     // of sight the globe comes round, slowly, to where it will see the most land when the run ends.
     if (state.playing && landAway && !state.landTarget) state.landTarget = landView(ahead.data, turnsAt(Math.max(0, -state.end)));
     if (state.landTarget) {
-      if (easeView(state.landTarget[0], state.landTarget[1], dt, 1.1, 0.5)) moving = true;       // near enough: this is a view, not a mark to hit
+      if (easeView(state.landTarget[0], state.landTarget[1], dt, 1.1, 0.5)) viewMoving = true;       // near enough: this is a view, not a mark to hit
       else state.landTarget = null;
     }
   } else state.landTarget = null;
@@ -421,11 +435,13 @@ function frame(time) {
     setReadout(now);
   }
   if (card.open) {
-    // The postcard is made from a frame in which time and the maps have come to rest, and made again
-    // if anything moves while the sheet is open: a map that arrives late, or a pin still gliding.
-    const atRest = !state.playing && state.age === state.target && !mapsEasing && !platesEasing && !aheadMoving && sketch.shown === wantSketch && !state.flight;
+    // The postcard is made from a frame in which the picture has come to rest: time, the maps, a pin still
+    // gliding. With no pin it shows the globe as the visitor has it turned, so it waits for the camera too.
+    // It is made again from the next such frame if anything has asked for one since (requestFrame).
+    const atRest = !moving && !state.playing && state.age === state.target && sketch.shown === wantSketch && (Boolean(state.pin) || !viewMoving);
     if (!atRest) card.fresh = false;
-    else if (!card.fresh) {
+    if (!card.fresh && card.file) holdPostcard();       // the one on show is of the picture before, and is not to be saved
+    if (atRest && !card.fresh && !card.busy) {      // one at a time: a postcard being drawn is finished and shown before the next is begun
       card.fresh = true;
       makePostcard(now, over);
     }
@@ -433,11 +449,11 @@ function frame(time) {
   if (!pastAsked && (state.age > 0 || state.target > 0)) wantPast();
 
   // If frames run slow while things move, draw at a lower resolution once, and stay there.
-  if (moving && dt > 0.04 && pixelRatio > 1 && (slowFrames += 1) > 20) {
+  if ((moving || viewMoving) && dt > 0.04 && pixelRatio > 1 && (slowFrames += 1) > 20) {
     pixelRatio = 1;
     resize();
   }
-  if (moving) requestFrame();
+  if (moving || viewMoving) nextFrame();
   else {
     lastTime = 0;
     saveLink();
@@ -725,6 +741,10 @@ function cancelFlight() {
 // through: the run does not rest at the fork or at Pangaea on its way, because where it is going was
 // asked for by name: a scenario, or a named moment. moment: that moment, whose line is shown on arriving.
 function play(direction, { stopAt = null, rate = null, through = false, moment = null } = {}) {
+  // Under the Share sheet time stands still. Nothing on the page can be pressed there, so a run that starts
+  // is one set up before the sheet opened: the run that follows the camera to a place just picked, or one
+  // that was waiting for the scenarios to load. It is dropped, not put off: the visitor chose to share this moment.
+  if (card.open) return;
   touched();
   if (!storyCall) {
     cancelFlight();
@@ -1183,8 +1203,7 @@ function attachSea() {
       read();
       drawSea();
       setReadout(pinNow());
-      card.fresh = false;                        // a postcard on show was drawn without the record: draw it again
-      requestFrame();
+      requestFrame();                            // a postcard on show was drawn without the record
     }).catch(() => {});                          // without the grid the site works as before, with no strip
   }
   drawSea();
@@ -1274,8 +1293,7 @@ function nameLater(pin, lat, lon) {
     Object.assign(pin, { name, subject, context });
     el.pinName.textContent = name;
     el.pinWhere.textContent = context;
-    drawnAge = NaN;          // the readout's sentence and the tag on the globe both name the pin
-    card.fresh = false;      // and so does a postcard on show
+    drawnAge = NaN;          // the readout's sentence and the tag on the globe both name the pin, and so does a postcard
     requestFrame();
   }).catch(() => {});
 }
@@ -1300,6 +1318,7 @@ function fillContext() {
   if (!near) return;
   pin.context = placeLabel(near.place);
   el.pinWhere.textContent = pin.context;
+  if (card.open) requestFrame();        // the postcard carries the region under the place's name
 }
 
 // ---------- camera ----------
@@ -1788,7 +1807,6 @@ function buildSources(sources) {
 
 // The postcard on show: `fresh` once it matches the frame on screen, `making` counts the tries so
 // that a slow one cannot overwrite a later one.
-const card = { open: false, fresh: false, making: 0, file: null, url: null, words: null, fits: null };
 
 // A phone or tablet hands a link or a picture to its own share sheet. Anything else copies or downloads.
 const handsOver = (data) => window.matchMedia('(pointer: coarse)').matches && Boolean(navigator.share) && (!navigator.canShare || navigator.canShare(data));
@@ -1811,11 +1829,20 @@ function openShare() {
   requestFrame();
 }
 
+// The postcard on show no longer matches the page. It stays in view until the next one is drawn, but cannot be saved.
+function holdPostcard() {
+  card.file = null;
+  card.held ||= document.activeElement === el.savePostcard;       // the button gets the focus back with its picture
+  el.savePostcard.disabled = true;
+}
+
 function closeShare() {
   card.open = false;
   card.making += 1;
   card.file = null;
+  card.held = false;
   card.words = null;
+  requestFrame();        // the globe's slow turn, if it was waiting, goes on
   if (card.url) URL.revokeObjectURL(card.url);
   card.url = null;
   el.postcard.removeAttribute('src');
@@ -1869,32 +1896,44 @@ function wordsNow(now) {
 async function makePostcard(now, over) {
   const turn = (card.making += 1);
   const current = () => card.open && turn === card.making;
-  const words = wordsNow(now);
-  let still = null;
+  card.busy = true;
   try {
-    still = stillOfGlobe(now, over);
-  } catch {
-    still = null;       // the card is still worth having without the globe beside it
+    const words = wordsNow(now);
+    let still = null;
+    try {
+      still = stillOfGlobe(now, over);
+    } catch {
+      still = null;       // the card is still worth having without the globe beside it
+    }
+    await Promise.all(FACES.map((face) => document.fonts.load(face))).catch(() => {});
+    if (!current()) return;
+    const canvas = document.createElement('canvas');
+    card.fits = drawPostcard(canvas, words, still, 2).fits;
+    card.words = words;
+    const blob = await new Promise((done) => { canvas.toBlob(done, 'image/jpeg', 0.92); });
+    if (!current()) return;
+    if (!blob) {
+      el.postcardWait.textContent = 'The postcard could not be drawn on this device. The link still works.';
+      return;
+    }
+    if (card.url) URL.revokeObjectURL(card.url);
+    card.url = URL.createObjectURL(blob);
+    el.postcard.src = card.url;
+    el.postcard.alt = words.alt;
+    el.postcard.hidden = false;
+    el.postcardWait.hidden = true;
+    // If the page has changed while this one was being drawn, it is shown, since it is nearer the page than
+    // what was there, but it is not handed over: the next one, begun below, will be.
+    if (!card.fresh) return;
+    card.file = new File([blob], words.file, { type: 'image/jpeg' });
+    el.savePostcard.disabled = false;
+    // The focus goes back to the button it was taken from, unless the visitor has since put it somewhere else.
+    if (card.held && [document.body, el.shareSheet, el.savePostcard, null].includes(document.activeElement)) el.savePostcard.focus();
+    card.held = false;
+  } finally {
+    card.busy = false;
+    if (card.open && !card.fresh) nextFrame();       // something changed meanwhile: the frame to come makes the next one
   }
-  await Promise.all(FACES.map((face) => document.fonts.load(face))).catch(() => {});
-  if (!current()) return;
-  const canvas = document.createElement('canvas');
-  card.fits = drawPostcard(canvas, words, still, 2).fits;
-  card.words = words;
-  const blob = await new Promise((done) => { canvas.toBlob(done, 'image/jpeg', 0.92); });
-  if (!current()) return;
-  if (!blob) {
-    el.postcardWait.textContent = 'The postcard could not be drawn on this device. The link still works.';
-    return;
-  }
-  if (card.url) URL.revokeObjectURL(card.url);
-  card.url = URL.createObjectURL(blob);
-  card.file = new File([blob], words.file, { type: 'image/jpeg' });
-  el.postcard.src = card.url;
-  el.postcard.alt = words.alt;
-  el.postcard.hidden = false;
-  el.postcardWait.hidden = true;
-  el.savePostcard.disabled = false;
 }
 
 // Hands the link to this view to the visitor: the share sheet on a phone or tablet, the clipboard elsewhere.

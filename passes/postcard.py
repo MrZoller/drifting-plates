@@ -18,6 +18,11 @@ What it checks:
 6. Opening the sheet stops time, and a postcard made later is of the later time.
 7. The sheet fits phones upright and on their side, and computers, without scrolling.
 8. Escape closes the sheet, the focus goes back to Share, and the picture is let go of.
+9. The keys that move time on the page do nothing under the sheet, wherever the focus is.
+10. The postcard keeps up with the page. Left alone it is drawn once. If a map of the age on screen
+    arrives after the sheet has opened, with no easing to give it away (reduced motion), the postcard
+    is drawn again and matches one made afresh. A run that was set to follow the camera to a place
+    just picked does not start under the sheet. The slow turn of an untouched globe holds still.
 
 What it cannot see: a phone's own share sheet, which is where "Save image" goes on a phone or
 tablet. A headless browser has none, so this tries the download that other devices get. Whether
@@ -25,6 +30,7 @@ the picture then lands in a phone's photos is for a person with a phone.
 
 Usage: python3 passes/postcard.py [--built]
 """
+import re
 import sys
 
 from playwright.sync_api import sync_playwright
@@ -220,6 +226,139 @@ def one_moment(browser, base):
     return out
 
 
+HASH = """async () => { const b = new Uint8Array(await window.driftingPlates.postcard.file.arrayBuffer()); const d = await crypto.subtle.digest('SHA-256', b);
+  return Array.from(new Uint8Array(d)).map((x) => x.toString(16).padStart(2, '0')).join('').slice(0, 16); }"""
+# keeps a small copy of the globe's half of the postcard on show, to compare with a later one
+KEEP = """async (name) => { const bmp = await createImageBitmap(window.driftingPlates.postcard.file); const c = document.createElement('canvas'); c.width = 120; c.height = 63;
+  const x = c.getContext('2d'); x.drawImage(bmp, 0, 0, 120, 63); (window.keptForThePass ??= {})[name] = x.getImageData(0, 0, 55, 63).data; return true; }"""
+APART = """([a, b]) => { const p = window.keptForThePass[a], q = window.keptForThePass[b]; let sum = 0, n = 0;
+  for (let i = 0; i < p.length; i += 4) { sum += Math.abs(p[i] - q[i]) + Math.abs(p[i + 1] - q[i + 1]) + Math.abs(p[i + 2] - q[i + 2]); n += 3; } return Math.round(sum / n * 100) / 100; }"""
+MADE = 'window.driftingPlates.postcard.making'
+
+
+def settled(page, quiet=1500, limit=20000):
+    """Waits until no postcard has been made for a while, and says how many had been by then."""
+    last, since, waited = page.evaluate(MADE), 0, 0
+    while since < quiet and waited < limit:
+        page.wait_for_timeout(250)
+        waited += 250
+        now = page.evaluate(MADE)
+        since = since + 250 if now == last and page.evaluate("!!window.driftingPlates.postcard.file") else 0
+        last = now
+    return last
+
+
+def keeps_up(browser, base):
+    out = {}
+    # ---- left alone, the postcard is drawn once
+    ctx = browser.new_context(viewport={'width': 1280, 'height': 800})
+    page = ctx.new_page()
+    page.goto(base + f'#t=90&{PIN}')
+    ready(page)
+    page.wait_for_timeout(4000)        # every map of this age is in, and the globe has come to rest
+    drawn = open_share(page)
+    first = {'made': page.evaluate(MADE), 'picture': page.evaluate(HASH)}
+    page.wait_for_timeout(3000)
+    after = {'made': page.evaluate(MADE), 'picture': page.evaluate(HASH)}
+    out['left alone'] = {'drawn': drawn, 'when it appeared': first, 'three seconds on': after, 'passed': drawn and first == after}
+    ctx.close()
+
+    # ---- a map that arrives after the sheet has opened, with nothing easing to give it away
+    ctx = browser.new_context(viewport={'width': 1280, 'height': 800}, reduced_motion='reduce')
+    page = ctx.new_page()
+    held, let_go = [], []
+    page.route(re.compile(r'/paleo-\d+\.webp'), lambda route: route.continue_() if let_go else held.append(route))
+    page.goto(base + '#t=250&v=20,8')
+    ready(page)
+    page.wait_for_timeout(2000)
+    waiting = len(held)
+    drawn = open_share(page)
+    page.wait_for_timeout(800)
+    early = {'made': page.evaluate(MADE), 'picture': page.evaluate(HASH)}
+    page.evaluate(KEEP, 'early')
+    let_go.append(True)
+    for route in held:
+        route.continue_()
+    made = settled(page)
+    late = {'made': made, 'picture': page.evaluate(HASH), 'save image can be pressed': page.evaluate("!document.getElementById('save-postcard').disabled")}
+    page.evaluate(KEEP, 'late')
+    page.keyboard.press('Escape')
+    page.wait_for_timeout(400)
+    open_share(page)
+    settled(page, quiet=1000)
+    page.evaluate(KEEP, 'afresh')
+    apart = {'the early one from the late one': page.evaluate(APART, ['early', 'late']), 'the late one from one made afresh': page.evaluate(APART, ['late', 'afresh'])}
+    out['a map that arrives late'] = {
+        'maps still on their way when the sheet opened': waiting, 'drawn before they came': drawn, 'before': early, 'after': late, 'how far apart the globes are, of 255': apart,
+        'passed': bool(waiting and drawn and late['made'] > early['made'] and late['picture'] != early['picture'] and late['save image can be pressed']
+                       and apart['the early one from the late one'] > 3 and apart['the late one from one made afresh'] < 0.5),
+    }
+    ctx.close()
+
+    # ---- the run that follows the camera to a place just picked does not start under the sheet
+    ctx = browser.new_context(viewport={'width': 1280, 'height': 800})
+    page = ctx.new_page()
+    page.goto(base)
+    ready(page)
+    page.wait_for_timeout(1500)
+    page.fill('#place', 'San Antonio')
+    page.wait_for_timeout(1500)
+    page.keyboard.press('Enter')
+    page.wait_for_function('window.driftingPlates.state.flight && window.driftingPlates.state.pin', timeout=5000)
+    # Pressed from inside the page, in the same breath as the look at the camera: a click sent from outside can land after the camera has arrived.
+    on_its_way = page.evaluate("() => { const flying = Boolean(window.driftingPlates.state.flight) && !window.driftingPlates.state.playing; document.getElementById('share').click(); return flying; }")
+    samples = []
+    for _ in range(8):
+        page.wait_for_timeout(500)
+        samples.append(page.evaluate('[window.driftingPlates.state.playing, window.driftingPlates.state.target]'))
+    made = settled(page)        # the page is young: the place's record and the maps arrive, and each has the postcard drawn again
+    samples.append(page.evaluate('[window.driftingPlates.state.playing, window.driftingPlates.state.target]'))
+    shown = page.evaluate("({ drawn: !document.getElementById('postcard').hidden, when: window.driftingPlates.postcard.words && window.driftingPlates.postcard.words.when, title: window.driftingPlates.postcard.words && window.driftingPlates.postcard.words.title, save: !document.getElementById('save-postcard').disabled })")
+    page.keyboard.press('Escape')
+    page.wait_for_timeout(1500)
+    closed = page.evaluate('[window.driftingPlates.state.playing, window.driftingPlates.state.target]')
+    out['a run that was to follow'] = {
+        'the camera was on its way when Share was pressed': on_its_way, 'time under the sheet, each half second': samples, 'postcards made by the time the page had everything': made,
+        'the postcard': shown, 'after the sheet closed': closed,
+        'passed': on_its_way and all(s == [0, 0] for s in samples) and shown == {'drawn': True, 'when': 'Today', 'title': 'San Antonio', 'save': True} and closed == [0, 0],
+    }
+    ctx.close()
+
+    # ---- the slow turn of a globe nobody has touched holds still under the sheet, and goes on after
+    ctx = browser.new_context(viewport={'width': 1280, 'height': 800}, permissions=['clipboard-read', 'clipboard-write'])
+    page = ctx.new_page()
+    page.goto(base)
+    ready(page)
+    page.wait_for_timeout(1500)
+    lon = 'window.driftingPlates.globe.view.lon'
+    def turned(ms=700):
+        a = page.evaluate(lon)
+        page.wait_for_timeout(ms)
+        return round(abs(page.evaluate(lon) - a), 3)
+    before = turned()
+    drawn = open_share(page)
+    under = turned()
+    # The page is still young, so maps and outlines may yet arrive and each has the postcard drawn again. Once they are in, it is left alone.
+    made = [settled(page, quiet=2500)]
+    page.wait_for_timeout(2500)
+    made.append(page.evaluate(MADE))
+    still = turned()
+    page.click('#share-link')
+    page.wait_for_timeout(300)
+    copied = page.evaluate('navigator.clipboard.readText()')
+    page.keyboard.press('Escape')
+    page.wait_for_timeout(300)
+    after = turned()
+    out['a globe nobody has touched'] = {
+        'degrees turned in 0.7 s': {'before': before, 'under the sheet': under, 'under the sheet, later': still, 'after': after}, 'drawn': drawn,
+        'postcards made, once the page had everything and 2.5 s on': made, 'the link copied': copied,
+        'passed': drawn and before > 0.5 and under == 0 and still == 0 and after > 0.5 and made[0] == made[1] and '#' not in copied,
+    }
+    ctx.close()
+    out['passed'] = all(v['passed'] for v in out.values())
+    return out
+
+
 def fits_screens(browser, base):
     rows = []
     for kind, w, h in SCREENS:
@@ -254,6 +393,7 @@ if __name__ == '__main__':
             'save image and copy link': handing_over(browser, base),
             'a pin placed by location': by_location(browser, base),
             'one moment, and the sheet closes cleanly': one_moment(browser, base),
+            'the postcard keeps up with the page': keeps_up(browser, base),
             'the sheet fits the screen': fits_screens(browser, base),
         }
         browser.close()

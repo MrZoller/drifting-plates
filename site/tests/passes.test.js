@@ -261,6 +261,26 @@ test('the postcard pass: a picture for every view, saved as shown, and the page 
     assert.match(after.link, /t=\d/, 'and the link compared is the one the page wrote once time had stopped');
   }
   assert.deepEqual(moment['after Escape'], { open: false, focus: 'share', src: null, file: null });
+  const keeps = pass.checks['the postcard keeps up with the page'];
+  assert.deepEqual(keeps['left alone']['when it appeared'], keeps['left alone']['three seconds on'], 'left alone, the postcard is drawn once');
+  const late = keeps['a map that arrives late'];
+  assert.ok(late['maps still on their way when the sheet opened'] >= 1 && late['drawn before they came'], 'the sheet was opened before the maps of that age were in');
+  assert.ok(late.after.made > late.before.made && late.after.picture !== late.before.picture, 'the postcard is drawn again when they come, though nothing eases');
+  assert.ok(late['how far apart the globes are, of 255']['the early one from the late one'] > 3, 'and it is a different picture');
+  assert.ok(late['how far apart the globes are, of 255']['the late one from one made afresh'] < 0.5, 'the same as one made once everything is in');
+  assert.ok(late.after['save image can be pressed']);
+  const run = keeps['a run that was to follow'];
+  assert.ok(run['the camera was on its way when Share was pressed']);
+  assert.ok(run['time under the sheet, each half second'].length >= 8 && run['time under the sheet, each half second'].every(([playing, age]) => playing === 0 && age === 0), 'time does not start under the sheet');
+  assert.deepEqual(run['the postcard'], { drawn: true, when: 'Today', title: 'San Antonio', save: true });
+  assert.deepEqual(run['after the sheet closed'], [0, 0], 'and the run is dropped, not put off');
+  const idle = keeps['a globe nobody has touched'];
+  const turn = idle['degrees turned in 0.7 s'];
+  assert.ok(turn.before > 0.5 && turn['under the sheet'] === 0 && turn['under the sheet, later'] === 0 && turn.after > 0.5, 'the slow turn holds still under the sheet and goes on after');
+  const [once, later] = idle['postcards made, once the page had everything and 2.5 s on'];
+  assert.equal(once, later);
+  assert.ok(!idle['the link copied'].includes('#'), 'the link from an untouched page is still the bare address');
+  assert.ok(keeps.passed);
   const screens = pass.checks['the sheet fits the screen'];
   assert.ok(screens.rows.length >= 9 && screens.rows.every((r) => r.fits && r.scrolls <= 1), 'the sheet needs no scrolling on any screen measured');
   assert.ok(screens.rows.some((r) => r.kind === 'phone on its side'));
