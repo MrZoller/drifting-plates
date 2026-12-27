@@ -278,6 +278,12 @@ test('the host pass found the site served as these files say', () => {
     assert.equal(c['plain http'].passed, null, 'away from the site\'s own domain, what plain HTTP answers is only recorded');
   }
   assert.ok(c['found and shared'].passed, 'each page names its official address and the picture for shared links, and both are there');
+  // links copied from Share, asked of the host the way an app that shows previews asks
+  const shared = c['links from Share'];
+  assert.equal(shared.passed, true);
+  assert.deepEqual(shared.links.map((l) => l['og:title']), ['San Antonio, 90 million years ago', 'The Earth 250 million years ago', 'Mumbai, 150 million years ahead', 'London, 700 million years ago']);
+  assert.ok(shared.links.every((l) => l.right && l.kept === 'no-store' && l['security headers']), 'each answered with the page, its security headers, and never kept');
+  assert.ok(Object.values(shared.pictures).length >= 4 && Object.values(shared.pictures).every((p) => p.right), 'and each picture was there');
   assert.equal(c['search engines']['this address should be'], record.asked === 'driftingplates.com' ? 'findable' : record.asked === 'a workers.dev address' ? 'kept out of search engines' : c['search engines']['this address should be']);
   if (c['the first visit'].ran) assert.ok(c['the first visit']['on the wire, MB'] <= c['the first visit']['budget, MB']);
   if (c['in a browser'].ran) {
@@ -291,11 +297,16 @@ test('the host pass found the site served as these files say', () => {
       assert.equal(counter['reports sent while only the address changed'], 0);
       assert.ok(counter['reports read as the page was left, with a place and time in its address'] >= 1);
       assert.deepEqual(counter['pieces of a place or time anywhere in a report'], []);
+      // a page opened by a link from Share, on the site's own domain, with the host's own way of adding the counter
+      assert.deepEqual(counter['a page opened by a link from Share was reported as'], ['https://driftingplates.com/'], 'it is reported as the front page');
+      assert.ok(counter['reports from a page opened by a link from Share'] >= 2, 'as it opened, and as it was left');
+      assert.equal(counter['reports from that page that hold the path the link arrived at'], 0);
     } else {
       assert.equal(counter.ran, false, 'the page counter runs only on the site\'s own domain');
       assert.deepEqual(record.not_run, ['plain http', 'the page counter'], 'and away from it, that check is recorded as not run, not as passed');
     }
     assert.deepEqual(counter['addresses with a place or time in them'], [], 'and is never told the place or the time');
+    assert.equal(c['in a browser'].steps['a link from Share opens its view, and the address keeps it only after the # sign'], true);
   }
 });
 
