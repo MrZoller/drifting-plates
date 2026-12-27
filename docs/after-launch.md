@@ -190,7 +190,7 @@ The choice of what to measure against was put to Chris, with these numbers: the 
 - **None ahead of today.** The scenarios give positions and nothing to measure them against.
 - **None in the plates view.** Its streaks are drawn against the spin axis like the rest of the globe, and a speed against the mantle beside them would put two yardsticks in one picture.
 - **The first sentence always names the yardstick**, because a short screen shows it alone.
-- **A short screen shows less.** Each line of the card is a line the globe gives up, or one that pushes the card's buttons out of sight. Where the card sits under the globe, the second sentence is dropped under 820 px of height and the whole line under 650 px. Where the card sits beside the globe, the two heights are 650 px and 480 px.
+- **The card shows as much as it has room for.** Both sentences, the speed alone, or neither. The page measures it: the most that fits without the card running past its box, where its buttons would be out of sight, or the page running past the screen. It is fitted again whenever the card's words, its buttons or its box change.
 - **A guard against a lurch.** Where a model had a plate move faster than 20 cm a year, the card would give the distance and leave the speed out. This model never does: on a grid of every 5°, at every million years, the fastest of 292,649 place-moments is 17.6 cm a year, on the Indian plate 67 million years ago.
 
 ### Decided on the way
@@ -206,8 +206,8 @@ The choice of what to measure against was put to Chris, with these numbers: the 
 - **The travel test, a fifth accuracy check in the build.** pyGPlates measures the same places' paths in the mantle-frame model itself, with no use of the table, and the site's own code must agree. 452 of the build's 500 test places are compared. The rest sit on plates only the globe's model has, on ground under 10 million years old, or so near a plate's edge that the site's outlines put them on the neighbor. Of 2,416 distances the worst is 2.3 km out, where the limit is 10 km or half a percent. Of 1,635 speeds the worst is 0.03 cm a year out, where the limit is 0.1 (`pipeline/results/accuracy.json`).
 - **Tests.** 11 in `site/tests/travel.test.js`: the table's blend; the measuring, on a made-up plate whose path is known; where the numbers stop; each sentence and its rounding; six places from the site's own data; the card's markup and the screen rules; the credit in Sources. They also hold the methods page's examples to the data.
 - **Against a measured speed, loosely.** The card gives Sydney about 7 cm a year, and Geoscience Australia gives Australia's plate about seven from satellite positioning. Satellites do not measure against the mantle, so this shows the size is right and no more.
-- **Every screen.** The device pass now measures the card once the line has been decided, and records what each screen shows. 540 views on 36 screens, with every story walked on phones; three common phone sizes were added (360 by 800, 375 by 812, 393 by 852). The page fits in every view, and the card scrolls inside itself nowhere it did not before. A first version let the pinned card scroll on three phones between 740 px and 780 px tall, and on a 932 by 430 screen; the pass found it, and the heights above are the fix.
-- **While time runs.** The card's lines change as time moves, and the globe takes what height is left. From today back to 250 million years on a 390 by 844 phone the globe changed height three times with the line and three without; on 360 by 800, four times against two.
+- **Every screen.** The device pass now waits for the line, records what each view shows of it, and fails a view if the line shows while the card or the page runs over, or if the page chose less than would have fitted. It walks every story on phones, and has a view for the longest line there is, young ground at today. Beside it, 99 page sizes were measured at four moments each, among them every 10 or 20 px of height from 640 to 844 at six phone widths: the line never shows with the card or the page run over.
+- **While time runs.** From today back to 250 million years, sampled about 60 times on four screens: the card never ran over. On a 390 by 664 page, an iPhone's in its browser, both sentences show all the way to 180 million years.
 - **The other passes.** Speed: the first visit is the size it was, 2.18 MB against a budget of 2.5, because the table is fetched with the first pin. Access, browsers, taps and the postcard all pass.
 - **On the host.** The host pass on Cloudflare's local server, with the new data folder (`passes/results/host.json`). Then on Cloudflare's own build of the branch: every check that applies there passes, the table arrives marked to be kept for a year like the rest of the data, and the card reads right in three views opened there. That run's record is not kept, because it holds the build's address.
 
@@ -217,6 +217,14 @@ The choice of what to measure against was put to Chris, with these numbers: the 
 - **A real phone.** The screens are a headless browser's.
 - **Speeds against a set of measured ones.** One published figure was compared, loosely. A table of satellite speeds, turned into the same frame, would be a real check.
 - **A question for the reviewer, found on the way.** In the last 10 million years the globe's frame and the mantle frame already differ by 5°. London 10 million years ago is at 46.7° north on the globe and 51.2° north in the mantle frame. The globe's latitude is the one the paleomagnetic model gives, which is the design. Whether so large a turn so recently is right is not something this build can judge.
+
+### Found after the first push
+
+Chris found it, on his phone: the distance never showed. The first version dropped the second sentence below a fixed height, 820 px where the card sits under the globe. That height came from screen sizes, and a phone's browser leaves the page about 660 px.
+
+A finer grid then showed that no fixed height holds. The room left for the card does not shrink evenly with the screen: it jumps where the page's layout changes step, at 700, 740 and 780 px under the globe and at 520 and 800 px beside it. A page 360 by 680 had room for both sentences at today, and one 360 by 740 did not. The version first pushed also let the card run 5 px over on a 360 by 650 page, a size the pass did not have.
+
+So the page measures instead. One more fault turned up on the way: the fit was first made before the card's buttons were set, and a run from today lost the line at its first step. It is now made last.
 
 ### A change to another pass
 

@@ -230,16 +230,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .readout-main { font-size: 16.5px; line-height: 1.35; font-weight: 500; }
 .readout-note { margin-top: 6px; font-size: 13.5px; line-height: 1.35; color: var(--ink-soft); }
-/* How far a place has traveled follows how fast it was moving. Each line of the card is a line the globe gives up,
-   or a line that pushes the card's buttons out of sight, so a short screen shows the speed alone and the shortest
-   shows neither. Where the card sits under the globe the two heights are 820 and 650; where it sits beside the
-   globe, 650 and 480. passes/sizes.py records what each screen shows. */
-@media (max-width: 859px) and (max-height: 819px), (min-width: 860px) and (max-height: 649px) {
-  #readout-travel .more { display: none; }
-}
-@media (max-width: 859px) and (max-height: 649px), (min-width: 860px) and (max-height: 479px) {
-  #readout-travel { display: none; }
-}
+/* How far a place has traveled follows how fast it was moving. The card shows as much of the two as it has room
+   for: both sentences, the speed alone, or neither. The page measures that itself (fitTravel in main.js), because
+   no rule by the size of the screen holds: the layout changes in steps, and every place's sentences wrap differently. */
+#readout-travel[data-room="speed"] .more, #readout-travel[data-room="none"] { display: none; }
 .actions { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding-bottom: 6px; }
 .pin-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -6px 0 0; }
 .card .pin-name { font-family: var(--text); font-size: 13px; font-weight: 700; letter-spacing: 0; line-height: 1.3; }

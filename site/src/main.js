@@ -178,6 +178,9 @@ async function start() {
   bindUi();
   new ResizeObserver(resize).observe(el.stage);
   resize();
+  // The card's box changes with the screen, with the page's own steps and when the fonts arrive.
+  new ResizeObserver(fitTravel).observe(el.card);
+  document.fonts?.ready.then(fitTravel);
   // A link to a time ahead needs the scenarios before it can be shown.
   if (linked.age !== null && linked.age < 0) await loadAhead().catch((error) => console.warn('The future scenarios did not load.', error));
   app.dataset.state = 'ready';
@@ -869,6 +872,7 @@ function showCard() {
   el.pinned.hidden = inStory || !state.pin;
   el.card.setAttribute('aria-label', inStory ? 'Story' : 'Place');
   app.classList.toggle('in-story', inStory);
+  fitTravel();
 }
 
 async function startStory(story) {
@@ -1172,6 +1176,34 @@ function setReadout(now) {
   $('go-today').hidden = Math.abs(state.age) < 0.5;
   el.goAhead.hidden = state.age > 0.5 || (ahead.data !== null && state.age <= -limitAhead() + 0.5);
   el.goAhead.textContent = state.age < -0.5 ? 'Go further ahead' : 'Into the future';
+  // Fit the travel line to the room the card has, once everything else on the card is in place, and only when
+  // something on it has changed: while time runs most frames change nothing.
+  const holds = [r.main, r.note, travel?.first, travel?.more, $('go-back').hidden, $('go-back').textContent, $('go-today').hidden, el.goAhead.hidden, el.goAhead.textContent].join('|');
+  if (holds !== cardHolds) {
+    cardHolds = holds;
+    fitTravel();
+  }
+}
+
+// How much of the travel line the card has room for: both sentences, the speed alone, or neither.
+//
+// It is measured, not worked out from the size of the screen. The page's layout changes in steps as a screen
+// gets shorter, so the room left over does not shrink evenly, and a sentence wraps differently for every place
+// and time. The one rule: the line never makes the card run past its box, where its buttons would be out of
+// sight, and never makes the page longer than the screen. The globe keeps its own floor (styles.css).
+//
+// Each fit starts from the fullest and steps down, all before the browser draws, so the choice is the same
+// whatever was showing before, and only the result is ever seen.
+const ROOM = ['both', 'speed', 'none'];
+let cardHolds = '';        // what the pinned card held when the line was last fitted to it
+
+function fitTravel() {
+  if (el.travel.hidden || el.pinned.hidden) return;
+  const over = () => el.card.scrollHeight > el.card.clientHeight || document.documentElement.scrollHeight > window.innerHeight;
+  for (let room = 0; ; room += 1) {
+    if (el.travel.dataset.room !== ROOM[room]) el.travel.dataset.room = ROOM[room];
+    if (room === ROOM.length - 1 || !over()) break;
+  }
 }
 
 // Screen readers hear the result when time comes to rest, not every step along the way.

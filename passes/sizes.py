@@ -5,7 +5,12 @@ This opens each view at each size in headless Chromium and measures. A view fail
 past the screen in either direction, or if the globe is left less than 170 points of height.
 
 Where a view is too tall for a short phone the card scrolls inside itself; how much of it is out of
-sight is recorded for each view. A phone smaller than 360 by 600 is too small for one screen: there
+sight is recorded for each view.
+
+A pin's speed and distance are one line of the card that the page fits by measuring: both sentences,
+the speed alone, or neither, whichever is the most the card has room for. For each view the pass records
+which, and fails the view if the line is there while the card or the page runs over, or if the page chose
+less than would have fitted. A phone smaller than 360 by 600 is too small for one screen: there
 the page may scroll down, and the rule is only that it never scrolls sideways.
 
 Usage: python3 passes/sizes.py [--stories] [390x664 ...]
@@ -22,7 +27,7 @@ from common import RESULTS, SOFTWARE, build_site, ready, serve, write_json  # no
 
 GLOBE_AT_LEAST = 170
 ONE_SCREEN_FROM = (360, 600)         # an upright phone at least this wide and tall shows every view in one screen
-PHONES = [(320, 568), (360, 640), (360, 680), (375, 667), (390, 664), (393, 659), (384, 700), (414, 719), (360, 740), (390, 760), (412, 780), (430, 740), (360, 800), (375, 812), (390, 844), (393, 852), (412, 915), (430, 932)]
+PHONES = [(320, 568), (360, 640), (360, 660), (360, 680), (375, 667), (390, 664), (393, 659), (384, 700), (414, 719), (360, 740), (390, 740), (390, 760), (412, 780), (430, 740), (360, 800), (375, 812), (390, 844), (393, 852), (412, 915), (430, 932)]
 ON_THEIR_SIDE = [(568, 320), (667, 375), (740, 360), (844, 390), (932, 430)]
 TABLETS = [(768, 1024), (1024, 768), (820, 1180), (1180, 820)]
 COMPUTERS = [(900, 600), (1024, 600), (1280, 650), (1366, 650), (1280, 720), (1366, 768), (1440, 900), (1536, 864), (1920, 1080)]
@@ -31,6 +36,7 @@ PIN = 'p=29.424,-98.494&c=101&n=San%20Antonio'
 VIEWS = [
     ('on arrival', '', []),
     ('a place pinned today', f'#{PIN}', []),
+    ('young ground pinned today', '#p=21.307,-157.858&n=Honolulu', []),          # the longest the travel line gets
     ('the past, no pin', '#t=90', []),
     ('the past with a pin', f'#t=90&{PIN}', []),
     ('the deep past with a pin', f'#t=450&{PIN}', []),
@@ -48,9 +54,21 @@ MEASURE = """() => ({
   wide: document.documentElement.scrollWidth - innerWidth,
   globe: Math.round(document.getElementById('stage').getBoundingClientRect().height),
   card_hidden: Math.max(0, document.getElementById('card').scrollHeight - document.getElementById('card').clientHeight),
-  travel: (() => { const line = document.getElementById('readout-travel'); const more = line.querySelector('.more');
-    if (line.hidden || getComputedStyle(line).display === 'none') return 'none';
-    return getComputedStyle(more).display === 'none' || !more.textContent ? 'speed' : 'speed and distance'; })(),
+  ...(() => {
+    // The travel line: what the page chose to show, and whether the next fuller choice would have fitted.
+    const line = document.getElementById('readout-travel'), more = line.querySelector('.more'), card = document.getElementById('card');
+    if (line.hidden || document.getElementById('pinned').hidden) return { travel: 'no line here' };
+    const shown = getComputedStyle(line).display === 'none' ? 'none' : getComputedStyle(more).display === 'none' || !more.textContent ? 'speed' : 'speed and distance';
+    const over = () => card.scrollHeight > card.clientHeight || document.documentElement.scrollHeight > innerHeight;
+    const chose = line.dataset.room, fuller = { none: 'speed', speed: 'both' }[chose];
+    let more_would_fit = false;
+    if (fuller && !(chose === 'speed' && !more.textContent)) {
+      line.dataset.room = fuller;
+      more_would_fit = !over();
+      line.dataset.room = chose;
+    }
+    return { travel: shown, travel_over: shown !== 'none' && over(), more_would_fit };
+  })(),
 })"""
 # A pin's speed and distance arrive after the page is ready, with a table fetched for the first pin. The card is
 # measured once that line has been decided, since it is one of the lines the card has to hold.
@@ -58,7 +76,8 @@ PIN_MEASURED = "!window.driftingPlates.state.pin || 'travel' in window.driftingP
 
 
 def judge(m, one_screen=True):
-    return m['wide'] <= 0 and m['globe'] >= GLOBE_AT_LEAST and (m['tall'] <= 0 or not one_screen)
+    travel = not m.get('travel_over') and not m.get('more_would_fit')       # the line neither costs the card its buttons nor is held back for nothing
+    return m['wide'] <= 0 and m['globe'] >= GLOBE_AT_LEAST and (m['tall'] <= 0 or not one_screen) and travel
 
 
 def summarize(rows, missed, stories):
@@ -70,8 +89,8 @@ def summarize(rows, missed, stories):
             'screen': name, 'kind': mine[0]['kind'], 'views': len(mine), 'one_screen': mine[0]['one_screen'],
             'page_past_the_screen_by': max(0, max(r['tall'] for r in mine)), 'globe_at_least': min(r['globe'] for r in mine),
             'card_scrolls_inside_itself': {r['view']: r['card_hidden'] for r in mine if r['card_hidden'] > 0},
-            # where the card says a pin's speed, and where it also has room for the distance (site/src/styles.css)
-            'speed_line': {said: sum(1 for r in mine if r.get('travel') == said) for said in ('speed and distance', 'speed') if any(r.get('travel') == said for r in mine)},
+            # what the card had room to say of a pin's speed and distance, in each view where there is something to say
+            'speed_line': {r['view']: r['travel'] for r in mine if r.get('travel') in ('speed and distance', 'speed', 'none')},
         })
     return {'screens_measured': len(screens), 'views': len(VIEWS), 'stories_walked': stories, 'measured': len(rows),
             'rule': {'globe_at_least': GLOBE_AT_LEAST, 'one_screen_from': list(ONE_SCREEN_FROM), 'never_sideways': True},

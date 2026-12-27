@@ -202,7 +202,7 @@ test('pyGPlates, measuring in the mantle-frame model itself, agrees with the sit
 
 // ---- on the page
 
-test('the card carries the line in its own place, and not where two yardsticks would sit side by side', () => {
+test('the card carries the line in its own place, fitted to the room it has, and not where two yardsticks would sit side by side', () => {
   const html = read('index.html');
   assert.match(html, /<p class="readout-note" id="readout-note"><\/p>\s*<p class="readout-note" id="readout-travel" hidden><span id="travel-first"><\/span> <span class="more" id="travel-more"><\/span><\/p>/);
   const main = read('src/main.js');
@@ -212,10 +212,15 @@ test('the card carries the line in its own place, and not where two yardsticks w
   // the table is fetched with the first pin, not with the page
   assert.equal((main.match(/frame\.json/g) ?? []).length, 2);
   assert.ok(main.indexOf('frame.json') > main.indexOf('function attachTravel()'));
-  // a short phone shows the speed alone, and the smallest shows neither: the card's buttons come first
+  // how much of the line shows is measured by the page, not ruled by the size of the screen
   const css = read('src/styles.css');
-  assert.match(css, /@media \(max-width: 859px\) and \(max-height: 819px\), \(min-width: 860px\) and \(max-height: 649px\) \{\s*#readout-travel \.more \{ display: none; \}\s*\}/);
-  assert.match(css, /@media \(max-width: 859px\) and \(max-height: 649px\), \(min-width: 860px\) and \(max-height: 479px\) \{\s*#readout-travel \{ display: none; \}\s*\}/);
+  assert.match(css, /#readout-travel\[data-room="speed"\] \.more, #readout-travel\[data-room="none"\] \{ display: none; \}/);
+  assert.doesNotMatch(css, /@media[^{]*\{\s*#readout-travel/, 'no rule by screen size: the fine grid of real page sizes showed none holds');
+  assert.match(main, /const ROOM = \['both', 'speed', 'none'\];/);
+  assert.match(main, /const over = \(\) => el\.card\.scrollHeight > el\.card\.clientHeight \|\| document\.documentElement\.scrollHeight > window\.innerHeight;/);
+  assert.match(main, /for \(let room = 0; ; room \+= 1\) \{/, 'each fit starts from the fullest, so the choice does not depend on what showed before');
+  assert.ok(main.indexOf('if (holds !== cardHolds)') > main.indexOf("el.goAhead.textContent = state.age < -0.5"), 'and is made once the card\'s buttons are in place');
+  assert.match(main, /new ResizeObserver\(fitTravel\)\.observe\(el\.card\);\s+document\.fonts\?\.ready\.then\(fitTravel\);/);
 });
 
 test('the Sources sheet and the methods page credit the model the yardstick comes from', () => {
