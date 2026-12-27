@@ -30,7 +30,7 @@
       <p class="tagline">How the continents moved, and where they may go next.</p>
     </div>
     <div class="bar-links">
-      <button type="button" class="link" id="share">Share</button>
+      <button type="button" class="link" id="share" aria-haspopup="dialog">Share</button>
       <button type="button" class="link" id="open-sources">Sources</button>
     </div>
   </header>
@@ -221,6 +221,25 @@
       <button type="button" class="link" id="close-futures">Close</button>
     </div>
     <div class="futures" id="futures-body"></div>
+  </div>
+</dialog>
+
+<dialog id="share-sheet" aria-labelledby="share-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="share-title">Share this view</h2>
+      <button type="button" class="link" id="close-share">Close</button>
+    </div>
+    <p id="share-lede"></p>
+    <div class="postcard-frame">
+      <img class="postcard" id="postcard" alt="" width="1200" height="630" hidden>
+      <p class="postcard-wait" id="postcard-wait">Drawing the postcard</p>
+    </div>
+    <div class="share-actions">
+      <button type="button" class="primary" id="share-link">Copy link</button>
+      <button type="button" class="quiet" id="save-postcard" disabled>Save image</button>
+    </div>
+    <p class="form-note" id="share-note" role="status"></p>
   </div>
 </dialog>
 

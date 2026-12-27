@@ -7,7 +7,7 @@
    "wcag21aa",
    "wcag22aa"
   ],
-  "views": 29,
+  "views": 31,
   "with_violations": 0,
   "passed": true,
   "rows": [
@@ -106,6 +106,14 @@
     "could_not_tell": []
    },
    {
+    "view": "the Share sheet",
+    "screen": "phone",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
     "view": "About",
     "screen": "phone",
     "violations": [],
@@ -208,6 +216,12 @@
     "could_not_tell": []
    },
    {
+    "view": "the Share sheet",
+    "screen": "computer",
+    "violations": [],
+    "could_not_tell": []
+   },
+   {
     "view": "About",
     "screen": "computer",
     "violations": [],
@@ -283,6 +297,12 @@
       "focus back on its opener": true
      },
      "#moments": {
+      "opened": true,
+      "focus moved inside": true,
+      "closed by Escape": true,
+      "focus back on its opener": true
+     },
+     "#share-sheet": {
       "opened": true,
       "focus moved inside": true,
       "closed by Escape": true,

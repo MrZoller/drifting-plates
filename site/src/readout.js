@@ -48,9 +48,36 @@ export function readout(pin, age, latThen, sea = null) {
   const wet = sea ? seaThen(sea.then) : '';
   const main = `${ageWords(age)}, ${name} sat ${where(latThen)}${zone(latThen)}.${wet ? ` ${wet}` : ''}`;
   let note = moved(latThen, pin.lat);
-  if (age > 540) note += ' Positions this old are inferred from sparse evidence.';
-  else if (age > 180) note += ' Its latitude is known from rock magnetism; how far east or west it sat is inferred.';
+  const sure = howSure(age);
+  if (sure) note += ` ${sure}`;
   return { main, note };
+}
+
+// How far a position this old can be trusted, in a sentence. Empty for the last 180 million years,
+// where the sea floor itself records where the plates were.
+export function howSure(age) {
+  if (age > 540) return 'Positions this old are inferred from sparse evidence.';
+  if (age > 180) return 'Its latitude is known from rock magnetism; how far east or west it sat is inferred.';
+  return '';
+}
+
+// The same facts for a postcard. A postcard carries the place as its title and the time beneath it,
+// so its sentence starts at where the place sat. The templates and the data are the card's own.
+// Returns { text, sure }: `sure` is the howSure sentence, kept apart so that it can be set smaller.
+export function postcardLine(pin, age, latThen, sea = null) {
+  if (age < 0.0005) return { text: `${capital(where(pin.lat))}${zone(pin.lat)}.${sea?.summary ? ` ${sea.summary}` : ''}`, sure: '' };
+  const said = readout(pin, age, latThen, sea);
+  if (said.missing) return { text: `${said.main} ${said.note}`, sure: '', missing: true };
+  const wet = sea ? seaThen(sea.then) : '';
+  return { text: `${capital(where(latThen))}${zone(latThen)}.${wet ? ` ${wet}` : ''}`, sure: howSure(age) };
+}
+
+// And for a time ahead of today, in the conditional the card uses there.
+export function postcardLineAhead(pin, ahead, latThen, scenario) {
+  const said = readoutAhead(pin, ahead, latThen, scenario);
+  if (said.missing) return { text: `${said.main} ${said.note}`, missing: true };
+  const path = scenario ? `In the ${scenario} scenario` : 'On the path three of the four scenarios share';
+  return { text: `${path}, it would sit ${where(latThen)}${zone(latThen)}.` };
 }
 
 // The same for a time ahead of today. latThen: the pin's latitude then, or null if no block of the

@@ -205,6 +205,7 @@ test('what the About page says the site knows about a visitor is true of the cod
   assert.match(note, /no accounts and no cookies, and the site stores nothing in your browser/);
   assert.match(note, /after the # sign/);
   assert.match(note, /It is sent nowhere, and it is left out of links/);
+  assert.match(note, /A postcard you save is drawn on your device, from what the page already shows\. It goes only where you send it\./);
   assert.match(note, /Cloudflare Web Analytics, which uses no cookies/);
   // nothing kept in the browser, and nothing sent anywhere by the site's own code
   const source = fs.readdirSync(path.join(site, 'src'), { recursive: true }).filter((f) => f.endsWith('.js')).map((f) => read('src', f)).join('\n');

@@ -227,3 +227,61 @@ test('a phone held upright is one screen: the card yields before the page grows'
   assert.match(rule, /\.card \{ min-height: 0; overflow: auto;/);
   assert.match(rule, /:not\(:has\(#place:focus\)\)/, 'but not while the place box is being typed in');
 });
+
+test('the postcard pass: a picture for every view, saved as shown, and the page left as it was', () => {
+  const pass = record('postcard');
+  assert.ok(pass.passed && pass.missed.length === 0);
+  const views = pass.checks['a postcard for each view'];
+  assert.deepEqual(views.errors, []);
+  assert.ok(views.rows.length >= 8);
+  for (const row of views.rows) {
+    assert.ok(row.drawn && row.wide === 2400 && row.tall === 1260 && row.type === 'image/jpeg', `${row.view}: drawn at the full size`);
+    assert.equal(row.fits, true, `${row.view}: every word is inside the card`);
+    assert.ok(row.bytes < 900000, `${row.view}: light enough to send`);
+    assert.ok(row.paper && row.table && row.globe_colors >= 12, `${row.view}: the card is on its paper and the globe is not blank`);
+    assert.equal(row['stage left as it was'], true, `${row.view}: the globe is back at its size and facing`);
+  }
+  const pinned = views.rows.filter((r) => /a pin|plates view|long name/.test(r.view));
+  assert.ok(pinned.length >= 5 && pinned.every((r) => r.pin_red >= 40), 'where there is a pin it is in the picture');
+  const saved = pass.checks['save image and copy link'];
+  assert.deepEqual(saved.saved.name, saved['the sheet showed'].name);
+  assert.equal(saved.saved.bytes, saved['the sheet showed'].bytes, 'the file saved is the picture shown');
+  assert.equal(saved.copied, saved['the address']);
+  const own = pass.checks['a pin placed by location'];
+  assert.ok(own['the pin is the device\'s own'] && !own.copied.includes('p='), 'a place found by device location stays out of the link');
+  assert.match(own['the sheet says'], /Your location is not in it\. The picture does show your pin/);
+  const moment = pass.checks['one moment, and the sheet closes cleanly'];
+  assert.equal(moment['when the sheet opened'].playing, 0, 'opening the sheet stops time');
+  const opened = moment['when the sheet opened'];
+  const keyed = Object.entries(moment['after the keys that move time']);
+  assert.deepEqual(keyed.map(([focus]) => focus), ['close-share', 'share-link', 'share-sheet'], 'the keys are pressed from each place the focus can be');
+  for (const [focus, after] of keyed) {
+    assert.deepEqual(after, { age: opened.age, playing: 0, open: true, link: opened.link, when: opened.when, facing: opened.facing },
+      `the keys that move time, pressed with the focus on ${focus}, leave the time, the link, the postcard and the globe alone`);
+    assert.match(after.link, /t=\d/, 'and the link compared is the one the page wrote once time had stopped');
+  }
+  assert.deepEqual(moment['after Escape'], { open: false, focus: 'share', src: null, file: null });
+  const keeps = pass.checks['the postcard keeps up with the page'];
+  assert.deepEqual(keeps['left alone']['when it appeared'], keeps['left alone']['three seconds on'], 'left alone, the postcard is drawn once');
+  const late = keeps['a map that arrives late'];
+  assert.ok(late['maps still on their way when the sheet opened'] >= 1 && late['drawn before they came'], 'the sheet was opened before the maps of that age were in');
+  assert.ok(late.after.made > late.before.made && late.after.picture !== late.before.picture, 'the postcard is drawn again when they come, though nothing eases');
+  assert.ok(late['how far apart the globes are, of 255']['the early one from the late one'] > 3, 'and it is a different picture');
+  assert.ok(late['how far apart the globes are, of 255']['the late one from one made afresh'] < 0.5, 'the same as one made once everything is in');
+  assert.ok(late.after['save image can be pressed']);
+  const run = keeps['a run that was to follow'];
+  assert.ok(run['the camera was on its way when Share was pressed']);
+  assert.ok(run['time under the sheet, each half second'].length >= 8 && run['time under the sheet, each half second'].every(([playing, age]) => playing === 0 && age === 0), 'time does not start under the sheet');
+  assert.deepEqual(run['the postcard'], { drawn: true, when: 'Today', title: 'San Antonio', save: true });
+  assert.deepEqual(run['after the sheet closed'], [0, 0], 'and the run is dropped, not put off');
+  const idle = keeps['a globe nobody has touched'];
+  const turn = idle['degrees turned in 0.7 s'];
+  assert.ok(turn.before > 0.5 && turn['under the sheet'] === 0 && turn['under the sheet, later'] === 0 && turn.after > 0.5, 'the slow turn holds still under the sheet and goes on after');
+  const [once, later] = idle['postcards made, once the page had everything and 2.5 s on'];
+  assert.equal(once, later);
+  assert.ok(!idle['the link copied'].includes('#'), 'the link from an untouched page is still the bare address');
+  assert.ok(keeps.passed);
+  const screens = pass.checks['the sheet fits the screen'];
+  assert.ok(screens.rows.length >= 9 && screens.rows.every((r) => r.fits && r.scrolls <= 1), 'the sheet needs no scrolling on any screen measured');
+  assert.ok(screens.rows.some((r) => r.kind === 'phone on its side'));
+});

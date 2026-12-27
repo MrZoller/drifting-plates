@@ -1,0 +1,534 @@
+{
+ "checks": {
+  "a postcard for each view": {
+   "rows": [
+    {
+     "view": "a pin in the past",
+     "drawn": true,
+     "file": "drifting-plates-san-antonio-90-million-years-ago.jpg",
+     "bytes": 303211,
+     "type": "image/jpeg",
+     "wide": 2400,
+     "tall": 1260,
+     "alt": "Postcard: San Antonio, Texas, United States. 90 million years ago. About 33\u00b0 north of the equator. It lay under a shallow sea.",
+     "fits": true,
+     "title": "San Antonio",
+     "when": "90 million years ago",
+     "paper": true,
+     "table": true,
+     "table_front": true,
+     "globe_colors": 323,
+     "pin_red": 189,
+     "stage left as it was": true,
+     "passed": true
+    },
+    {
+     "view": "a pin today",
+     "drawn": true,
+     "file": "drifting-plates-san-antonio-today.jpg",
+     "bytes": 387689,
+     "type": "image/jpeg",
+     "wide": 2400,
+     "tall": 1260,
+     "alt": "Postcard: San Antonio, Texas, United States. Today. About 29\u00b0 north of the equator. Under the sea for about 200 million of the last 540 million years, and near the shoreline for about 120 million more. It was last under the sea about 80 million years ago.",
+     "fits": true,
+     "title": "San Antonio",
+     "when": "Today",
+     "paper": true,
+     "table": true,
+     "table_front": true,
+     "globe_colors": 332,
+     "pin_red": 188,
+     "stage left as it was": true,
+     "passed": true
+    },
+    {
+     "view": "a pin ahead of today",
+     "drawn": true,
+     "file": "drifting-plates-san-antonio-150-million-years-ahead.jpg",
+     "bytes": 376389,
+     "type": "image/jpeg",
+     "wide": 2400,
+     "tall": 1260,
+     "alt": "Postcard: San Antonio, Texas, United States. 150 million years ahead. In the Aurica scenario, it would sit about 17\u00b0 north of the equator, in the tropics. The Atlantic and the Pacific both close, and a new ocean opens through Asia. One landmass forms near the equator. One of four published scenarios, not a forecast.",
+     "fits": true,
+     "title": "San Antonio",
+     "when": "150 million years ahead",
+     "paper": true,
+     "table": true,
+     "table_front": true,
+     "globe_colors": 179,
+     "pin_red": 190,
+     "stage left as it was": true,
+     "passed": true
+    },
+    {
+     "view": "the past, no pin",
+     "drawn": true,
+     "file": "drifting-plates-250-million-years-ago-triassic.jpg",
+     "bytes": 354205,
+     "type": "image/jpeg",
+     "wide": 2400,
+     "tall": 1260,
+     "alt": "Postcard: 250 million years ago. Triassic. Life rebuilds after the great extinction. The first dinosaurs and flying reptiles appear on Pangaea, and big reptiles take to the sea. Another mass extinction ends the period.",
+     "fits": true,
+     "title": "250 million years ago",
+     "when": "Triassic",
+     "paper": true,
+     "table": true,
+     "table_front": true,
+     "globe_colors": 140,
+     "pin_red": 0,
+     "stage left as it was": true,
+     "passed": true
+    },
+    {
+     "view": "ahead of today, no pin",
+     "drawn": true,
+     "file": "drifting-plates-150-million-years-ahead-aurica.jpg",
+     "bytes": 370827,
+     "type": "image/jpeg",
+     "wide": 2400,
+     "tall": 1260,
+     "alt": "Postcard: 150 million years ahead. Aurica. The Atlantic and the Pacific both close, and a new ocean opens through Asia. One landmass forms near the equator. One of four published scenarios, not a forecast.",
+     "fits": true,
+     "title": "150 million years ahead",
+     "when": "Aurica",
+     "paper": true,
+     "table": true,
+     "table_front": true,
+     "globe_colors": 99,
+     "pin_red": 0,
+     "stage left as it was": true,
+     "passed": true
+    },
+    {
+     "view": "ground that did not exist yet",
+     "drawn": true,
+     "file": "drifting-plates-honolulu-250-million-years-ago.jpg",
+     "bytes": 209864,
+     "type": "image/jpeg",
+     "wide": 2400,
+     "tall": 1260,
+     "alt": "Postcard: Honolulu, Hawaii, United States. 250 million years ago. This ground did not exist yet. The crust under Honolulu formed 83 million years ago, as far as the model follows it.",
+     "fits": true,
+     "title": "Honolulu",
+     "when": "250 million years ago",
+     "paper": true,
+     "table": true,
+     "table_front": true,
+     "globe_colors": 170,
+     "pin_red": 0,
+     "stage left as it was": true,
+     "passed": true
+    },
+    {
+     "view": "the plates view",
+     "drawn": true,
+     "file": "drifting-plates-san-antonio-120-million-years-ago.jpg",
+     "bytes": 327690,
+     "type": "image/jpeg",
+     "wide": 2400,
+     "tall": 1260,
+     "alt": "Postcard: San Antonio, Texas, United States. 120 million years ago. About 31\u00b0 north of the equator. It lay under a shallow sea.",
+     "fits": true,
+     "title": "San Antonio",
+     "when": "120 million years ago",
+     "paper": true,
+     "table": true,
+     "table_front": true,
+     "globe_colors": 250,
+     "pin_red": 190,
+     "stage left as it was": true,
+     "passed": true
+    },
+    {
+     "view": "a long name",
+     "drawn": true,
+     "file": "drifting-plates-saint-pierre-des-corps-sur-loire-90-million-years-ago.jpg",
+     "bytes": 367589,
+     "type": "image/jpeg",
+     "wide": 2400,
+     "tall": 1260,
+     "alt": "Postcard: Saint-Pierre-des-Corps-sur-Loire. 90 million years ago. About 39\u00b0 north of the equator. It was dry land.",
+     "fits": true,
+     "title": "Saint-Pierre-des-Corps-sur-Loire",
+     "when": "90 million years ago",
+     "paper": true,
+     "table": true,
+     "table_front": true,
+     "globe_colors": 427,
+     "pin_red": 213,
+     "stage left as it was": true,
+     "passed": true
+    }
+   ],
+   "errors": [],
+   "passed": true
+  },
+  "save image and copy link": {
+   "the sheet showed": {
+    "name": "drifting-plates-san-antonio-90-million-years-ago.jpg",
+    "bytes": 303211
+   },
+   "saved": {
+    "name": "drifting-plates-san-antonio-90-million-years-ago.jpg",
+    "bytes": 303211,
+    "starts as a JPEG": true
+   },
+   "said after saving": "Saved with your downloads.",
+   "copied": "http://127.0.0.1:42715/#t=90&p=29.424,-98.494&c=101&n=San%20Antonio&v=-59,28",
+   "the address": "http://127.0.0.1:42715/#t=90&p=29.424,-98.494&c=101&n=San%20Antonio&v=-59,28",
+   "said after copying": "Link copied.",
+   "link button reads": "Copy link",
+   "passed": true
+  },
+  "a pin placed by location": {
+   "the pin is the device's own": true,
+   "drawn": true,
+   "the sheet says": "The link opens this time. Your location is not in it. The picture does show your pin, and it goes only where you send it.",
+   "copied": "http://127.0.0.1:42715/#t=250",
+   "said after copying": "Link copied. Your location is not in it.",
+   "the picture is titled": "San Antonio",
+   "passed": true
+  },
+  "one moment, and the sheet closes cleanly": {
+   "time was running": true,
+   "drawn": true,
+   "when the sheet opened": {
+    "age": 90,
+    "playing": 0,
+    "open": true,
+    "link": "#t=90&p=29.424,-98.494&c=101&n=San%20Antonio&v=-59,28",
+    "when": "90 million years ago",
+    "facing": [
+     -59,
+     28
+    ],
+    "alt": "Postcard: San Antonio, Texas, United States. 90 million years ago. About 33\u00b0 north of the equator. It lay under a shallow sea."
+   },
+   "after the keys that move time": {
+    "close-share": {
+     "age": 90,
+     "playing": 0,
+     "open": true,
+     "link": "#t=90&p=29.424,-98.494&c=101&n=San%20Antonio&v=-59,28",
+     "when": "90 million years ago",
+     "facing": [
+      -59,
+      28
+     ]
+    },
+    "share-link": {
+     "age": 90,
+     "playing": 0,
+     "open": true,
+     "link": "#t=90&p=29.424,-98.494&c=101&n=San%20Antonio&v=-59,28",
+     "when": "90 million years ago",
+     "facing": [
+      -59,
+      28
+     ]
+    },
+    "share-sheet": {
+     "age": 90,
+     "playing": 0,
+     "open": true,
+     "link": "#t=90&p=29.424,-98.494&c=101&n=San%20Antonio&v=-59,28",
+     "when": "90 million years ago",
+     "facing": [
+      -59,
+      28
+     ]
+    }
+   },
+   "after Escape": {
+    "open": false,
+    "focus": "share",
+    "src": null,
+    "file": null
+   },
+   "a postcard made later says": "250 million years ago",
+   "passed": true
+  },
+  "the postcard keeps up with the page": {
+   "left alone": {
+    "drawn": true,
+    "when it appeared": {
+     "made": 1,
+     "picture": "65f8298a56b48619"
+    },
+    "three seconds on": {
+     "made": 1,
+     "picture": "65f8298a56b48619"
+    },
+    "passed": true
+   },
+   "a map that arrives late": {
+    "maps still on their way when the sheet opened": 1,
+    "drawn before they came": true,
+    "before": {
+     "made": 1,
+     "picture": "57cf4f032a606dc3"
+    },
+    "after": {
+     "made": 5,
+     "picture": "3650ec87628794af",
+     "save image can be pressed": true
+    },
+    "how far apart the globes are, of 255": {
+     "the early one from the late one": 9.1,
+     "the late one from one made afresh": 0
+    },
+    "passed": true
+   },
+   "a run that was to follow": {
+    "the camera was on its way when Share was pressed": true,
+    "time under the sheet, each half second": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "postcards made by the time the page had everything": 5,
+    "the postcard": {
+     "drawn": true,
+     "when": "Today",
+     "title": "San Antonio",
+     "save": true
+    },
+    "after the sheet closed": [
+     0,
+     0
+    ],
+    "passed": true
+   },
+   "a globe nobody has touched": {
+    "degrees turned in 0.7 s": {
+     "before": 1.88,
+     "under the sheet": 0.0,
+     "under the sheet, later": 0.0,
+     "after": 2.08
+    },
+    "drawn": true,
+    "postcards made, once the page had everything and 2.5 s on": [
+     4,
+     4
+    ],
+    "the link copied": "http://127.0.0.1:42715/",
+    "passed": true
+   },
+   "passed": true
+  },
+  "the sheet fits the screen": {
+   "rows": [
+    {
+     "screen": "320x568",
+     "kind": "phone",
+     "drawn": true,
+     "scrolls": 0,
+     "left": 19,
+     "top": 115,
+     "right": 19,
+     "bottom": 115,
+     "postcard": [
+      244,
+      128
+     ],
+     "button": [
+      117,
+      48
+     ],
+     "fits": true
+    },
+    {
+     "screen": "360x640",
+     "kind": "phone",
+     "drawn": true,
+     "scrolls": 0,
+     "left": 19,
+     "top": 140,
+     "right": 19,
+     "bottom": 140,
+     "postcard": [
+      284,
+      149
+     ],
+     "button": [
+      137,
+      48
+     ],
+     "fits": true
+    },
+    {
+     "screen": "390x844",
+     "kind": "phone",
+     "drawn": true,
+     "scrolls": 0,
+     "left": 19,
+     "top": 234,
+     "right": 19,
+     "bottom": 234,
+     "postcard": [
+      314,
+      165
+     ],
+     "button": [
+      152,
+      48
+     ],
+     "fits": true
+    },
+    {
+     "screen": "667x375",
+     "kind": "phone on its side",
+     "drawn": true,
+     "scrolls": 0,
+     "left": 19,
+     "top": 23,
+     "right": 19,
+     "bottom": 23,
+     "postcard": [
+      265,
+      139
+     ],
+     "button": [
+      291,
+      48
+     ],
+     "fits": true
+    },
+    {
+     "screen": "844x390",
+     "kind": "phone on its side",
+     "drawn": true,
+     "scrolls": 0,
+     "left": 102,
+     "top": 23,
+     "right": 102,
+     "bottom": 23,
+     "postcard": [
+      293,
+      154
+     ],
+     "button": [
+      296,
+      48
+     ],
+     "fits": true
+    },
+    {
+     "screen": "768x1024",
+     "kind": "tablet",
+     "drawn": true,
+     "scrolls": 0,
+     "left": 64,
+     "top": 259,
+     "right": 64,
+     "bottom": 259,
+     "postcard": [
+      602,
+      316
+     ],
+     "button": [
+      296,
+      48
+     ],
+     "fits": true
+    },
+    {
+     "screen": "900x600",
+     "kind": "computer",
+     "drawn": true,
+     "scrolls": 0,
+     "left": 130,
+     "top": 47,
+     "right": 130,
+     "bottom": 47,
+     "postcard": [
+      602,
+      316
+     ],
+     "button": [
+      296,
+      48
+     ],
+     "fits": true
+    },
+    {
+     "screen": "1280x720",
+     "kind": "computer",
+     "drawn": true,
+     "scrolls": 0,
+     "left": 320,
+     "top": 107,
+     "right": 320,
+     "bottom": 107,
+     "postcard": [
+      602,
+      316
+     ],
+     "button": [
+      296,
+      48
+     ],
+     "fits": true
+    },
+    {
+     "screen": "1920x1080",
+     "kind": "computer",
+     "drawn": true,
+     "scrolls": 0,
+     "left": 640,
+     "top": 287,
+     "right": 640,
+     "bottom": 287,
+     "postcard": [
+      602,
+      316
+     ],
+     "button": [
+      296,
+      48
+     ],
+     "fits": true
+    }
+   ],
+   "passed": true
+  }
+ },
+ "missed": [],
+ "passed": true
+}

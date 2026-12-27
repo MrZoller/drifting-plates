@@ -28,6 +28,7 @@ import { crustToday, makePin, pinPosition } from './pin.js';
 import { decodeLink, encodeLink } from './link.js';
 import { MOMENTS, momentAt } from './moments.js';
 import { shareWords } from './share.js';
+import { FACES, STILL_SIDE, drawPostcard, postcardWords } from './postcard.js';
 import { REWIND_SECONDS, STEP_SECONDS, STORIES } from './stories.js';
 import { fillLimits } from './limits.js';
 import { creditLine } from './manifest.js';
@@ -58,6 +59,8 @@ const el = {
   sources: $('sources'), sourceList: $('source-list'), loadingWords: $('loading-words'),
   past: $('past'), fork: $('fork'), scenarios: $('scenarios'), faceLand: $('face-land'), goAhead: $('go-ahead'),
   futures: $('futures'), scenarioMore: $('scenario-more'), sketchLegend: $('sketch-legend'),
+  shareSheet: $('share-sheet'), shareLede: $('share-lede'), shareLink: $('share-link'), shareNote: $('share-note'),
+  postcard: $('postcard'), postcardWait: $('postcard-wait'), savePostcard: $('save-postcard'),
   moments: $('moments'), momentList: $('moment-list'), card: $('card'),
   story: $('story'), storyTitle: $('story-title'), storyCount: $('story-count'), storyStep: $('story-step'), storyText: $('story-text'),
   storyFrom: $('story-from'), storyBack: $('story-back'), storyNext: $('story-next'), storyAway: $('story-away'),
@@ -111,6 +114,8 @@ const sea = new Sea(DATA);
 const paleo = new Paleo(DATA, () => { globe?.setAge(state.age); requestFrame(); });
 let frameRequested = false;
 let lastTime = 0;
+// The Share sheet's postcard. fresh: the one on show is of the picture as it now is.
+const card = { open: false, fresh: false, busy: false, making: 0, file: null, url: null, words: null, fits: null, held: false };
 let drawnAge = NaN;
 let slowFrames = 0;
 let pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
@@ -119,7 +124,7 @@ let storyCall = false;      // true while a story itself is setting time running
 let placeChoice = 0;        // goes up whenever a place is chosen or cleared, so a slow answer can tell it is out of date
 
 // A handle for automated checks and for poking at the site from the browser console.
-window.driftingPlates = { state, get globe() { return globe; }, get motion() { return motion; }, get mesh() { return mesh; } };
+window.driftingPlates = { state, get globe() { return globe; }, get motion() { return motion; }, get mesh() { return mesh; }, get postcard() { return card; } };
 
 start();
 
@@ -288,7 +293,17 @@ function stepAhead(dt) {
 
 // ---------- frame loop ----------
 
+// Asks for a frame because something has changed: a press, a turn, data that has arrived.
 function requestFrame() {
+  // Under the Share sheet nothing can be pressed, so what has changed is data arriving late: a map, the
+  // outlines, a place's record or its name. A postcard on show is of the picture before, so it is made
+  // again from the frame to come. No arrival has to remember to say so.
+  card.fresh = false;
+  nextFrame();
+}
+
+// Asks for a frame because the one being drawn has something still moving. That alone changes no postcard.
+function nextFrame() {
   if (!frameRequested) {
     frameRequested = true;
     requestAnimationFrame(frame);
@@ -303,6 +318,7 @@ function frame(time) {
   const dt = Math.min(0.25, lastTime ? (time - lastTime) / 1000 : 0.016);     // on a slow device time keeps its pace and the picture steps
   lastTime = time;
   let moving = false;
+  let viewMoving = false;        // the camera, which a postcard of a pinned place does not wait for: it faces the pin
 
   if (state.playing) {
     // From today to the fork is a short step on this timeline, and the globe changes from a model to a
@@ -338,12 +354,13 @@ function frame(time) {
     el.whenPeriod.classList.toggle('moving', timeMoving);
   }
 
-  if (controls.step(dt)) moving = true;
-  if (state.idle && !reducedMotion.matches) {
+  if (controls.step(dt)) viewMoving = true;
+  // The slow turn of a globe nobody has touched yet. It holds still under the Share sheet, which is of one view.
+  if (state.idle && !reducedMotion.matches && !card.open) {
     globe.view.lon = ((globe.view.lon + 2.4 * dt + 540) % 360) - 180;
     moving = true;
   }
-  if (state.flight && stepFlight(dt)) moving = true;
+  if (state.flight && stepFlight(dt)) viewMoving = true;
 
   if (state.age !== drawnAge) {
     const past = Math.max(0, state.age);        // ahead of today the plates stay where they are today, under the sketch
@@ -352,7 +369,8 @@ function frame(time) {
     setAgeUi(state.age);
   }
   if (state.story) markStory();
-  if (stepAhead(dt)) moving = true;
+  const aheadMoving = stepAhead(dt);
+  if (aheadMoving) moving = true;
   if ((state.age < 0) !== wasAhead) {
     wasAhead = state.age < 0;
     setAheadUi(wasAhead);
@@ -363,8 +381,9 @@ function frame(time) {
     landAway = landInView(ahead.data, ahead.turns, lonLatToVec(globe.view.lon, globe.view.lat)) < LAND_AWAY;
     el.faceLand.classList.toggle('away', landAway);
   }
-  if (globe.easeMaps(reducedMotion.matches ? 1 : dt)) moving = true;
-  if (globe.easePlates(reducedMotion.matches ? 1 : dt)) moving = true;
+  const mapsEasing = globe.easeMaps(reducedMotion.matches ? 1 : dt);
+  const platesEasing = globe.easePlates(reducedMotion.matches ? 1 : dt);
+  if (mapsEasing || platesEasing) moving = true;
   const platesStrength = plates.data ? globe.uniforms.uPlates.value : 0;
   // (not ahead of today: the plate model has no boundaries there, and the sketched ones are worked out below)
   if (plates.data && ((state.plates && state.age >= 0) || platesStrength > 0) && plates.shown.age !== state.age) {
@@ -380,14 +399,14 @@ function frame(time) {
     // Coming back to a place found by device location, as after a story has turned the globe elsewhere,
     // makes the facing private again from the first frame of the move.
     if (state.pin.personal) state.viewPrivate = true;
-    if (easeView(lon, Math.max(-70, Math.min(70, lat * 0.85)), dt, 0.4)) moving = true;
+    if (easeView(lon, Math.max(-70, Math.min(70, lat * 0.85)), dt, 0.4)) viewMoving = true;
     else if (!state.pin.personal) state.viewPrivate = false;      // at rest on a place that was named: the facing says nothing private now
   } else if (state.follow && !state.pin && !state.flight && wasAhead && ahead.turns) {
     // With no pin to follow, a run ahead of today keeps land in view. When the continents drift out
     // of sight the globe comes round, slowly, to where it will see the most land when the run ends.
     if (state.playing && landAway && !state.landTarget) state.landTarget = landView(ahead.data, turnsAt(Math.max(0, -state.end)));
     if (state.landTarget) {
-      if (easeView(state.landTarget[0], state.landTarget[1], dt, 1.1, 0.5)) moving = true;       // near enough: this is a view, not a mark to hit
+      if (easeView(state.landTarget[0], state.landTarget[1], dt, 1.1, 0.5)) viewMoving = true;       // near enough: this is a view, not a mark to hit
       else state.landTarget = null;
     }
   } else state.landTarget = null;
@@ -409,19 +428,32 @@ function frame(time) {
   const sketched = sketch.shown > 0 && state.age < 0
     ? { stretches: linesAhead(sketch.data, state.scenario ?? SHARED, -state.age), streaks: [], strength: sketch.shown * globe.uniforms.uFuture.value }
     : null;
-  overlay.draw(state.pin, state.age, now, sketched ?? (platesStrength > 0 ? { ...plates.shown, strength: platesStrength } : null), state.pin?.ahead ?? null);
+  const over = [state.pin, state.age, now, sketched ?? (platesStrength > 0 ? { ...plates.shown, strength: platesStrength } : null), state.pin?.ahead ?? null];
+  overlay.draw(...over);
   if (state.age !== drawnAge) {
     drawnAge = state.age;
     setReadout(now);
   }
+  if (card.open) {
+    // The postcard is made from a frame in which the picture has come to rest: time, the maps, a pin still
+    // gliding. With no pin it shows the globe as the visitor has it turned, so it waits for the camera too.
+    // It is made again from the next such frame if anything has asked for one since (requestFrame).
+    const atRest = !moving && !state.playing && state.age === state.target && sketch.shown === wantSketch && (Boolean(state.pin) || !viewMoving);
+    if (!atRest) card.fresh = false;
+    if (!card.fresh && card.file) holdPostcard();       // the one on show is of the picture before, and is not to be saved
+    if (atRest && !card.fresh && !card.busy) {      // one at a time: a postcard being drawn is finished and shown before the next is begun
+      card.fresh = true;
+      makePostcard(now, over);
+    }
+  }
   if (!pastAsked && (state.age > 0 || state.target > 0)) wantPast();
 
   // If frames run slow while things move, draw at a lower resolution once, and stay there.
-  if (moving && dt > 0.04 && pixelRatio > 1 && (slowFrames += 1) > 20) {
+  if ((moving || viewMoving) && dt > 0.04 && pixelRatio > 1 && (slowFrames += 1) > 20) {
     pixelRatio = 1;
     resize();
   }
-  if (moving) requestFrame();
+  if (moving || viewMoving) nextFrame();
   else {
     lastTime = 0;
     saveLink();
@@ -709,6 +741,10 @@ function cancelFlight() {
 // through: the run does not rest at the fork or at Pangaea on its way, because where it is going was
 // asked for by name: a scenario, or a named moment. moment: that moment, whose line is shown on arriving.
 function play(direction, { stopAt = null, rate = null, through = false, moment = null } = {}) {
+  // Under the Share sheet time stands still. Nothing on the page can be pressed there, so a run that starts
+  // is one set up before the sheet opened: the run that follows the camera to a place just picked, or one
+  // that was waiting for the scenarios to load. It is dropped, not put off: the visitor chose to share this moment.
+  if (card.open) return;
   touched();
   if (!storyCall) {
     cancelFlight();
@@ -1167,6 +1203,7 @@ function attachSea() {
       read();
       drawSea();
       setReadout(pinNow());
+      requestFrame();                            // a postcard on show was drawn without the record
     }).catch(() => {});                          // without the grid the site works as before, with no strip
   }
   drawSea();
@@ -1256,7 +1293,7 @@ function nameLater(pin, lat, lon) {
     Object.assign(pin, { name, subject, context });
     el.pinName.textContent = name;
     el.pinWhere.textContent = context;
-    drawnAge = NaN;          // the readout's sentence and the tag on the globe both name the pin
+    drawnAge = NaN;          // the readout's sentence and the tag on the globe both name the pin, and so does a postcard
     requestFrame();
   }).catch(() => {});
 }
@@ -1281,6 +1318,7 @@ function fillContext() {
   if (!near) return;
   pin.context = placeLabel(near.place);
   el.pinWhere.textContent = pin.context;
+  if (card.open) requestFrame();        // the postcard carries the region under the place's name
 }
 
 // ---------- camera ----------
@@ -1439,7 +1477,8 @@ function bindUi() {
     announce();
   };
   const onKey = (e) => {
-    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLButtonElement && e.key === ' ' || el.sources.open || el.futures.open || el.moments.open) return;
+    // Under an open sheet the keys belong to the sheet, whichever sheet it is: the time behind it stays where it was.
+    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLButtonElement && e.key === ' ' || document.querySelector('dialog[open]')) return;
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.target.id === 'overlay' && e.key.startsWith('Arrow')) return;       // with the globe in focus the arrows turn it (controls.js)
     const big = e.shiftKey ? 10 : 1;
@@ -1668,7 +1707,12 @@ function bindUi() {
   fillLimits($('limits'));
   $('close-moments').addEventListener('click', () => el.moments.close());
   el.moments.addEventListener('click', (e) => { if (e.target === el.moments) el.moments.close(); });
-  $('share').addEventListener('click', share);
+  $('share').addEventListener('click', openShare);
+  $('close-share').addEventListener('click', () => el.shareSheet.close());
+  el.shareSheet.addEventListener('click', (e) => { if (e.target === el.shareSheet) el.shareSheet.close(); });
+  el.shareSheet.addEventListener('close', closeShare);
+  el.shareLink.addEventListener('click', shareLink);
+  el.savePostcard.addEventListener('click', savePostcard);
   $('open-sources').addEventListener('click', () => el.sources.showModal());
   $('close-sources').addEventListener('click', () => el.sources.close());
   el.sources.addEventListener('click', (e) => { if (e.target === el.sources) el.sources.close(); });
@@ -1759,8 +1803,141 @@ function buildSources(sources) {
 
 // ---------- a link that restores the view ----------
 
+// Share this view: a sheet with the link to it, and a postcard of it to keep or send.
+
+// The postcard on show: `fresh` once it matches the frame on screen, `making` counts the tries so
+// that a slow one cannot overwrite a later one.
+
+// A phone or tablet hands a link or a picture to its own share sheet. Anything else copies or downloads.
+const handsOver = (data) => window.matchMedia('(pointer: coarse)').matches && Boolean(navigator.share) && (!navigator.canShare || navigator.canShare(data));
+
+function openShare() {
+  if (state.playing) stopPlaying();        // a postcard is of one moment
+  const personal = Boolean(state.pin?.personal);
+  el.shareLede.textContent = personal
+    ? 'The link opens this time. Your location is not in it. The picture does show your pin, and it goes only where you send it.'
+    : `Anyone who opens the link lands on this ${state.pin ? 'place and time' : 'time'}.`;
+  el.shareLink.textContent = handsOver({ title: 'Drifting Plates', text: 'x', url: location.href }) ? 'Share link' : 'Copy link';
+  el.shareNote.textContent = '';
+  el.postcard.hidden = true;
+  el.postcardWait.hidden = false;
+  el.postcardWait.textContent = 'Drawing the postcard';
+  el.savePostcard.disabled = true;
+  card.open = true;
+  card.fresh = false;
+  el.shareSheet.showModal();
+  requestFrame();
+}
+
+// The postcard on show no longer matches the page. It stays in view until the next one is drawn, but cannot be saved.
+function holdPostcard() {
+  card.file = null;
+  card.held ||= document.activeElement === el.savePostcard;       // the button gets the focus back with its picture
+  el.savePostcard.disabled = true;
+}
+
+function closeShare() {
+  card.open = false;
+  card.making += 1;
+  card.file = null;
+  card.held = false;
+  card.words = null;
+  requestFrame();        // the globe's slow turn, if it was waiting, goes on
+  if (card.url) URL.revokeObjectURL(card.url);
+  card.url = null;
+  el.postcard.removeAttribute('src');
+}
+
+// A still of the globe and of what is drawn over it, turned to face the pin and with the whole globe
+// in the picture. The stage is put back exactly as it was before the browser next paints.
+// now, over: as the frame that has just been drawn had them.
+function stillOfGlobe(now, over) {
+  const ratio = 2;
+  const view = { ...globe.view };
+  if (now) {
+    const [lon, lat] = vecToLonLat(now);
+    globe.view.lon = lon;
+    globe.view.lat = Math.max(-70, Math.min(70, lat * 0.85));
+  }
+  globe.view.zoom = 1;
+  const out = document.createElement('canvas');
+  out.width = STILL_SIDE * ratio;
+  out.height = STILL_SIDE * ratio;
+  try {
+    globe.resize(STILL_SIDE, STILL_SIDE, ratio);
+    overlay.resize(STILL_SIDE, STILL_SIDE, ratio);
+    globe.render();
+    overlay.draw(...over);
+    const c = out.getContext('2d');
+    c.drawImage(globe.canvas, 0, 0);          // in the same task as the drawing, while the picture is still there to read
+    c.drawImage(overlay.canvas, 0, 0);
+  } finally {
+    Object.assign(globe.view, view);
+    const r = el.stage.getBoundingClientRect();
+    globe.resize(r.width, r.height, pixelRatio);
+    overlay.resize(r.width, r.height, pixelRatio);
+    globe.render();
+    overlay.draw(...over);
+  }
+  return out;
+}
+
+// What the postcard says, for the moment and the pin on screen.
+function wordsNow(now) {
+  const age = snapAge(state.target);
+  const pin = state.pin;
+  return postcardWords({
+    age, pin, latThen: pin && now ? vecToLonLat(now)[1] : null,
+    sea: pin && age >= 0 ? seaFor(pin, age) : null, reads: pin?.sea ?? null, ages: sea?.meta?.ages ?? null,
+    scenario: scenarioNamed(state.scenario),
+  });
+}
+
+async function makePostcard(now, over) {
+  const turn = (card.making += 1);
+  const current = () => card.open && turn === card.making;
+  card.busy = true;
+  try {
+    const words = wordsNow(now);
+    let still = null;
+    try {
+      still = stillOfGlobe(now, over);
+    } catch {
+      still = null;       // the card is still worth having without the globe beside it
+    }
+    await Promise.all(FACES.map((face) => document.fonts.load(face))).catch(() => {});
+    if (!current()) return;
+    const canvas = document.createElement('canvas');
+    card.fits = drawPostcard(canvas, words, still, 2).fits;
+    card.words = words;
+    const blob = await new Promise((done) => { canvas.toBlob(done, 'image/jpeg', 0.92); });
+    if (!current()) return;
+    if (!blob) {
+      el.postcardWait.textContent = 'The postcard could not be drawn on this device. The link still works.';
+      return;
+    }
+    if (card.url) URL.revokeObjectURL(card.url);
+    card.url = URL.createObjectURL(blob);
+    el.postcard.src = card.url;
+    el.postcard.alt = words.alt;
+    el.postcard.hidden = false;
+    el.postcardWait.hidden = true;
+    // If the page has changed while this one was being drawn, it is shown, since it is nearer the page than
+    // what was there, but it is not handed over: the next one, begun below, will be.
+    if (!card.fresh) return;
+    card.file = new File([blob], words.file, { type: 'image/jpeg' });
+    el.savePostcard.disabled = false;
+    // The focus goes back to the button it was taken from, unless the visitor has since put it somewhere else.
+    if (card.held && [document.body, el.shareSheet, el.savePostcard, null].includes(document.activeElement)) el.savePostcard.focus();
+    card.held = false;
+  } finally {
+    card.busy = false;
+    if (card.open && !card.fresh) nextFrame();       // something changed meanwhile: the frame to come makes the next one
+  }
+}
+
 // Hands the link to this view to the visitor: the share sheet on a phone or tablet, the clipboard elsewhere.
-async function share() {
+async function shareLink() {
   const url = new URL(location.href);
   url.hash = linkNow();
   const personal = Boolean(state.pin?.personal);
@@ -1769,7 +1946,7 @@ async function share() {
     scenario: scenarioNamed(state.scenario)?.name ?? null, tagline: document.querySelector('.tagline').textContent,
   });
   const data = { title: 'Drifting Plates', text: words, url: url.href };
-  if (window.matchMedia('(pointer: coarse)').matches && navigator.share && (!navigator.canShare || navigator.canShare(data))) {
+  if (handsOver(data)) {
     try {
       await navigator.share(data);
       return;
@@ -1779,10 +1956,32 @@ async function share() {
   }
   try {
     await navigator.clipboard.writeText(url.href);
-    toast(personal || state.viewPrivate ? 'Link copied. Your location is not in it.' : 'Link copied.');
+    el.shareNote.textContent = personal || state.viewPrivate ? 'Link copied. Your location is not in it.' : 'Link copied.';
   } catch {
-    toast('Copy the link from the address bar. It keeps this view.');
+    el.shareNote.textContent = 'Copy the link from the address bar. It keeps this view.';
   }
+}
+
+// Hands the postcard over: to the share sheet on a phone or tablet, where Save Image is, and to the
+// downloads elsewhere. The picture was made on this device, and this is the only way it leaves.
+async function savePostcard() {
+  const { file, url } = card;
+  if (!file) return;
+  if (handsOver({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file] });
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+    }
+  }
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = file.name;
+  el.shareSheet.append(a);
+  a.click();
+  a.remove();
+  el.shareNote.textContent = 'Saved with your downloads.';
 }
 
 let linkRestored = false;      // the address is not written until the view it arrived with has been restored
