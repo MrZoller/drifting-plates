@@ -82,7 +82,53 @@ def reference():
         lat, lon = (rot * pygplates.PointOnSphere(c['lat'], c['lon'])).to_lat_lon()
         hard.append({'plate': c['plate'], 'age': c['age'], 'lon': c['lon'], 'lat': c['lat'], 'pygplates': [lon, lat]})
     return {'model': MODEL, 'whole_ages': listed['whole_ages'], 'half_ages': listed['half_ages'], 'odd_ages': listed['odd_ages'],
-            'places': places, 'cases': cases, 'hard': hard}, from_edge
+            'places': places, 'cases': cases, 'hard': hard, 'travel': travel_reference(places)}, from_edge
+
+
+TRAVEL_MODEL = 'muller2022_mantle'
+TRAVEL_SINCE = [5, 20, 60, 100, 140, 180]          # how far a place has come since each of these ages
+TRAVEL_AT = [0, 30, 90, 150]                       # and how fast it was moving at each of these
+TRAVEL_STEP, TRAVEL_WINDOW, TRAVEL_REACH = 0.5, 5.0, 200.0      # as the site measures (site/src/travel.js)
+
+
+def travel_reference(places):
+    """pyGPlates' answers for the travel test: each place's path against the mantle, from the mantle-frame model itself.
+
+    The site reaches the mantle frame another way: its own model's motion, turned by one rotation per moment
+    (pipeline/frame.py). Nothing of that is used here. A place on a plate the mantle-frame model does not have is
+    left out, and so is an age within a speed's window of where a place's crust begins, since the site and the
+    model's polygons need not agree to the million years on when that was."""
+    rm, files = load_model(TRAVEL_MODEL)
+    known = set()
+    for path in files['rotations']:
+        for feature in pygplates.FeatureCollection(str(path)):
+            pole = feature.get_total_reconstruction_pole()
+            if pole:
+                known.add(pole[1])
+    rows = []
+    for i, p in enumerate(places):
+        if p['plate'] not in known:
+            continue
+        ends = min(p['appears'], TRAVEL_REACH)
+        if ends < 10:
+            continue
+        point = pygplates.PointOnSphere(p['lat'], p['lon'])
+        steps = int(ends / TRAVEL_STEP)
+        path = [rm.get_rotation(n * TRAVEL_STEP, p['plate']) * point for n in range(steps + 1)]
+        km = [0.0]
+        for a, b in zip(path, path[1:]):
+            km.append(km[-1] + pygplates.GeometryOnSphere.distance(a, b) * EARTH_RADIUS_KM)
+        at = lambda age: km[int(round(age / TRAVEL_STEP))]
+        since = [[age, round(at(age), 3)] for age in TRAVEL_SINCE if age <= ends - TRAVEL_WINDOW]
+        fast = []
+        for age in TRAVEL_AT:
+            if age + TRAVEL_WINDOW > ends - TRAVEL_WINDOW:
+                continue
+            lo, hi = max(0.0, age - TRAVEL_WINDOW / 2), age + TRAVEL_WINDOW / 2
+            fast.append([age, round((at(hi) - at(lo)) / (hi - lo) / 10, 4)])
+        if since or fast:
+            rows.append({'place': i, 'km': since, 'cm': fast})
+    return {'model': TRAVEL_MODEL, 'since_ages': TRAVEL_SINCE, 'speed_ages': TRAVEL_AT, 'places': rows}
 
 
 def site_answers(ref):
@@ -139,6 +185,9 @@ def main():
           f'{point["places_on_the_same_plate"]} of {point["places"]} places on the plate pyGPlates gives, the rest within '
           f'{max([p["km_from_the_edge_of_its_plate"] for p in point["places_on_a_neighboring_plate"]], default=0)} km of an edge')
     print(f'known events: {known["held"]} of {len(known["events"])} hold')
+    travel = site['travel_test']
+    print(f'travel test: {travel["places"]} places, {travel["distances"]} distances, {travel["speeds"]} speeds; worst distance {travel["worst_distance"]["km"]} km '
+          f'({travel["worst_distance"].get("what")}), worst speed {travel["worst_speed"]["cm"]} cm a year; {travel["over_the_limit"]} over the limit')
     service = {'ran': False, 'why': 'switched off with --no-service', 'passed': None} if '--no-service' in flags else independent(site['positions'])
     print('independent check: ' + (f'worst {service["worst_km"]} km over {service["compared"]} pairs; the site has no ground for {service["site_has_no_ground"]} that the service places'
                                    if service['ran'] else service['why']))
@@ -153,7 +202,7 @@ def main():
               + (' (the new pictures were accepted)' if drawn.get('accepted') else '')
               + (f'. Compare them in {drawn["new_pictures_in"]}' if drawn['changed'] and not drawn.get('accepted') else ''))
 
-    checks = {'point_test': point, 'known_events': known, 'independent_check': service, 'picture_test': drawn}
+    checks = {'point_test': point, 'known_events': known, 'travel_test': travel, 'independent_check': service, 'picture_test': drawn}
     missed = [name for name, c in checks.items() if c['passed'] is False]
     not_run = [name for name, c in checks.items() if c['passed'] is None]
     write_json(RESULTS / 'accuracy.json', {

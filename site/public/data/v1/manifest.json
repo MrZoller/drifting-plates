@@ -1,8 +1,13 @@
 {
  "version": "v1",
- "built": "2026-12-25",
+ "built": "2026-12-27",
  "model": "cao2024",
  "files": {
+  "frame.json": {
+   "bytes": 14127,
+   "gzip_bytes": 4149,
+   "sha256": "e32aa9f06248141ff812088b98bd3cc2221b1166d0991cef73220629c7bc9501"
+  },
   "future-lines.json": {
    "bytes": 160319,
    "gzip_bytes": 21013,
@@ -137,6 +142,19 @@
    "doi": "10.5281/zenodo.13628813",
    "retrieved": "2026-12-22",
    "processing": "Each plate's rotation was sampled every 0.25 million years with pyGPlates. The site stores the fewest of those that keep every blend within 1 km of the model."
+  },
+  {
+   "key": "travel",
+   "label": "Speed and distance",
+   "short": "M\u00fcller and others, 2022",
+   "title": "A tectonic-rules-based mantle reference frame since 1 billion years ago",
+   "authors": "M\u00fcller, R. D., and others",
+   "license": "CC BY 4.0",
+   "record": "https://zenodo.org/records/13636799",
+   "version": "1.2.4",
+   "doi": "10.5281/zenodo.13636799",
+   "retrieved": "2026-12-22",
+   "processing": "A place's speed, and how far it has traveled, are measured against the deep mantle: how fast the ground moves over the Earth's interior. This model gives the same plate motions a mantle frame. Back to 200 million years it differs from the frame the globe is drawn in by one rotation at each moment, the same for every plate: pyGPlates worked that rotation out for each million years and checked it on every plate the two models share. The site stores those rotations and nothing else of this model."
   },
   {
    "key": "plates",

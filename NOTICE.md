@@ -23,13 +23,14 @@ The MIT License does not cover data. No dataset is committed to this repository 
 | [Natural Earth](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/), version 4.1.0 | Today's coasts and borders | Public domain | `results/outlines.json` |
 | [GeoNames](https://download.geonames.org/export/dump/), cities15000 | Place names | CC BY 4.0 | `results/places.json` |
 | [Davies, Green and Duarte, 2018](https://data.mendeley.com/datasets/342zcbtvw9/1) | The four future scenarios and their sketched ridges and trenches | **CC BY-NC 3.0** | `results/future.json`, `future-lines.json`; fixture `future.json`; `docs/img/four-futures-test.webp`, `future-view.webp`, `plates-view-ahead.webp` |
-| [Müller and others, 2022](https://zenodo.org/records/13636799), version 1.2.4 | A comparison in Phase 0 only; nothing from it ships | CC BY 4.0 | none |
+| [Müller and others, 2022](https://zenodo.org/records/13636799), version 1.2.4 | The yardstick for a place's speed and distance: the turn between this model's mantle frame and the frame the globe is drawn in. Also a comparison in Phase 0 | CC BY 4.0 | `results/frame.json` |
 
 ### In the data bundle
 
 | Files in `site/public/data/v1/` | Made from | License |
 | --- | --- | --- |
 | `mesh.bin`, `mesh.json`, `motion.bin`, `motion.json`, `plates.bin`, `plates.json` | Cao and others, 2024 | CC BY 4.0 |
+| `frame.json` | Müller and others, 2022, and Cao and others, 2024 | CC BY 4.0 |
 | `relief.webp`, `water.webp`, `paleo.json`, `paleo-base.webp`, `paleo-base-ice.webp`, `paleo-known.webp`, `paleo-0.webp` to `paleo-3.webp`, `sea.bin`, `sea.json` | Scotese and Wright, 2018 | CC BY 4.0 |
 | `outlines.webp`, `outlines.json` | Natural Earth | Public domain |
 | `places-1.json`, `places-2.json` | GeoNames | CC BY 4.0 |

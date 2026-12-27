@@ -1,0 +1,29 @@
+{
+ "from": "cao2024",
+ "to": "muller2022_mantle",
+ "reach_ma": 200,
+ "anchor_plate": 701,
+ "limit_km": 1.0,
+ "plates_in_both": 480,
+ "plates_only_in_the_site": 17,
+ "plate_moments_compared": 76937,
+ "worst_between_plates": {
+  "km": 0.0002,
+  "plate": 847,
+  "age_ma": 22
+ },
+ "worst_blend": {
+  "km": 0.0485,
+  "age_ma": 89.5
+ },
+ "turn_degrees_at": {
+  "0": 0.0,
+  "10": 5.03,
+  "50": 12.16,
+  "100": 15.86,
+  "150": 19.45,
+  "180": 21.08,
+  "200": 23.29
+ },
+ "passed": true
+}

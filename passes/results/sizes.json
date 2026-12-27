@@ -1,8 +1,8 @@
 {
- "screens_measured": 33,
+ "screens_measured": 36,
  "views": 13,
  "stories_walked": true,
- "measured": 489,
+ "measured": 540,
  "rule": {
   "globe_at_least": 170,
   "one_screen_from": [
@@ -21,7 +21,8 @@
    "one_screen": false,
    "page_past_the_screen_by": 198,
    "globe_at_least": 170,
-   "card_scrolls_inside_itself": {}
+   "card_scrolls_inside_itself": {},
+   "speed_line": {}
   },
   {
    "screen": "360x640",
@@ -35,7 +36,8 @@
     "the plates view with a pin": 4,
     "the fork with a pin": 40,
     "a scenario with a pin": 17
-   }
+   },
+   "speed_line": {}
   },
   {
    "screen": "360x680",
@@ -44,7 +46,10 @@
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 171,
-   "card_scrolls_inside_itself": {}
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "speed": 2
+   }
   },
   {
    "screen": "375x667",
@@ -55,6 +60,9 @@
    "globe_at_least": 170,
    "card_scrolls_inside_itself": {
     "the fork with a pin": 13
+   },
+   "speed_line": {
+    "speed": 2
    }
   },
   {
@@ -64,7 +72,10 @@
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 177,
-   "card_scrolls_inside_itself": {}
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "speed": 2
+   }
   },
   {
    "screen": "393x659",
@@ -73,7 +84,10 @@
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 172,
-   "card_scrolls_inside_itself": {}
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "speed": 2
+   }
   },
   {
    "screen": "384x700",
@@ -82,7 +96,10 @@
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 180,
-   "card_scrolls_inside_itself": {}
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "speed": 2
+   }
   },
   {
    "screen": "414x719",
@@ -91,7 +108,10 @@
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 203,
-   "card_scrolls_inside_itself": {}
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "speed": 2
+   }
   },
   {
    "screen": "360x740",
@@ -103,6 +123,9 @@
    "card_scrolls_inside_itself": {
     "the fork with a pin": 2,
     "a scenario with a pin": 2
+   },
+   "speed_line": {
+    "speed": 2
    }
   },
   {
@@ -111,8 +134,11 @@
    "views": 17,
    "one_screen": true,
    "page_past_the_screen_by": 0,
-   "globe_at_least": 215,
-   "card_scrolls_inside_itself": {}
+   "globe_at_least": 206,
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "speed": 2
+   }
   },
   {
    "screen": "412x780",
@@ -120,8 +146,11 @@
    "views": 17,
    "one_screen": true,
    "page_past_the_screen_by": 0,
-   "globe_at_least": 202,
-   "card_scrolls_inside_itself": {}
+   "globe_at_least": 193,
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "speed": 2
+   }
   },
   {
    "screen": "430x740",
@@ -130,7 +159,34 @@
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 196,
-   "card_scrolls_inside_itself": {}
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "speed": 2
+   }
+  },
+  {
+   "screen": "360x800",
+   "kind": "phone",
+   "views": 17,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 188,
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "speed": 2
+   }
+  },
+  {
+   "screen": "375x812",
+   "kind": "phone",
+   "views": 17,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 214,
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "speed": 2
+   }
   },
   {
    "screen": "390x844",
@@ -138,8 +194,23 @@
    "views": 17,
    "one_screen": true,
    "page_past_the_screen_by": 0,
-   "globe_at_least": 244,
-   "card_scrolls_inside_itself": {}
+   "globe_at_least": 217,
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "speed and distance": 2
+   }
+  },
+  {
+   "screen": "393x852",
+   "kind": "phone",
+   "views": 17,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 225,
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "speed and distance": 2
+   }
   },
   {
    "screen": "412x915",
@@ -147,8 +218,11 @@
    "views": 17,
    "one_screen": true,
    "page_past_the_screen_by": 0,
-   "globe_at_least": 315,
-   "card_scrolls_inside_itself": {}
+   "globe_at_least": 288,
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "speed and distance": 2
+   }
   },
   {
    "screen": "430x932",
@@ -156,8 +230,11 @@
    "views": 17,
    "one_screen": true,
    "page_past_the_screen_by": 0,
-   "globe_at_least": 332,
-   "card_scrolls_inside_itself": {}
+   "globe_at_least": 323,
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "speed and distance": 2
+   }
   },
   {
    "screen": "568x320",
@@ -177,7 +254,8 @@
     "the fork with a pin": 125,
     "a scenario with a pin": 101,
     "a scenario in the plates view": 62
-   }
+   },
+   "speed_line": {}
   },
   {
    "screen": "667x375",
@@ -193,7 +271,8 @@
     "the fork with a pin": 70,
     "a scenario with a pin": 46,
     "a scenario in the plates view": 7
-   }
+   },
+   "speed_line": {}
   },
   {
    "screen": "740x360",
@@ -211,7 +290,8 @@
     "the fork with a pin": 85,
     "a scenario with a pin": 61,
     "a scenario in the plates view": 22
-   }
+   },
+   "speed_line": {}
   },
   {
    "screen": "844x390",
@@ -225,7 +305,8 @@
     "the deep past with a pin": 33,
     "the fork with a pin": 55,
     "a scenario with a pin": 31
-   }
+   },
+   "speed_line": {}
   },
   {
    "screen": "932x430",
@@ -237,7 +318,8 @@
    "card_scrolls_inside_itself": {
     "the fork with a pin": 15,
     "a scenario with a pin": 15
-   }
+   },
+   "speed_line": {}
   },
   {
    "screen": "768x1024",
@@ -246,7 +328,10 @@
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 478,
-   "card_scrolls_inside_itself": {}
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "speed and distance": 2
+   }
   },
   {
    "screen": "1024x768",
@@ -255,7 +340,10 @@
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 538,
-   "card_scrolls_inside_itself": {}
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "speed and distance": 2
+   }
   },
   {
    "screen": "820x1180",
@@ -264,7 +352,10 @@
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 634,
-   "card_scrolls_inside_itself": {}
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "speed and distance": 2
+   }
   },
   {
    "screen": "1180x820",
@@ -273,7 +364,10 @@
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 590,
-   "card_scrolls_inside_itself": {}
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "speed and distance": 2
+   }
   },
   {
    "screen": "900x600",
@@ -282,7 +376,10 @@
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 409,
-   "card_scrolls_inside_itself": {}
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "speed": 2
+   }
   },
   {
    "screen": "1024x600",
@@ -291,7 +388,10 @@
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 409,
-   "card_scrolls_inside_itself": {}
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "speed": 2
+   }
   },
   {
    "screen": "1280x650",
@@ -300,7 +400,10 @@
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 420,
-   "card_scrolls_inside_itself": {}
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "speed and distance": 2
+   }
   },
   {
    "screen": "1366x650",
@@ -309,7 +412,10 @@
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 420,
-   "card_scrolls_inside_itself": {}
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "speed and distance": 2
+   }
   },
   {
    "screen": "1280x720",
@@ -318,7 +424,10 @@
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 490,
-   "card_scrolls_inside_itself": {}
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "speed and distance": 2
+   }
   },
   {
    "screen": "1366x768",
@@ -327,7 +436,10 @@
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 538,
-   "card_scrolls_inside_itself": {}
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "speed and distance": 2
+   }
   },
   {
    "screen": "1440x900",
@@ -336,7 +448,10 @@
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 670,
-   "card_scrolls_inside_itself": {}
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "speed and distance": 2
+   }
   },
   {
    "screen": "1536x864",
@@ -345,7 +460,10 @@
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 634,
-   "card_scrolls_inside_itself": {}
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "speed and distance": 2
+   }
   },
   {
    "screen": "1920x1080",
@@ -354,7 +472,10 @@
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 850,
-   "card_scrolls_inside_itself": {}
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "speed and distance": 2
+   }
   }
  ]
 }

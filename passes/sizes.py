@@ -22,7 +22,7 @@ from common import RESULTS, SOFTWARE, build_site, ready, serve, write_json  # no
 
 GLOBE_AT_LEAST = 170
 ONE_SCREEN_FROM = (360, 600)         # an upright phone at least this wide and tall shows every view in one screen
-PHONES = [(320, 568), (360, 640), (360, 680), (375, 667), (390, 664), (393, 659), (384, 700), (414, 719), (360, 740), (390, 760), (412, 780), (430, 740), (390, 844), (412, 915), (430, 932)]
+PHONES = [(320, 568), (360, 640), (360, 680), (375, 667), (390, 664), (393, 659), (384, 700), (414, 719), (360, 740), (390, 760), (412, 780), (430, 740), (360, 800), (375, 812), (390, 844), (393, 852), (412, 915), (430, 932)]
 ON_THEIR_SIDE = [(568, 320), (667, 375), (740, 360), (844, 390), (932, 430)]
 TABLETS = [(768, 1024), (1024, 768), (820, 1180), (1180, 820)]
 COMPUTERS = [(900, 600), (1024, 600), (1280, 650), (1366, 650), (1280, 720), (1366, 768), (1440, 900), (1536, 864), (1920, 1080)]
@@ -48,7 +48,13 @@ MEASURE = """() => ({
   wide: document.documentElement.scrollWidth - innerWidth,
   globe: Math.round(document.getElementById('stage').getBoundingClientRect().height),
   card_hidden: Math.max(0, document.getElementById('card').scrollHeight - document.getElementById('card').clientHeight),
+  travel: (() => { const line = document.getElementById('readout-travel'); const more = line.querySelector('.more');
+    if (line.hidden || getComputedStyle(line).display === 'none') return 'none';
+    return getComputedStyle(more).display === 'none' || !more.textContent ? 'speed' : 'speed and distance'; })(),
 })"""
+# A pin's speed and distance arrive after the page is ready, with a table fetched for the first pin. The card is
+# measured once that line has been decided, since it is one of the lines the card has to hold.
+PIN_MEASURED = "!window.driftingPlates.state.pin || 'travel' in window.driftingPlates.state.pin"
 
 
 def judge(m, one_screen=True):
@@ -64,6 +70,8 @@ def summarize(rows, missed, stories):
             'screen': name, 'kind': mine[0]['kind'], 'views': len(mine), 'one_screen': mine[0]['one_screen'],
             'page_past_the_screen_by': max(0, max(r['tall'] for r in mine)), 'globe_at_least': min(r['globe'] for r in mine),
             'card_scrolls_inside_itself': {r['view']: r['card_hidden'] for r in mine if r['card_hidden'] > 0},
+            # where the card says a pin's speed, and where it also has room for the distance (site/src/styles.css)
+            'speed_line': {said: sum(1 for r in mine if r.get('travel') == said) for said in ('speed and distance', 'speed') if any(r.get('travel') == said for r in mine)},
         })
     return {'screens_measured': len(screens), 'views': len(VIEWS), 'stories_walked': stories, 'measured': len(rows),
             'rule': {'globe_at_least': GLOBE_AT_LEAST, 'one_screen_from': list(ONE_SCREEN_FROM), 'never_sideways': True},
@@ -91,6 +99,7 @@ def main():
                         page.goto('about:blank')
                         page.goto(base + link)
                         ready(page)
+                        page.wait_for_function(PIN_MEASURED, timeout=20000)
                         page.wait_for_timeout(500)
                         for selector in presses:
                             if page.is_visible(selector) and page.is_enabled(selector):      # on a wide screen the period's note is always open

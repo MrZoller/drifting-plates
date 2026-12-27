@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { knownEvents, loadBundle, pointTest, positions } from './accuracy.mjs';
+import { knownEvents, loadBundle, pointTest, positions, travelTest } from './accuracy.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const [referencePath, samplePath] = process.argv.slice(2);
@@ -21,5 +21,6 @@ const out = {
   point_test: pointTest(bundle, read(referencePath)),
   known_events: knownEvents(bundle, read(path.join(here, 'known-events.json'))),
 };
+if (out.point_test && read(referencePath).travel) out.travel_test = travelTest(bundle, read(referencePath));
 if (samplePath) { const { places, ages } = read(samplePath); out.positions = positions(bundle, places, ages); }
 process.stdout.write(`${JSON.stringify(out)}\n`);

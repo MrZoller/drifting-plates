@@ -30,6 +30,13 @@
       "processing": "Each plate's rotation was sampled every 0.25 million years with pyGPlates. The site stores the fewest of those that keep every blend within 1 km of the model."
     },
     {
+      "key": "travel",
+      "label": "Speed and distance",
+      "dataset": "muller2022",
+      "short": "Müller and others, 2022",
+      "processing": "A place's speed, and how far it has traveled, are measured against the deep mantle: how fast the ground moves over the Earth's interior. This model gives the same plate motions a mantle frame. Back to 200 million years it differs from the frame the globe is drawn in by one rotation at each moment, the same for every plate: pyGPlates worked that rotation out for each million years and checked it on every plate the two models share. The site stores those rotations and nothing else of this model."
+    },
+    {
       "key": "plates",
       "label": "Plate shapes",
       "dataset": "cao2024",

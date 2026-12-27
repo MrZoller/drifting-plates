@@ -113,7 +113,10 @@ test('the methods page points only at pages the site already cites, its own code
   const known = new Set(STORIES.flatMap((s) => s.steps.map((step) => step.from[1])));
   for (const [, href] of methods.matchAll(/href="(https?:[^"]+)"/g)) {
     if (href === 'https://driftingplates.com/methods.html') continue;       // the page's own official address, in its head
-    assert.ok(known.has(href) || href.startsWith(REPO) || ['https://www.gplates.org/', 'https://gws.gplates.org/', 'https://zenodo.org/records/5460860'].includes(href), href);
+    // the last two were read when speed and distance were added: the paper behind the mantle frame, and a measured speed to hold it to
+    const named = ['https://www.gplates.org/', 'https://gws.gplates.org/', 'https://zenodo.org/records/5460860',
+      'https://doi.org/10.5194/se-13-1127-2022', 'https://www.ga.gov.au/news/news-archive/australia-officially-moves-1.8-metres-northeast'];
+    assert.ok(known.has(href) || href.startsWith(REPO) || named.includes(href), href);
   }
 });
 
@@ -174,6 +177,13 @@ test('the methods page gives the accuracy checks the figures the build recorded'
     assert.equal(Number(outside[2]), Math.round(service.worst_km * 10) / 10);
   }
   if (record.picture_test.ran) assert.ok(text.includes(`at ${record.picture_test.views} key ages`));
+  // the travel test: a pin's speed and distance, against pyGPlates measuring in the mantle-frame model itself
+  const t = record.travel_test;
+  const count = (n) => n.toLocaleString('en-US');
+  assert.ok(text.includes('Five checks run whenever the data is built'));
+  assert.ok(text.includes(`${count(t.places)} places, ${count(t.distances)} distances and ${count(t.speeds)} speeds`), 'the travel test gives what it compared');
+  assert.ok(text.includes(`may differ by ${t.limit.km} km or by half a percent`) && t.limit.or_share_of_the_distance === 0.005 && t.limit.cm_a_year === 0.1);
+  assert.ok(text.includes(`The worst distance was ${Math.round(t.worst_distance.km * 10) / 10} km out and the worst speed ${Math.round(t.worst_speed.cm * 100) / 100} cm a year`), 'and its worst cases');
   const [y, m, d] = record.checked.split('-').map(Number);
   const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   assert.ok(text.includes(`On ${d} ${months[m - 1]} ${y} the worst of`), 'and the day they were measured');

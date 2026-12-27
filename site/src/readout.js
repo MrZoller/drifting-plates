@@ -53,6 +53,30 @@ export function readout(pin, age, latThen, sea = null) {
   return { main, note };
 }
 
+// How fast the place was moving and how far it has traveled, or null where the site gives no number.
+// said: what travel.js worked out for this pin at this age. Both are measured against the mantle, and
+// the first sentence says so: the trail on the globe is drawn against the spin axis, and is not the
+// path being measured. Returns { first, more }: the speed, and then the distance. A short screen
+// shows only the first, so the first always carries the yardstick; where the model has the plate
+// lurch and no speed is given, the distance is the first.
+const distance = (km) => {
+  if (km < 10) return 'less than 10 km';
+  return `about ${(km < 995 ? Math.round(km / 10) * 10 : Math.round(km / 100) * 100).toLocaleString('en-US')} km`;
+};
+const pace = (cm) => (cm < 0.5 ? 'less than 1 cm a year' : `about ${Math.round(cm)} cm a year`);
+
+export function travelLine(age, said) {
+  if (!said) return null;
+  const far = distance(said.km);
+  const today = age < 0.0005;
+  // The second sentence is kept short, and built the same way at every time, because on a phone each
+  // line it takes is a line the globe gives up.
+  let span = 'since';
+  if (today) span = said.whole ? `in ${said.over} million years` : `since its ground formed, ${ageWords(said.over)}`;
+  if (said.cm === null) return { first: `It has traveled ${far} over the mantle ${span}.`, more: '' };
+  return { first: `It ${today ? 'is' : 'was'} moving ${pace(said.cm)} over the mantle.`, more: `It has traveled ${far} ${span}.` };
+}
+
 // How far a position this old can be trusted, in a sentence. Empty for the last 180 million years,
 // where the sea floor itself records where the plates were.
 export function howSure(age) {

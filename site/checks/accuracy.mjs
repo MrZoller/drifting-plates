@@ -10,6 +10,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { kmBetween, loadMotion, lonLatToVec, plateRotation, rotate, vecToLonLat } from '../src/geo/rotate.js';
 import { loadMesh } from '../src/geo/mesh.js';
+import { loadFrame } from '../src/geo/frame.js';
+import { cmAYear, kmSince, travelOf } from '../src/travel.js';
 import { crustToday, makePin, pinPosition } from '../src/pin.js';
 import { bundleBytes } from './bundle.mjs';
 
@@ -21,7 +23,7 @@ export function loadBundle(dir) {
   const json = (name) => JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
   const motion = loadMotion(json('motion.json'), bytes('motion.bin'));
   const mesh = loadMesh(json('mesh.json'), bytes('mesh.bin'));
-  return { motion, mesh, manifest: json('manifest.json') };
+  return { motion, mesh, frame: loadFrame(json('frame.json')), manifest: json('manifest.json') };
 }
 
 // A place as the page would pin it: found on the mesh as drawn today, then followed on its plate.
@@ -118,4 +120,55 @@ export function positions(bundle, places, ages) {
     const pin = pinAt(bundle, lon, lat);
     return { name, lon, lat, at: Object.fromEntries(ages.map((age) => { const p = pin && pinPosition(bundle.motion, pin, age); return [age, p ? vecToLonLat(p).map((v) => Math.round(v * 1e5) / 1e5) : null]; })) };
   });
+}
+
+// The travel test. reference: { travel: { places: [{ place, km: [[age, km]], cm: [[age, cm]] }] } }, where
+// `place` is a place's number in reference.places, and the numbers are pyGPlates' own, worked out from the
+// mantle-frame model's rotation file directly: its path is measured there, with no use of the table the
+// site carries. Here the same places are pinned by the site and measured the way the card measures them:
+// the site's stored motion, turned into the mantle frame by that table (src/travel.js).
+// A distance may differ by TRAVEL_KM or by TRAVEL_SHARE of itself, whichever is more; a speed by TRAVEL_CM.
+export const TRAVEL_KM = 10;
+export const TRAVEL_SHARE = 0.005;
+export const TRAVEL_CM = 0.1;
+
+export function travelTest(bundle, reference, pin = pinAt) {
+  const { motion, frame } = bundle;
+  const far = [];
+  const fast = [];
+  const unanswered = [];
+  let places = 0;
+  for (const row of reference.travel.places) {
+    const place = reference.places[row.place];
+    const pinned = pin(bundle, place.lon, place.lat);
+    if (!pinned || pinned.plateId !== place.plate) continue;        // on a neighboring plate: other crust, as in the point test
+    const travel = travelOf(motion, frame, pinned);
+    if (!travel) { unanswered.push(`${place.name}: the site measures no travel for it`); continue; }
+    places += 1;
+    for (const [age, km] of row.km) {
+      if (age > travel.reach) { unanswered.push(`${place.name}: no distance at ${age} Ma`); continue; }
+      const got = kmSince(travel, age);
+      far.push({ what: `${place.name}, since ${age} Ma`, km: Math.abs(got - km), share: km > 0 ? Math.abs(got - km) / km : 0, pygplates: km, site: Math.round(got * 10) / 10 });
+    }
+    for (const [age, cm] of row.cm) {
+      const got = cmAYear(travel, age);
+      if (got === null) { unanswered.push(`${place.name}: no speed at ${age} Ma`); continue; }
+      fast.push({ what: `${place.name} at ${age} Ma`, cm: Math.abs(got - cm), pygplates: cm, site: Math.round(got * 100) / 100 });
+    }
+  }
+  const worstFar = far.reduce((w, r) => (r.km > w.km ? r : w), { km: 0 });
+  const worstShare = far.reduce((w, r) => (r.share > w.share ? r : w), { share: 0 });
+  const worstFast = fast.reduce((w, r) => (r.cm > w.cm ? r : w), { cm: 0 });
+  const over = far.filter((r) => r.km > TRAVEL_KM && r.share > TRAVEL_SHARE).length + fast.filter((r) => r.cm > TRAVEL_CM).length;
+  const round = (v, to) => Math.round(v * to) / to;
+  return {
+    places, distances: far.length, speeds: fast.length,
+    limit: { km: TRAVEL_KM, or_share_of_the_distance: TRAVEL_SHARE, cm_a_year: TRAVEL_CM },
+    worst_distance: { ...worstFar, km: round(worstFar.km, 100), share: round(worstFar.share ?? 0, 100000) },
+    worst_share_of_a_distance: { ...worstShare, km: round(worstShare.km ?? 0, 100), share: round(worstShare.share, 100000) },
+    worst_speed: { ...worstFast, cm: round(worstFast.cm, 1000) },
+    fastest_cm_a_year: round(Math.max(0, ...fast.map((r) => r.site)), 10),
+    over_the_limit: over, unanswered,
+    passed: places > 0 && far.length > 0 && fast.length > 0 && over === 0 && unanswered.length === 0,
+  };
 }

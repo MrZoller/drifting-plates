@@ -109,9 +109,7 @@
     "view": "the Share sheet",
     "screen": "phone",
     "violations": [],
-    "could_not_tell": [
-     "color-contrast"
-    ]
+    "could_not_tell": []
    },
    {
     "view": "About",

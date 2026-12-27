@@ -177,8 +177,8 @@
     "starts as a JPEG": true
    },
    "said after saving": "Saved with your downloads.",
-   "copied": "http://127.0.0.1:37589/at?t=90&p=29.424,-98.494&c=101&n=San%20Antonio&v=-59,28",
-   "the address": "http://127.0.0.1:37589/#t=90&p=29.424,-98.494&c=101&n=San%20Antonio&v=-59,28",
+   "copied": "http://127.0.0.1:45881/at?t=90&p=29.424,-98.494&c=101&n=San%20Antonio&v=-59,28",
+   "the address": "http://127.0.0.1:45881/#t=90&p=29.424,-98.494&c=101&n=San%20Antonio&v=-59,28",
    "said after copying": "Link copied.",
    "link button reads": "Copy link",
    "the view": {
@@ -186,7 +186,7 @@
     "place": "San Antonio"
    },
    "opening what was copied": {
-    "address": "http://127.0.0.1:37589/#t=90&p=29.424,-98.494&c=101&n=San%20Antonio&v=-59,28",
+    "address": "http://127.0.0.1:45881/#t=90&p=29.424,-98.494&c=101&n=San%20Antonio&v=-59,28",
     "time": 90,
     "place": "San Antonio"
    },
@@ -196,7 +196,7 @@
    "the pin is the device's own": true,
    "drawn": true,
    "the sheet says": "The link opens this time. Your location is not in it. The picture does show your pin, and it goes only where you send it.",
-   "copied": "http://127.0.0.1:37589/at?t=250",
+   "copied": "http://127.0.0.1:45881/at?t=250",
    "said after copying": "Link copied. Your location is not in it.",
    "the picture is titled": "San Antonio",
    "passed": true
@@ -346,17 +346,17 @@
    },
    "a globe nobody has touched": {
     "degrees turned in 0.7 s": {
-     "before": 1.92,
+     "before": 1.6,
      "under the sheet": 0.0,
      "under the sheet, later": 0.0,
-     "after": 2.04
+     "after": 1.96
     },
     "drawn": true,
     "postcards made, once the page had everything and 2.5 s on": [
      4,
      4
     ],
-    "the link copied": "http://127.0.0.1:37589/",
+    "the link copied": "http://127.0.0.1:45881/",
     "passed": true
    },
    "passed": true

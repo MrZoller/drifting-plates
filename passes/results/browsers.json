@@ -12,9 +12,9 @@
    },
    "globe_passed": null,
    "methods": {
-    "limits": 26,
-    "layers": 9,
-    "versions": 5,
+    "limits": 27,
+    "layers": 10,
+    "versions": 6,
     "landed_on_its_section": true,
     "sideways": 0
    },
@@ -33,7 +33,7 @@
    "webgl2": true,
    "state": "ready",
    "pin": "San Antonio",
-   "readout_once_pinned": "47 million years ago, San Antonio sat about 31\u00b0 north of the equator. It was dry land.",
+   "readout_once_pinned": "43 million years ago, San Antonio sat about 31\u00b0 north of the equator. It was dry land.",
    "readout_90": "San Antonio Texas, United States Remove pin  90 million years ago, San Antonio sat about 33\u00b0 north of the equator. It lay under a shallow sea.  It has since mov",
    "ancient_maps_loaded": true,
    "sea_history_unpacked": true,
@@ -41,8 +41,8 @@
     "step": "Step 2 of 8",
     "age": 200
    },
-   "sources_listed": 9,
-   "limits_listed": 26,
+   "sources_listed": 10,
+   "limits_listed": 27,
    "postcard": {
     "drawn": true,
     "wide": 2400,
@@ -54,9 +54,9 @@
    },
    "globe_passed": true,
    "methods": {
-    "limits": 26,
-    "layers": 9,
-    "versions": 5,
+    "limits": 27,
+    "layers": 10,
+    "versions": 6,
     "landed_on_its_section": true,
     "sideways": 0
    },

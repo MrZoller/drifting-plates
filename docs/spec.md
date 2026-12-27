@@ -129,7 +129,7 @@ v1 is five groups of features. Must items define the launch, Should items follow
 | Follow a place | Sea history strip: a band for the pin showing dry land, shallow sea or deep ocean from 540 Ma to today, with a “near the shoreline” state where the data cannot decide | Must |
 | Follow a place | Sea summary: one line computed from the data, giving how long the spot spent under water and when it last surfaced | Must |
 | Follow a place | “This ground did not exist yet” state for young crust, such as volcanic islands | Must |
-| Follow a place | Speed and total distance traveled | Should |
+| Follow a place | Speed and total distance traveled: how fast the place was moving and how far it has come, measured against the deep mantle and given for the last 180 million years. Built on 27 December 2026 | Should |
 | Follow a place | Distance between two pins through time, past and future, such as Florida and West Africa | Should |
 | Follow a place | Up to three pins at once, to compare places | Should |
 | Follow a place | Place story: a 5 to 7 line history of the pin, assembled from the data by fixed templates | Should |
@@ -250,7 +250,7 @@ v1 can be built from open, citable datasets. The future scenarios are licensed f
 | Layer | Dataset | Coverage | License | Get the data |
 | --- | --- | --- | --- | --- |
 | Plate motion and plate boundaries (the spine) | Cao et al. 2024, full-plate model | 1,800 Ma to today | CC BY 4.0 | [Zenodo](https://zenodo.org/records/13628813) |
-| Cross-check model | Müller et al. 2022 | 1,000 Ma to today | Paper is CC BY 4.0; data license to confirm | [Zenodo](https://zenodo.org/records/13636799) |
+| Cross-check model, and the mantle frame a pin’s speed and distance are measured against | Müller et al. 2022 | 1,000 Ma to today | CC BY 4.0, confirmed in Phase 0 | [Zenodo](https://zenodo.org/records/13636799) |
 | Ancient land, sea and ocean depth | Scotese & Wright 2018, PaleoDEMs | 540 Ma to today, every 5 Myr, 1° grid | CC BY 4.0 | [Zenodo](https://zenodo.org/records/5460860), [EarthByte](https://www.earthbyte.org/paleodem-resource-scotese-and-wright-2018/) |
 | Future scenarios | Davies, Green & Duarte 2018 | Four scenarios; time steps to inspect | CC BY-NC 3.0 | [Mendeley Data](https://data.mendeley.com/datasets/342zcbtvw9/1) |
 | Seafloor age through time | Age grids released with Müller et al. 2022 | To inspect | To confirm | [Zenodo](https://zenodo.org/records/13636799) |
@@ -269,7 +269,7 @@ Cao et al. 2024 is the recommended spine, the single model that moves every laye
 - It is given in a paleomagnetic reference frame, so positions are relative to Earth’s spin axis. That is what a latitude readout means.
 - It reaches 1,800 Ma, so the time span can grow later without a change of model.
 
-Müller et al. 2022 uses a mantle reference frame, built for studying the deep Earth. Phase 0 compared the two at 20 test cities and confirmed Cao et al. 2024. Its latitudes match the rock record, and the mantle frame’s do not: that frame puts Britain 15° north of the equator at 400 Ma.
+Müller et al. 2022 uses a mantle reference frame, built for studying the deep Earth. Phase 0 compared the two at 20 test cities and confirmed Cao et al. 2024. Its latitudes match the rock record, and the mantle frame’s do not: that frame puts Britain 15° north of the equator at 400 Ma. Its mantle frame is used for one thing, added on 27 December 2026: a pin’s speed and distance. Against the spin axis the whole Earth also turns as one piece, so a speed measured along the globe’s own trail is not the plate’s speed as it is usually given. Back to 200 Ma the two frames differ by one rotation at each moment, the same for every plate, and the site carries that rotation.
 
 ### One reference frame for coastlines and motion
 

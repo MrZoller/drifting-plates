@@ -1,8 +1,8 @@
 {
- "checked": "2026-12-25",
+ "checked": "2026-12-27",
  "bundle": {
   "version": "v1",
-  "built": "2026-12-25",
+  "built": "2026-12-27",
   "motion_sha256": "35b5803341157476a8daaa08725dffeb0bb47fbab23abab1abe71d69457efbad",
   "mesh_sha256": "30f3cb9940dc6fcae054b523b65a9f134d0f4a33cb995705d8af6c999a981e76"
  },
@@ -216,6 +216,40 @@
    }
   ],
   "held": 12,
+  "passed": true
+ },
+ "travel_test": {
+  "places": 452,
+  "distances": 2416,
+  "speeds": 1635,
+  "limit": {
+   "km": 10,
+   "or_share_of_the_distance": 0.005,
+   "cm_a_year": 0.1
+  },
+  "worst_distance": {
+   "what": "old 492, since 140 Ma",
+   "km": 2.31,
+   "share": 0.00095,
+   "pygplates": 2426.45,
+   "site": 2424.1
+  },
+  "worst_share_of_a_distance": {
+   "what": "old 297, since 5 Ma",
+   "km": 0.25,
+   "share": 0.01885,
+   "pygplates": 13.12,
+   "site": 13.4
+  },
+  "worst_speed": {
+   "what": "young 70 at 0 Ma",
+   "cm": 0.034,
+   "pygplates": 2.5123,
+   "site": 2.55
+  },
+  "fastest_cm_a_year": 10.6,
+  "over_the_limit": 0,
+  "unanswered": [],
   "passed": true
  },
  "independent_check": {
