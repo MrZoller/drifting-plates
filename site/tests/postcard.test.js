@@ -187,3 +187,15 @@ test('the Share control opens a sheet with the link and the postcard, and puts t
   // a pin placed by location: the sheet says the link leaves it out and the picture does not
   assert.match(main, /Your location is not in it\. The picture does show your pin, and it goes only where you send it\./);
 });
+
+test('the keys that move time yield to every sheet, the Share sheet with them', () => {
+  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const main = fs.readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
+  assert.ok((html.match(/<dialog /g) ?? []).length >= 4 && html.includes('<dialog id="share-sheet"'));
+  const onKey = main.slice(main.indexOf('const onKey = (e) => {'), main.indexOf("window.addEventListener('keydown', onKey)"));
+  // One test for any open sheet, so that a sheet added later cannot be left out of a list of names.
+  assert.match(onKey, /document\.querySelector\('dialog\[open\]'\)\) return;/);
+  assert.ok(onKey.indexOf("dialog[open]") < onKey.indexOf('stepTime('), 'the sheet is asked about before any key moves time');
+  assert.equal((main.match(/showModal\(\)/g) ?? []).length >= 4, true, 'every sheet is opened as a modal dialog, which is what the test above looks for');
+  assert.equal(/\.show\(\)/.test(main), false);
+});

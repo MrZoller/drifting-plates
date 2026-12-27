@@ -183,7 +183,27 @@ def one_moment(browser, base):
     page.wait_for_timeout(1500)
     was_playing = page.evaluate('window.driftingPlates.state.playing !== 0')
     drawn = open_share(page)
-    first = page.evaluate("({ playing: window.driftingPlates.state.playing, age: window.driftingPlates.state.target, when: window.driftingPlates.postcard.words.when, alt: document.getElementById('postcard').alt })")
+    # The page writes its address a moment after time stops: wait for it, so that a change found later is the keys' doing.
+    seen = None
+    for _ in range(20):
+        page.wait_for_timeout(300)
+        now = page.evaluate('location.hash')
+        if now == seen and 't=' in now:
+            break
+        seen = now
+    STATE = "({ age: window.driftingPlates.state.target, playing: window.driftingPlates.state.playing, open: document.getElementById('share-sheet').open, link: location.hash, when: window.driftingPlates.postcard.words.when, facing: [Math.round(window.driftingPlates.globe.view.lon), Math.round(window.driftingPlates.globe.view.lat)] })"
+    first = page.evaluate(STATE)
+    first['alt'] = page.evaluate("document.getElementById('postcard').alt")
+    # The keys that move time on the page must not move it under the sheet: the link and the postcard would part.
+    keys = {}
+    for focus in ('close-share', 'share-link', 'share-sheet'):
+        page.evaluate("(id) => { const e = document.getElementById(id); if (id === 'share-sheet') { e.tabIndex = -1; } e.focus(); }", focus)
+        for key in ('ArrowLeft', 'ArrowRight', 'Shift+ArrowLeft', 'Home', 'End') + (('Space',) if focus == 'share-sheet' else ()):
+            page.keyboard.press(key)
+        page.wait_for_timeout(400)
+        keys[focus] = page.evaluate(STATE)
+    held = all(k == {name: first[name] for name in k} and k['open'] and 't=' in k['link'] for k in keys.values())
+    page.evaluate("document.getElementById('close-share').focus()")
     page.keyboard.press('Escape')
     page.wait_for_timeout(300)
     closed = page.evaluate("({ open: document.getElementById('share-sheet').open, focus: document.activeElement && document.activeElement.id, src: document.getElementById('postcard').getAttribute('src'), file: window.driftingPlates.postcard.file })")
@@ -193,8 +213,8 @@ def one_moment(browser, base):
     page.wait_for_timeout(2500)
     open_share(page)
     later = page.evaluate("window.driftingPlates.postcard.words.when")
-    out = {'time was running': was_playing, 'drawn': drawn, 'when the sheet opened': first, 'after Escape': closed, 'a postcard made later says': later}
-    out['passed'] = (was_playing and drawn and first['playing'] == 0 and first['age'] > 0 and first['when'].endswith('years ago') and str(round(first['age'])) in first['when']
+    out = {'time was running': was_playing, 'drawn': drawn, 'when the sheet opened': first, 'after the keys that move time': keys, 'after Escape': closed, 'a postcard made later says': later}
+    out['passed'] = (was_playing and drawn and held and first['playing'] == 0 and first['age'] > 0 and first['when'].endswith('years ago') and str(round(first['age'])) in first['when']
                      and closed == {'open': False, 'focus': 'share', 'src': None, 'file': None} and later == '250 million years ago')
     ctx.close()
     return out

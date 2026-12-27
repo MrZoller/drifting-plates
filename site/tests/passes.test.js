@@ -252,6 +252,14 @@ test('the postcard pass: a picture for every view, saved as shown, and the page 
   assert.match(own['the sheet says'], /Your location is not in it\. The picture does show your pin/);
   const moment = pass.checks['one moment, and the sheet closes cleanly'];
   assert.equal(moment['when the sheet opened'].playing, 0, 'opening the sheet stops time');
+  const opened = moment['when the sheet opened'];
+  const keyed = Object.entries(moment['after the keys that move time']);
+  assert.deepEqual(keyed.map(([focus]) => focus), ['close-share', 'share-link', 'share-sheet'], 'the keys are pressed from each place the focus can be');
+  for (const [focus, after] of keyed) {
+    assert.deepEqual(after, { age: opened.age, playing: 0, open: true, link: opened.link, when: opened.when, facing: opened.facing },
+      `the keys that move time, pressed with the focus on ${focus}, leave the time, the link, the postcard and the globe alone`);
+    assert.match(after.link, /t=\d/, 'and the link compared is the one the page wrote once time had stopped');
+  }
   assert.deepEqual(moment['after Escape'], { open: false, focus: 'share', src: null, file: null });
   const screens = pass.checks['the sheet fits the screen'];
   assert.ok(screens.rows.length >= 9 && screens.rows.every((r) => r.fits && r.scrolls <= 1), 'the sheet needs no scrolling on any screen measured');

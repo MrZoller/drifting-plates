@@ -177,8 +177,8 @@
     "starts as a JPEG": true
    },
    "said after saving": "Saved with your downloads.",
-   "copied": "http://127.0.0.1:38607/#t=90&p=29.424,-98.494&c=101&n=San%20Antonio&v=-59,28",
-   "the address": "http://127.0.0.1:38607/#t=90&p=29.424,-98.494&c=101&n=San%20Antonio&v=-59,28",
+   "copied": "http://127.0.0.1:39987/#t=90&p=29.424,-98.494&c=101&n=San%20Antonio&v=-59,28",
+   "the address": "http://127.0.0.1:39987/#t=90&p=29.424,-98.494&c=101&n=San%20Antonio&v=-59,28",
    "said after copying": "Link copied.",
    "link button reads": "Copy link",
    "passed": true
@@ -187,7 +187,7 @@
    "the pin is the device's own": true,
    "drawn": true,
    "the sheet says": "The link opens this time. Your location is not in it. The picture does show your pin, and it goes only where you send it.",
-   "copied": "http://127.0.0.1:38607/#t=250",
+   "copied": "http://127.0.0.1:39987/#t=250",
    "said after copying": "Link copied. Your location is not in it.",
    "the picture is titled": "San Antonio",
    "passed": true
@@ -196,10 +196,51 @@
    "time was running": true,
    "drawn": true,
    "when the sheet opened": {
+    "age": 87,
     "playing": 0,
-    "age": 97,
-    "when": "97 million years ago",
-    "alt": "Postcard: San Antonio, Texas, United States. 97 million years ago. About 33\u00b0 north of the equator. It lay under a shallow sea."
+    "open": true,
+    "link": "#t=87&p=29.424,-98.494&c=101&n=San%20Antonio&v=-60,28",
+    "when": "87 million years ago",
+    "facing": [
+     -60,
+     28
+    ],
+    "alt": "Postcard: San Antonio, Texas, United States. 87 million years ago. About 33\u00b0 north of the equator. It lay under a shallow sea."
+   },
+   "after the keys that move time": {
+    "close-share": {
+     "age": 87,
+     "playing": 0,
+     "open": true,
+     "link": "#t=87&p=29.424,-98.494&c=101&n=San%20Antonio&v=-60,28",
+     "when": "87 million years ago",
+     "facing": [
+      -60,
+      28
+     ]
+    },
+    "share-link": {
+     "age": 87,
+     "playing": 0,
+     "open": true,
+     "link": "#t=87&p=29.424,-98.494&c=101&n=San%20Antonio&v=-60,28",
+     "when": "87 million years ago",
+     "facing": [
+      -60,
+      28
+     ]
+    },
+    "share-sheet": {
+     "age": 87,
+     "playing": 0,
+     "open": true,
+     "link": "#t=87&p=29.424,-98.494&c=101&n=San%20Antonio&v=-60,28",
+     "when": "87 million years ago",
+     "facing": [
+      -60,
+      28
+     ]
+    }
    },
    "after Escape": {
     "open": false,

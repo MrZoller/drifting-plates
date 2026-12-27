@@ -45,7 +45,7 @@ A postcard leaves the site and is read without it, so it carries the site's rule
 ### Decided on the way
 
 - **Share takes two taps where it took one.** A link and a picture need a place to choose between them, and the chosen design had that sheet. The link button is the sheet's main button.
-- **The postcard is of one moment.** Opening the sheet stops time if it is running. The picture is made from a frame in which time and the maps have come to rest, and made again if a map, the place's record or its name arrives after the sheet has opened.
+- **The postcard is of one moment.** Opening the sheet stops time if it is running, and the keys that move time on the page do nothing under the sheet, so the link and the picture cannot part. The picture is made from a frame in which time and the maps have come to rest, and made again if a map, the place's record or its name arrives after the sheet has opened.
 - **With no pin the globe is not turned.** The postcard shows what the visitor is looking at. With a pin it faces the pin, since the pin is what the postcard is of.
 - **One size of picture.** The link-preview shape serves messages and feeds. A tall one for phones' stories was not made.
 - **The picture for each shared link is still one picture.** The spec has a preview made for each link as a separate Should. A link to the site still shows the site's one picture, whatever postcard was saved.
@@ -53,7 +53,7 @@ A postcard leaves the site and is read without it, so it carries the site's rule
 ### What was checked
 
 - **The words**: 13 tests in `site/tests/postcard.test.js`, for each kind of view, the caveats, the strip, file names and how long names break.
-- **The picture**: a new pass, `passes/postcard.py`. For eight views it reads the saved picture back: full size, the card on its paper, a globe that is not blank, the pin in the picture where there is one, and every word inside the card. It checks that the page is left as it was, that Save image downloads the file the sheet showed, that Copy link copies the view's link, that a pin placed by location stays out of the link while the sheet says the picture shows it, that opening the sheet stops time, and that the sheet fits nine screens without scrolling, phones on their side included.
+- **The picture**: a new pass, `passes/postcard.py`. For eight views it reads the saved picture back: full size, the card on its paper, a globe that is not blank, the pin in the picture where there is one, and every word inside the card. It checks that the page is left as it was, that Save image downloads the file the sheet showed, that Copy link copies the view's link, that a pin placed by location stays out of the link while the sheet says the picture shows it, that opening the sheet stops time and the arrow keys cannot move it from under the sheet, and that the sheet fits nine screens without scrolling, phones on their side included.
 - **Access**: the sheet is audited with the others, at phone and computer sizes, with no violations. It closes on Escape and gives the focus back to Share. The picture has its words as its text alternative.
 - **Engines**: the browser pass draws a postcard in WebKit, the engine under Safari, at full size with every word in place. Firefox has no WebGL on the machine the passes run on, so it draws no globe there and no postcard.
 - **Speed**: a first visit is 2.18 MB, as before. The postcard's code is about 5 kB of it.
@@ -64,3 +64,7 @@ A postcard leaves the site and is read without it, so it carries the site's rule
 - **A phone's own share sheet.** A headless browser has none. That Save image reaches a phone's photos is for a person with a phone.
 - **The device pass** was not rerun. The page's layout is unchanged while the sheet is closed, and the sheet's own fit is in the postcard pass.
 - **Old browsers.** Type on a canvas takes letter spacing only in recent ones. Without it the title is set a little wider, and still fitted to the card.
+
+### Found in review
+
+- **The arrow keys still moved time under the sheet.** The page's keys for stepping through time stood down for the three older sheets by name, and the new one was not on the list. A press of an arrow with the Share sheet open changed the time behind it, and for a moment the link and the postcard were of different times. The keys now stand down for any open sheet, the pass presses them from each place the focus can be, and a test holds the rule so that a later sheet cannot be left out.
