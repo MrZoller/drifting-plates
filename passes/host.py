@@ -10,6 +10,10 @@ address where the site is hosted, and asks the host itself:
    with their contents; pages not at all without asking again.
 3. What is missing. An address with no file answers 404 and is never kept (site/host/missing.js
    says why that matters). The files that only instruct the host are not served.
+3b. Links from Share. A link copied from Share, /at?…, is answered with the site's page, and the
+   lines at its top that an app reads for a preview name the link's place and time and point at a
+   picture of about that time that is there to be fetched. The answer is never kept. A time ahead
+   says it is a scenario. A picture address from an older set gets the site's one picture.
 4. Second addresses. The front page at the root and the reading pages under their short names,
    without sending the browser anywhere.
 5. The security headers, on pages and on files. And plain HTTP: on the site's own domain the
@@ -26,8 +30,9 @@ address where the site is hosted, and asks the host itself:
    says what it is told, and this reads its reports to see that it is so: a page is reported when
    it is opened and not when its address changes afterwards, and no report holds what follows the
    ? or the # of an address, which is where the place and the time are. That is asked of a page
-   opened from a link with a place and time in it, and of a page being left with them in its
-   address. Every report must be read, and with none to read the check fails there: an unread
+   opened from a link with a place and time in it, of a page opened by a link copied from Share,
+   which carries them before the # sign until the page moves them, and of a page being left with
+   them in its address. Every report must be read, and with none to read the check fails there: an unread
    counter is not a checked one. Reports are stopped at the browser's door to be read, so the
    pass's own visit is not counted as a visitor's. passes/counter.py rehearses the
    same check on this machine before the domain is live.
@@ -179,7 +184,7 @@ def missing(base, folder):
             rows.append({'address': name, 'asked as': mode or 'no mode named', 'status': status, 'kept': k['header'],
                          'the not-found page': b'No page at this address' in plain(headers, body),
                          'right': status == 404 and k['never']})
-    hidden = [{'address': name, 'status': ask(base + name)[0]} for name in ('_headers', '_redirects', 'wrangler.jsonc', 'host/missing.js')]
+    hidden = [{'address': name, 'status': ask(base + name)[0]} for name in ('host/worker.js', 'host/preview.js', 'host/previews.js', '_headers', '_redirects', 'wrangler.jsonc', 'host/missing.js')]
     return {'rows': rows, 'files that only instruct the host': hidden,
             'passed': all(r['right'] for r in rows) and all(h['status'] == 404 for h in hidden)}
 
@@ -271,6 +276,55 @@ def found_and_shared(base):
             'passed': all(p['right'] for p in pages) and picture['right'] and site_map['right'] and manifest['right']}
 
 
+# A link as Share hands it over, what its preview must say, and the picture it must point at.
+SHARED = [
+    ('at?t=90&p=29.424,-98.494&c=101&n=San%20Antonio', 'San Antonio, 90 million years ago', 'How the continents moved', r'past-80-1\.jpg'),
+    ('at?t=250&v=20,8', 'The Earth 250 million years ago', 'How the continents moved', r'past-240-2\.jpg'),
+    ('at?t=-150&s=aurica&p=19.076,72.878&c=501&n=Mumbai', 'Mumbai, 150 million years ahead', 'One of four published scenarios, not a forecast. Aurica: ', r'aurica-150-[0-3]\.jpg'),
+    ('at?t=700&p=51.507,-0.128&c=315&n=London', 'London, 700 million years ago', 'Positions this old are inferred from sparse evidence.', r'past-700-[0-3]\.jpg'),
+]
+
+
+def links_from_share(base):
+    """What the host answers for a link copied from Share, asked the way an app that shows previews asks."""
+    origin = base.rstrip('/')
+    line = lambda html, name: (re.search(rf'<meta property="{re.escape(name)}" content="([^"]*)"', html) or [None, None])[1]
+    unescaped = lambda text: (text or '').replace('&amp;', '&').replace('&quot;', '"').replace('&lt;', '<').replace('&gt;', '>')
+    rows, pictures = [], {}
+    for link, title, says, picture in SHARED:
+        status, headers, body = ask(base + link)
+        html = plain(headers, body).decode('utf-8', 'replace') if status == 200 else ''
+        got = {name: unescaped(line(html, name)) for name in ('og:title', 'og:description', 'og:url', 'og:image', 'og:image:alt')}
+        secure = all(headers.get(name, '').startswith(value) for name, value in SECURITY.items())
+        image = got['og:image']
+        if image.startswith(origin + '/previews/') and image not in pictures:
+            s, h, b = ask(image)
+            keep = kept_for(h)
+            pictures[image] = {'status': s, 'type': h.get('content-type'), 'bytes': len(b), 'kept for': keep,
+                               'right': s == 200 and h.get('content-type') == 'image/jpeg' and 20000 < len(b) < 160000 and keep['seconds'] == YEAR and keep['immutable']}
+        rows.append({'link': link, 'status': status, 'kept': headers.get('cache-control'), 'security headers': secure, 'the site\'s page': 'id="app"' in html, **got,
+                     'right': status == 200 and headers.get('cache-control') == 'no-store' and secure and 'id="app"' in html
+                              and got['og:title'] == title and says in got['og:description'] and got['og:url'] == f'{origin}/{link}'
+                              and bool(re.fullmatch(re.escape(origin) + r'/previews/[0-9a-f]{12}/' + picture, image)) and pictures.get(image, {}).get('right', False)
+                              and bool(got['og:image:alt'])})
+    # a link that says nothing is the page as it is
+    status, headers, body = ask(base + 'at')
+    html = plain(headers, body).decode('utf-8', 'replace') if status == 200 else ''
+    bare = {'status': status, 'og:title': line(html, 'og:title'), 'og:image': line(html, 'og:image'),
+            'right': status == 200 and line(html, 'og:title') == 'Drifting Plates' and line(html, 'og:image') == HOME + 'share.jpg'}
+    status, headers, _ = ask(base + 'at/?t=90')
+    slash = {'status': status, 'to': headers.get('location'), 'right': status == 308 and (headers.get('location') or '').endswith('/at?t=90')}
+    status, headers, _ = ask(base + 'at?t=90', method='POST')
+    sent = {'status': status, 'right': status == 405}
+    # a picture from a set that is gone gets the site's one picture, and not for good
+    status, headers, body = ask(base + 'previews/000000000000/past-80-1.jpg')
+    one = ask(base + 'share.jpg')[2]
+    old = {'status': status, 'type': headers.get('content-type'), 'kept for': kept_for(headers), 'the one picture': body == one,
+           'right': status == 200 and headers.get('content-type') == 'image/jpeg' and body == one and kept_for(headers)['seconds'] == 3600}
+    return {'links': rows, 'pictures': pictures, 'a link that says nothing': bare, 'with a slash after it': slash, 'sent to, not asked': sent, 'a picture from an older set': old,
+            'passed': all(r['right'] for r in rows) and all(p['right'] for p in pictures.values()) and bare['right'] and slash['right'] and sent['right'] and old['right']}
+
+
 def until(page, expression, seconds=90):
     """Waits for an expression to hold. Playwright's own wait evaluates a string inside the page, which
     the site's content policy refuses, as it should; asking from outside, again and again, is allowed."""
@@ -282,6 +336,7 @@ def until(page, expression, seconds=90):
 
 
 PLACE_AND_TIME = '#t=90&p=29.424,-98.494&c=101&n=San%20Antonio'      # an address as a shared link has it
+SHARE_LINK = 'at?' + PLACE_AND_TIME[1:]                                # the same view as Share hands it over (src/link.js)
 
 
 def in_a_browser(base, counted=None, prepare=None):
@@ -297,7 +352,7 @@ def in_a_browser(base, counted=None, prepare=None):
     home = urllib.parse.urlsplit(base).netloc
     counted = base == HOME if counted is None else counted
     errors, refused, elsewhere, failed, reports = [], [], set(), [], []
-    now = {'only the address is changing': False, 'the page is being left': False, 'opened at a place and time': False}
+    now = {'only the address is changing': False, 'the page is being left': False, 'opened at a place and time': False, 'opened by a link from Share': False}
 
     def seen(request):
         url = urllib.parse.urlsplit(request.url)
@@ -384,7 +439,7 @@ def in_a_browser(base, counted=None, prepare=None):
         failed = [f for f in failed if not f.endswith('/no-such-page')]
         errors[so_far:] = [e for e in errors[so_far:] if '404' not in e]     # the browser's own note that the address was not found
         if counted:
-            # Last, a page opened the way a shared link opens it, with a place and a time in its address.
+            # A page opened the way a link in the address bar opens it, with a place and a time after the # sign.
             before = len(reports)
             now['opened at a place and time'] = True
             page.goto(base + PLACE_AND_TIME)
@@ -392,6 +447,30 @@ def in_a_browser(base, counted=None, prepare=None):
             wait_for_a_report(page, before)
             page.wait_for_timeout(1000)
             refused += page.evaluate('window.__refused')
+            now['opened at a place and time'] = False
+        # Last, a page opened by a link copied from Share. That link carries the place and the time before the # sign,
+        # where the host reads them; the page must put them behind it at once, and show the view they describe.
+        so_far = len(reports)
+        page.goto(base + 'about.html')                      # away first, so that what follows is a page being opened
+        if counted:
+            wait_for_a_report(page, so_far)                 # and that page's own report in, so that it is not taken for the next one's
+            page.wait_for_timeout(800)
+        before = len(reports)
+        now['opened by a link from Share'] = True
+        page.goto(base + SHARE_LINK)
+        until(page, "document.getElementById('app').dataset.state !== 'loading'")
+        if counted:
+            wait_for_a_report(page, before)
+        page.wait_for_timeout(1500)
+        here = urllib.parse.urlsplit(page.evaluate('location.href'))
+        steps['a link from Share opens its view, and the address keeps it only after the # sign'] = (
+            here.path == '/' and here.query == '' and here.fragment.startswith(PLACE_AND_TIME[1:])
+            and page.evaluate("window.driftingPlates.state.target === 90 && window.driftingPlates.state.pin && window.driftingPlates.state.pin.name === 'San Antonio'") is True)
+        refused += page.evaluate('window.__refused')
+        if counted:
+            # and as that page is left, with the view long since behind the # sign
+            page.evaluate("Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' }); document.dispatchEvent(new Event('visibilitychange'))")
+            page.wait_for_timeout(1500)
         browser.close()
     strangers = sorted(elsewhere - COUNTER) if counted else sorted(elsewhere)
     browser_saw = {'ran': True, 'steps': steps, 'refused by the content policy': sorted(set(refused)), 'requests to other hosts': strangers,
@@ -442,6 +521,10 @@ def page_counter(counted, script_came, reports, addresses, base):
     pieces = kept_after_the_hash(list(addresses) + [base + PLACE_AND_TIME])
     held = sorted({piece for piece in pieces for r in reports if piece in (r['body'] or '')})
     as_link = sorted({a for r in read if r['opened at a place and time'] for a in addresses_in(r['said']) if urllib.parse.urlsplit(a).netloc == home})
+    from_share = [r for r in reports if r.get('opened by a link from Share')]
+    as_shared = sorted({a for r in read if r.get('opened by a link from Share') for a in addresses_in(r['said']) if urllib.parse.urlsplit(a).netloc == home})
+    # The path such a link arrives at must be nowhere in what was sent while that page was open, whatever field it would be in.
+    path_held = sum(bool(re.search(r'/at(?![A-Za-z0-9_.-])', r['body'] or '')) for r in from_share)
     out = {'ran': bool(script_came or reports), 'belongs here': counted,
            'reports': len(reports), 'reports read': len(read),
            'script version': sorted({str((r['said'].get('versions') or {}).get('js')) for r in read if isinstance(r['said'], dict)}),
@@ -450,6 +533,9 @@ def page_counter(counted, script_came, reports, addresses, base):
            'reports sent while only the address changed': sum(r['only the address is changing'] for r in reports),
            'reports read as the page was left, with a place and time in its address': sum(r['the page is being left'] for r in read),
            'a page opened at a place and time was reported as': as_link,
+           'reports from a page opened by a link from Share': len(from_share),
+           'a page opened by a link from Share was reported as': as_shared,
+           'reports from that page that hold the path the link arrived at': path_held,
            'addresses with a place or time in them': told,
            'pieces of a place or time anywhere in a report': held}
     if not counted:
@@ -473,6 +559,10 @@ def page_counter(counted, script_came, reports, addresses, base):
         wrong.append('no report was read that names the page opened at an address with a place and time in it')
     if read and not out['reports read as the page was left, with a place and time in its address']:
         wrong.append('no report was read as the page was left with a place and time in its address')
+    if read and as_shared != [base]:
+        wrong.append('a page opened by a link from Share was not reported as the front page and nothing else: ' + (', '.join(as_shared) or 'no report of it was read'))
+    if path_held:
+        wrong.append('a report from a page opened by a link from Share holds the path that link arrived at')
     out['wrong'] = wrong
     out['passed'] = not wrong
     return out
@@ -491,6 +581,7 @@ if __name__ == '__main__':
         'the first visit': first_view(base, built, folder),
         'what a browser may keep': keeping(base, built, folder),
         'what is missing': missing(base, folder),
+        'links from Share': links_from_share(base),
         'second addresses': second_addresses(base),
         'security headers': security(base, built, folder),
         'plain http': plain_http(base),

@@ -10,6 +10,11 @@
 /data/*
   Cache-Control: public, max-age=31536000, immutable
 
+# The pictures that links copied from Share show. Their folder is named after the pictures themselves
+# (mark/previews.py), so an app that has fetched one may keep it for good.
+/previews/*
+  Cache-Control: public, max-age=31536000, immutable
+
 # Every response. The site runs its own scripts and loads its own files, and nothing else: the one
 # outside script allowed is Cloudflare's cookieless page counter, which the host may add to a page.
 # Styles set on elements are allowed because the timeline's bands are colored that way.

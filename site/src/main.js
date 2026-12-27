@@ -4,6 +4,7 @@ import '@fontsource-variable/bricolage-grotesque/index.css';
 import '@fontsource-variable/instrument-sans/index.css';
 import './styles.css';
 
+import './arrive.js';
 import './counter.js';
 import { DATA_DIR } from './data-dir.js';
 import { Globe, webglAvailable } from './globe/renderer.js';
@@ -25,7 +26,7 @@ import { PERIOD_NOTES } from './period-notes.js';
 import { Places, placeLabel } from './places.js';
 import { NONE, SEA_WORDS, Sea, readingAt, seaSummary, spans } from './sea.js';
 import { crustToday, makePin, pinPosition } from './pin.js';
-import { decodeLink, encodeLink } from './link.js';
+import { decodeLink, encodeLink, shareAddress } from './link.js';
 import { MOMENTS, momentAt } from './moments.js';
 import { shareWords } from './share.js';
 import { FACES, STILL_SIDE, drawPostcard, postcardWords } from './postcard.js';
@@ -1938,8 +1939,8 @@ async function makePostcard(now, over) {
 
 // Hands the link to this view to the visitor: the share sheet on a phone or tablet, the clipboard elsewhere.
 async function shareLink() {
-  const url = new URL(location.href);
-  url.hash = linkNow();
+  // Not the page's own address: the form of it the host can read, so that the link shows a preview where it is pasted.
+  const url = new URL(shareAddress(location.href, linkNow()));
   const personal = Boolean(state.pin?.personal);
   const words = shareWords({
     age: state.target, readout: state.pin ? el.main.textContent : '', personal,

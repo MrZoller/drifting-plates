@@ -86,10 +86,11 @@ test('unbuilt, the site reads the folder the data build writes, and no file name
 
 // ---- what the host is told
 
-test('the host config: static files, one script for what is missing, pages under their own names', () => {
+test('the host config: static files, one script for addresses that have no file, pages under their own names', () => {
   const config = JSON.parse(read('wrangler.jsonc').replace(/^\s*\/\/.*$/gm, ''));
   assert.equal(config.name, 'drifting-plates', 'the name of the Worker in the Cloudflare account: its builds fail if the two differ');
   assert.match(config.compatibility_date, /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(config.main, 'host/worker.js');
   assert.ok(fs.existsSync(path.join(site, config.main)));
   assert.deepEqual(config.assets, { directory: './dist', binding: 'ASSETS', not_found_handling: 'none', html_handling: 'none' });
   assert.deepEqual(config.previews, {}, 'a preview of a branch is the same site: Cloudflare\'s preview command refuses a config without this block');
@@ -99,9 +100,11 @@ test('the host config: static files, one script for what is missing, pages under
 test('files named after their contents may be kept for a year; nothing else is told to be kept', () => {
   const rules = headerRules(read('public', '_headers'));
   const kept = rules.filter((r) => r.headers['cache-control']);
-  assert.deepEqual(kept.map((r) => r.match).sort(), ['/assets/*', '/data/*']);
+  assert.deepEqual(kept.map((r) => r.match).sort(), ['/assets/*', '/data/*', '/previews/*']);
   for (const r of kept) assert.equal(r.headers['cache-control'], `public, max-age=${YEAR}, immutable`);
-  // and both really are named after their contents: Vite's built files by default, the bundle by vite.config.js
+  // and all three really are named after their contents: Vite's built files by default, the bundle by vite.config.js,
+  // and the preview pictures' folder by the tool that makes them (tests/preview.test.js checks the folder that is there)
+  assert.match(read('mark', 'previews.py'), /folder = mark\.hexdigest\(\)\[:12\]/);
   assert.ok(!/assetFileNames|entryFileNames|chunkFileNames/.test(read('vite.config.js')), 'Vite keeps its own naming, which carries a hash of each file');
   assert.ok(rules.length <= 100 && read('public', '_headers').split('\n').every((line) => line.length <= 2000), 'within the host\'s limits for this file');
 });
@@ -205,6 +208,14 @@ test('what the About page says the site knows about a visitor is true of the cod
   assert.match(note, /no accounts and no cookies, and the site stores nothing in your browser/);
   assert.match(note, /after the # sign/);
   assert.match(note, /It is sent nowhere, and it is left out of links/);
+  // the one way a place and time reach the host: the link Share hands over. Every part of the sentence is held by a test of
+  // its own in tests/preview.test.js: the link's form, the host writing nothing down, and the page moving them back.
+  assert.match(note, /A link you copy from Share is the one exception\. It carries the place and time before the # sign, so that an app you paste it into can show a preview of that time\. Opening it sends them to the host as part of the address\. The site’s code there uses them to choose the preview and writes nothing down, and the page moves them back behind the # sign as it opens\./);
+  // nowhere else does the page put its view before the # sign: its own address is only ever written after it
+  const main = read('src', 'main.js');
+  assert.equal((main.match(/shareAddress\(/g) ?? []).length, 1, 'the link from Share, and nothing else');
+  assert.match(main, /history\.replaceState\(null, '', hash \|\| location\.pathname \+ location\.search\)/);
+  assert.equal((main.match(/replaceState|pushState/g) ?? []).length, 1);
   assert.match(note, /A postcard you save is drawn on your device, from what the page already shows\. It goes only where you send it\./);
   assert.match(note, /Cloudflare Web Analytics, which uses no cookies/);
   // nothing kept in the browser, and nothing sent anywhere by the site's own code
@@ -312,4 +323,30 @@ test('a rehearsal with Cloudflare\'s own script found the counter told only whic
   assert.deepEqual(counter['addresses with a place or time in them'], []);
   assert.deepEqual(counter['pieces of a place or time anywhere in a report'], [], 'no piece of the place or the time is anywhere in any report');
   assert.deepEqual(record['in a browser']['refused by the content policy'], [], 'the content policy lets the counter run');
+  // a page opened by a link copied from Share, which carries the place and time before the # sign until the page moves them
+  const asShared = counter['a page opened by a link from Share was reported as'].map((a) => new URL(a));
+  assert.ok(asShared.length === 1 && asShared[0].pathname === '/' && !asShared[0].hash && !asShared[0].search, 'it is reported as the front page too');
+  assert.ok(counter['reports from a page opened by a link from Share'] >= 2, 'as it opened, and as it was left');
+  assert.equal(counter['reports from that page that hold the path the link arrived at'], 0);
+  assert.equal(record['in a browser'].steps['a link from Share opens its view, and the address keeps it only after the # sign'], true);
+});
+
+test('on Cloudflare\'s local server the host answered links from Share with a preview of their own, and kept nothing', () => {
+  const record = JSON.parse(fs.readFileSync(path.join(site, '..', 'passes', 'results', 'counter.json'), 'utf8'));
+  const shared = record['links from Share'];
+  assert.equal(shared.passed, true);
+  assert.deepEqual(shared.links.map((l) => l['og:title']), ['San Antonio, 90 million years ago', 'The Earth 250 million years ago', 'Mumbai, 150 million years ahead', 'London, 700 million years ago']);
+  for (const link of shared.links) {
+    assert.ok(link.right && link.status === 200 && link.kept === 'no-store' && link['security headers'] && link['the site\'s page'], link.link);
+    assert.ok(link['og:url'].endsWith(`/${link.link}`), 'the address a preview gives for itself is the link\'s own');
+    assert.match(link['og:image'], /\/previews\/[0-9a-f]{12}\/[a-z-]+-\d+-[0-3]\.jpg$/);
+  }
+  assert.match(shared.links[2]['og:description'], /^One of four published scenarios, not a forecast\. Aurica: /, 'a time ahead says it is a scenario before anything else');
+  assert.match(shared.links[3]['og:description'], /Positions this old are inferred from sparse evidence\.$/);
+  const pictures = Object.values(shared.pictures);
+  assert.ok(pictures.length >= 4 && pictures.every((p) => p.right && p.type === 'image/jpeg' && p['kept for'].seconds === YEAR && p['kept for'].immutable), 'each picture was there, and may be kept for good');
+  assert.equal(shared['a link that says nothing']['og:title'], 'Drifting Plates');
+  assert.equal(shared['with a slash after it'].status, 308);
+  assert.equal(shared['sent to, not asked'].status, 405);
+  assert.ok(shared['a picture from an older set']['the one picture'] && shared['a picture from an older set']['kept for'].seconds === 3600);
 });

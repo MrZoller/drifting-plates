@@ -7,7 +7,8 @@ This runs the same check ahead of time, on this machine:
 - it opens the built site from a local server;
 - it adds Cloudflare's tag to each page the way the host does, last in the page;
 - the browser fetches Cloudflare's script from Cloudflare, as it is served today;
-- every report the script sends is caught before it leaves this machine, and read.
+- every report the script sends is caught before it leaves this machine, and read;
+- it opens a link as Share hands it over, and reads what the host answers an app that asks for its preview.
 
 Nothing reaches Cloudflare but the request for the script itself. The token in the tag is made up.
 
@@ -24,7 +25,7 @@ import urllib.parse
 
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from common import RESULTS, write_json  # noqa: E402
-from host import in_a_browser  # noqa: E402
+from host import in_a_browser, links_from_share  # noqa: E402
 
 SCRIPT = 'https://static.cloudflareinsights.com/beacon.min.js'
 # As the host wrote it on driftingplates.com on 26 December 2026: a module script, last in the page, with a version, a
@@ -42,7 +43,7 @@ def rehearsal(base):
         route.fulfill(response=answer, body=body)
 
     def prepare(context):
-        context.route(lambda url: url.startswith(base) and urllib.parse.urlsplit(url).path.rsplit('/', 1)[-1].rsplit('.', 1)[-1] in ('', 'html', 'about', 'methods', 'no-such-page'), with_the_tag)
+        context.route(lambda url: url.startswith(base) and urllib.parse.urlsplit(url).path.rsplit('/', 1)[-1].rsplit('.', 1)[-1] in ('', 'html', 'about', 'methods', 'no-such-page', 'at'), with_the_tag)
     return in_a_browser(base, counted=True, prepare=prepare)
 
 
@@ -54,16 +55,21 @@ if __name__ == '__main__':
     if urllib.parse.urlsplit(base).hostname not in ('127.0.0.1', 'localhost'):
         raise SystemExit('the rehearsal is for a server on this machine; on the site\'s own domain, run passes/host.py')
     browser, counter = rehearsal(base)
-    passed = bool(browser['passed']) and bool(counter['passed'])
+    # The host's answer to a link copied from Share is the script's own doing, and Cloudflare's local server runs
+    # that script as the host does. So that answer is rehearsed here too, as an app that shows previews would ask for it.
+    shared = links_from_share(base)
+    passed = bool(browser['passed']) and bool(counter['passed']) and bool(shared['passed'])
     write_json(RESULTS / 'counter.json', {
         'asked': 'this machine',
         'on': datetime.date.today().isoformat(),
         'how': 'a rehearsal: the host\'s own tag, as it writes it on the site\'s own domain, added to each page; Cloudflare\'s script as served that day; every report stopped before it left',
-        'the page counter': counter, 'in a browser': browser, 'passed': passed})
+        'the page counter': counter, 'in a browser': browser, 'links from Share': shared, 'passed': passed})
     print(f'script version {", ".join(counter["script version"]) or "unknown"}: {counter["reports"]} reports, {counter["reports read"]} read')
     print(f'pages it reported: {", ".join(counter["pages it reported"]) or "none"}')
     print(f'the address changed {counter["the address changed with the page still open"]} times with the page open: {counter["reports sent while only the address changed"]} reports sent while it did')
     print(f'a page opened at a place and time was reported as: {", ".join(counter["a page opened at a place and time was reported as"]) or "nothing"}')
+    print(f'a page opened by a link from Share was reported as: {", ".join(counter["a page opened by a link from Share was reported as"]) or "nothing"}')
+    print('links from Share: ' + ('answered as they should be' if shared['passed'] else 'NOT answered as they should be: ' + str([r['link'] for r in shared['links'] if not r['right']] or [k for k, v in shared.items() if isinstance(v, dict) and v.get('right') is False])))
     for line in counter.get('wrong', []):
         print('  ' + line)
     if not browser['passed']:

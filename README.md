@@ -6,7 +6,7 @@ Drifting Plates is a 3D globe at [driftingplates.com](https://driftingplates.com
 
 ## Status
 
-The site went live at [driftingplates.com](https://driftingplates.com) on 26 December 2026. Since then, one more thing: Share opens a sheet with the link to the view and a postcard of it to save or send ([after launch](docs/after-launch.md)). Phase 4, the launch, is done. Its first part: a Share control, a link that also keeps which way the globe is turned, and a sheet of ten named moments to jump to, from Rodinia to the fork in the future. So is its second: two guided stories, "Pangaea breaks apart" and "How we know", each in eight steps. Two more stories planned before launch are built as well: "Four futures" and "A sea across Texas". Its third part is built too: a methods page, "How we know, and how this was made", an About page, and a footer line that says whose project this is. So is its fourth. The accuracy checks now run as the last step of the data build, with the site's own code, and fail it on any miss: on the final data the site is within 3.8 km of pyGPlates at 500 places and 60 ages. Four passes, for speed, screen sizes, accessibility and other browser engines, found and fixed what they could without real devices: a first visit now downloads 2.2 MB by itself, every view fits its screen on 33 screens, and the globe can be turned from the keyboard. Its fifth part is built too: the site is hosted on Cloudflare, which builds it from this repository with the data bundle now committed here, and it is live at a private address. A host pass asks that address whether it serves the site as the repository says, and it does. The [hosting guide](docs/hosting.md) has the setup. Its sixth part, going public, is done: the site has a privacy note, a picture for shared links and what search engines expect; the domain, the contact address and a page counter are on; and the host pass passes against the domain, where it reads what the counter is told. This repository was opened the same day. See the [Phase 4 report](docs/phase-4-report.md).
+The site went live at [driftingplates.com](https://driftingplates.com) on 26 December 2026. Since then, two more things: Share opens a sheet with the link to the view and a postcard of it to save or send, and a link copied from Share shows a preview of its own place and time where it is pasted ([after launch](docs/after-launch.md)). Phase 4, the launch, is done. Its first part: a Share control, a link that also keeps which way the globe is turned, and a sheet of ten named moments to jump to, from Rodinia to the fork in the future. So is its second: two guided stories, "Pangaea breaks apart" and "How we know", each in eight steps. Two more stories planned before launch are built as well: "Four futures" and "A sea across Texas". Its third part is built too: a methods page, "How we know, and how this was made", an About page, and a footer line that says whose project this is. So is its fourth. The accuracy checks now run as the last step of the data build, with the site's own code, and fail it on any miss: on the final data the site is within 3.8 km of pyGPlates at 500 places and 60 ages. Four passes, for speed, screen sizes, accessibility and other browser engines, found and fixed what they could without real devices: a first visit now downloads 2.2 MB by itself, every view fits its screen on 33 screens, and the globe can be turned from the keyboard. Its fifth part is built too: the site is hosted on Cloudflare, which builds it from this repository with the data bundle now committed here, and it is live at a private address. A host pass asks that address whether it serves the site as the repository says, and it does. The [hosting guide](docs/hosting.md) has the setup. Its sixth part, going public, is done: the site has a privacy note, a picture for shared links and what search engines expect; the domain, the contact address and a page counter are on; and the host pass passes against the domain, where it reads what the counter is told. This repository was opened the same day. See the [Phase 4 report](docs/phase-4-report.md).
 
 Phase 2 is built. With a pin placed, the site shows when that place was land, shallow sea, deep ocean or under an ice sheet over the last 540 million years. The globe draws the land, sea and ice of each age on its moving plates, with today's coastlines and borders over them to find places by. The seam test that gates the phase meets its rule at 108 of 109 map ages and misses by a point at one, and the globe has been watched on a phone and a computer. A plates view fades the terrain and shows each plate, its boundaries by kind and streaks of its motion; it is checked against pyGPlates. The sea floor's ridges, seamount chains and trenches show through the water, today and, on floor that still exists, back in time. See the [Phase 2 report](docs/phase-2-report.md).
 
@@ -50,7 +50,7 @@ Every pull request, and every push to `main`, runs all of the site's tests and i
 ## Read first
 
 - [Product spec](docs/spec.md): what the site is, why it can beat the existing options, the v1 features, data sources, phases and open decisions.
-- [After launch](docs/after-launch.md): what has been built since the site went live, starting with the postcard a visitor can save from the Share control.
+- [After launch](docs/after-launch.md): what has been built since the site went live: the postcard a visitor can save from the Share control, and a preview for each link copied from it.
 - [Phase 4 report](docs/phase-4-report.md): the launch phase, part by part: sharing, the named moments, four guided stories, the methods and About pages, the accuracy checks, and the speed, device, access and browser passes.
 - [Phase 3 report](docs/phase-3-report.md): the four future scenarios as data, a correction to Phase 0, and the future on the site: the forked timeline, the sketch on the globe, and pins that follow their block.
 - [Phase 2 report](docs/phase-2-report.md): the sea history and the globe's picture of the past, how they are made, the seam test, and what they cannot say.
@@ -133,15 +133,22 @@ site/                        the site: plain JavaScript modules, Three.js, built
   src/geo/                   plate-motion math and the crust lookup
   src/globe/                 renderer, controls, the pin and trail overlay
   src/                       time, readout sentences, place search, sea history, the postcard, the page itself,
-                             and the one thing the site asks of the page counter (counter.js)
+                             the one thing the site asks of the page counter (counter.js), and the first thing a
+                             page opened by a link from Share does (arrive.js)
   checks/                    the accuracy checks' side that runs the site's own code, and the list of known events
   public/data/v1/            the data bundle, built by the pipeline and committed
+  public/previews/           the pictures that links from Share show, made by mark/previews.py and committed
   public/_headers            what the host tells browsers: what to keep, the security headers (and _redirects, 404.html, robots.txt)
-  host/missing.js            the one script that runs on the host: the answer for an address with no file
+  host/worker.js             the script that runs on the host, for addresses with no file: a link from Share, or nothing
+  host/preview.js            what a link from Share says of itself where it is pasted: its words, and which picture
+  host/previews.js           the table that says which side of the globe each part of the Earth was on (made, not written)
+  host/missing.js            the answer for an address with no page
   wrangler.jsonc             what Cloudflare deploys
   tests/                     run with npm test
   mark/make.py               draws the mark and the tab and home-screen icons made from it
   mark/share.py              draws the picture a shared link shows, from the built site's own globe
+  mark/previews.py           draws that picture for each era and side, 348 times, for links from Share
+  mark/sides.mjs             works out which side each part of the Earth was on at each of those times
 ```
 
 ## Licenses

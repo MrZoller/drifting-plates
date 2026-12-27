@@ -1,4 +1,5 @@
 """Shared by the passes: build the site, serve it the way a host would, open a browser on it."""
+import os
 import functools
 import gzip
 import http.server
@@ -43,7 +44,10 @@ class Host(http.server.SimpleHTTPRequestHandler):
             pass                                   # the page moved on before the reply was read
 
     def do_GET(self):
-        path = pathlib.Path(self.translate_path(self.path.split('?')[0].split('#')[0]))
+        asked = self.path.split('?')[0].split('#')[0]
+        # A link copied from Share: the host's script answers it with the site's page (site/host/worker.js).
+        # This server has no script, so it hands over the page as it is, which is all a pass here needs of it.
+        path = pathlib.Path(self.translate_path('/index.html' if asked == '/at' else asked))
         if path.is_dir():
             path = path / 'index.html'
         if not path.is_file():
@@ -63,7 +67,7 @@ class Host(http.server.SimpleHTTPRequestHandler):
         self.send_header('Cache-Control', 'no-store')
         if packed:
             self.send_header('Content-Encoding', 'gzip')
-        self.sent.append((str(path.relative_to(DIST)), len(body)))
+        self.sent.append((os.path.relpath(path, self.directory), len(body)))        # under the folder being served, whichever it is
         try:
             self.end_headers()
             self.wfile.write(body)

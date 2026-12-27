@@ -12,7 +12,9 @@ What it checks:
    one, and with all of its words inside the card.
 2. The page is left as it was: the globe's canvas at its size, facing where it faced.
 3. "Save image" downloads the file the sheet showed, under the name the postcard has.
-4. "Copy link" puts the link to the view on the clipboard.
+4. "Copy link" puts the link to the view on the clipboard: the view the page's address holds after
+   its # sign, carried before it, at /at?…, so that the host can read it and an app can show a preview.
+   Opening what was copied gives the same place and time back, with the address as it was.
 5. A pin placed by the device's location: the link leaves it out and the sheet says so. The picture
    shows the pin, and the sheet says that too.
 6. Opening the sheet stops time, and a postcard made later is of the later time.
@@ -32,6 +34,7 @@ Usage: python3 passes/postcard.py [--built]
 """
 import re
 import sys
+import urllib.parse
 
 from playwright.sync_api import sync_playwright
 
@@ -144,10 +147,20 @@ def handing_over(browser, base):
     copied = page.evaluate('navigator.clipboard.readText()')
     link_note = page.inner_text('#share-note')
     address = page.evaluate('location.href')
+    view = "({ time: window.driftingPlates.state.target, place: window.driftingPlates.state.pin && window.driftingPlates.state.pin.name })"
+    was = page.evaluate(view)
+    # What was copied is opened as whoever is sent it would open it.
+    other = ctx.new_page()
+    other.goto(copied)
+    ready(other)
+    other.wait_for_timeout(2500)
+    opened = {'address': other.evaluate('location.href'), **other.evaluate(view)}
+    other.close()
     out = {'the sheet showed': shown, 'saved': saved, 'said after saving': saved_note, 'copied': copied, 'the address': address, 'said after copying': link_note,
-           'link button reads': page.inner_text('#share-link')}
+           'link button reads': page.inner_text('#share-link'), 'the view': was, 'opening what was copied': opened}
     out['passed'] = (saved['name'] == shown['name'] and saved['bytes'] == shown['bytes'] and saved['starts as a JPEG'] and 'downloads' in saved_note
-                     and copied == address and 't=90' in copied and link_note == 'Link copied.')
+                     and copied == base + 'at?' + urllib.parse.urlsplit(address).fragment and 't=90' in copied and '#' not in copied and link_note == 'Link copied.'
+                     and opened == {'address': address, **was} and was == {'time': 90, 'place': 'San Antonio'})
     ctx.close()
     return out
 

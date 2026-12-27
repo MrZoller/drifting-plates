@@ -72,3 +72,65 @@ A postcard leaves the site and is read without it, so it carries the site's rule
 - **A run could start under the sheet.** Picking a place by name turns the globe to it and then sets time running into the past. Share pressed during the turn opened the sheet with nothing yet running to stop, and the run began behind it: Save image stayed off until the run ended, and the postcard was of a later time than the one shared. Time now does not start while the sheet is open. The pass picks a place, presses Share while the camera is on its way, and watches time for four seconds.
 - **A map that arrived late did not reach the postcard.** The postcard was made again only when it saw something easing. With reduced motion a map of the age on screen arrives with no easing at all, so a postcard opened early kept today's surface carried back, for good. The postcard is now made again whenever the page asks for a frame, which every arrival does. The pass holds the maps back, opens the sheet, lets them through, and compares the postcard with one made afresh.
 - **Found on the way: the idle turn.** A globe nobody has touched turns slowly, and it went on turning under the sheet while the postcard showed where it had been. It now holds still there. The link from such a page is still the bare address.
+
+## A preview for each link
+
+27 December 2026. The spec's line: "A preview image for each shared link, designed as a postcard from that place and time." What was built is narrower than that, for a reason given below.
+
+### What a visitor gets
+
+A link copied from Share, pasted into a chat or a feed, now shows a preview of its own.
+
+- **The title** names the place and the time: "San Antonio, 90 million years ago". With no pin it is "The Earth 250 million years ago".
+- **The picture** is the site's own link picture, with the globe of about that time in place of Pangaea, turned to the side of the Earth the place was on.
+- **The line under the title** is the site's own line. For a time ahead of today it is "One of four published scenarios, not a forecast." and what the scenario does, and the picture says the first of those too. Older than 540 million years, it adds that positions are inferred from sparse evidence.
+
+Every other link to the site still shows the one site picture.
+
+### How it works
+
+An app that shows a preview asks the host for the page and reads a few lines at its top. It never runs the page, and it never sees what follows a # sign, which is where the page keeps its place and time. So:
+
+1. **Share hands over a different form of the link.** `driftingplates.com/at?t=90&p=…` says the same view as `driftingplates.com/#t=90&p=…`, with the view before the # sign, where the host can read it (`src/link.js`).
+2. **The host answers it with the site's page**, with five lines at its top rewritten: the title, the sentence, the link's own address, the picture's address, and the picture's words (`host/worker.js`, `host/preview.js`).
+3. **The page moves the view back behind the # sign** as its first act (`src/arrive.js`), and goes on as if it had been opened by the old form.
+
+The host has no plate model. It reads the place's name and the time off the link, and picks a picture made ahead of time.
+
+### The pictures
+
+348 pictures, 18 MB together, in `site/public/previews/` (`mark/previews.py`):
+
+| | Times | Pictures |
+|---|---|---|
+| Back from today | Every 20 million years to a billion: 51 | 204 |
+| Ahead of today | Every 25 million years in each of the four scenarios, as far as each runs: 36 | 144 |
+
+Each time is drawn from four sides, a quarter turn apart: the Pacific, the Americas, Africa and Europe, Asia and Australia. Each globe is the built site's own, opened by the same kind of link a visitor would use and photographed with everything around it hidden.
+
+**Which side a place was on** is not something the host can work out. It is worked out ahead of time with the site's own model and code (`mark/sides.mjs`): today's globe is cut into cells 5 degrees on a side, the ground in the middle of each is followed to each of the 87 times, and the side nearest to where it was is written into a table the host carries (`host/previews.js`). Where the ground did not exist yet, or no block carries it in a scenario, the picture is the side the link's own view faces, or else the side most of the ground was on.
+
+**A picture carries no place and no time in words.** Its globe is of a time up to 10 million years from the link's own, and of a place only as near as a quarter turn. The link's title says the place and the time exactly, and the picture's own description says "about".
+
+### Decided on the way
+
+- **The host is told the place and time, for links from Share only.** There is no other way: nothing but the host can answer an app that asks for a preview. The page's own address is unchanged and still keeps the view after the # sign, where a browser sends it to no one. The About page says what the exception is. Chris's decision, 27 December 2026.
+- **Not the postcard itself.** The postcard needs the globe drawn, and the host cannot draw it: Cloudflare's hosted browsers [draw WebGL only in an experimental pool](https://developers.cloudflare.com/browser-run/features/lab/) that Cloudflare says is not for production. Having the visitor's browser upload its postcard was not considered further: it would mean the site accepting pictures from anyone and showing them under its own name. Chris's decision, 27 December 2026: the words, and the globe of that era.
+- **The page counter is not told.** It reads the page's address when it reports, and by then the view is behind the # sign. The address the page arrived at is still in the browser's own timing record, which the counter's script could read and today does not. The host pass and the rehearsal open a link from Share and read every report for any piece of it, so a change on Cloudflare's side would be noticed.
+- **A name in a link is whatever the link says.** Anyone can write a link, and its name is shown under this site's address. It is kept to 60 characters and one line, and dropped if it reads as an address of its own; the place is then named by its coordinates. The page itself has always shown a link's name as given.
+- **Nothing is kept.** The host's answer to a link from Share is never kept by a browser or by Cloudflare's cache, and the script writes nothing down. The pictures are kept for good, since their folder is named after their contents.
+- **A picture that is gone gets the site's one picture.** A new set of pictures has new addresses. An app that kept an old address is given the site picture, not nothing.
+
+### What was checked
+
+- **The words, the picture choice and the host's answer**: 15 tests in `site/tests/preview.test.js`. They run the host's own code as it runs on the host. One follows seven places through time with the site's model and compares where they were with the table. One holds that all 348 pictures are there and are the size a preview asks for.
+- **On Cloudflare's local server**: the host pass asks for four links the way an app would, and checks the lines at the top of the answer, the picture each points at, that the answer is never kept, and that the security headers are on it.
+- **In a browser**: a link from Share opens its place and time, and the address then holds them only after the # sign.
+- **The page counter**: rehearsed with Cloudflare's own script. A page opened by a link from Share is reported as the front page, and no report holds any piece of the place, the time or the path the link arrived at.
+- **Share**: the postcard pass copies the link, opens what was copied, and finds the same place, time and address.
+
+### What was not
+
+- **Real apps.** That Messages, Slack and the rest show the preview as intended is for a person to try with a real link, once this is live.
+- **The page counter on the site's own domain.** The rehearsal uses Cloudflare's script but not Cloudflare's own way of adding it. The host pass checks it there after the deploy.
+- **Every one of the 348 pictures by eye.** A sample was looked at.
