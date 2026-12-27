@@ -1,8 +1,8 @@
 {
- "screens_measured": 36,
- "views": 13,
+ "screens_measured": 38,
+ "views": 14,
  "stories_walked": true,
- "measured": 540,
+ "measured": 612,
  "rule": {
   "globe_at_least": 170,
   "one_screen_from": [
@@ -17,17 +17,21 @@
   {
    "screen": "320x568",
    "kind": "phone",
-   "views": 17,
+   "views": 18,
    "one_screen": false,
    "page_past_the_screen_by": 198,
    "globe_at_least": 170,
    "card_scrolls_inside_itself": {},
-   "speed_line": {}
+   "speed_line": {
+    "a place pinned today": "none",
+    "young ground pinned today": "none",
+    "the past with a pin": "none"
+   }
   },
   {
    "screen": "360x640",
    "kind": "phone",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 170,
@@ -37,24 +41,46 @@
     "the fork with a pin": 40,
     "a scenario with a pin": 17
    },
-   "speed_line": {}
+   "speed_line": {
+    "a place pinned today": "none",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "none"
+   }
+  },
+  {
+   "screen": "360x660",
+   "kind": "phone",
+   "views": 18,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 170,
+   "card_scrolls_inside_itself": {
+    "the fork with a pin": 20
+   },
+   "speed_line": {
+    "a place pinned today": "speed",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
+   }
   },
   {
    "screen": "360x680",
    "kind": "phone",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 171,
    "card_scrolls_inside_itself": {},
    "speed_line": {
-    "speed": 2
+    "a place pinned today": "speed and distance",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
    }
   },
   {
    "screen": "375x667",
    "kind": "phone",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 170,
@@ -62,61 +88,71 @@
     "the fork with a pin": 13
    },
    "speed_line": {
-    "speed": 2
+    "a place pinned today": "speed and distance",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
    }
   },
   {
    "screen": "390x664",
    "kind": "phone",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
-   "globe_at_least": 177,
+   "globe_at_least": 175,
    "card_scrolls_inside_itself": {},
    "speed_line": {
-    "speed": 2
+    "a place pinned today": "speed and distance",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
    }
   },
   {
    "screen": "393x659",
    "kind": "phone",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
-   "globe_at_least": 172,
+   "globe_at_least": 170,
    "card_scrolls_inside_itself": {},
    "speed_line": {
-    "speed": 2
+    "a place pinned today": "speed and distance",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
    }
   },
   {
    "screen": "384x700",
    "kind": "phone",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
-   "globe_at_least": 180,
+   "globe_at_least": 174,
    "card_scrolls_inside_itself": {},
    "speed_line": {
-    "speed": 2
+    "a place pinned today": "speed and distance",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
    }
   },
   {
    "screen": "414x719",
    "kind": "phone",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
-   "globe_at_least": 203,
+   "globe_at_least": 193,
    "card_scrolls_inside_itself": {},
    "speed_line": {
-    "speed": 2
+    "a place pinned today": "speed and distance",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
    }
   },
   {
    "screen": "360x740",
    "kind": "phone",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 180,
@@ -125,127 +161,162 @@
     "a scenario with a pin": 2
    },
    "speed_line": {
-    "speed": 2
+    "a place pinned today": "speed",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
+   }
+  },
+  {
+   "screen": "390x740",
+   "kind": "phone",
+   "views": 18,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 186,
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "a place pinned today": "speed",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
    }
   },
   {
    "screen": "390x760",
    "kind": "phone",
-   "views": 17,
-   "one_screen": true,
-   "page_past_the_screen_by": 0,
-   "globe_at_least": 206,
-   "card_scrolls_inside_itself": {},
-   "speed_line": {
-    "speed": 2
-   }
-  },
-  {
-   "screen": "412x780",
-   "kind": "phone",
-   "views": 17,
-   "one_screen": true,
-   "page_past_the_screen_by": 0,
-   "globe_at_least": 193,
-   "card_scrolls_inside_itself": {},
-   "speed_line": {
-    "speed": 2
-   }
-  },
-  {
-   "screen": "430x740",
-   "kind": "phone",
-   "views": 17,
-   "one_screen": true,
-   "page_past_the_screen_by": 0,
-   "globe_at_least": 196,
-   "card_scrolls_inside_itself": {},
-   "speed_line": {
-    "speed": 2
-   }
-  },
-  {
-   "screen": "360x800",
-   "kind": "phone",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 188,
    "card_scrolls_inside_itself": {},
    "speed_line": {
-    "speed": 2
+    "a place pinned today": "speed and distance",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
+   }
+  },
+  {
+   "screen": "412x780",
+   "kind": "phone",
+   "views": 18,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 193,
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "a place pinned today": "speed",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
+   }
+  },
+  {
+   "screen": "430x740",
+   "kind": "phone",
+   "views": 18,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 186,
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "a place pinned today": "speed and distance",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
+   }
+  },
+  {
+   "screen": "360x800",
+   "kind": "phone",
+   "views": 18,
+   "one_screen": true,
+   "page_past_the_screen_by": 0,
+   "globe_at_least": 188,
+   "card_scrolls_inside_itself": {},
+   "speed_line": {
+    "a place pinned today": "speed",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
    }
   },
   {
    "screen": "375x812",
    "kind": "phone",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
-   "globe_at_least": 214,
+   "globe_at_least": 207,
    "card_scrolls_inside_itself": {},
    "speed_line": {
-    "speed": 2
+    "a place pinned today": "speed and distance",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
    }
   },
   {
    "screen": "390x844",
    "kind": "phone",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 217,
    "card_scrolls_inside_itself": {},
    "speed_line": {
-    "speed and distance": 2
+    "a place pinned today": "speed and distance",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
    }
   },
   {
    "screen": "393x852",
    "kind": "phone",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 225,
    "card_scrolls_inside_itself": {},
    "speed_line": {
-    "speed and distance": 2
+    "a place pinned today": "speed and distance",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
    }
   },
   {
    "screen": "412x915",
    "kind": "phone",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 288,
    "card_scrolls_inside_itself": {},
    "speed_line": {
-    "speed and distance": 2
+    "a place pinned today": "speed and distance",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
    }
   },
   {
    "screen": "430x932",
    "kind": "phone",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 323,
    "card_scrolls_inside_itself": {},
    "speed_line": {
-    "speed and distance": 2
+    "a place pinned today": "speed and distance",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
    }
   },
   {
    "screen": "568x320",
    "kind": "phone on its side",
-   "views": 13,
+   "views": 14,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 181,
    "card_scrolls_inside_itself": {
     "on arrival": 25,
     "a place pinned today": 102,
+    "young ground pinned today": 48,
     "the past with a pin": 43,
     "the deep past with a pin": 103,
     "before the maps, with a pin": 17,
@@ -255,12 +326,16 @@
     "a scenario with a pin": 101,
     "a scenario in the plates view": 62
    },
-   "speed_line": {}
+   "speed_line": {
+    "a place pinned today": "none",
+    "young ground pinned today": "none",
+    "the past with a pin": "none"
+   }
   },
   {
    "screen": "667x375",
    "kind": "phone on its side",
-   "views": 13,
+   "views": 14,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 236,
@@ -272,17 +347,22 @@
     "a scenario with a pin": 46,
     "a scenario in the plates view": 7
    },
-   "speed_line": {}
+   "speed_line": {
+    "a place pinned today": "none",
+    "young ground pinned today": "none",
+    "the past with a pin": "none"
+   }
   },
   {
    "screen": "740x360",
    "kind": "phone on its side",
-   "views": 13,
+   "views": 14,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 221,
    "card_scrolls_inside_itself": {
     "a place pinned today": 62,
+    "young ground pinned today": 8,
     "the past with a pin": 3,
     "the deep past with a pin": 63,
     "the plates view with a pin": 3,
@@ -291,12 +371,16 @@
     "a scenario with a pin": 61,
     "a scenario in the plates view": 22
    },
-   "speed_line": {}
+   "speed_line": {
+    "a place pinned today": "none",
+    "young ground pinned today": "none",
+    "the past with a pin": "none"
+   }
   },
   {
    "screen": "844x390",
    "kind": "phone on its side",
-   "views": 13,
+   "views": 14,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 251,
@@ -306,12 +390,16 @@
     "the fork with a pin": 55,
     "a scenario with a pin": 31
    },
-   "speed_line": {}
+   "speed_line": {
+    "a place pinned today": "none",
+    "young ground pinned today": "none",
+    "the past with a pin": "speed"
+   }
   },
   {
    "screen": "932x430",
    "kind": "phone on its side",
-   "views": 13,
+   "views": 14,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 291,
@@ -319,162 +407,192 @@
     "the fork with a pin": 15,
     "a scenario with a pin": 15
    },
-   "speed_line": {}
+   "speed_line": {
+    "a place pinned today": "none",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
+   }
   },
   {
    "screen": "768x1024",
    "kind": "tablet",
-   "views": 13,
+   "views": 14,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 478,
    "card_scrolls_inside_itself": {},
    "speed_line": {
-    "speed and distance": 2
+    "a place pinned today": "speed and distance",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
    }
   },
   {
    "screen": "1024x768",
    "kind": "tablet",
-   "views": 13,
+   "views": 14,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 538,
    "card_scrolls_inside_itself": {},
    "speed_line": {
-    "speed and distance": 2
+    "a place pinned today": "speed and distance",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
    }
   },
   {
    "screen": "820x1180",
    "kind": "tablet",
-   "views": 13,
+   "views": 14,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 634,
    "card_scrolls_inside_itself": {},
    "speed_line": {
-    "speed and distance": 2
+    "a place pinned today": "speed and distance",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
    }
   },
   {
    "screen": "1180x820",
    "kind": "tablet",
-   "views": 13,
+   "views": 14,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 590,
    "card_scrolls_inside_itself": {},
    "speed_line": {
-    "speed and distance": 2
+    "a place pinned today": "speed and distance",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
    }
   },
   {
    "screen": "900x600",
    "kind": "computer",
-   "views": 13,
+   "views": 14,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 409,
    "card_scrolls_inside_itself": {},
    "speed_line": {
-    "speed": 2
+    "a place pinned today": "speed",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
    }
   },
   {
    "screen": "1024x600",
    "kind": "computer",
-   "views": 13,
+   "views": 14,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 409,
    "card_scrolls_inside_itself": {},
    "speed_line": {
-    "speed": 2
+    "a place pinned today": "speed and distance",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
    }
   },
   {
    "screen": "1280x650",
    "kind": "computer",
-   "views": 13,
+   "views": 14,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 420,
    "card_scrolls_inside_itself": {},
    "speed_line": {
-    "speed and distance": 2
+    "a place pinned today": "speed and distance",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
    }
   },
   {
    "screen": "1366x650",
    "kind": "computer",
-   "views": 13,
+   "views": 14,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 420,
    "card_scrolls_inside_itself": {},
    "speed_line": {
-    "speed and distance": 2
+    "a place pinned today": "speed and distance",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
    }
   },
   {
    "screen": "1280x720",
    "kind": "computer",
-   "views": 13,
+   "views": 14,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 490,
    "card_scrolls_inside_itself": {},
    "speed_line": {
-    "speed and distance": 2
+    "a place pinned today": "speed and distance",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
    }
   },
   {
    "screen": "1366x768",
    "kind": "computer",
-   "views": 13,
+   "views": 14,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 538,
    "card_scrolls_inside_itself": {},
    "speed_line": {
-    "speed and distance": 2
+    "a place pinned today": "speed and distance",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
    }
   },
   {
    "screen": "1440x900",
    "kind": "computer",
-   "views": 13,
+   "views": 14,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 670,
    "card_scrolls_inside_itself": {},
    "speed_line": {
-    "speed and distance": 2
+    "a place pinned today": "speed and distance",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
    }
   },
   {
    "screen": "1536x864",
    "kind": "computer",
-   "views": 13,
+   "views": 14,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 634,
    "card_scrolls_inside_itself": {},
    "speed_line": {
-    "speed and distance": 2
+    "a place pinned today": "speed and distance",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
    }
   },
   {
    "screen": "1920x1080",
    "kind": "computer",
-   "views": 13,
+   "views": 14,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 850,
    "card_scrolls_inside_itself": {},
    "speed_line": {
-    "speed and distance": 2
+    "a place pinned today": "speed and distance",
+    "young ground pinned today": "speed and distance",
+    "the past with a pin": "speed and distance"
    }
   }
  ]
