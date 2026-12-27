@@ -1,4 +1,4 @@
-"""Run the five passes one after another: speed, sizes, access, browsers, taps. Exits 1 if any missed.
+"""Run the six passes one after another: speed, sizes, access, browsers, taps, postcard. Exits 1 if any missed.
 
 Each is a stand-in for people with real devices, and says in its own header what it cannot see.
 They need the data bundle (python3 pipeline/build.py), the site's npm packages, and Playwright with
@@ -16,7 +16,7 @@ from common import REPO, build_site
 if __name__ == '__main__':
     build_site()
     missed = []
-    for name, extra in (('speed', []), ('sizes', [a for a in sys.argv[1:] if a == '--stories']), ('access', []), ('browsers', []), ('taps', [])):
+    for name, extra in (('speed', []), ('sizes', [a for a in sys.argv[1:] if a == '--stories']), ('access', []), ('browsers', []), ('taps', []), ('postcard', [])):
         print(f'\n== {name}')
         if subprocess.run([sys.executable, f'passes/{name}.py', '--built', *extra], cwd=REPO).returncode:
             missed.append(name)

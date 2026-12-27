@@ -48,6 +48,14 @@ def story(page):
     page.wait_for_timeout(1200)
 
 
+def share(page):
+    page.click('#share')
+    for _ in range(60):                       # the sheet is audited with its postcard on show
+        if page.evaluate("!document.getElementById('postcard').hidden"):
+            break
+        page.wait_for_timeout(250)
+
+
 def search(page):
     page.fill('#place', 'San')
     page.wait_for_timeout(900)
@@ -67,6 +75,7 @@ VIEWS = [
     ('the Sources sheet', '', press('#open-sources')),
     ('the moments sheet', '', press('#open-moments')),
     ('the four futures sheet', '#t=-25', press('#about-scenarios')),
+    ('the Share sheet', f'#t=90&{PIN}', share),
     ('About', 'about.html', None),
     ('Methods', 'methods.html', None),
 ]
@@ -196,7 +205,7 @@ def keyboard(browser, base):
                   and off(d) is not None and off(d) < 0.5 and quick is not None and quick < 0.5}
     # 4. a sheet closes on Escape and gives the focus back
     sheets = {}
-    for opener, sheet in (('#open-sources', '#sources'), ('#open-moments', '#moments')):
+    for opener, sheet in (('#open-sources', '#sources'), ('#open-moments', '#moments'), ('#share', '#share-sheet')):
         page.focus(opener)
         page.keyboard.press('Enter')
         page.wait_for_timeout(400)

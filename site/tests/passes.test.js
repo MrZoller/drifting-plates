@@ -227,3 +227,33 @@ test('a phone held upright is one screen: the card yields before the page grows'
   assert.match(rule, /\.card \{ min-height: 0; overflow: auto;/);
   assert.match(rule, /:not\(:has\(#place:focus\)\)/, 'but not while the place box is being typed in');
 });
+
+test('the postcard pass: a picture for every view, saved as shown, and the page left as it was', () => {
+  const pass = record('postcard');
+  assert.ok(pass.passed && pass.missed.length === 0);
+  const views = pass.checks['a postcard for each view'];
+  assert.deepEqual(views.errors, []);
+  assert.ok(views.rows.length >= 8);
+  for (const row of views.rows) {
+    assert.ok(row.drawn && row.wide === 2400 && row.tall === 1260 && row.type === 'image/jpeg', `${row.view}: drawn at the full size`);
+    assert.equal(row.fits, true, `${row.view}: every word is inside the card`);
+    assert.ok(row.bytes < 900000, `${row.view}: light enough to send`);
+    assert.ok(row.paper && row.table && row.globe_colors >= 12, `${row.view}: the card is on its paper and the globe is not blank`);
+    assert.equal(row['stage left as it was'], true, `${row.view}: the globe is back at its size and facing`);
+  }
+  const pinned = views.rows.filter((r) => /a pin|plates view|long name/.test(r.view));
+  assert.ok(pinned.length >= 5 && pinned.every((r) => r.pin_red >= 40), 'where there is a pin it is in the picture');
+  const saved = pass.checks['save image and copy link'];
+  assert.deepEqual(saved.saved.name, saved['the sheet showed'].name);
+  assert.equal(saved.saved.bytes, saved['the sheet showed'].bytes, 'the file saved is the picture shown');
+  assert.equal(saved.copied, saved['the address']);
+  const own = pass.checks['a pin placed by location'];
+  assert.ok(own['the pin is the device\'s own'] && !own.copied.includes('p='), 'a place found by device location stays out of the link');
+  assert.match(own['the sheet says'], /Your location is not in it\. The picture does show your pin/);
+  const moment = pass.checks['one moment, and the sheet closes cleanly'];
+  assert.equal(moment['when the sheet opened'].playing, 0, 'opening the sheet stops time');
+  assert.deepEqual(moment['after Escape'], { open: false, focus: 'share', src: null, file: null });
+  const screens = pass.checks['the sheet fits the screen'];
+  assert.ok(screens.rows.length >= 9 && screens.rows.every((r) => r.fits && r.scrolls <= 1), 'the sheet needs no scrolling on any screen measured');
+  assert.ok(screens.rows.some((r) => r.kind === 'phone on its side'));
+});

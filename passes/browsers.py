@@ -3,8 +3,8 @@
 The spec asks for the current and previous major versions of Safari, Chrome, Firefox and Edge. Chrome
 and Edge share Chromium, which every other pass uses. This one runs Playwright's builds of Firefox and
 WebKit, the engine under Safari, through one visit: the page loads and unpacks its data, a place is
-found by typing, time is moved by a link, a story takes two steps, the Sources sheet opens, and both
-reading pages fill in. Nothing may throw an error on the way.
+found by typing, time is moved by a link, a story takes two steps, the Sources sheet opens, a postcard
+is drawn, and both reading pages fill in. Nothing may throw an error on the way.
 
 A machine without a graphics chip may not give an engine WebGL 2. The page then shows a still picture
 and says why, which is itself checked; the globe in that engine is left for a real device.
@@ -66,7 +66,22 @@ def visit(browser, base, name):
         page.wait_for_timeout(500)
         out['sources_listed'] = page.locator('#source-list .source').count()
         out['limits_listed'] = page.locator('#limits li').count()
-        out['globe_passed'] = bool(out['pin']) and out['ancient_maps_loaded'] and out['sea_history_unpacked'] and out['story']['age'] == 200 and out['sources_listed'] >= 8
+        page.click('#close-sources')
+        # a postcard: the engine has to hand its own picture of the globe to a canvas, set type on it, and make a file of it
+        page.goto('about:blank')
+        page.goto(base + '#t=90&p=29.424,-98.494&c=101&n=San%20Antonio')
+        ready(page)
+        page.wait_for_timeout(3000)
+        page.click('#share')
+        for _ in range(80):
+            if page.evaluate("!document.getElementById('postcard').hidden"):
+                break
+            page.wait_for_timeout(250)
+        out['postcard'] = page.evaluate("""() => { const c = window.driftingPlates.postcard, i = document.getElementById('postcard');
+          return { drawn: !i.hidden, wide: i.naturalWidth, tall: i.naturalHeight, fits: c.fits, file: c.file && c.file.name, bytes: c.file && c.file.size, spaced: 'letterSpacing' in document.createElement('canvas').getContext('2d') }; }""")
+        page.click('#close-share')
+        out['globe_passed'] = (bool(out['pin']) and out['ancient_maps_loaded'] and out['sea_history_unpacked'] and out['story']['age'] == 200 and out['sources_listed'] >= 8
+                               and out['postcard']['drawn'] and out['postcard']['wide'] == 2400 and out['postcard']['fits'] is True and (out['postcard']['bytes'] or 0) > 60_000)
     else:
         out['fallback'] = {'words': page.inner_text('#pick')[:70].replace('\n', ' '), 'still_picture': page.evaluate("Boolean(document.querySelector('#stage img')?.naturalWidth)")}
         out['globe_passed'] = None
