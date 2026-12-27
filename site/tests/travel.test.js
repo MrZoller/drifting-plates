@@ -220,7 +220,9 @@ test('the card carries the line in its own place, fitted to the room it has, and
   assert.match(main, /const over = \(\) => el\.card\.scrollHeight > el\.card\.clientHeight \|\| document\.documentElement\.scrollHeight > window\.innerHeight;/);
   assert.match(main, /for \(let room = 0; ; room \+= 1\) \{/, 'each fit starts from the fullest, so the choice does not depend on what showed before');
   assert.ok(main.indexOf('if (holds !== cardHolds)') > main.indexOf("el.goAhead.textContent = state.age < -0.5"), 'and is made once the card\'s buttons are in place');
-  assert.match(main, /new ResizeObserver\(fitTravel\)\.observe\(el\.card\);\s+document\.fonts\?\.ready\.then\(fitTravel\);/);
+  // fitted again when the card's box changes, when the window does (beside the globe the card's box need not), when the globe's share does, and when the fonts arrive
+  assert.match(main, /new ResizeObserver\(fitTravel\)\.observe\(el\.card\);\s+window\.addEventListener\('resize', fitTravel\);\s+document\.fonts\?\.ready\.then\(fitTravel\);/);
+  assert.match(main, /layoutBackdrop\(\);\s+fitTravel\(\);/);
 });
 
 test('the Sources sheet and the methods page credit the model the yardstick comes from', () => {

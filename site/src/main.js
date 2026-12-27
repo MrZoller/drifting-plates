@@ -178,8 +178,11 @@ async function start() {
   bindUi();
   new ResizeObserver(resize).observe(el.stage);
   resize();
-  // The card's box changes with the screen, with the page's own steps and when the fonts arrive.
+  // The room the card has changes with the screen, with the page's own steps and when the fonts arrive.
+  // The card's own box is not enough to watch: beside the globe the card is as tall as its words and no
+  // taller, so a window made taller leaves its box as it was while giving it room for more.
   new ResizeObserver(fitTravel).observe(el.card);
+  window.addEventListener('resize', fitTravel);
   document.fonts?.ready.then(fitTravel);
   // A link to a time ahead needs the scenarios before it can be shown.
   if (linked.age !== null && linked.age < 0) await loadAhead().catch((error) => console.warn('The future scenarios did not load.', error));
@@ -475,6 +478,7 @@ function resize() {
   globe.resize(r.width, r.height, pixelRatio);
   overlay?.resize(r.width, r.height, pixelRatio);
   layoutBackdrop();
+  fitTravel();        // the globe's share of the screen has changed, and so may the card's
   requestFrame();
 }
 

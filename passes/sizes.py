@@ -16,6 +16,7 @@ the page may scroll down, and the rule is only that it never scrolls sideways.
 Usage: python3 passes/sizes.py [--stories] [390x664 ...]
   --stories    also walk every step of every story on phones
   390x664      measure only the screens named, and leave the kept result alone
+  --resized    with screens named, also check that the line is fitted again when a screen changes size
 """
 import re
 import sys
@@ -73,6 +74,39 @@ MEASURE = """() => ({
 # A pin's speed and distance arrive after the page is ready, with a table fetched for the first pin. The card is
 # measured once that line has been decided, since it is one of the lines the card has to hold.
 PIN_MEASURED = "!window.driftingPlates.state.pin || 'travel' in window.driftingPlates.state.pin"
+
+
+# The line is fitted again when the screen changes size, both ways. Each pair is a size where the pinned card
+# at today has room for less of the line and one where it has room for more: one pair with the card beside the
+# globe, where the card's own box does not change when the window grows, and one with it under the globe.
+RESIZED = [((900, 600), (900, 720)), ((390, 740), (390, 844))]
+SHOWN = """() => { const line = document.getElementById('readout-travel'), more = line.querySelector('.more');
+  return line.hidden ? 'no line here' : getComputedStyle(line).display === 'none' ? 'none' : getComputedStyle(more).display === 'none' || !more.textContent ? 'speed' : 'speed and distance'; }"""
+
+
+def refits(browser, base):
+    """Changing the size of the screen must leave the line as a page opened at that size would have it."""
+    rows = []
+    for small, large in RESIZED:
+        fresh = {}
+        for w, h in (small, large):
+            ctx = browser.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1, reduced_motion='reduce')
+            page = ctx.new_page()
+            page.goto(base + f'#{PIN}')
+            ready(page)
+            page.wait_for_function(PIN_MEASURED, timeout=20000)
+            page.wait_for_timeout(500)
+            fresh[(w, h)] = page.evaluate(SHOWN)
+            other = large if (w, h) == small else small
+            page.set_viewport_size({'width': other[0], 'height': other[1]})
+            page.wait_for_timeout(700)
+            fresh[((w, h), other)] = page.evaluate(SHOWN)
+            ctx.close()
+        row = {'from': f'{small[0]}x{small[1]}', 'to': f'{large[0]}x{large[1]}', 'opened small': fresh[small], 'opened large': fresh[large],
+               'small made large': fresh[(small, large)], 'large made small': fresh[(large, small)]}
+        row['passed'] = row['small made large'] == row['opened large'] and row['large made small'] == row['opened small'] and row['opened small'] != row['opened large']
+        rows.append(row)
+    return rows
 
 
 def judge(m, one_screen=True):
@@ -167,10 +201,16 @@ def main():
                     sys.stdout.flush()
                     print(f'{kind} {w}x{h}: ' + ('fits in every view' if not [r for r in missed if r['screen'] == f'{w}x{h}'] else
                           '; '.join(f"{r['view']} (tall {r['tall']}, wide {r['wide']}, globe {r['globe']})" for r in missed if r['screen'] == f'{w}x{h}')))
+            resized = refits(browser, base) if not only or '--resized' in sys.argv[1:] else None
             browser.close()
     finally:
         server.shutdown()
     result = summarize(rows, missed, stories)
+    if resized is not None:
+        result['a_screen_that_changes_size'] = resized
+        result['passed'] = result['passed'] and all(r['passed'] for r in resized)
+        for r in resized:
+            print(f"{r['from']} to {r['to']} and back: " + ('the line is fitted again both ways' if r['passed'] else f'NOT fitted again: {r}'))
     if not only:
         write_json(RESULTS / 'sizes.json', result)
     print(f"{len(rows)} views measured on {result['screens_measured']} screens: " + ('all fit' if not missed else f'{len(missed)} do not fit'))

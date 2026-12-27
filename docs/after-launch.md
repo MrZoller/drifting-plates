@@ -226,6 +226,8 @@ A finer grid then showed that no fixed height holds. The room left for the card 
 
 So the page measures instead. One more fault turned up on the way: the fit was first made before the card's buttons were set, and a run from today lost the line at its first step. It is now made last.
 
+The review then found one more: a window made taller kept the shorter line. Beside the globe the card is only as tall as its words, so its box does not change when the window grows, and nothing asked for a new fit. The line is now fitted again when the window or the globe's share of it changes. The device pass has a check for it, on a computer-sized and a phone-sized screen, each made larger and smaller again; it fails on the build before the fix.
+
 ### A change to another pass
 
 The postcard pass read the file to be saved as soon as a postcard showed. A postcard the page has overtaken stays on show, with nothing to save, until the next lands, and one of today's runs caught that moment and stopped. The pass now waits for Save image to be ready, as a person has to. Nothing in the site changed.
