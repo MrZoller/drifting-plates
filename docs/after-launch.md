@@ -131,6 +131,13 @@ Each time is drawn from four sides, a quarter turn apart: the Pacific, the Ameri
 
 ### What was not
 
-- **Real apps.** That Messages, Slack and the rest show the preview as intended is for a person to try with a real link, once this is live.
-- **The page counter on the site's own domain.** The rehearsal uses Cloudflare's script but not Cloudflare's own way of adding it. The host pass checks it there after the deploy.
+- **Real apps.** That Messages, Slack and the rest show the preview as intended is for a person to try with a real link.
 - **Every one of the 348 pictures by eye.** A sample was looked at.
+
+### Live
+
+Merged and deployed on 27 December 2026. The host pass was then run against driftingplates.com and all twelve of its checks pass (`passes/results/host.json`).
+
+- **Links from Share**: the four links are answered with their own titles and pictures, each picture is there, and no answer is kept.
+- **The page counter, on the site's own domain**: 10 reports, all read. A page opened by a link from Share was reported as the front page, as it opened and as it was left. No report holds any piece of the place or the time, or the path the link arrived at.
+- **On Cloudflare's own build of the branch**, before the merge: the same link asked for under the names six apps' preview fetchers give (Facebook, X, Slack, Messages, Discord, WhatsApp) got the same title and picture each time. That is the host's answer to them, not how each app then shows it.

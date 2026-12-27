@@ -7,7 +7,7 @@ How Drifting Plates is put on the internet, what the host is told to do, and the
 - **Where.** Cloudflare, as a Worker that serves static files. Cloudflare [recommends this over Pages for new projects](https://developers.cloudflare.com/workers/best-practices/workers-best-practices/), and requests for static files [are free](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/).
 - **How it gets there.** Cloudflare builds the site from this repository on every push to `main` and deploys it. Nothing is uploaded by hand, and no key is stored on GitHub.
 - **The data.** The data bundle is in the repository, in `site/public/data/v1`, and is deployed with the site. The spec first put it in a separate store (R2). At 7 MB in 25 files that bought nothing, and it would have meant a second address, an upload key and a way for code and data to fall out of step.
-- **Two addresses.** The site is at `driftingplates.com` since 26 December 2026. Before that it lived only at the `workers.dev` address Cloudflare gives every Worker. That address still works. It is linked from nowhere and tells search engines to stay away.
+- **Two addresses.** The site is at `driftingplates.com` since 26 December 2026. Before that it lived only at the `workers.dev` address Cloudflare gives every Worker. That address still works. It is linked from nowhere and tells search engines to stay away. A third name, `driftingplates.org`, was bought on 27 December 2026 and only sends the browser on: any address under it, with or without `www`, goes to the same address on `driftingplates.com`. That is a redirect rule on the `.org` in the Cloudflare account, and nothing in this repository.
 
 ## What is in the repository
 
