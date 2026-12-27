@@ -209,7 +209,7 @@ The choice of what to measure against was put to Chris, with these numbers: the 
 - **Every screen.** The device pass now measures the card once the line has been decided, and records what each screen shows. 540 views on 36 screens, with every story walked on phones; three common phone sizes were added (360 by 800, 375 by 812, 393 by 852). The page fits in every view, and the card scrolls inside itself nowhere it did not before. A first version let the pinned card scroll on three phones between 740 px and 780 px tall, and on a 932 by 430 screen; the pass found it, and the heights above are the fix.
 - **While time runs.** The card's lines change as time moves, and the globe takes what height is left. From today back to 250 million years on a 390 by 844 phone the globe changed height three times with the line and three without; on 360 by 800, four times against two.
 - **The other passes.** Speed: the first visit is the size it was, 2.18 MB against a budget of 2.5, because the table is fetched with the first pin. Access, browsers, taps and the postcard all pass.
-- **On the host.** The host pass on Cloudflare's local server, with the new data folder.
+- **On the host.** The host pass on Cloudflare's local server, with the new data folder (`passes/results/host.json`). Then on Cloudflare's own build of the branch: every check that applies there passes, the table arrives marked to be kept for a year like the rest of the data, and the card reads right in three views opened there. That run's record is not kept, because it holds the build's address.
 
 ### What was not
 
