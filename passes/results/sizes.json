@@ -615,5 +615,241 @@
    "large made small": "speed",
    "passed": true
   }
+ ],
+ "back_to_today": [
+  {
+   "screen": "320x568",
+   "today, no pin": false,
+   "the past, a place pinned": false,
+   "the past, no pin": true,
+   "ahead, no pin": true,
+   "where": "when-today",
+   "one at a time": true,
+   "tall": 28,
+   "nearest": {
+    "gap": 2,
+    "what": "period-button"
+   },
+   "overlaps": null,
+   "clear of the time": true,
+   "globe with it": 170,
+   "globe without it": 170,
+   "page wider than the screen by": 0,
+   "pressed": {
+    "age": 0,
+    "playing": false,
+    "still shown": false
+   },
+   "in a story": false,
+   "passed": true
+  },
+  {
+   "screen": "360x640",
+   "today, no pin": false,
+   "the past, a place pinned": false,
+   "the past, no pin": true,
+   "ahead, no pin": true,
+   "where": "when-today",
+   "one at a time": true,
+   "tall": 28,
+   "nearest": {
+    "gap": 2,
+    "what": "period-button"
+   },
+   "overlaps": null,
+   "clear of the time": true,
+   "globe with it": 203,
+   "globe without it": 203,
+   "page wider than the screen by": 0,
+   "pressed": {
+    "age": 0,
+    "playing": false,
+    "still shown": false
+   },
+   "in a story": false,
+   "passed": true
+  },
+  {
+   "screen": "390x664",
+   "today, no pin": false,
+   "the past, a place pinned": false,
+   "the past, no pin": true,
+   "ahead, no pin": true,
+   "where": "when-today",
+   "one at a time": true,
+   "tall": 28,
+   "nearest": {
+    "gap": 2,
+    "what": "period-button"
+   },
+   "overlaps": null,
+   "clear of the time": true,
+   "globe with it": 227,
+   "globe without it": 227,
+   "page wider than the screen by": 0,
+   "pressed": {
+    "age": 0,
+    "playing": false,
+    "still shown": false
+   },
+   "in a story": false,
+   "passed": true
+  },
+  {
+   "screen": "430x932",
+   "today, no pin": false,
+   "the past, a place pinned": false,
+   "the past, no pin": true,
+   "ahead, no pin": true,
+   "where": "when-today",
+   "one at a time": true,
+   "tall": 28,
+   "nearest": {
+    "gap": 2,
+    "what": "period-button"
+   },
+   "overlaps": null,
+   "clear of the time": true,
+   "globe with it": 369,
+   "globe without it": 369,
+   "page wider than the screen by": 0,
+   "pressed": {
+    "age": 0,
+    "playing": false,
+    "still shown": false
+   },
+   "in a story": false,
+   "passed": true
+  },
+  {
+   "screen": "844x390",
+   "today, no pin": false,
+   "the past, a place pinned": false,
+   "the past, no pin": true,
+   "ahead, no pin": true,
+   "where": "stage-today",
+   "one at a time": true,
+   "tall": 28,
+   "nearest": {
+    "gap": 6,
+    "what": "period-button"
+   },
+   "overlaps": null,
+   "clear of the time": true,
+   "globe with it": 265,
+   "globe without it": 265,
+   "page wider than the screen by": 0,
+   "pressed": {
+    "age": 0,
+    "playing": false,
+    "still shown": false
+   },
+   "in a story": false,
+   "passed": true
+  },
+  {
+   "screen": "932x430",
+   "today, no pin": false,
+   "the past, a place pinned": false,
+   "the past, no pin": true,
+   "ahead, no pin": true,
+   "where": "stage-today",
+   "one at a time": true,
+   "tall": 28,
+   "nearest": {
+    "gap": 6,
+    "what": "period-button"
+   },
+   "overlaps": null,
+   "clear of the time": true,
+   "globe with it": 305,
+   "globe without it": 305,
+   "page wider than the screen by": 0,
+   "pressed": {
+    "age": 0,
+    "playing": false,
+    "still shown": false
+   },
+   "in a story": false,
+   "passed": true
+  },
+  {
+   "screen": "900x600",
+   "today, no pin": false,
+   "the past, a place pinned": false,
+   "the past, no pin": true,
+   "ahead, no pin": true,
+   "where": "when-today",
+   "one at a time": true,
+   "tall": 28,
+   "nearest": {
+    "gap": 20,
+    "what": "story-offer"
+   },
+   "overlaps": null,
+   "clear of the time": true,
+   "globe with it": 423,
+   "globe without it": 423,
+   "page wider than the screen by": 0,
+   "pressed": {
+    "age": 0,
+    "playing": false,
+    "still shown": false
+   },
+   "in a story": false,
+   "passed": true
+  },
+  {
+   "screen": "1280x720",
+   "today, no pin": false,
+   "the past, a place pinned": false,
+   "the past, no pin": true,
+   "ahead, no pin": true,
+   "where": "when-today",
+   "one at a time": true,
+   "tall": 28,
+   "nearest": {
+    "gap": 0,
+    "what": "open-moments"
+   },
+   "overlaps": null,
+   "clear of the time": true,
+   "globe with it": 504,
+   "globe without it": 504,
+   "page wider than the screen by": 0,
+   "pressed": {
+    "age": 0,
+    "playing": false,
+    "still shown": false
+   },
+   "in a story": false,
+   "passed": true
+  },
+  {
+   "screen": "1440x900",
+   "today, no pin": false,
+   "the past, a place pinned": false,
+   "the past, no pin": true,
+   "ahead, no pin": true,
+   "where": "when-today",
+   "one at a time": true,
+   "tall": 28,
+   "nearest": {
+    "gap": 0,
+    "what": "open-moments"
+   },
+   "overlaps": null,
+   "clear of the time": true,
+   "globe with it": 684,
+   "globe without it": 684,
+   "page wider than the screen by": 0,
+   "pressed": {
+    "age": 0,
+    "playing": false,
+    "still shown": false
+   },
+   "in a story": false,
+   "passed": true
+  }
  ]
 }

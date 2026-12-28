@@ -17,6 +17,7 @@ Usage: python3 passes/sizes.py [--stories] [390x664 ...]
   --stories    also walk every step of every story on phones
   390x664      measure only the screens named, and leave the kept result alone
   --resized    with screens named, also check that the line is fitted again when a screen changes size
+  --today      with screens named, also check "Back to today" beside the time
 """
 import re
 import sys
@@ -105,6 +106,80 @@ def refits(browser, base):
         row = {'from': f'{small[0]}x{small[1]}', 'to': f'{large[0]}x{large[1]}', 'opened small': fresh[small], 'opened large': fresh[large],
                'small made large': fresh[(small, large)], 'large made small': fresh[(large, small)]}
         row['passed'] = row['small made large'] == row['opened large'] and row['large made small'] == row['opened small'] and row['opened small'] != row['opened large']
+        rows.append(row)
+    return rows
+
+
+# "Back to today", beside the time when no place is pinned. On each of these screens: where it shows and where it
+# does not, that the globe is no smaller for it, that it is at least 24 px tall and under no other control, and
+# that pressing it goes there.
+TODAY_ON = [(320, 568), (360, 640), (390, 664), (430, 932), (844, 390), (932, 430), (900, 600), (1280, 720), (1440, 900)]
+TODAY = """() => { const both = [document.getElementById('when-today'), document.getElementById('stage-today')].filter((e) => getComputedStyle(e).display !== 'none' && getComputedStyle(e).visibility !== 'hidden');
+  const b = both[0] ?? document.getElementById('when-today'), shown = both.length > 0, m = b.getBoundingClientRect();
+  let nearest = null, overlaps = null;
+  if (shown) for (const e of document.querySelectorAll('button, a, input')) {
+    if (e === b) continue;
+    const r = e.getBoundingClientRect();
+    if (!r.width || !r.height || getComputedStyle(e).visibility === 'hidden') continue;
+    const dx = Math.max(0, r.left - m.right, m.left - r.right), dy = Math.max(0, r.top - m.bottom, m.top - r.bottom), gap = Math.round(Math.hypot(dx, dy) * 10) / 10;
+    const what = e.id || e.textContent.trim().slice(0, 24);
+    if (!nearest || gap < nearest.gap) nearest = { gap, what };
+    if (Math.min(r.right, m.right) - Math.max(r.left, m.left) > 0.5 && Math.min(r.bottom, m.bottom) - Math.max(r.top, m.top) > 0.5) overlaps = what;
+  }
+  const words = document.getElementById('when').getBoundingClientRect();
+  return { shown, one: both.length <= 1, where: shown ? b.id : null, nearest, overlaps, tall: Math.round(m.height), clear_of_the_time: !shown || m.left >= words.right + 4 || m.top >= words.bottom,
+    stage: Math.round(document.getElementById('stage').getBoundingClientRect().height),
+    page: document.documentElement.scrollHeight, wide: document.documentElement.scrollWidth - innerWidth,
+    age: window.driftingPlates.state.age, playing: Boolean(window.driftingPlates.state.playing) }; }"""
+
+
+def back_to_today(browser, base, screens=None):
+    rows = []
+    for w, h in screens or TODAY_ON:
+        touch = w < 1000
+        ctx = browser.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1, has_touch=touch, is_mobile=touch, reduced_motion='reduce')
+        page = ctx.new_page()
+
+        def at(link, wait=600):
+            page.goto('about:blank')
+            page.goto(base + link)
+            ready(page)
+            page.wait_for_function(PIN_MEASURED, timeout=20000)
+            page.wait_for_timeout(wait)
+            return page.evaluate(TODAY)
+
+        row = {'screen': f'{w}x{h}'}
+        row['today, no pin'] = at('')['shown']
+        row['the past, a place pinned'] = at(f'#t=90&{PIN}')['shown']
+        past = at('#t=90')
+        ahead = at('#t=-120&s=aurica', wait=1500)
+        # the same view with the control taken away: the page must be no taller for having it
+        page.add_style_tag(content='#when-today, #stage-today { display: none !important; }')
+        page.wait_for_timeout(300)
+        without = page.evaluate(TODAY)
+        row.update({'the past, no pin': past['shown'], 'ahead, no pin': ahead['shown'], 'where': past['where'], 'one at a time': past['one'] and ahead['one'], 'tall': past['tall'], 'nearest': past['nearest'], 'overlaps': past['overlaps'] or ahead['overlaps'],
+                    'clear of the time': past['clear_of_the_time'] and ahead['clear_of_the_time'], 'globe with it': ahead['stage'], 'globe without it': without['stage'],
+                    'page wider than the screen by': max(past['wide'], ahead['wide'])})
+        at('#t=300')
+        page.click(f"#{past['where']}")
+        page.wait_for_timeout(600)
+        after = page.evaluate(TODAY)
+        row['pressed'] = {'age': after['age'], 'playing': after['playing'], 'still shown': after['shown']}
+        # in a story the card is the story's, and the control stands down
+        page.goto('about:blank')
+        page.goto(base + '#t=90')
+        ready(page)
+        page.wait_for_timeout(400)
+        page.click('#story-offer')
+        page.wait_for_timeout(250)
+        page.click('.story-row >> nth=0')
+        page.wait_for_timeout(1200)
+        row['in a story'] = page.evaluate("document.getElementById('app').classList.contains('in-story') ? ['when-today', 'stage-today'].some((id) => getComputedStyle(document.getElementById(id)).display !== 'none') : 'no story began'")
+        ctx.close()
+        row['passed'] = bool(not row['today, no pin'] and not row['the past, a place pinned'] and row['the past, no pin'] and row['ahead, no pin'] and row['in a story'] is False
+                             and row['tall'] >= 24 and row['overlaps'] is None and row['clear of the time'] and row['one at a time']
+                             and row['globe with it'] == row['globe without it'] and row['page wider than the screen by'] <= 0
+                             and row['pressed'] == {'age': 0, 'playing': False, 'still shown': False})
         rows.append(row)
     return rows
 
@@ -202,6 +277,7 @@ def main():
                     print(f'{kind} {w}x{h}: ' + ('fits in every view' if not [r for r in missed if r['screen'] == f'{w}x{h}'] else
                           '; '.join(f"{r['view']} (tall {r['tall']}, wide {r['wide']}, globe {r['globe']})" for r in missed if r['screen'] == f'{w}x{h}')))
             resized = refits(browser, base) if not only or '--resized' in sys.argv[1:] else None
+            today = back_to_today(browser, base) if not only or '--today' in sys.argv[1:] else None
             browser.close()
     finally:
         server.shutdown()
@@ -211,6 +287,12 @@ def main():
         result['passed'] = result['passed'] and all(r['passed'] for r in resized)
         for r in resized:
             print(f"{r['from']} to {r['to']} and back: " + ('the line is fitted again both ways' if r['passed'] else f'NOT fitted again: {r}'))
+    if today is not None:
+        result['back_to_today'] = today
+        result['passed'] = result['passed'] and all(r['passed'] for r in today)
+        for r in today:
+            print(f"back to today on {r['screen']}: " + (f"there when wanted, {r['nearest']['gap']} px from {r['nearest']['what']}, the globe {r['globe with it']} px with it and {r['globe without it']} without"
+                                                          if r['passed'] else f'MISSED: {r}'))
     if not only:
         write_json(RESULTS / 'sizes.json', result)
     print(f"{len(rows)} views measured on {result['screens_measured']} screens: " + ('all fit' if not missed else f'{len(missed)} do not fit'))
