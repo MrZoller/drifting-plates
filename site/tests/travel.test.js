@@ -97,9 +97,9 @@ test('numbers are given for the last 180 million years only: not before, not ahe
   assert.equal(travelAt(travel, pin, 400), null);
   assert.equal(travelAt(travel, pin, -25), null);
   assert.equal(travelAt(null, pin, 90), null, 'and nothing until the table has arrived');
+  // in the past: the speed at that time, and no distance (it would sit beside a change in latitude measured another way)
   const then = travelAt(travel, pin, 90);
-  near(then.km, 9 * KM_PER_DEGREE, 0.01);
-  assert.equal(then.over, null);
+  assert.deepEqual([then.km, then.over, then.whole], [null, null, false]);
   near(then.cm, KM_PER_DEGREE / 100, 1e-4);
   // today: how fast now, and how far over the whole measured span
   const today = travelAt(travel, pin, 0);
@@ -110,12 +110,14 @@ test('numbers are given for the last 180 million years only: not before, not ahe
   const born = travelAt(travelOf(turning(20), still, young), young, 0);
   assert.deepEqual([born.over, born.whole], [83, false]);
   assert.equal(travelAt(travelOf(turning(20), still, young), young, 120), null);
-  // a guard: were a model to have a plate lurch, the speed is left out and the distance stays.
-  // Here 3 degrees a million years, about 33 cm a year; nothing in the site's own model comes to 20.
+  // a guard: were a model to have a plate lurch, no speed is given. In the past that leaves nothing to say;
+  // at today the distance stays. Here 3 degrees a million years, about 33 cm a year; nothing in the site's
+  // own model comes to 20.
   const ages = Array.from({ length: 21 }, (_, n) => n * 10);
   const racing = loadMotion({ ids: [101], offset: [0], count: [ages.length], reaches: [200] }, new Float32Array(ages.flatMap((age) => [age, ...about(1, age * 3)])));
-  const lurch = travelAt(travelOf(racing, still, pin), pin, 90);
-  assert.ok(lurch.km > 20000 && lurch.cm === null, JSON.stringify(lurch));
+  assert.equal(travelAt(travelOf(racing, still, pin), pin, 90), null);
+  const lurch = travelAt(travelOf(racing, still, pin), pin, 0);
+  assert.ok(lurch.km > 40000 && lurch.cm === null, JSON.stringify(lurch));
   assert.equal(TOO_FAST, 20);
 });
 
@@ -123,34 +125,41 @@ test('numbers are given for the last 180 million years only: not before, not ahe
 
 test('the card says how fast and how far in fixed sentences, and the first always names the yardstick', () => {
   const said = (age, s) => travelLine(age, s);
-  assert.deepEqual(said(90, { km: 2648, over: null, whole: false, cm: 5.6 }), { first: 'It was moving about 6 cm a year over the mantle.', more: 'It has traveled about 2,600 km since.' });
+  // in the past: the speed at that time, with "then" to say so, and nothing after it
+  assert.deepEqual(said(90, { km: null, over: null, whole: false, cm: 5.6 }), { first: 'It was then moving about 6 cm a year over the mantle.', more: '' });
+  assert.deepEqual(said(90, { km: 2648, over: null, whole: false, cm: 5.6 }).more, '', 'whatever it is handed, no distance is said in the past');
   assert.deepEqual(said(0, { km: 6454, over: 180, whole: true, cm: 0.7 }), { first: 'It is moving about 1 cm a year over the mantle.', more: 'It has traveled about 6,500 km in 180 million years.' });
   assert.deepEqual(said(0, { km: 4931, over: 83, whole: false, cm: 7.02 }), { first: 'It is moving about 7 cm a year over the mantle.', more: 'It has traveled about 4,900 km since its ground formed, 83 million years ago.' });
-  // no speed: the distance is then the first sentence, and carries the yardstick itself
-  assert.deepEqual(said(90, { km: 2648, over: null, whole: false, cm: null }), { first: 'It has traveled about 2,600 km over the mantle since.', more: '' });
+  // no speed at today: the distance is then the first sentence, and carries the yardstick itself
   assert.deepEqual(said(0, { km: 6454, over: 180, whole: true, cm: null }), { first: 'It has traveled about 6,500 km over the mantle in 180 million years.', more: '' });
+  // no speed in the past: nothing to say
+  assert.equal(said(90, { km: null, over: null, whole: false, cm: null }), null);
   assert.equal(said(90, null), null);
-  for (const s of [said(90, { km: 1, over: null, whole: false, cm: 1 }), said(0, { km: 1, over: 180, whole: true, cm: 1 }), said(5, { km: 1, over: null, whole: false, cm: null })]) {
+  for (const s of [said(90, { km: null, over: null, whole: false, cm: 1 }), said(0, { km: 1, over: 180, whole: true, cm: 1 }), said(0, { km: 1, over: 180, whole: true, cm: null })]) {
     assert.match(s.first, /over the mantle/, 'a short screen shows the first sentence alone');
   }
 });
 
 test('distances are rounded to what the model can bear, and speeds to whole centimeters', () => {
-  const far = (km) => travelLine(90, { km, over: null, whole: false, cm: 3 }).more;
-  assert.equal(far(3), 'It has traveled less than 10 km since.');
-  assert.equal(far(9.99), 'It has traveled less than 10 km since.');
-  assert.equal(far(14), 'It has traveled about 10 km since.');
-  assert.equal(far(551), 'It has traveled about 550 km since.');
-  assert.equal(far(994), 'It has traveled about 990 km since.');
-  assert.equal(far(996), 'It has traveled about 1,000 km since.');
-  assert.equal(far(6449), 'It has traveled about 6,400 km since.');
-  assert.equal(far(12036), 'It has traveled about 12,000 km since.');
-  const fast = (cm) => travelLine(90, { km: 500, over: null, whole: false, cm }).first;
-  assert.equal(fast(0.2), 'It was moving less than 1 cm a year over the mantle.');
-  assert.equal(fast(0.49), 'It was moving less than 1 cm a year over the mantle.');
-  assert.equal(fast(0.5), 'It was moving about 1 cm a year over the mantle.');
-  assert.equal(fast(6.9), 'It was moving about 7 cm a year over the mantle.');
-  assert.equal(fast(12.6), 'It was moving about 13 cm a year over the mantle.');
+  const far = (km) => travelLine(0, { km, over: 40, whole: false, cm: 3 }).more.replace(' since its ground formed, 40 million years ago.', '');
+  assert.equal(far(3), 'It has traveled less than 10 km');
+  assert.equal(far(9.99), 'It has traveled less than 10 km');
+  assert.equal(far(14), 'It has traveled about 10 km');
+  assert.equal(far(551), 'It has traveled about 550 km');
+  assert.equal(far(994), 'It has traveled about 990 km');
+  assert.equal(far(995), 'It has traveled about 1,000 km', 'from here on, to the nearest hundred');
+  assert.equal(far(1049), 'It has traveled about 1,000 km');
+  assert.equal(far(1050), 'It has traveled about 1,100 km');
+  assert.equal(far(6449), 'It has traveled about 6,400 km');
+  assert.equal(far(12036), 'It has traveled about 12,000 km');
+  const fast = (cm) => travelLine(90, { km: null, over: null, whole: false, cm }).first;
+  assert.equal(fast(0.2), 'It was then moving less than 1 cm a year over the mantle.');
+  assert.equal(fast(0.49), 'It was then moving less than 1 cm a year over the mantle.');
+  assert.equal(fast(0.5), 'It was then moving about 1 cm a year over the mantle.');
+  assert.equal(fast(2.49), 'It was then moving about 2 cm a year over the mantle.');
+  assert.equal(fast(2.5), 'It was then moving about 3 cm a year over the mantle.');
+  assert.equal(fast(6.9), 'It was then moving about 7 cm a year over the mantle.');
+  assert.equal(fast(12.6), 'It was then moving about 13 cm a year over the mantle.');
 });
 
 // ---- the site's own data
@@ -169,8 +178,8 @@ test('with the site\'s data, the speeds are the ones measured today and the dist
   const london = at(51.507, -0.128, 0);
   assert.ok(london.cm > 1 && london.cm < 3 && london.whole && london.over === 180);
   assert.ok(london.km > 2500 && london.km < 5500, `London in 180 million years: ${london.km}`);
-  const sanAntonio = at(29.424, -98.494, 180);
-  assert.ok(sanAntonio.km > 5500 && sanAntonio.km < 7500, `San Antonio since 180 million years ago: ${sanAntonio.km}`);
+  const sanAntonio = at(29.424, -98.494, 0);
+  assert.ok(sanAntonio.km > 5500 && sanAntonio.km < 7500 && sanAntonio.over === 180, `San Antonio in 180 million years: ${sanAntonio.km}`);
   // India's run north, the fastest any continent is known to have moved
   const mumbai = at(19.076, 72.878, 60);
   assert.ok(mumbai.cm > 10 && mumbai.cm < TOO_FAST, `Mumbai 60 million years ago: ${mumbai.cm}`);
@@ -187,6 +196,62 @@ test('with the site\'s data, the speeds are the ones measured today and the dist
   // Iceland's ground is younger than a million years where Reykjavik stands: nothing to measure
   const reykjavik = pinAt(bundle, -21.94, 64.15);
   assert.equal(travelAt(travelOf(bundle.motion, bundle.frame, reykjavik), reykjavik, 0), null);
+});
+
+// London, 77 million years ago: the case that showed the card contradicting itself. It read "It has since
+// moved 10 degrees north", then "It was moving about 3 cm a year over the mantle. It has traveled about 880 km
+// since." Ten degrees of latitude is 1,110 km. Nothing was miscounted: the latitude is measured against the
+// spin axis, as the globe is drawn, and the distance over the mantle. And 3 cm a year was the speed at that
+// time, not the average since.
+test('London, 77 million years ago: a distance over the mantle does not sit beside a change in latitude', () => {
+  const bundle = loadBundle(new URL('../public/data/v1', import.meta.url).pathname);
+  const pin = pinAt(bundle, -0.128, 51.507);
+  const travel = travelOf(bundle.motion, bundle.frame, pin);
+  const latitude = (v) => (Math.asin(v[2] / Math.hypot(...v)) * 180) / Math.PI;
+  // what the card's other sentences say, from the globe's own coordinates
+  const [then, now] = [latitude(pin.trail[77]), latitude(pin.trail[0])];
+  assert.deepEqual([Math.round(then), Math.round(now)], [42, 52], 'sat about 42 degrees north; today about 52');
+  const north = Math.round(now) - Math.round(then);
+  assert.equal(north, 10, 'It has since moved 10 degrees north');
+  const northKm = (Math.abs(now - then) * Math.PI * 6371) / 180;
+  near(northKm, 1110, 15);
+  // what the first version put beside it: the path over the mantle since then, which is shorter than that move north
+  const overMantle = kmSince(travel, 77);
+  near(overMantle, 877, 10);
+  assert.ok(overMantle < northKm - 200, 'two yardsticks: side by side they read as a contradiction');
+  // the speed at that time, an average over the 5 million years around it, is not the average since
+  const pace = cmAYear(travel, 77);
+  near(pace, 2.6, 0.15);
+  near(overMantle / 77 / 10, 1.1, 0.1, 'the average since');
+  // the methods page gives this case, with these numbers, as its reason
+  assert.ok(read('methods.html').includes('London has moved 10° north since 77 million years ago, which is 1,110 km, and has traveled 880 km over the mantle'));
+  assert.equal(Math.round(overMantle / 10) * 10, 880);
+  // so in the past the card gives the speed then, and no distance
+  const said = travelAt(travel, pin, 77);
+  assert.equal(said.km, null);
+  assert.deepEqual(travelLine(77, said), { first: 'It was then moving about 3 cm a year over the mantle.', more: '' });
+  // at today, where the card says nothing of a change in latitude, the speed now and the whole distance
+  const today = travelLine(0, travelAt(travel, pin, 0));
+  assert.deepEqual(today, { first: 'It is moving about 2 cm a year over the mantle.', more: 'It has traveled about 3,900 km in 180 million years.' });
+});
+
+test('no moment in the past gives a distance, for any place: the card never sets one beside a latitude change', () => {
+  const bundle = loadBundle(new URL('../public/data/v1', import.meta.url).pathname);
+  let moments = 0;
+  for (const [lat, lon] of [[51.507, -0.128], [29.424, -98.494], [-33.87, 151.21], [19.076, 72.878], [21.307, -157.858], [-33.92, 18.42], [35.68, 139.69], [-77.85, 166.67]]) {
+    const pin = pinAt(bundle, lon, lat);
+    const travel = travelOf(bundle.motion, bundle.frame, pin);
+    for (let age = 1; age <= 180; age += 1) {
+      const said = travelAt(travel, pin, age);
+      if (!said) continue;
+      moments += 1;
+      assert.equal(said.km, null);
+      const line = travelLine(age, said);
+      assert.match(line.first, /^It was then moving (about \d+|less than 1) cm a year over the mantle\.$/);
+      assert.equal(line.more, '');
+    }
+  }
+  assert.ok(moments > 1000);
 });
 
 test('pyGPlates, measuring in the mantle-frame model itself, agrees with the site', () => {

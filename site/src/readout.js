@@ -67,14 +67,16 @@ const pace = (cm) => (cm < 0.5 ? 'less than 1 cm a year' : `about ${Math.round(c
 
 export function travelLine(age, said) {
   if (!said) return null;
+  // In the past: the speed at that time, and "then" says so, since the sentence before it is about all the
+  // time since. No distance here: it would sit beside a change in latitude that is measured another way
+  // (travelAt in travel.js).
+  if (age >= 0.0005) return said.cm === null ? null : { first: `It was then moving ${pace(said.cm)} over the mantle.`, more: '' };
+  // At today: the speed now, and the whole distance. The second sentence is kept short, because on a phone
+  // each line it takes is a line the globe gives up.
   const far = distance(said.km);
-  const today = age < 0.0005;
-  // The second sentence is kept short, and built the same way at every time, because on a phone each
-  // line it takes is a line the globe gives up.
-  let span = 'since';
-  if (today) span = said.whole ? `in ${said.over} million years` : `since its ground formed, ${ageWords(said.over)}`;
+  const span = said.whole ? `in ${said.over} million years` : `since its ground formed, ${ageWords(said.over)}`;
   if (said.cm === null) return { first: `It has traveled ${far} over the mantle ${span}.`, more: '' };
-  return { first: `It ${today ? 'is' : 'was'} moving ${pace(said.cm)} over the mantle.`, more: `It has traveled ${far} ${span}.` };
+  return { first: `It is moving ${pace(said.cm)} over the mantle.`, more: `It has traveled ${far} ${span}.` };
 }
 
 // How far a position this old can be trusted, in a sentence. Empty for the last 180 million years,

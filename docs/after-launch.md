@@ -150,8 +150,8 @@ Merged and deployed on 27 December 2026. The host pass was then run against drif
 
 With a place pinned, the card has one more line, under the sentence about land and sea.
 
-- **At a time in the past**: "It was moving about 6 cm a year over the mantle. It has traveled about 2,600 km since." That is San Antonio, 90 million years ago.
 - **At today**: "It is moving about 1 cm a year over the mantle. It has traveled about 6,500 km in 180 million years." On younger ground the second sentence says so: "It has traveled about 4,900 km since its ground formed, 83 million years ago." That is Honolulu.
+- **At a time in the past**: the speed then, and no distance. "It was then moving about 6 cm a year over the mantle." That is San Antonio, 90 million years ago. As first built this also gave the distance since; "Found after launch", below, says why it no longer does.
 - **Nothing** ahead of today, before 180 million years ago, where the place's ground did not yet exist, or in the plates view.
 
 Some of what the site's data gives for today: Sydney 7 cm a year, Honolulu 7, Mumbai 5, London 2, San Antonio 1. Sixty million years ago, on India's run north, Mumbai was doing 13.
@@ -196,7 +196,7 @@ The choice of what to measure against was put to Chris, with these numbers: the 
 ### Decided on the way
 
 - **"Over the mantle"**, not "relative to the deep mantle reference frame". It is three words, it says there is a yardstick, and the methods page says which.
-- **The total at today is over 180 million years, or the ground's whole age if it is younger.** A total "since" today would be nothing.
+- **The total at today is over 180 million years, or the ground's whole age if it is younger.**
 - **The today sentence was shortened** from "In the last 180 million years it has traveled about 6,500 km." On a 390 px phone that took a third line, and the globe went from 259 px to 198 px. As built it takes two, and the globe is 217 px.
 - **Listed in Sources as its own layer**, "Speed and distance", credited to Müller and others, so the credit sits beside the thing it is for. The methods page has a section on it and the list of things to keep in mind has an entry.
 
@@ -217,6 +217,40 @@ The choice of what to measure against was put to Chris, with these numbers: the 
 - **A real phone.** The screens are a headless browser's.
 - **Speeds against a set of measured ones.** One published figure was compared, loosely. A table of satellite speeds, turned into the same frame, would be a real check.
 - **A question for the reviewer, found on the way.** In the last 10 million years the globe's frame and the mantle frame already differ by 5°. London 10 million years ago is at 46.7° north on the globe and 51.2° north in the mantle frame. The globe's latitude is the one the paleomagnetic model gives, which is the design. Whether so large a turn so recently is right is not something this build can judge.
+
+### Found after launch: two yardsticks side by side
+
+Found the evening it went live, by an agent of Chris's reading a screenshot. London, 77 million years ago, read:
+
+> It has since moved 10° north. It was moving about 3 cm a year over the mantle. It has traveled about 880 km since.
+
+Ten degrees of latitude is 1,110 km. A place cannot move 1,110 km north and travel 880 km.
+
+Nothing was miscounted. Traced through the site's own code:
+
+| London, 77 million years ago | On the globe, against the spin axis | Over the mantle |
+| --- | --- | --- |
+| Where it was | 41.5° north | 47.0° north |
+| Change in latitude since | 10° = 1,110 km | 4.5° = 500 km |
+| Path traveled since | 1,890 km | 877 km |
+
+The card's latitude is the globe's, and its distance was the mantle's. Each is right by its own yardstick, and they differ by the turn of the whole Earth that separates the two frames. Set side by side they read as a mistake. It was not a rare case: on a grid of every 5° of the globe, at every million years, the distance was the smaller of the two in 32% of 290,171 places and times.
+
+The speed had a smaller fault of its own. Three centimeters a year was the speed at that time, an average over the 5 million years around it (2.6). The average since is 1.1. "It was moving" did not say which.
+
+What changed:
+
+- **In the past the card gives the speed then, and no distance**: "It was then moving about 3 cm a year over the mantle." A speed at one moment cannot be set against a change over all the time since.
+- **At today it gives the speed now and the whole distance**, as before. The card says nothing of a change in latitude there.
+- **The methods page and the list of things to keep in mind say why.**
+
+What was turned down: giving the shift of the place's position on the globe in kilometers, beside a speed over the mantle. That is the same two yardsticks the other way round. For London in the last 10 million years it would set a shift of 530 km beside 2 cm a year, which is 200 km.
+
+The one way to a single yardstick for everything is to take speed and distance from the globe's own coordinates, which brings back the speeds that were turned down at the start: Sydney under 3 cm a year. That choice is Chris's.
+
+The lesson for the record: the first build checked every number against pyGPlates and never read the card as a visitor does, one sentence after another.
+
+Tests: London at 77 million years, number by number; and for eight places at every million years, that no moment in the past gives a distance.
 
 ### Found after the first push
 
