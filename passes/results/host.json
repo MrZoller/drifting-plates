@@ -2,7 +2,7 @@
  "asked": "this machine",
  "checks": {
   "the files": {
-   "data folder": "data/5d5cf2a92d15f682/",
+   "data folder": "data/ee5393bc29cb518d/",
    "data files": 25,
    "not as the manifest describes": [],
    "packed files sent as they are": true,
@@ -148,8 +148,8 @@
     },
     {
      "file": "places-1.json",
-     "bytes": 318461,
-     "on the wire": 159467,
+     "bytes": 319815,
+     "on the wire": 159932,
      "wrapped in": "gzip",
      "type": "application/json",
      "as the manifest describes": true
@@ -225,7 +225,7 @@
   "what a browser may keep": {
    "rows": [
     {
-     "address": "assets/main-BHOLFG0O.js",
+     "address": "assets/main-D12bWQK2.js",
      "status": 200,
      "header": "public, max-age=31536000, immutable",
      "seconds": 31536000,
@@ -234,7 +234,16 @@
      "right": true
     },
     {
-     "address": "assets/main-JzGMq3By.css",
+     "address": "assets/main-p7SIh4pZ.css",
+     "status": 200,
+     "header": "public, max-age=31536000, immutable",
+     "seconds": 31536000,
+     "immutable": true,
+     "never": false,
+     "right": true
+    },
+    {
+     "address": "assets/manifest-Dx3DBvZk.js",
      "status": 200,
      "header": "public, max-age=31536000, immutable",
      "seconds": 31536000,
@@ -252,7 +261,7 @@
      "right": true
     },
     {
-     "address": "assets/manifest-dlMvWi2P.js",
+     "address": "data/ee5393bc29cb518d/manifest.json",
      "status": 200,
      "header": "public, max-age=31536000, immutable",
      "seconds": 31536000,
@@ -261,7 +270,7 @@
      "right": true
     },
     {
-     "address": "data/5d5cf2a92d15f682/manifest.json",
+     "address": "data/ee5393bc29cb518d/mesh.bin",
      "status": 200,
      "header": "public, max-age=31536000, immutable",
      "seconds": 31536000,
@@ -270,16 +279,7 @@
      "right": true
     },
     {
-     "address": "data/5d5cf2a92d15f682/mesh.bin",
-     "status": 200,
-     "header": "public, max-age=31536000, immutable",
-     "seconds": 31536000,
-     "immutable": true,
-     "never": false,
-     "right": true
-    },
-    {
-     "address": "data/5d5cf2a92d15f682/paleo-0.webp",
+     "address": "data/ee5393bc29cb518d/paleo-0.webp",
      "status": 200,
      "header": "public, max-age=31536000, immutable",
      "seconds": 31536000,
@@ -371,7 +371,7 @@
      "right": true
     },
     {
-     "address": "data/5d5cf2a92d15f682/no-such-file.bin",
+     "address": "data/ee5393bc29cb518d/no-such-file.bin",
      "asked as": "navigate",
      "status": 404,
      "kept": "no-store",
@@ -379,7 +379,7 @@
      "right": true
     },
     {
-     "address": "data/5d5cf2a92d15f682/no-such-file.bin",
+     "address": "data/ee5393bc29cb518d/no-such-file.bin",
      "asked as": "cors",
      "status": 404,
      "kept": "no-store",
@@ -387,7 +387,7 @@
      "right": true
     },
     {
-     "address": "data/5d5cf2a92d15f682/no-such-file.bin",
+     "address": "data/ee5393bc29cb518d/no-such-file.bin",
      "asked as": "no mode named",
      "status": 404,
      "kept": "no-store",
@@ -694,11 +694,11 @@
      "lacks": []
     },
     {
-     "address": "assets/main-BHOLFG0O.js",
+     "address": "assets/main-D12bWQK2.js",
      "lacks": []
     },
     {
-     "address": "data/5d5cf2a92d15f682/mesh.bin",
+     "address": "data/ee5393bc29cb518d/mesh.bin",
      "lacks": []
     },
     {
@@ -730,11 +730,11 @@
      "x-robots-tag": null
     },
     {
-     "address": "assets/main-BHOLFG0O.js",
+     "address": "assets/main-D12bWQK2.js",
      "x-robots-tag": null
     },
     {
-     "address": "data/5d5cf2a92d15f682/manifest.json",
+     "address": "data/ee5393bc29cb518d/manifest.json",
      "x-robots-tag": null
     },
     {
@@ -845,7 +845,7 @@
    "reports read": 0,
    "script version": [],
    "pages it reported": [],
-   "the address changed with the page still open": 3,
+   "the address changed with the page still open": 4,
    "reports sent while only the address changed": 0,
    "reports read as the page was left, with a place and time in its address": 0,
    "a page opened at a place and time was reported as": [],

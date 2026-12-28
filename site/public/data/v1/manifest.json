@@ -1,6 +1,6 @@
 {
  "version": "v1",
- "built": "2026-12-27",
+ "built": "2026-12-28",
  "model": "cao2024",
  "files": {
   "frame.json": {
@@ -89,9 +89,9 @@
    "sha256": "5ff66c73c5cce5121447e97d8f974ab02647699f79d32ef704990e1153f01566"
   },
   "places-1.json": {
-   "bytes": 318461,
-   "gzip_bytes": 135366,
-   "sha256": "de4abea261e24e14f8c9c62339f36ae74e6b0d2de964adcb67c21c992adb6fc5"
+   "bytes": 319815,
+   "gzip_bytes": 135860,
+   "sha256": "0e308102fc7e5a22110a7edc782d970e201e8a3450ddda8c98bea166b3343c36"
   },
   "places-2.json": {
    "bytes": 1235007,
@@ -258,7 +258,7 @@
    "version": "",
    "doi": "",
    "retrieved": "2026-12-24",
-   "processing": "Every place with at least 15,000 people. The list ships with the site, so nothing typed into search leaves the device."
+   "processing": "Every place with at least 15,000 people. The list ships with the site, so nothing typed into search leaves the device. \u201cPick one for me\u201d draws from about 840 of them: capitals, the seats of states and provinces, and a few great cities that are neither."
   }
  ]
 }

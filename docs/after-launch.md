@@ -372,3 +372,81 @@ Two buttons in the page, of which a layout shows one, and a few rules of style, 
 ### What was not
 
 - **A real phone.** The measurements come from a test browser set to each screen's size.
+
+## Pick one for me
+
+28 December 2026. Chris asked: "what do you think about an option to spin the globe to a random city and possibly a random time?" This is the first half. It was not in the spec, and is added to it.
+
+### What a visitor gets
+
+On the card that asks for a place, across from "City, town or country": **"Pick one for me"**. One press pins a city and the globe turns to it. The card then says what it says of any pinned place, and offers "Into the past".
+
+- **No run sets off.** A place typed in at today sets off the first run back. Here the visitor asked for a place, not yet for its past, and may well press again.
+- **Time stays where it is.** Pressed in the past, or ahead of today in a scenario, the place is pinned at that time.
+- **The next one is somewhere else.** Never a place already drawn that visit, never from the same part of the world twice in a row, never on the same plate twice in a row.
+- **It is drawn on the device.** Nothing is asked of the site. What was drawn is held in the page's memory so as not to draw it twice, and is gone when the page is.
+- **A screen reader is told the whole name**, "Picked for you: Perth, Western Australia, Australia", since the visitor did not choose it, and focus goes to the card.
+
+A random time is not built. Nearly half the timeline is older than the sea history reaches, and a moment drawn at random is most often one where nothing was happening to the place. The better second half is a jump to a moment from the place's own history, such as the last time it was under the sea, for any pin and not only a drawn one. It is not built or decided.
+
+### Which places
+
+About 840 of the 34,304 in the list: the ones whose name means something to most people.
+
+The first rule tried was size: any place of 300,000 people or more. Its first draws included Brooklyn, a district of Istanbul, a district of Lagos, and Chak Jhumra. GeoNames lists boroughs and districts as places with their own populations, and gives some places the population of the city beside them: New South Memphis is given more people than Memphis, and Port-Vladimir more than Murmansk, the chief city of its region. Taking only the largest place of each state or province did not cure it. A wrong figure is a large one, so those were the places it kept.
+
+What GeoNames curates by hand is a place's standing, so the pipeline now marks the places by that (`pipeline/places.py`):
+
+- **A country's capital**, or the seat of its government, of 100,000 people or more: 166.
+- **The seat of a state or province** of 300,000 or more: 658.
+- **The largest place of its state or province**, of two million or more, unless GeoNames calls it a section of another place: 16. These are the great cities that are no one's capital, New York, Lagos and Ho Chi Minh City among them.
+
+A row of the first place file ends in 1 for a capital, as before, and now in 2 for any other place that may be drawn. The file grew by 1.4 kB. Every one of the 840 has ground to pin.
+
+### How the draw is spread
+
+Of the places of 300,000 or more, more than one in four is in China or India. So the draw is of a part of the world first, and then of a city in it.
+
+- **A part of the world** is a box 30 degrees on a side. The 840 places fall in 35 of them.
+- **A box with more places is drawn more often, by the square root of how many.** A box with a hundred is drawn ten times as often as a box with one, not a hundred times.
+- **Inside a box, a city is drawn in proportion to its people**, and a capital as if it had two million, so the names most people know come up most.
+
+Worked out, not sampled: no country takes one draw in ten. China has 8.4%, the United States 5.1%, Brazil 4.1%, India 3.1%. A quarter of draws land south of the equator and a quarter in the Americas. The likeliest single place is Mexico City, at 1.3%, then Lagos, Kinshasa, Shanghai, New York and Lahore. Half of all draws come from the 109 likeliest places, and 167 countries can come up. About one draw in nine lands on ground less than 200 million years old, and the card says how old.
+
+### Where the link sits
+
+The first version put it in the card's last line: "Use where I am now, pick one for me, or tap the globe." That sentence is 347 px wide, and the card has between 250 px and 338 px for it on all but the largest phones, so it took a second line, 20 px. The device pass passed it, and it was still worse than before. On a phone held on its side the card on arrival ran 44 px over where it had run 25. On an upright phone the card on arrival was 19 px taller on a page that is one screen, and that room comes from the globe, the first thing a visitor sees.
+
+So it sits on the label's own row, which had the room. Nothing on the page moved: measured on six screens at today and in the past, every box of the card and the globe is where it was.
+
+- **The row is no taller than the label alone.** The link is 24 px tall in it, 4 px over each edge of the row.
+- **"Show me a story" is 40 px tall, where it was 44**, as "Remove pin" and "Leave story" are on the card's other faces. With the line under the heading hidden, which on a shorter phone is whenever time has moved, and always on a phone held on its side, the two links are one above the other, and 24 px is all there is between a 40 px link and the box below. They meet and do not overlap.
+- **24 px is small.** It is the least the accessibility guidelines allow for a target, and it is a line of text, not a button. The design record said every touch target is at least 40 px, which had not been true of the links on the globe's stage or under the timeline, at 32 px, for some time. It now gives each its size.
+
+### Found on the way
+
+- **The picture test hid the stage's buttons by name, and two were not on its list.** The motion control and the sideways "Back to today" were added on 27 December. The data build had not run since, so nothing had noticed that the picture of today now had "Motion: off" in its corner: those pictures are taken as a device that asks for less motion. The test now hides every button on the stage. Against the pictures kept from before, all 12 are unchanged.
+- **A label that said the country twice.** "Saint-Denis, Reunion, Reunion", and "Taipei, Taiwan, Taiwan": 29 of the larger places have a region named as their country. The label now says it once, in search as well.
+
+### Decided on the way
+
+- **By standing, not by size**, as above.
+- **Only on the card that asks for a place.** A second draw is two presses: "Remove pin", then "Pick one for me". One press from the pinned card would be better, and that card has no room to spare on the smallest phones. It is a follow-up with its own pass.
+- **Nothing kept.** The page's promise is that it stores nothing in the browser, so what was drawn is not remembered between visits.
+- **Wuzhong and Weifang stay.** Both are real cities with a prefecture's population to their name. The figure makes them likelier than they should be; it does not make them the wrong kind of place.
+
+### What was checked
+
+- **Tests.** 214 in all. 13 are new, in `site/tests/draw.test.js`: which places can be drawn and which cannot, that each has ground to pin, the chances worked out and then matched by 40,000 draws with fixed dice, a visit that draws all 840 with no repeat and no two in a row from one part of the world or one plate, short and empty lists, the page's wiring, the words on the methods page, and the record below.
+- **The data build's accuracy checks**, on the rebuilt bundle: all passed, and the picture test found all 12 pictures unchanged.
+- **A new pass, `passes/draw.py`**, which presses the link on a running page. On a phone and a computer a press pins a place fit to draw, shows one age and no run, turns the globe to face it, tells a screen reader its whole name, and puts focus on the card; the address then carries the pin and opens on the same place. Fourteen presses in a row gave fourteen places, no two in a row from one part of the world or one plate, and left the browser's storage empty. Pressed 300 million years ago and 100 million years ahead, time stayed where it was. Where the device asks for less motion the globe faced the place within a quarter of a second. By keyboard, the link comes after the heading's and before the box, and Enter presses it. With the list out of reach, the card says so and pins nothing. On nine screens the link is 24 px tall, in the card, on no other control and 36 px or more from the label.
+- **Every pass, on the final build.** The device pass: 612 views on 38 screens, all fit. Its record is the same as before on every screen. The one number that moved is in the check added on 27 December: on 900 by 600 "Back to today" is 22 px from "Show me a story", where it was 20, because that link is 2 px shorter at each end. Speed (a first visit is 2.18 MB, as before), access (31 views, none with a violation), taps, postcard, motion and the other engines all passed.
+- **Two of those needed a second run, for reasons that were not the page's.** WebKit would not open a page at all: on the machine these passes ran on that day, the software renderer under it stopped on an instruction the processor did not have. Told to use fewer of the processor's features (`GALLIUM_OVERRIDE_CPU_CAPS=avx`), it drew the globe, and the browser and motion passes passed. And the postcard pass read the file to be saved at a moment when the postcard was being drawn again and there was none. That was a race in the pass. It now waits for the file as a person would, and then passed three times running.
+- **The host pass on this machine**, against Cloudflare's local server: passed, with the data in its new folder.
+- **By eye**, on a phone, a phone held on its side and a computer.
+
+### What was not
+
+- **Whether a drawn name means something to the person looking at it.** The rule is a stand-in for that.
+- **GeoNames' standing for each of the 840.** Ten that size alone let through are tested as left out. The rest are taken as GeoNames has them.
+- **A real phone.**

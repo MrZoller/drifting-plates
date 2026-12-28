@@ -27,6 +27,7 @@ import { buildFutures } from './futures-sheet.js';
 import { linesAhead, loadFutureLines } from './globe/future-lines.js';
 import { PERIOD_NOTES } from './period-notes.js';
 import { Places, placeLabel } from './places.js';
+import { drawPlace, placeId } from './draw-place.js';
 import { NONE, SEA_WORDS, Sea, readingAt, seaSummary, spans } from './sea.js';
 import { crustToday, makePin, pinPosition } from './pin.js';
 import { decodeLink, encodeLink, shareAddress } from './link.js';
@@ -1695,6 +1696,39 @@ function bindUi() {
     }
     if (pick) choose(pick);
     else el.formNote.textContent = places.complete ? 'No place by that name is in the list. Try a larger town nearby, or tap the globe.' : 'The place list did not load. Check the connection, or tap the globe.';
+  });
+
+  // "Pick one for me": a larger city, drawn here on the device. It is pinned as a place found by name is,
+  // and the globe turns to it, but no run sets off: the visitor asked for a place, not yet for its past.
+  // What has been drawn is kept in the page's memory for this visit only, so that no place comes up twice
+  // and the next comes from another part of the world and another plate.
+  const drawn = new Set();
+  let lastDraw = { box: null, plate: null };
+  $('pick-one').addEventListener('click', async () => {
+    touched();
+    el.formNote.textContent = '';
+    const asked = placeChoice;
+    await places.load().catch(() => {});
+    if (asked !== placeChoice || el.pick.hidden) return;          // a place was picked another way while the list loaded
+    const plateOf = (r) => {
+      const crust = crustToday(mesh, motion, lonLatToVec(r.lon, r.lat));
+      return crust ? motion.ids[crust.plate] : null;
+    };
+    const pick = drawPlace(places.rows, { drawn, lastBox: lastDraw.box, lastPlate: lastDraw.plate, plateOf });
+    if (!pick) {
+      el.formNote.textContent = 'The place list did not load. Check the connection, or tap the globe.';
+      return;
+    }
+    const { row } = pick;
+    drawn.add(placeId(row));
+    lastDraw = pick;
+    el.input.value = '';
+    showMatches([]);
+    const where = placeLabel(row);
+    pinToday(row.lon, row.lat, row.name, { run: false, context: where });
+    // The visitor did not choose the name, so a screen reader is told it in full before where the place is.
+    el.status.textContent = `Picked for you: ${row.name}, ${where}. ${el.status.textContent}`;
+    el.card.focus({ preventScroll: true });          // the button pressed has gone with its face of the card
   });
 
   $('locate').addEventListener('click', () => {
