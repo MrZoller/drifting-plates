@@ -85,10 +85,17 @@ LOOK = """async () => {
 STAGE = """() => { const g = window.driftingPlates.globe; return { width: g.canvas.width, height: g.canvas.height, lon: +g.view.lon.toFixed(3), lat: +g.view.lat.toFixed(3), zoom: +g.view.zoom.toFixed(3), over: [document.getElementById('overlay').width, document.getElementById('overlay').height] }; }"""
 
 
-def open_share(page, wait=20):
+def open_share(page, wait=20, to_save=False):
+    """Presses Share and waits for the postcard to show. to_save: and for Save image to be ready to press.
+
+    A postcard the page has overtaken stays on show while the next is drawn, with nothing to save until it
+    lands (holdPostcard in site/src/main.js). A check that reads the file to be saved waits for that, as a
+    person would have to: the button is disabled until then."""
     page.click('#share')
+    shown = "!document.getElementById('postcard').hidden"
+    there = shown + " && !document.getElementById('save-postcard').disabled && Boolean(window.driftingPlates.postcard.file)" if to_save else shown
     for _ in range(wait * 5):
-        if page.evaluate("!document.getElementById('postcard').hidden"):
+        if page.evaluate(there):
             return True
         page.wait_for_timeout(200)
     return False
@@ -110,7 +117,7 @@ def postcards(browser, base):
             page.click(press)
             page.wait_for_timeout(1200)
         before = page.evaluate(STAGE)
-        drawn = open_share(page)
+        drawn = open_share(page, to_save=True)
         row = {'view': name, 'drawn': drawn}
         if drawn:
             row.update(page.evaluate(LOOK))

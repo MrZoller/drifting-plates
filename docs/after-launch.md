@@ -141,3 +141,94 @@ Merged and deployed on 27 December 2026. The host pass was then run against drif
 - **Links from Share**: the four links are answered with their own titles and pictures, each picture is there, and no answer is kept.
 - **The page counter, on the site's own domain**: 10 reports, all read. A page opened by a link from Share was reported as the front page, as it opened and as it was left. No report holds any piece of the place or the time, or the path the link arrived at.
 - **On Cloudflare's own build of the branch**, before the merge: the same link asked for under the names six apps' preview fetchers give (Facebook, X, Slack, Messages, Discord, WhatsApp) got the same title and picture each time. That is the host's answer to them, not how each app then shows it.
+
+## Speed and distance for a pin
+
+27 December 2026. The spec's line: "Speed and total distance traveled."
+
+### What a visitor gets
+
+With a place pinned, the card has one more line, under the sentence about land and sea.
+
+- **At a time in the past**: "It was moving about 6 cm a year over the mantle. It has traveled about 2,600 km since." That is San Antonio, 90 million years ago.
+- **At today**: "It is moving about 1 cm a year over the mantle. It has traveled about 6,500 km in 180 million years." On younger ground the second sentence says so: "It has traveled about 4,900 km since its ground formed, 83 million years ago." That is Honolulu.
+- **Nothing** ahead of today, before 180 million years ago, where the place's ground did not yet exist, or in the plates view.
+
+Some of what the site's data gives for today: Sydney 7 cm a year, Honolulu 7, Mumbai 5, London 2, San Antonio 1. Sixty million years ago, on India's run north, Mumbai was doing 13.
+
+### Why the trail's own length would not do
+
+The first thing tried was the plain one: measure along the trail the globe draws. The speeds came out wrong in a way a visitor could check.
+
+| Place | Along the trail | Against the mantle | With no net rotation |
+| --- | --- | --- | --- |
+| San Antonio | 5.5 | 0.8 | 1.3 |
+| London | 5.3 | 1.9 | 2.3 |
+| Cape Town | 5.8 | 2.5 | 2.9 |
+| Sydney | 2.7 | 6.5 | 5.6 |
+| Honolulu | 9.3 | 7.1 | 6.9 |
+| Mumbai | 5.7 | 4.9 | 5.3 |
+
+Centimeters a year, averaged over the last 10 million years. The last two columns are from two of the rotation files published with Müller and others, 2022: its mantle frame and its frame with no net rotation.
+
+Geoscience Australia gives Australia's plate [about seven centimeters a year](https://www.ga.gov.au/news/news-archive/australia-officially-moves-1.8-metres-northeast). The trail gives Sydney under three.
+
+The globe is drawn in a paleomagnetic frame: positions against the Earth's spin axis, which is what a latitude means. Against that axis the whole Earth also turns as one piece: 5° in the last 10 million years, 16° in 100 million and 21° in 180 million. That turn is in every trail. It is why the plates view's streaks already carry a caution, and it is no way to state a speed.
+
+The choice of what to measure against was put to Chris, with these numbers: the deep mantle, no net rotation, or the trail with a caveat. He chose the mantle.
+
+### How it works
+
+- **A second frame, as one small table.** [Müller and others, 2022](https://doi.org/10.5194/se-13-1127-2022) published a mantle frame for the plate motions the globe's model shares. `pipeline/frame.py` compares the two models plate by plate at every million years back to 200 million. For all 480 plates they share, the globe's frame and the mantle frame differ by one rotation at each moment, the same for every plate to within 0.0002 km. So 201 rotations turn any position on the globe into the mantle frame: `frame.json`, 14 KB. Between whole ages the site blends two neighbors, and the build checks that blend against the model at quarter and half ages: the worst is 0.05 km. The build fails if either figure passes 1 km. The 17 plates that only the globe's model has are turned by the same rotation.
+- **The path.** `site/src/travel.js` places the pin every half a million years, turned into the mantle frame, and adds up the steps. A speed is the distance over the 5 million years around the moment, or over the last 2.5 million at today, so one change of course in the model does not make it jump.
+- **Fetched with the first pin.** The table is no part of the first visit.
+- **The sentences** are fixed forms in `site/src/readout.js`. A speed is rounded to a whole centimeter, and under half a centimeter is "less than 1 cm a year". A distance is rounded to the nearest 10 km under 1,000 km and to the nearest 100 km above; under 10 km it is "less than 10 km".
+
+### The rules it keeps
+
+- **Numbers only for the last 180 million years.** That is where the sea floor's record ends and the timeline's line stops being solid. Before it, how far east or west a place sat is inferred, and a distance would mostly measure the inference.
+- **None ahead of today.** The scenarios give positions and nothing to measure them against.
+- **None in the plates view.** Its streaks are drawn against the spin axis like the rest of the globe, and a speed against the mantle beside them would put two yardsticks in one picture.
+- **The first sentence always names the yardstick**, because a short screen shows it alone.
+- **The card shows as much as it has room for.** Both sentences, the speed alone, or neither. The page measures it: the most that fits without the card running past its box, where its buttons would be out of sight, or the page running past the screen. It is fitted again whenever the card's words, its buttons or its box change.
+- **A guard against a lurch.** Where a model had a plate move faster than 20 cm a year, the card would give the distance and leave the speed out. This model never does: on a grid of every 5°, at every million years, the fastest of 292,649 place-moments is 17.6 cm a year, on the Indian plate 67 million years ago.
+
+### Decided on the way
+
+- **"Over the mantle"**, not "relative to the deep mantle reference frame". It is three words, it says there is a yardstick, and the methods page says which.
+- **The total at today is over 180 million years, or the ground's whole age if it is younger.** A total "since" today would be nothing.
+- **The today sentence was shortened** from "In the last 180 million years it has traveled about 6,500 km." On a 390 px phone that took a third line, and the globe went from 259 px to 198 px. As built it takes two, and the globe is 217 px.
+- **Listed in Sources as its own layer**, "Speed and distance", credited to Müller and others, so the credit sits beside the thing it is for. The methods page has a section on it and the list of things to keep in mind has an entry.
+
+### What was checked
+
+- **The table, when it is built.** `pipeline/frame.py` compares 76,937 plate-moments over the 480 plates the two models share. The worst difference between two plates' turns is 0.0002 km, and the worst blend between whole ages is 0.05 km. The limit for both is 1 km (`pipeline/results/frame.json`).
+- **The travel test, a fifth accuracy check in the build.** pyGPlates measures the same places' paths in the mantle-frame model itself, with no use of the table, and the site's own code must agree. 452 of the build's 500 test places are compared. The rest sit on plates only the globe's model has, on ground under 10 million years old, or so near a plate's edge that the site's outlines put them on the neighbor. Of 2,416 distances the worst is 2.3 km out, where the limit is 10 km or half a percent. Of 1,635 speeds the worst is 0.03 cm a year out, where the limit is 0.1 (`pipeline/results/accuracy.json`).
+- **Tests.** 11 in `site/tests/travel.test.js`: the table's blend; the measuring, on a made-up plate whose path is known; where the numbers stop; each sentence and its rounding; six places from the site's own data; the card's markup and the screen rules; the credit in Sources. They also hold the methods page's examples to the data.
+- **Against a measured speed, loosely.** The card gives Sydney about 7 cm a year, and Geoscience Australia gives Australia's plate about seven from satellite positioning. Satellites do not measure against the mantle, so this shows the size is right and no more.
+- **Every screen.** The device pass now waits for the line, records what each view shows of it, and fails a view if the line shows while the card or the page runs over, or if the page chose less than would have fitted. 612 views on 38 screens, with every story walked on phones: all fit, on the final build. At today, 25 of the 38 screens show both sentences, 6 the speed alone and 7 neither. Ninety million years back, 32 show both, 1 the speed and 5 neither. The pass has a view for the longest line there is, young ground at today, and two more phone sizes. Beside it, 99 page sizes were measured at four moments each, among them every 10 or 20 px of height from 640 to 844 at six phone widths: the line never shows with the card or the page run over.
+- **While time runs.** From today back to 250 million years, sampled about 60 times on four screens: the card never ran over. On a 390 by 664 page, an iPhone's in its browser, both sentences show all the way to 180 million years.
+- **The other passes.** Speed: the first visit is the size it was, 2.18 MB against a budget of 2.5, because the table is fetched with the first pin. Access, browsers, taps and the postcard all pass.
+- **On the host.** The host pass on Cloudflare's local server, with the new data folder (`passes/results/host.json`). Then on Cloudflare's own build of the branch: every check that applies there passes, the table arrives marked to be kept for a year like the rest of the data, and the card reads right in three views opened there. That run's record is not kept, because it holds the build's address.
+
+### What was not
+
+- **A geoscientist's read** of the choice of frame, of "over the mantle" as the words for it, and of stopping at 180 million years.
+- **A real phone.** The screens are a headless browser's.
+- **Speeds against a set of measured ones.** One published figure was compared, loosely. A table of satellite speeds, turned into the same frame, would be a real check.
+- **A question for the reviewer, found on the way.** In the last 10 million years the globe's frame and the mantle frame already differ by 5°. London 10 million years ago is at 46.7° north on the globe and 51.2° north in the mantle frame. The globe's latitude is the one the paleomagnetic model gives, which is the design. Whether so large a turn so recently is right is not something this build can judge.
+
+### Found after the first push
+
+Chris found it, on his phone: the distance never showed. The first version dropped the second sentence below a fixed height, 820 px where the card sits under the globe. That height came from screen sizes, and a phone's browser leaves the page about 660 px.
+
+A finer grid then showed that no fixed height holds. The room left for the card does not shrink evenly with the screen: it jumps where the page's layout changes step, at 700, 740 and 780 px under the globe and at 520 and 800 px beside it. A page 360 by 680 had room for both sentences at today, and one 360 by 740 did not. The version first pushed also let the card run 5 px over on a 360 by 650 page, a size the pass did not have.
+
+So the page measures instead. One more fault turned up on the way: the fit was first made before the card's buttons were set, and a run from today lost the line at its first step. It is now made last.
+
+The review then found one more: a window made taller kept the shorter line. Beside the globe the card is only as tall as its words, so its box does not change when the window grows, and nothing asked for a new fit. The line is now fitted again when the window or the globe's share of it changes. The device pass has a check for it, on a computer-sized and a phone-sized screen, each made larger and smaller again; it fails on the build before the fix.
+
+### A change to another pass
+
+The postcard pass read the file to be saved as soon as a postcard showed. A postcard the page has overtaken stays on show, with nothing to save, until the next lands, and one of today's runs caught that moment and stopped. The pass now waits for Save image to be ready, as a person has to. Nothing in the site changed.
+

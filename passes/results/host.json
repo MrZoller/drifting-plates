@@ -1,28 +1,36 @@
 {
- "asked": "driftingplates.com",
+ "asked": "this machine",
  "checks": {
   "the files": {
-   "data folder": "data/a003e8894d94b9d1/",
-   "data files": 24,
+   "data folder": "data/5d5cf2a92d15f682/",
+   "data files": 25,
    "not as the manifest describes": [],
    "packed files sent as they are": true,
    "text files compressed on the way": true,
-   "all data, MB": 7.1,
-   "all data on the wire, MB": 5.94,
+   "all data, MB": 7.11,
+   "all data on the wire, MB": 6.09,
    "rows": [
+    {
+     "file": "frame.json",
+     "bytes": 14127,
+     "on the wire": 3915,
+     "wrapped in": "gzip",
+     "type": "application/json",
+     "as the manifest describes": true
+    },
     {
      "file": "future-lines.json",
      "bytes": 160319,
-     "on the wire": 20059,
-     "wrapped in": "zstd",
+     "on the wire": 26852,
+     "wrapped in": "gzip",
      "type": "application/json",
      "as the manifest describes": true
     },
     {
      "file": "future.json",
      "bytes": 53327,
-     "on the wire": 8144,
-     "wrapped in": "zstd",
+     "on the wire": 8941,
+     "wrapped in": "gzip",
      "type": "application/json",
      "as the manifest describes": true
     },
@@ -37,8 +45,8 @@
     {
      "file": "mesh.json",
      "bytes": 12815,
-     "on the wire": 2954,
-     "wrapped in": "zstd",
+     "on the wire": 2854,
+     "wrapped in": "gzip",
      "type": "application/json",
      "as the manifest describes": true
     },
@@ -53,16 +61,16 @@
     {
      "file": "motion.json",
      "bytes": 16036,
-     "on the wire": 4417,
-     "wrapped in": "zstd",
+     "on the wire": 4145,
+     "wrapped in": "gzip",
      "type": "application/json",
      "as the manifest describes": true
     },
     {
      "file": "outlines.json",
      "bytes": 293,
-     "on the wire": 227,
-     "wrapped in": "zstd",
+     "on the wire": 238,
+     "wrapped in": "gzip",
      "type": "application/json",
      "as the manifest describes": true
     },
@@ -133,24 +141,24 @@
     {
      "file": "paleo.json",
      "bytes": 1722,
-     "on the wire": 659,
-     "wrapped in": "zstd",
+     "on the wire": 689,
+     "wrapped in": "gzip",
      "type": "application/json",
      "as the manifest describes": true
     },
     {
      "file": "places-1.json",
      "bytes": 318461,
-     "on the wire": 136820,
-     "wrapped in": "zstd",
+     "on the wire": 159467,
+     "wrapped in": "gzip",
      "type": "application/json",
      "as the manifest describes": true
     },
     {
      "file": "places-2.json",
      "bytes": 1235007,
-     "on the wire": 512600,
-     "wrapped in": "zstd",
+     "on the wire": 632333,
+     "wrapped in": "gzip",
      "type": "application/json",
      "as the manifest describes": true
     },
@@ -165,8 +173,8 @@
     {
      "file": "plates.json",
      "bytes": 59030,
-     "on the wire": 10456,
-     "wrapped in": "zstd",
+     "on the wire": 9274,
+     "wrapped in": "gzip",
      "type": "application/json",
      "as the manifest describes": true
     },
@@ -189,8 +197,8 @@
     {
      "file": "sea.json",
      "bytes": 1376,
-     "on the wire": 450,
-     "wrapped in": "zstd",
+     "on the wire": 526,
+     "wrapped in": "gzip",
      "type": "application/json",
      "as the manifest describes": true
     },
@@ -209,7 +217,7 @@
    "ran": true,
    "files": 19,
    "not on the host": [],
-   "on the wire, MB": 2.19,
+   "on the wire, MB": 2.24,
    "by the speed pass, MB": 2.18,
    "budget, MB": 2.5,
    "passed": true
@@ -217,7 +225,7 @@
   "what a browser may keep": {
    "rows": [
     {
-     "address": "assets/main-Bl9sXrX5.js",
+     "address": "assets/main-BHOLFG0O.js",
      "status": 200,
      "header": "public, max-age=31536000, immutable",
      "seconds": 31536000,
@@ -226,16 +234,7 @@
      "right": true
     },
     {
-     "address": "assets/main-CDy5S5UX.css",
-     "status": 200,
-     "header": "public, max-age=31536000, immutable",
-     "seconds": 31536000,
-     "immutable": true,
-     "never": false,
-     "right": true
-    },
-    {
-     "address": "assets/manifest-CFIEQWVj.js",
+     "address": "assets/main-JzGMq3By.css",
      "status": 200,
      "header": "public, max-age=31536000, immutable",
      "seconds": 31536000,
@@ -253,7 +252,7 @@
      "right": true
     },
     {
-     "address": "data/a003e8894d94b9d1/manifest.json",
+     "address": "assets/manifest-dlMvWi2P.js",
      "status": 200,
      "header": "public, max-age=31536000, immutable",
      "seconds": 31536000,
@@ -262,7 +261,7 @@
      "right": true
     },
     {
-     "address": "data/a003e8894d94b9d1/mesh.bin",
+     "address": "data/5d5cf2a92d15f682/manifest.json",
      "status": 200,
      "header": "public, max-age=31536000, immutable",
      "seconds": 31536000,
@@ -271,7 +270,16 @@
      "right": true
     },
     {
-     "address": "data/a003e8894d94b9d1/paleo-0.webp",
+     "address": "data/5d5cf2a92d15f682/mesh.bin",
+     "status": 200,
+     "header": "public, max-age=31536000, immutable",
+     "seconds": 31536000,
+     "immutable": true,
+     "never": false,
+     "right": true
+    },
+    {
+     "address": "data/5d5cf2a92d15f682/paleo-0.webp",
      "status": 200,
      "header": "public, max-age=31536000, immutable",
      "seconds": 31536000,
@@ -363,7 +371,7 @@
      "right": true
     },
     {
-     "address": "data/a003e8894d94b9d1/no-such-file.bin",
+     "address": "data/5d5cf2a92d15f682/no-such-file.bin",
      "asked as": "navigate",
      "status": 404,
      "kept": "no-store",
@@ -371,7 +379,7 @@
      "right": true
     },
     {
-     "address": "data/a003e8894d94b9d1/no-such-file.bin",
+     "address": "data/5d5cf2a92d15f682/no-such-file.bin",
      "asked as": "cors",
      "status": 404,
      "kept": "no-store",
@@ -379,7 +387,7 @@
      "right": true
     },
     {
-     "address": "data/a003e8894d94b9d1/no-such-file.bin",
+     "address": "data/5d5cf2a92d15f682/no-such-file.bin",
      "asked as": "no mode named",
      "status": 404,
      "kept": "no-store",
@@ -525,8 +533,8 @@
      "the site's page": true,
      "og:title": "San Antonio, 90 million years ago",
      "og:description": "How the continents moved, and where they may go next.",
-     "og:url": "https://driftingplates.com/at?t=90&p=29.424,-98.494&c=101&n=San%20Antonio",
-     "og:image": "https://driftingplates.com/previews/42340826de73/past-80-1.jpg",
+     "og:url": "http://127.0.0.1:8787/at?t=90&p=29.424,-98.494&c=101&n=San%20Antonio",
+     "og:image": "http://127.0.0.1:8787/previews/42340826de73/past-80-1.jpg",
      "og:image:alt": "A relief globe of the Earth about 80 million years ago, beside the words: Drifting Plates. How the continents moved, and where they may go next.",
      "right": true
     },
@@ -538,8 +546,8 @@
      "the site's page": true,
      "og:title": "The Earth 250 million years ago",
      "og:description": "How the continents moved, and where they may go next.",
-     "og:url": "https://driftingplates.com/at?t=250&v=20,8",
-     "og:image": "https://driftingplates.com/previews/42340826de73/past-240-2.jpg",
+     "og:url": "http://127.0.0.1:8787/at?t=250&v=20,8",
+     "og:image": "http://127.0.0.1:8787/previews/42340826de73/past-240-2.jpg",
      "og:image:alt": "A relief globe of the Earth about 240 million years ago, beside the words: Drifting Plates. How the continents moved, and where they may go next.",
      "right": true
     },
@@ -551,8 +559,8 @@
      "the site's page": true,
      "og:title": "Mumbai, 150 million years ahead",
      "og:description": "One of four published scenarios, not a forecast. Aurica: The Atlantic and the Pacific both close, and a new ocean opens through Asia. One landmass forms near the equator.",
-     "og:url": "https://driftingplates.com/at?t=-150&s=aurica&p=19.076,72.878&c=501&n=Mumbai",
-     "og:image": "https://driftingplates.com/previews/42340826de73/aurica-150-3.jpg",
+     "og:url": "http://127.0.0.1:8787/at?t=-150&s=aurica&p=19.076,72.878&c=501&n=Mumbai",
+     "og:image": "http://127.0.0.1:8787/previews/42340826de73/aurica-150-3.jpg",
      "og:image:alt": "A sketched globe of the Earth about 150 million years ahead in the Aurica scenario, beside the words: Drifting Plates. How the continents moved, and where they may go next.",
      "right": true
     },
@@ -564,14 +572,14 @@
      "the site's page": true,
      "og:title": "London, 700 million years ago",
      "og:description": "How the continents moved, and where they may go next. Positions this old are inferred from sparse evidence.",
-     "og:url": "https://driftingplates.com/at?t=700&p=51.507,-0.128&c=315&n=London",
-     "og:image": "https://driftingplates.com/previews/42340826de73/past-700-3.jpg",
+     "og:url": "http://127.0.0.1:8787/at?t=700&p=51.507,-0.128&c=315&n=London",
+     "og:image": "http://127.0.0.1:8787/previews/42340826de73/past-700-3.jpg",
      "og:image:alt": "A relief globe of the Earth about 700 million years ago, beside the words: Drifting Plates. How the continents moved, and where they may go next.",
      "right": true
     }
    ],
    "pictures": {
-    "https://driftingplates.com/previews/42340826de73/past-80-1.jpg": {
+    "http://127.0.0.1:8787/previews/42340826de73/past-80-1.jpg": {
      "status": 200,
      "type": "image/jpeg",
      "bytes": 52767,
@@ -583,7 +591,7 @@
      },
      "right": true
     },
-    "https://driftingplates.com/previews/42340826de73/past-240-2.jpg": {
+    "http://127.0.0.1:8787/previews/42340826de73/past-240-2.jpg": {
      "status": 200,
      "type": "image/jpeg",
      "bytes": 60991,
@@ -595,7 +603,7 @@
      },
      "right": true
     },
-    "https://driftingplates.com/previews/42340826de73/aurica-150-3.jpg": {
+    "http://127.0.0.1:8787/previews/42340826de73/aurica-150-3.jpg": {
      "status": 200,
      "type": "image/jpeg",
      "bytes": 65108,
@@ -607,7 +615,7 @@
      },
      "right": true
     },
-    "https://driftingplates.com/previews/42340826de73/past-700-3.jpg": {
+    "http://127.0.0.1:8787/previews/42340826de73/past-700-3.jpg": {
      "status": 200,
      "type": "image/jpeg",
      "bytes": 51968,
@@ -628,7 +636,7 @@
    },
    "with a slash after it": {
     "status": 308,
-    "to": "https://driftingplates.com/at?t=90",
+    "to": "http://127.0.0.1:8787/at?t=90",
     "right": true
    },
    "sent to, not asked": {
@@ -686,11 +694,11 @@
      "lacks": []
     },
     {
-     "address": "assets/main-Bl9sXrX5.js",
+     "address": "assets/main-BHOLFG0O.js",
      "lacks": []
     },
     {
-     "address": "data/a003e8894d94b9d1/mesh.bin",
+     "address": "data/5d5cf2a92d15f682/mesh.bin",
      "lacks": []
     },
     {
@@ -706,9 +714,9 @@
    "passed": true
   },
   "plain http": {
-   "status": 301,
-   "sent to https": true,
-   "passed": true
+   "ran": false,
+   "why": "asked of an address that is plain HTTP already",
+   "passed": null
   },
   "search engines": {
    "this address should be": "findable",
@@ -722,11 +730,11 @@
      "x-robots-tag": null
     },
     {
-     "address": "assets/main-Bl9sXrX5.js",
+     "address": "assets/main-BHOLFG0O.js",
      "x-robots-tag": null
     },
     {
-     "address": "data/a003e8894d94b9d1/manifest.json",
+     "address": "data/5d5cf2a92d15f682/manifest.json",
      "x-robots-tag": null
     },
     {
@@ -831,38 +839,29 @@
    "passed": true
   },
   "the page counter": {
-   "ran": true,
-   "belongs here": true,
-   "reports": 10,
-   "reports read": 10,
-   "script version": [
-    "2026.10.1"
-   ],
-   "pages it reported": [
-    "https://driftingplates.com/",
-    "https://driftingplates.com/about.html",
-    "https://driftingplates.com/methods",
-    "https://driftingplates.com/methods.html",
-    "https://driftingplates.com/no-such-page"
-   ],
-   "the address changed with the page still open": 4,
+   "ran": false,
+   "belongs here": false,
+   "reports": 0,
+   "reports read": 0,
+   "script version": [],
+   "pages it reported": [],
+   "the address changed with the page still open": 3,
    "reports sent while only the address changed": 0,
-   "reports read as the page was left, with a place and time in its address": 1,
-   "a page opened at a place and time was reported as": [
-    "https://driftingplates.com/"
-   ],
-   "reports from a page opened by a link from Share": 2,
-   "a page opened by a link from Share was reported as": [
-    "https://driftingplates.com/"
-   ],
+   "reports read as the page was left, with a place and time in its address": 0,
+   "a page opened at a place and time was reported as": [],
+   "reports from a page opened by a link from Share": 0,
+   "a page opened by a link from Share was reported as": [],
    "reports from that page that hold the path the link arrived at": 0,
    "addresses with a place or time in them": [],
    "pieces of a place or time anywhere in a report": [],
-   "wrong": [],
-   "passed": true
+   "why": "the page counter belongs on the site's own domain, and this is not it",
+   "passed": null
   }
  },
  "missed": [],
- "not_run": [],
+ "not_run": [
+  "plain http",
+  "the page counter"
+ ],
  "passed": true
 }

@@ -18,7 +18,9 @@ import { fillRotations, loadMotion, lonLatToVec, rotate, slerp, vecToLonLat } fr
 import { aheadRotation, blockAt, blockCaps, blockMasks, blockUnder, landInView, landView, loadFuture, scenarioOf, strokeGrains, turnsAhead } from './geo/future.js';
 import { findCrust, loadMesh } from './geo/mesh.js';
 import { CERTAINTY, FORK, FUTURE, PERIODS, SPAN, ageToTrack, ageToX, ageWords, letteringOn, periodAt, periodAtX, periodSpan, snapAge, trackToAge } from './time.js';
-import { coordinateName, readout, readoutAhead } from './readout.js';
+import { coordinateName, readout, readoutAhead, travelLine } from './readout.js';
+import { loadFrame } from './geo/frame.js';
+import { travelAt, travelOf } from './travel.js';
 import { NEAR_FUTURE, NOT_A_FORECAST, SCENARIOS, SHARED, aheadLimit, branchOffset, scenarioNamed } from './scenarios.js';
 import { buildFutures } from './futures-sheet.js';
 import { linesAhead, loadFutureLines } from './globe/future-lines.js';
@@ -51,7 +53,7 @@ const el = {
   when: $('when'), period: $('period'), stage: $('stage'), shadow: $('shadow'), toast: $('toast'),
   pick: $('pick'), pinned: $('pinned'), form: $('place-form'), input: $('place'), matches: $('matches'),
   pinName: $('pin-name'), pinWhere: $('pin-where'), speed: $('speed'), outlines: $('outlines'), latitude: $('latitude'), plates: $('plates'), platesLegend: $('plates-legend'),
-  formNote: $('form-note'), main: $('readout-main'), note: $('readout-note'), status: $('status'),
+  formNote: $('form-note'), main: $('readout-main'), note: $('readout-note'), travel: $('readout-travel'), travelFirst: $('travel-first'), travelMore: $('travel-more'), status: $('status'),
   track: $('track'), periods: $('periods'), sure: $('sure'), handle: $('handle'), periodChip: $('period-chip'),
   whenPeriod: $('when-period'), periodButton: $('period-button'), periodNote: $('period-note-text'), periodMore: $('period-note-more'),
   tag: $('period-tag'), tagChip: $('period-tag-chip'), tagName: $('period-tag-name'), tagSpan: $('period-tag-span'),
@@ -112,6 +114,9 @@ let pastShare = 0.77;          // the past's share of the timeline's width; the 
 let wasAhead = false;
 const places = new Places(DATA);
 const sea = new Sea(DATA);
+// The turn from the globe's frame to the mantle's, which a pin's speed and distance are measured against.
+// Small, and fetched with the first pin.
+const mantle = { frame: null, loading: null };
 const paleo = new Paleo(DATA, () => { globe?.setAge(state.age); requestFrame(); });
 let frameRequested = false;
 let lastTime = 0;
@@ -173,6 +178,12 @@ async function start() {
   bindUi();
   new ResizeObserver(resize).observe(el.stage);
   resize();
+  // The room the card has changes with the screen, with the page's own steps and when the fonts arrive.
+  // The card's own box is not enough to watch: beside the globe the card is as tall as its words and no
+  // taller, so a window made taller leaves its box as it was while giving it room for more.
+  new ResizeObserver(fitTravel).observe(el.card);
+  window.addEventListener('resize', fitTravel);
+  document.fonts?.ready.then(fitTravel);
   // A link to a time ahead needs the scenarios before it can be shown.
   if (linked.age !== null && linked.age < 0) await loadAhead().catch((error) => console.warn('The future scenarios did not load.', error));
   app.dataset.state = 'ready';
@@ -467,6 +478,7 @@ function resize() {
   globe.resize(r.width, r.height, pixelRatio);
   overlay?.resize(r.width, r.height, pixelRatio);
   layoutBackdrop();
+  fitTravel();        // the globe's share of the screen has changed, and so may the card's
   requestFrame();
 }
 
@@ -618,6 +630,7 @@ async function showPlatesView() {
     el.platesLegend.hidden = !state.plates;
     el.sketchLegend.hidden = !(state.plates && ahead());
     globe.setPlates(plates.map?.texture ?? null, state.plates && !ahead());
+    if (state.pin) setReadout(pinNow());        // the card says a speed only out of the plates view
     resize();
     requestFrame();
   };
@@ -863,6 +876,7 @@ function showCard() {
   el.pinned.hidden = inStory || !state.pin;
   el.card.setAttribute('aria-label', inStory ? 'Story' : 'Place');
   app.classList.toggle('in-story', inStory);
+  fitTravel();
 }
 
 async function startStory(story) {
@@ -973,6 +987,7 @@ function restorePin() {
   }
   el.status.textContent = '';
   attachSea();
+  attachTravel();
   drawnAge = NaN;
   requestFrame();
 }
@@ -1101,6 +1116,7 @@ function dropPin(crust, name, { run = true, stay = false, personal = false, subj
   if (!context) fillContext();
   el.formNote.textContent = '';
   attachSea();
+  attachTravel();
   touched();
   drawnAge = NaN;
   if (run && !state.story && Math.abs(state.age) < 0.5) {
@@ -1151,12 +1167,47 @@ function setReadout(now) {
     : readout(state.pin, shown, lat, seaFor(state.pin, shown));
   if (el.main.textContent !== r.main) el.main.textContent = r.main;
   if (el.note.textContent !== r.note) el.note.textContent = r.note;
+  // How fast and how far, for the last 180 million years: never ahead of today, and not where the ground did not
+  // exist yet. Nor in the plates view, whose streaks show motion against the spin axis: two speeds by two
+  // yardsticks do not belong side by side.
+  const travel = shown >= 0 && !r.missing && !state.plates ? travelLine(shown, travelAt(state.pin.travel, state.pin, shown)) : null;
+  if (el.travelFirst.textContent !== (travel?.first ?? '')) el.travelFirst.textContent = travel?.first ?? '';
+  if (el.travelMore.textContent !== (travel?.more ?? '')) el.travelMore.textContent = travel?.more ?? '';
+  el.travel.hidden = !travel;
   // two next steps at most: further the way time last went, and back to today
   $('go-back').hidden = state.age < -0.5 || state.age >= Math.min(state.pin.until, SPAN) - 0.5;
   $('go-back').textContent = state.age < 0.5 ? 'Into the past' : 'Go further back';      // at today nothing has been gone back to yet
   $('go-today').hidden = Math.abs(state.age) < 0.5;
   el.goAhead.hidden = state.age > 0.5 || (ahead.data !== null && state.age <= -limitAhead() + 0.5);
   el.goAhead.textContent = state.age < -0.5 ? 'Go further ahead' : 'Into the future';
+  // Fit the travel line to the room the card has, once everything else on the card is in place, and only when
+  // something on it has changed: while time runs most frames change nothing.
+  const holds = [r.main, r.note, travel?.first, travel?.more, $('go-back').hidden, $('go-back').textContent, $('go-today').hidden, el.goAhead.hidden, el.goAhead.textContent].join('|');
+  if (holds !== cardHolds) {
+    cardHolds = holds;
+    fitTravel();
+  }
+}
+
+// How much of the travel line the card has room for: both sentences, the speed alone, or neither.
+//
+// It is measured, not worked out from the size of the screen. The page's layout changes in steps as a screen
+// gets shorter, so the room left over does not shrink evenly, and a sentence wraps differently for every place
+// and time. The one rule: the line never makes the card run past its box, where its buttons would be out of
+// sight, and never makes the page longer than the screen. The globe keeps its own floor (styles.css).
+//
+// Each fit starts from the fullest and steps down, all before the browser draws, so the choice is the same
+// whatever was showing before, and only the result is ever seen.
+const ROOM = ['both', 'speed', 'none'];
+let cardHolds = '';        // what the pinned card held when the line was last fitted to it
+
+function fitTravel() {
+  if (el.travel.hidden || el.pinned.hidden) return;
+  const over = () => el.card.scrollHeight > el.card.clientHeight || document.documentElement.scrollHeight > window.innerHeight;
+  for (let room = 0; ; room += 1) {
+    if (el.travel.dataset.room !== ROOM[room]) el.travel.dataset.room = ROOM[room];
+    if (room === ROOM.length - 1 || !over()) break;
+  }
 }
 
 // Screen readers hear the result when time comes to rest, not every step along the way.
@@ -1186,6 +1237,31 @@ function announce() {
 function seaFor(pin, age) {
   if (!pin.sea) return null;
   return { then: readingAt(pin.sea, sea.meta.ages, age), summary: pin.seaSummary };
+}
+
+// Measures the pin's path against the mantle, fetching the frame's table first if this is the first pin.
+function attachTravel() {
+  const pin = state.pin;
+  if (!pin) return;
+  if (mantle.frame) {
+    pin.travel = travelOf(motion, mantle.frame, pin);
+    return;
+  }
+  mantle.loading ??= fetch(`${DATA}frame.json`).then((r) => {
+    if (!r.ok) throw new Error(`frame.json: ${r.status}`);
+    return r.json();
+  }).then((json) => {
+    mantle.frame = loadFrame(json);
+  }).catch((error) => {
+    mantle.loading = null;                       // a failed download is tried again with the next pin
+    throw error;
+  });
+  mantle.loading.then(() => {
+    if (state.pin !== pin) return;               // the pin was changed while the table was on its way
+    pin.travel = travelOf(motion, mantle.frame, pin);
+    setReadout(pinNow());
+    requestFrame();
+  }).catch(() => {});                            // without the table the card says where the place was, and no more
 }
 
 // Looks up the pin's history, fetching the grid first if this is the first pin, and draws its strip.

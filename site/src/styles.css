@@ -230,6 +230,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .readout-main { font-size: 16.5px; line-height: 1.35; font-weight: 500; }
 .readout-note { margin-top: 6px; font-size: 13.5px; line-height: 1.35; color: var(--ink-soft); }
+/* How far a place has traveled follows how fast it was moving. The card shows as much of the two as it has room
+   for: both sentences, the speed alone, or neither. The page measures that itself (fitTravel in main.js), because
+   no rule by the size of the screen holds: the layout changes in steps, and every place's sentences wrap differently. */
+#readout-travel[data-room="speed"] .more, #readout-travel[data-room="none"] { display: none; }
 .actions { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding-bottom: 6px; }
 .pin-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -6px 0 0; }
 .card .pin-name { font-family: var(--text); font-size: 13px; font-weight: 700; letter-spacing: 0; line-height: 1.3; }
