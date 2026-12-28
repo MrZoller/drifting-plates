@@ -46,6 +46,9 @@ test('words after a comma narrow by region or country', () => {
   assert.equal(p.search('San Antonio, Texas').length, 2);
   assert.equal(placeLabel(p.search('santa ana')[0]), 'United States');
   assert.equal(placeLabel(p.search('san antonio')[0]), 'Texas, United States');
+  // a region named as its place, or as its country, is not said twice
+  assert.equal(placeLabel({ name: 'Saint-Denis', region: 'Reunion', country: 'Reunion' }), 'Reunion');
+  assert.equal(placeLabel({ name: 'Singapore', region: 'Singapore', country: 'Singapore' }), 'Singapore');
 });
 
 test('nearest names a tapped spot by a listed place close by', () => {

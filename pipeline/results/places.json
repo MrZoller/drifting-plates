@@ -3,8 +3,31 @@
  "capitals": 241,
  "first_tier": 6292,
  "second_tier": 28012,
+ "drawable": {
+  "places": 840,
+  "capitals": 166,
+  "seats": 658,
+  "largest_of_their_region": [
+   "Ahmedabad",
+   "Bekasi",
+   "Chicago",
+   "Durban",
+   "Ho Chi Minh City",
+   "Houston",
+   "Jeddah",
+   "Kanpur",
+   "Lagos",
+   "Los Angeles",
+   "New Taipei City",
+   "New York City",
+   "Quezon City",
+   "Weifang",
+   "Wuzhong",
+   "Xiamen"
+  ]
+ },
  "bytes": [
-  318461,
+  319815,
   1235007
  ],
  "fixture_cities": 400,

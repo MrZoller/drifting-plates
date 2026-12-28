@@ -217,6 +217,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lede { margin-top: 6px; font-size: 15px; color: var(--ink-soft); }
 #place-form { margin-top: 10px; position: relative; }
 #place-form label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
+/* The label's row: what to type on the left and, on the right, the way to skip typing: "Pick one for me".
+   The row is no taller than the label alone was, so the card is the height it was. The link is 24 px
+   tall in it, reaching 4 px over the row and 4 px under, to the edge of the box below, and stopping
+   where the link above it in the card's heading stops. */
+.label-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 4px; }
+#place-form .label-row label { margin-bottom: 0; }
+.label-row .link { font-size: 12.5px; min-height: 24px; margin: -4px 0; white-space: nowrap; }
 .field { display: flex; gap: 8px; align-items: flex-start; }
 #place {
   flex: 1 1 0; min-width: 0; height: 46px; padding: 0 12px;
@@ -262,8 +269,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* A story: a way in beside the card's heading, and the card's third face, one step at a time. The link
    at the top right of the card always changes what the card is for. The step's words are the size of
    the place's sentence; the way on is the one orange button, and it does not move. */
-.pick-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -8px 0; }
-.pick-head .link { font-size: 13px; white-space: nowrap; }
+.pick-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -8px 0; min-height: 44px; }
+/* 40 px tall, as on the card's other faces, in a row that is still 44: the link ends 2 px sooner at each
+   end than it did, which is where "Pick one for me" begins below it. */
+.pick-head .link { font-size: 13px; white-space: nowrap; min-height: 40px; }
 .story-nav .quiet { height: 44px; padding: 0 14px; font-size: 15px; box-shadow: 0 3px 0 var(--ink); }
 .story-nav .quiet:disabled { color: var(--muted); border-color: var(--muted); box-shadow: 0 3px 0 var(--muted); cursor: default; }
 .story-nav .quiet:disabled:active { transform: none; }

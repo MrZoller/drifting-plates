@@ -36,7 +36,7 @@ export class Places {
       this.loading = this.get('places-1.json').then((first) => {
         this.countries = first.countries;
         this.regions = first.regions;
-        this.add(first.rows);
+        this.add(first.rows, true);
         this.firstIn = true;
         this.more();
       });
@@ -78,11 +78,14 @@ export class Places {
     }
   }
 
-  add(rows) {
-    for (const [name, plain, region, country, lat, lon, thousands, capital] of rows) {
+  // A row ends in 1 for a country's capital, and in 2 for any other place that "Pick one for me" may draw.
+  // A capital may be drawn too if it is in the first file, which holds the places of 100,000 people or more.
+  add(rows, large = false) {
+    for (const [name, plain, region, country, lat, lon, thousands, kind] of rows) {
+      const capital = kind === 1;
       // a place is found by its own name and by its plain-letter spelling: Łódź and Lodz
       const keys = [...new Set([fold(name), fold(plain || name)])].filter(Boolean);
-      const row = { name, keys, region: region >= 0 ? this.regions[region] : '', country: this.countries[country], lat, lon, thousands };
+      const row = { name, keys, region: region >= 0 ? this.regions[region] : '', country: this.countries[country], lat, lon, thousands, capital, draw: large && (kind === 1 || kind === 2) };
       this.rows.push(row);
       // what a search for a country or a region offers: the capital, or the largest place
       let c = this.byCountry.get(row.country);
@@ -175,6 +178,8 @@ export class Places {
   }
 }
 
+// The state or province and the country, or the country alone where the region would only repeat the
+// place's name or the country's: "Reunion", not "Reunion, Reunion".
 export function placeLabel(r) {
-  return r.region && r.region !== r.name ? `${r.region}, ${r.country}` : r.country;
+  return r.region && r.region !== r.name && r.region !== r.country ? `${r.region}, ${r.country}` : r.country;
 }

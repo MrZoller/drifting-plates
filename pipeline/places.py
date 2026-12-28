@@ -4,6 +4,17 @@ Source: GeoNames "cities15000" (every place with at least 15,000 people), CC BY 
 ships with the site, so nothing a visitor types leaves their device. It is split in two so that
 the larger places are ready first.
 
+It also marks the places that "Pick one for me" may draw. A draw should land on a place whose name
+means something, and the list's own figures cannot be trusted to say which those are: GeoNames lists
+boroughs and districts as places, and gives some small places the population of the city beside them.
+What it curates by hand is a place's standing, so the mark goes by that:
+
+  - a country's capital, or the seat of its government, of 100,000 people or more;
+  - the seat of a state or province, of 300,000 or more;
+  - the largest place of its state or province, of two million or more, unless GeoNames calls it a
+    section of another place. This lets in the few great cities that are no one's capital: New York,
+    Lagos, Ho Chi Minh City.
+
 Also writes a small test fixture: for a spread of cities, the plate pyGPlates assigns them and
 where pyGPlates puts them at a few ages. The site's tests check its own lookup and motion against it.
 
@@ -23,6 +34,8 @@ from lib import FIXTURES, MODEL, OUT, RAW, RESULTS, SPAN_MA, WORK, keyframe_tabl
 BASE = 'https://download.geonames.org/export/dump/'
 FILES = ['cities15000.zip', 'admin1CodesASCII.txt', 'countryInfo.txt', 'readme.txt']
 FIRST_TIER = 100_000            # places at least this large load first
+SEAT_FLOOR = 300_000            # the seat of a state or province this large can be drawn
+LARGEST_FLOOR = 2_000_000       # so can the largest place of a state or province, at this size
 FIXTURE_AGES = [20, 66, 150, 250, 400, 600]
 
 
@@ -56,8 +69,23 @@ def main():
     for line in (work / 'cities15000.txt').read_text(encoding='utf-8').splitlines():
         c = line.split('\t')
         rows.append({'name': c[1], 'ascii': c[2], 'lat': float(c[4]), 'lon': float(c[5]), 'cc': c[8],
-                     'region': regions.get(f'{c[8]}.{c[10]}', ''), 'pop': int(c[14]), 'capital': c[7] == 'PPLC'})
+                     'region': regions.get(f'{c[8]}.{c[10]}', ''), 'pop': int(c[14]), 'capital': c[7] == 'PPLC',
+                     'code': c[7], 'part': f'{c[8]}.{c[10]}'})
     rows.sort(key=lambda r: -r['pop'])
+    # the largest place of each state or province: the first met, since the rows run from large to small
+    largest = {}
+    for r in rows:
+        largest.setdefault(r['part'], r)
+
+    def drawable(r):
+        if r['pop'] < FIRST_TIER:
+            return False
+        if r['code'] in ('PPLC', 'PPLG'):          # a capital, or a seat of government that is not one: La Paz
+            return True
+        if r['code'] == 'PPLA':                    # the seat of a first-order division: a state, a province
+            return r['pop'] >= SEAT_FLOOR
+        return r['pop'] >= LARGEST_FLOOR and largest[r['part']] is r and r['code'] != 'PPLX'
+
     country_list = sorted({countries.get(r['cc'], r['cc']) for r in rows})
     region_list = sorted({r['region'] for r in rows if r['region']})
     ci = {n: i for i, n in enumerate(country_list)}
@@ -65,10 +93,13 @@ def main():
 
     def pack(r):
         # name, plain-letter name when it differs, region, country, lat, lon, people in thousands,
-        # and a final 1 for a national capital, so a search for a country can offer it
+        # and a final 1 for a national capital, so a search for a country can offer it, or a final 2
+        # for any other place that "Pick one for me" may draw. A capital of 100,000 or more may be drawn too.
         row = [r['name'], r['ascii'] if r['ascii'] != r['name'] else 0, ri.get(r['region'], -1),
                ci[countries.get(r['cc'], r['cc'])], round(r['lat'], 3), round(r['lon'], 3), round(r['pop'] / 1000)]
-        return row + [1] if r['capital'] else row
+        if r['capital']:
+            return row + [1]
+        return row + [2] if drawable(r) else row
 
     OUT.mkdir(parents=True, exist_ok=True)
     first = [pack(r) for r in rows if r['pop'] >= FIRST_TIER]
@@ -104,7 +135,11 @@ def main():
     write_json(FIXTURES / 'cities_pygplates.json', {
         'note': 'Written by pipeline/places.py. Plate ids and reconstructed positions come from pyGPlates and the Cao et al. 2024 model.',
         'ages': FIXTURE_AGES, 'cases': cases})
+    can_draw = [r for r in rows if drawable(r)]
     summary = {'places': len(rows), 'capitals': sum(r['capital'] for r in rows), 'first_tier': len(first), 'second_tier': len(rest),
+               'drawable': {'places': len(can_draw), 'capitals': sum(r['code'] in ('PPLC', 'PPLG') for r in can_draw),
+                            'seats': sum(r['code'] == 'PPLA' for r in can_draw),
+                            'largest_of_their_region': sorted(r['name'] for r in can_draw if r['code'] not in ('PPLC', 'PPLG', 'PPLA'))},
                'bytes': [(OUT / 'places-1.json').stat().st_size, (OUT / 'places-2.json').stat().st_size],
                'fixture_cities': len(cases),
                'source_sha256': {n: sha256(raw / n) for n in FILES[:3]}}

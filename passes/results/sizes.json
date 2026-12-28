@@ -783,7 +783,7 @@
    "one at a time": true,
    "tall": 28,
    "nearest": {
-    "gap": 20,
+    "gap": 22,
     "what": "story-offer"
    },
    "overlaps": null,

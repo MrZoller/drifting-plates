@@ -61,6 +61,13 @@ LOOK = """async () => {
   const card = window.driftingPlates.postcard;
   const img = document.getElementById('postcard');
   await img.decode();
+  // The page can overtake the postcard between the wait for it and this reading of it: a layer that arrives
+  // late has it drawn again, and until the new one lands there is no file to save. Wait for it, as a person
+  // would have to, and read the picture that is then on show.
+  for (let i = 0; i < 100 && !card.file; i += 1) await new Promise((done) => setTimeout(done, 100));
+  const file = card.file;          // held here: the page may overtake the postcard again before the last line below
+  if (!file) return { file: null };
+  await img.decode();
   const canvas = document.createElement('canvas');
   canvas.width = 1200; canvas.height = 630;
   const c = canvas.getContext('2d', { willReadFrequently: true });
@@ -76,13 +83,20 @@ LOOK = """async () => {
     if (block[i] > 190 && block[i + 1] > 50 && block[i + 1] < 120 && block[i + 2] < 90) red += 1;
   }
   return {
-    file: card.file.name, bytes: card.file.size, type: card.file.type, wide: img.naturalWidth, tall: img.naturalHeight,
+    file: file.name, bytes: file.size, type: file.type, wide: img.naturalWidth, tall: img.naturalHeight,
     alt: img.alt, fits: card.fits, title: card.words.title, when: card.words.when,
     paper: near(at(660, 74), [251, 250, 247], 6), table: near(at(12, 12), [221, 226, 227], 6), table_front: near(at(12, 618), [202, 208, 209], 6),
     globe_colors: colors.size, pin_red: red,
   };
 }"""
 STAGE = """() => { const g = window.driftingPlates.globe; return { width: g.canvas.width, height: g.canvas.height, lon: +g.view.lon.toFixed(3), lat: +g.view.lat.toFixed(3), zoom: +g.view.zoom.toFixed(3), over: [document.getElementById('overlay').width, document.getElementById('overlay').height] }; }"""
+
+
+# The file Save image would hand over, once there is one: a postcard being drawn again has none until it lands.
+FILE = """async () => { const card = window.driftingPlates.postcard;
+  for (let i = 0; i < 100 && !card.file; i += 1) await new Promise((done) => setTimeout(done, 100));
+  const file = card.file;
+  return file ? { name: file.name, bytes: file.size } : null; }"""
 
 
 def open_share(page, wait=20, to_save=False):
@@ -142,8 +156,8 @@ def handing_over(browser, base):
     page.goto(base + f'#t=90&{PIN}')
     ready(page)
     page.wait_for_timeout(2500)
-    open_share(page)
-    shown = page.evaluate("({ name: window.driftingPlates.postcard.file.name, bytes: window.driftingPlates.postcard.file.size })")
+    open_share(page, to_save=True)
+    shown = page.evaluate(FILE)
     with page.expect_download() as got:
         page.click('#save-postcard')
     path = got.value.path()

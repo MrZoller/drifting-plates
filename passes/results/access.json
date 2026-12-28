@@ -247,8 +247,8 @@
   "passed": true,
   "checks": {
    "tab reaches every control on show": {
-    "controls": 21,
-    "reached": 21,
+    "controls": 22,
+    "reached": 22,
     "missed": [],
     "passed": true
    },

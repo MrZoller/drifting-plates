@@ -1,0 +1,464 @@
+{
+ "places_fit_to_draw": 840,
+ "checks": {
+  "a press": {
+   "phone": {
+    "before": {
+     "picking": true,
+     "age": 0
+    },
+    "place": "Guatemala City, Guatemala",
+    "fit_to_draw": true,
+    "no_run": {
+     "ages": 1,
+     "ran": false
+    },
+    "age_after": 0,
+    "turned_by": 1.3,
+    "off_facing": {
+     "lon": 0.0,
+     "lat": 0.02
+    },
+    "status": "Picked for you: Guatemala City, Guatemala. Today, Quaternary. Guatemala City today, about 15\u00b0 north of the equator.",
+    "focus": "card",
+    "address": "#p=14.641,-90.513&c=204&n=Guatemala%20City&v=-91,12",
+    "address_opens_on": "Guatemala City",
+    "passed": true
+   },
+   "computer": {
+    "before": {
+     "picking": true,
+     "age": 0
+    },
+    "place": "Toronto, Ontario, Canada",
+    "fit_to_draw": true,
+    "no_run": {
+     "ages": 1,
+     "ran": false
+    },
+    "age_after": 0,
+    "turned_by": 12.6,
+    "off_facing": {
+     "lon": 0.01,
+     "lat": 0.02
+    },
+    "status": "Picked for you: Toronto, Ontario, Canada. Today, Quaternary. Toronto today, about 44\u00b0 north of the equator.",
+    "focus": "card",
+    "address": "#p=43.653,-79.384&c=10105&n=Toronto&v=-79,37",
+    "address_opens_on": "Toronto",
+    "passed": true
+   },
+   "passed": true
+  },
+  "pressed again and again": {
+   "places": [
+    "Cairo, Egypt",
+    "Santiago, Santiago Metropolitan, Chile",
+    "Port Harcourt, Rivers State, Nigeria",
+    "Reykjav\u00edk, Capital Region, Iceland",
+    "Winnipeg, Manitoba, Canada",
+    "Guayaquil, Guayas, Ecuador",
+    "Canberra, Australian Capital Territory, Australia",
+    "Jakarta, Indonesia",
+    "Beirut, Lebanon",
+    "Durban, KwaZulu-Natal, South Africa",
+    "Los Angeles, California, United States",
+    "Bhopal, Madhya Pradesh, India",
+    "Kananga, Kasai-Central, Democratic Republic of the Congo",
+    "Barquisimeto, Lara, Venezuela"
+   ],
+   "different_places": 14,
+   "presses": 14,
+   "same_part_of_the_world_in_a_row": 0,
+   "same_plate_in_a_row": 0,
+   "parts_of_the_world": 12,
+   "plates": 12,
+   "kept_in_the_browser": {
+    "local": 0,
+    "session": 0,
+    "cookies": ""
+   },
+   "passed": true
+  },
+  "at another time": {
+   "300 million years ago": {
+    "place": "Baghdad, Iraq",
+    "fit_to_draw": true,
+    "age_before": 300,
+    "age_after": 300,
+    "no_run": {
+     "ages": 1,
+     "ran": false
+    },
+    "says": "300 million years ago, Baghdad sat about 27\u00b0 south of the equator. It was dry land.",
+    "status": "Picked for you: Baghdad, Iraq. 300 million years ago, Carboniferous. 300 million years ago, Baghdad sat about 27\u00b0 south of the equator.",
+    "off_facing": {
+     "lon": 0.02,
+     "lat": 0.01
+    },
+    "passed": true
+   },
+   "100 million years ahead, in a scenario": {
+    "place": "Astana, Kazakhstan",
+    "fit_to_draw": true,
+    "age_before": -100,
+    "age_after": -100,
+    "no_run": {
+     "ages": 1,
+     "ran": false
+    },
+    "says": "100 million years ahead, in the Aurica scenario, Astana would sit about 42\u00b0 north of the equator.",
+    "status": "Picked for you: Astana, Kazakhstan. 100 million years ahead, in the Aurica scenario. 100 million years ahead, in the Aurica scenario, Astana would sit about 42\u00b0 north of the equator.",
+    "passed": true
+   },
+   "passed": true
+  },
+  "where the device asks for less motion": {
+   "place": "Kingston, Jamaica",
+   "off_facing_a_quarter_second_on": {
+    "lon": 0.0,
+    "lat": 0.0
+   },
+   "age": 0,
+   "passed": true
+  },
+  "by keyboard": {
+   "order": [
+    "story-offer",
+    "pick-one",
+    "place",
+    "Drop a pin",
+    "locate"
+   ],
+   "tab_from_the_heading_reaches": "pick-one",
+   "enter_pins": "Rome",
+   "focus_after": "card",
+   "passed": true
+  },
+  "with the list out of reach": {
+   "says": "The place list did not load. Check the connection, or tap the globe.",
+   "pinned": false,
+   "passed": true
+  },
+  "the room the link takes": {
+   "320x568": {
+    "on arrival": {
+     "shown": true,
+     "says": "Pick one for me",
+     "tall": 24,
+     "wide": 90,
+     "overlaps": [],
+     "nearest": {
+      "gap": 0.8,
+      "what": "Drop a pin"
+     },
+     "in_the_card": true,
+     "from_the_label": 36,
+     "one_line": true,
+     "card": 228.5,
+     "page": 658
+    },
+    "in the past": {
+     "shown": true,
+     "says": "Pick one for me",
+     "tall": 24,
+     "wide": 90,
+     "overlaps": [],
+     "nearest": {
+      "gap": 0.8,
+      "what": "Drop a pin"
+     },
+     "in_the_card": true,
+     "from_the_label": 36,
+     "one_line": true,
+     "card": 180.5,
+     "page": 595
+    },
+    "passed": true
+   },
+   "360x640": {
+    "on arrival": {
+     "shown": true,
+     "says": "Pick one for me",
+     "tall": 24,
+     "wide": 90,
+     "overlaps": [],
+     "nearest": {
+      "gap": 0.8,
+      "what": "Drop a pin"
+     },
+     "in_the_card": true,
+     "from_the_label": 76,
+     "one_line": true,
+     "card": 216.5,
+     "page": 640
+    },
+    "in the past": {
+     "shown": true,
+     "says": "Pick one for me",
+     "tall": 24,
+     "wide": 90,
+     "overlaps": [],
+     "nearest": {
+      "gap": 0.8,
+      "what": "story-offer"
+     },
+     "in_the_card": true,
+     "from_the_label": 76,
+     "one_line": true,
+     "card": 168.5,
+     "page": 640
+    },
+    "passed": true
+   },
+   "390x664": {
+    "on arrival": {
+     "shown": true,
+     "says": "Pick one for me",
+     "tall": 24,
+     "wide": 90,
+     "overlaps": [],
+     "nearest": {
+      "gap": 0.8,
+      "what": "Drop a pin"
+     },
+     "in_the_card": true,
+     "from_the_label": 106,
+     "one_line": true,
+     "card": 216.5,
+     "page": 664
+    },
+    "in the past": {
+     "shown": true,
+     "says": "Pick one for me",
+     "tall": 24,
+     "wide": 90,
+     "overlaps": [],
+     "nearest": {
+      "gap": 0.8,
+      "what": "story-offer"
+     },
+     "in_the_card": true,
+     "from_the_label": 106,
+     "one_line": true,
+     "card": 168.5,
+     "page": 664
+    },
+    "passed": true
+   },
+   "430x932": {
+    "on arrival": {
+     "shown": true,
+     "says": "Pick one for me",
+     "tall": 24,
+     "wide": 90,
+     "overlaps": [],
+     "nearest": {
+      "gap": 0.8,
+      "what": "Drop a pin"
+     },
+     "in_the_card": true,
+     "from_the_label": 142,
+     "one_line": true,
+     "card": 200.5,
+     "page": 932
+    },
+    "in the past": {
+     "shown": true,
+     "says": "Pick one for me",
+     "tall": 24,
+     "wide": 90,
+     "overlaps": [],
+     "nearest": {
+      "gap": 0.8,
+      "what": "Drop a pin"
+     },
+     "in_the_card": true,
+     "from_the_label": 142,
+     "one_line": true,
+     "card": 200.5,
+     "page": 932
+    },
+    "passed": true
+   },
+   "568x320": {
+    "on arrival": {
+     "shown": true,
+     "says": "Pick one for me",
+     "tall": 24,
+     "wide": 90,
+     "overlaps": [],
+     "nearest": {
+      "gap": 0.8,
+      "what": "story-offer"
+     },
+     "in_the_card": true,
+     "from_the_label": 100,
+     "one_line": true,
+     "card": 141.1,
+     "page": 320
+    },
+    "in the past": {
+     "shown": true,
+     "says": "Pick one for me",
+     "tall": 24,
+     "wide": 90,
+     "overlaps": [],
+     "nearest": {
+      "gap": 0.8,
+      "what": "story-offer"
+     },
+     "in_the_card": true,
+     "from_the_label": 100,
+     "one_line": true,
+     "card": 143.6,
+     "page": 320
+    },
+    "passed": true
+   },
+   "844x390": {
+    "on arrival": {
+     "shown": true,
+     "says": "Pick one for me",
+     "tall": 24,
+     "wide": 90,
+     "overlaps": [],
+     "nearest": {
+      "gap": 0.8,
+      "what": "story-offer"
+     },
+     "in_the_card": true,
+     "from_the_label": 100,
+     "one_line": true,
+     "card": 165.5,
+     "page": 390
+    },
+    "in the past": {
+     "shown": true,
+     "says": "Pick one for me",
+     "tall": 24,
+     "wide": 90,
+     "overlaps": [],
+     "nearest": {
+      "gap": 0.8,
+      "what": "story-offer"
+     },
+     "in_the_card": true,
+     "from_the_label": 100,
+     "one_line": true,
+     "card": 165.5,
+     "page": 390
+    },
+    "passed": true
+   },
+   "900x600": {
+    "on arrival": {
+     "shown": true,
+     "says": "Pick one for me",
+     "tall": 24,
+     "wide": 90,
+     "overlaps": [],
+     "nearest": {
+      "gap": 0.8,
+      "what": "Drop a pin"
+     },
+     "in_the_card": true,
+     "from_the_label": 152,
+     "one_line": true,
+     "card": 198.5,
+     "page": 600
+    },
+    "in the past": {
+     "shown": true,
+     "says": "Pick one for me",
+     "tall": 24,
+     "wide": 90,
+     "overlaps": [],
+     "nearest": {
+      "gap": 0.8,
+      "what": "Drop a pin"
+     },
+     "in_the_card": true,
+     "from_the_label": 152,
+     "one_line": true,
+     "card": 198.5,
+     "page": 600
+    },
+    "passed": true
+   },
+   "1280x720": {
+    "on arrival": {
+     "shown": true,
+     "says": "Pick one for me",
+     "tall": 24,
+     "wide": 90,
+     "overlaps": [],
+     "nearest": {
+      "gap": 0.8,
+      "what": "Drop a pin"
+     },
+     "in_the_card": true,
+     "from_the_label": 152,
+     "one_line": true,
+     "card": 200.5,
+     "page": 720
+    },
+    "in the past": {
+     "shown": true,
+     "says": "Pick one for me",
+     "tall": 24,
+     "wide": 90,
+     "overlaps": [],
+     "nearest": {
+      "gap": 0.8,
+      "what": "Drop a pin"
+     },
+     "in_the_card": true,
+     "from_the_label": 152,
+     "one_line": true,
+     "card": 200.5,
+     "page": 720
+    },
+    "passed": true
+   },
+   "1440x900": {
+    "on arrival": {
+     "shown": true,
+     "says": "Pick one for me",
+     "tall": 24,
+     "wide": 90,
+     "overlaps": [],
+     "nearest": {
+      "gap": 0.8,
+      "what": "Drop a pin"
+     },
+     "in_the_card": true,
+     "from_the_label": 152,
+     "one_line": true,
+     "card": 200.5,
+     "page": 900
+    },
+    "in the past": {
+     "shown": true,
+     "says": "Pick one for me",
+     "tall": 24,
+     "wide": 90,
+     "overlaps": [],
+     "nearest": {
+      "gap": 0.8,
+      "what": "Drop a pin"
+     },
+     "in_the_card": true,
+     "from_the_label": 152,
+     "one_line": true,
+     "card": 200.5,
+     "page": 900
+    },
+    "passed": true
+   },
+   "passed": true
+  }
+ },
+ "page_errors": [],
+ "passed": true
+}

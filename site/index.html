@@ -74,7 +74,10 @@
       </div>
       <p class="lede">See where it has been over the last billion years.</p>
       <form id="place-form" autocomplete="off">
-        <label for="place">City, town or country</label>
+        <div class="label-row">
+          <label for="place">City, town or country</label>
+          <button type="button" class="link" id="pick-one">Pick one for me</button>
+        </div>
         <div class="field">
           <input id="place" type="text" enterkeyhint="go" spellcheck="false" autocapitalize="words" placeholder="San Antonio, Texas"
                  role="combobox" aria-expanded="false" aria-controls="matches" aria-autocomplete="list">
