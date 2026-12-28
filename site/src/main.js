@@ -1594,7 +1594,11 @@ function bindUi() {
       play(1, { stopAt: stop, rate: Math.max(4, stop / FIRST_RUN_SECONDS) });
     } else play(1, { stopAt: oldest });
   });
-  $('go-today').addEventListener('click', () => play(state.target > 0 ? -1 : 1, { stopAt: 0, rate: Math.max(PLAY_RATE, Math.abs(state.target) / 2.5) }));
+  // Back to today, from either side of it: on a pinned place's card, and beside the time when no place is pinned.
+  const backToToday = () => play(state.target > 0 ? -1 : 1, { stopAt: 0, rate: Math.max(PLAY_RATE, Math.abs(state.target) / 2.5) });
+  $('go-today').addEventListener('click', backToToday);
+  $('when-today').addEventListener('click', backToToday);
+  $('stage-today').addEventListener('click', backToToday);
   el.goAhead.addEventListener('click', intoFuture);
   el.scenarios.addEventListener('click', (e) => {
     const key = e.target.closest('.scenario')?.dataset.key;

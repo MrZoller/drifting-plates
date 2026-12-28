@@ -85,9 +85,9 @@
     "playing": false
    },
    "a run, motion on": {
-    "ages": 7,
-    "facings": 7,
-    "age": 163.4,
+    "ages": 8,
+    "facings": 8,
+    "age": 125.1,
     "playing": true
    },
    "that run, once motion is turned off": {
@@ -269,9 +269,9 @@
      ]
     },
     "a run, motion on": {
-     "ages": 9,
-     "facings": 9,
-     "age": 164.8,
+     "ages": 8,
+     "facings": 7,
+     "age": 172.5,
      "playing": true
     },
     "passed": true

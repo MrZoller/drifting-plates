@@ -98,6 +98,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-variant-numeric: tabular-nums;
 }
 .when-period { position: relative; flex: 0 0 auto; font-size: 13px; font-weight: 500; color: var(--ink-soft); padding-bottom: 3px; }
+/* With no place pinned the card has no way back to today, so the time offers one, wherever time is not today.
+   (A pinned place's card and a story have their own.) It sits over the period's name, beside the first line of the
+   time, where a phone has room to spare; on a computer it sits at the end of the period's line. It is placed over
+   the layout, not in it, so the page is laid out exactly as it is without it. When it shows is in the page's own
+   states, so nothing has to keep it in step: `time-moved` on the app, and the "Pick a place" face of the card. */
+.when-today { display: none; position: absolute; right: 0; bottom: calc(100% + 10px); min-height: 28px; font-size: 13px; white-space: nowrap; }       /* 10px: 2 px clear of the name's own box, which reaches 8 px above its line */
+#app.time-moved:has(#pick:not([hidden])) .when-today { display: inline-flex; align-items: center; }
+/* A phone held on its side has no room beside the time: there the same link sits on the stage, under "Plates view".
+   One of the two shows, never both. */
+.stage-today { display: none; position: absolute; left: 0; top: 46px; z-index: 3; min-height: 28px; font-size: 12px; white-space: nowrap; }
 /* The period's name opens a short note on what the world was like then. */
 .period-name {
   display: flex; align-items: center; gap: 7px; min-height: 32px; margin: -8px 0; padding: 0; border: 0; background: none;
@@ -553,6 +563,7 @@ dialog::backdrop { background: rgba(27, 29, 30, 0.45); }
   .when-words { font-size: 56px; letter-spacing: -1.6px; }
   .when-period { font-size: 15px; align-self: stretch; }
   .when-period .chip { width: 12px; height: 12px; }
+  .when-today { top: -6px; bottom: auto; min-height: 28px; font-size: 15px; }        /* centered on the name's own box, and 2 px under the time's, which the name's box reaches into */
   .period-note { right: auto; left: 0; width: 100%; }
   /* the card takes the height it needs, and scrolls inside itself before it would push the timeline off the screen */
   .card { margin-top: 14px; align-self: start; max-height: calc(100% - 17px); overflow: auto; }
@@ -601,6 +612,8 @@ dialog::backdrop { background: rgba(27, 29, 30, 0.45); }
     column-gap: 18px; gap: 6px; height: 100dvh;
   }
   .when-words { font-size: 26px; max-width: none; }
+  #app.time-moved:has(#pick:not([hidden])) .when-today { display: none; }
+  #app[data-state='ready'].time-moved:has(#pick:not([hidden])) .stage-today { display: inline-flex; align-items: center; }
   .card { padding: 10px 12px 4px; align-self: start; overflow: auto; max-height: 100%; }
   .card h2 { font-size: 22px; }
   .lede, .foot, .legend { display: none; }

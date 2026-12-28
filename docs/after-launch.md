@@ -331,3 +331,44 @@ Where the device asks for less motion, and only there, a control sits in the top
 - **Firefox with a globe.** This machine cannot give Firefox the graphics it needs.
 - **The device pass in full.** Six of its 38 screens were measured again, for the reason given above.
 
+## Back to today, with no place pinned
+
+27 December 2026. Chris found it: "if you remove a pin there's no easy way to get back to 'today' without manually sliding to the right spot."
+
+### What was there
+
+A pinned place's card has a "Back to today" button. With no pin the card asks for a place and has no such button. The ways back were the play button, which runs there at its own pace; the list of named moments, two presses away; and the timeline's handle.
+
+### What a visitor gets
+
+Wherever time is not today and no place is pinned, a link beside the time: **"Back to today"**. It does what the card's button does: a run of two and a half seconds from either side of today, or a cut where the device asks for less motion.
+
+- **On a phone** it sits over the period's name, beside the first line of the time, where the header has room to spare.
+- **On a computer** it sits at the end of the period's line, over the card's right edge.
+- **On a phone held on its side** the time has no room beside it, so the link sits on the globe's stage, under "Plates view".
+- **Nothing else moves.** It is placed over the layout, not in it.
+- **It stands down** at today, when a place is pinned and during a story, each of which has its own way.
+
+### How
+
+Two buttons in the page, of which a layout shows one, and a few rules of style, all of them their own. Nothing decides when one shows but states the page already keeps: `time-moved` on the app, and the "Pick a place" face of the card.
+
+### Decided on the way
+
+- **Beside the time, not in the card.** In the card it would cost the globe a line on every phone. Under the timeline there is no room on a phone, and the corners of the globe's stage are taken.
+- **Not shown where the card already has the button.** One control for one thing at a time.
+- **Over the layout, not in it.** The first version put the link in the flow of the header, over the period's name. The device pass then found the card running 2 px to 24 px further over on phones held on their side, and 5 px over on a tablet, in views that had nothing to do with it: the header's own boxes had changed shape. The link now sits over the layout, and the styles of everything else are as they were.
+- **A twin on the stage for a phone held on its side.** There the time and the period share one line 25 px tall, with nothing free beside it. So the page holds two buttons, and the styles show one of them.
+- **On a computer, centered on the period's name and clear of the time.** The name's box reaches 2 px into the time's. A link level with the name's box sat on those 2 px of the time's too, so it is 28 px tall there and starts 2 px lower. The two read as one line.
+
+### What was checked
+
+- **Tests.** 6 in `site/tests/today.test.js`: the markup and its order, the two states it reads, the press, its placement in each layout, and the record below.
+- **The device pass, a new check on nine screens**, from 320 by 568 to 1440 by 900, with two phones on their side: one link is there in the past and ahead of today with no pin, never two, and none at today, with a place pinned or in a story. The globe is the same height with it and without. It is 24 px tall or more and under no other control. Pressed from 300 million years ago, time is at today.
+- **With the motion control on the page.** That check runs as a device that asks for less motion, so "Motion: off" is on the stage as well, and the nearest control is measured with it there.
+- **Every pass, on the final build.** The device pass: 612 views on 38 screens, all fit, and its record is the same as before on every screen; the new check is the one thing added. The speed, access, other-engines, taps, postcard and motion passes all passed.
+- **By eye**, on a phone, a phone held on its side and a computer, with the motion control showing.
+
+### What was not
+
+- **A real phone.** The measurements come from a test browser set to each screen's size.
