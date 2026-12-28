@@ -55,7 +55,10 @@ VIEWS = [
 ]
 
 # The picture is of the globe: its buttons and notices are hidden, so a reworded button is not a changed globe.
-QUIET = ('.toast, .stage-switch, .stage-controls { visibility: hidden !important; } '
+# Every button on the stage, whatever its class. The list once named them one by one, and two added
+# later were not on it: the motion control, which shows here because these pictures are taken as a
+# device that asks for less motion, and the way back to today for a phone held on its side.
+QUIET = ('.toast, .stage-switch, .stage-controls, .stage button { visibility: hidden !important; } '
          '*, *::before, *::after { transition: none !important; animation: none !important; }')
 
 
