@@ -448,6 +448,7 @@ By the automatic review. Each round of the draw tried twelve places and then gav
 - **Run again in full after the review's fix**, and every pass passed in one run.
 - **Two passes needed a second run the first time, for reasons that were not the page's.** WebKit would not open a page at all: on the machine these passes ran on that day, the software renderer under it stopped on an instruction the processor did not have. Told to use fewer of the processor's features (`GALLIUM_OVERRIDE_CPU_CAPS=avx`), it drew the globe, and the browser and motion passes passed. And the postcard pass read the file to be saved at a moment when the postcard was being drawn again and there was none. That was a race in the pass. It now waits for the file as a person would, and then passed three times running.
 - **The host pass on this machine**, against Cloudflare's local server: passed, with the data in its new folder.
+- **The live site, once merged.** "Pick one for me" pressed on driftingplates.com at three sizes, and the host pass against driftingplates.com: every check passed, the page counter's included, with the data in its new folder. The record in `passes/results/host.json` is of that run. It is also the first record of the live site since the bundle of 27 December.
 - **By eye**, on a phone, a phone held on its side and a computer.
 
 ### What was not
