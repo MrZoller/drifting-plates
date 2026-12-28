@@ -254,6 +254,20 @@ Tests: London at 77 million years, number by number; and for eight places at eve
 
 The device pass on the fixed build: 612 views on 38 screens, all fit, and no screen is worse than before. The past views now show the speed on 32 of the 38 screens and nothing on 6.
 
+### A stray entry that came in with that fix
+
+Found the evening it merged, when the next branch lost its installed packages. Pull request 41 was written in a second checkout that borrowed the first one's packages through a link, `site/node_modules`. The ignore rule read `node_modules/`, which matches a folder and not a link to one, so the link was committed with the rest: a path to a folder on the machine it was written on.
+
+It broke nothing. Installing the packages replaces it, so the tests, Cloudflare's build and the live site were all as they should be. It held nothing private. It had no business in the repository.
+
+What changed:
+
+- **The link is gone from the repository.**
+- **The ignore rule has no slash after it**, so a link by that name is ignored as the folder is.
+- **A test fails if the repository ever holds a link**, or another repository inside it: `site/tests/repository.test.js`. Put back, the link fails it.
+
+The lesson for the record: look at what is about to be committed, file by file, and not only at what was meant to be.
+
 ### Found after the first push
 
 Chris found it, on his phone: the distance never showed. The first version dropped the second sentence below a fixed height, 820 px where the card sits under the globe. That height came from screen sizes, and a phone's browser leaves the page about 660 px.
