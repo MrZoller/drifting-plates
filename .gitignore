@@ -1,5 +1,5 @@
 .DS_Store
-node_modules/
+node_modules
 dist/
 .venv/
 __pycache__/
@@ -11,6 +11,8 @@ __pycache__/
 
 # Site: installed packages and the built site. The data bundle (site/public/data/) is committed:
 # python3 pipeline/build.py makes it, and the host builds the site from this repository.
-site/node_modules/
+# node_modules has no slash after it, here and above, so that a link by that name is ignored as the
+# folder is: a second checkout that borrows the first one's packages has such a link.
+site/node_modules
 site/dist/
 site/.wrangler/
