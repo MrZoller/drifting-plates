@@ -141,6 +141,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .stage-switch[aria-pressed='true'] { background: var(--ink); color: var(--paper); box-shadow: 0 2px 0 rgba(27, 29, 30, 0.35); }
 .stage-switch[aria-busy='true'] { opacity: 0.6; }
 #app[data-state='loading'] .stage-switch, #app[data-state='unsupported'] .stage-switch { display: none; }
+/* Motion, where the device asks for less of it: a control in the stage's top right corner, clear of the others.
+   It says why it is off only where the corner has room for the words beside the North Pole's label: a wide screen. */
+.stage-motion { position: absolute; right: 0; top: 6px; z-index: 3; }          /* 6px: clear of the period's name above it on a phone */
+.stage-motion[hidden], #app[data-state='loading'] .stage-motion, #app[data-state='unsupported'] .stage-motion { display: none; }
+.stage-motion .why { display: none; }
+@media (min-width: 1024px) and (min-height: 520px) {
+  .stage-motion .why { display: inline; }
+}
 #overlay { cursor: grab; touch-action: none; }
 #overlay:active { cursor: grabbing; }
 /* the fade would take the focus ring with it, so the ring is drawn on the stage */
@@ -599,8 +607,9 @@ dialog::backdrop { background: rgba(27, 29, 30, 0.45); }
   .stage { min-height: 0; }
 }
 
+/* Less motion, where the device asks for it, unless the visitor has turned motion on for this visit (motion.js). */
 @media (prefers-reduced-motion: reduce) {
-  .ridge { animation: none; }
-  .scenarios.ask .scenario { animation: none; }
-  .period-note > * { transition: none; }
+  html:not(.motion-on) .ridge { animation: none; }
+  html:not(.motion-on) .scenarios.ask .scenario { animation: none; }
+  html:not(.motion-on) .period-note > * { transition: none; }
 }

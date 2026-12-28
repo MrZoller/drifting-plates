@@ -229,7 +229,7 @@ test('a postcard on show is made again whenever the page asks for a frame, and t
   // Time: a run set up before the sheet opened is dropped, and the untouched globe's turn holds still.
   const play = body('play');
   assert.ok(play.indexOf('if (card.open) return;') >= 0 && play.indexOf('if (card.open) return;') < play.indexOf('touched()'), 'before play does anything else');
-  assert.match(main, /if \(state\.idle && !reducedMotion\.matches && !card\.open\) \{/);
+  assert.match(main, /if \(state\.idle && !lessMotion\.still && !card\.open\) \{/);
   // The region under a place's name arrives late without a frame of its own.
   assert.match(body('fillContext'), /if \(card\.open\) requestFrame\(\);/);
 });

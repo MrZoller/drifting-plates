@@ -1,0 +1,284 @@
+{
+ "checks": {
+  "where the device asks for less motion": {
+   "control": {
+    "shown": true,
+    "says": "Motion: off, as your device asks",
+    "pressed": "false",
+    "told": "Your device asks websites for less motion, so this site jumps where it would have moved. This turns motion on, for this visit.",
+    "html": false,
+    "box": [
+     1083,
+     26,
+     1260,
+     58
+    ]
+   },
+   "by itself, as the device asks": {
+    "ages": 1,
+    "facings": 1,
+    "age": 0,
+    "playing": false
+   },
+   "control, pressed": {
+    "shown": true,
+    "says": "Motion: on",
+    "pressed": "true",
+    "told": "Motion is on for this visit, though your device asks websites for less. This turns it off again.",
+    "html": true,
+    "box": [
+     1196,
+     26,
+     1260,
+     58
+    ]
+   },
+   "by itself, motion on": {
+    "ages": 1,
+    "facings": 10,
+    "age": 0,
+    "playing": false
+   },
+   "fade, motion on": "0.14s",
+   "kept in the browser": {
+    "local": 0,
+    "session": 0,
+    "cookies": ""
+   },
+   "control, pressed again": {
+    "shown": true,
+    "says": "Motion: off, as your device asks",
+    "pressed": "false",
+    "told": "Your device asks websites for less motion, so this site jumps where it would have moved. This turns motion on, for this visit.",
+    "html": false,
+    "box": [
+     1083,
+     26,
+     1260,
+     58
+    ]
+   },
+   "fade, as the device asks": "0s",
+   "by itself, off again": {
+    "ages": 1,
+    "facings": 1,
+    "age": 0,
+    "playing": false
+   },
+   "control, after the page is opened again": {
+    "shown": true,
+    "says": "Motion: off, as your device asks",
+    "pressed": "false",
+    "told": "Your device asks websites for less motion, so this site jumps where it would have moved. This turns motion on, for this visit.",
+    "html": false,
+    "box": [
+     1083,
+     26,
+     1260,
+     58
+    ]
+   },
+   "a run, as the device asks": {
+    "ages": 1,
+    "facings": 2,
+    "age": 250,
+    "playing": false
+   },
+   "a run, motion on": {
+    "ages": 7,
+    "facings": 7,
+    "age": 163.4,
+    "playing": true
+   },
+   "that run, once motion is turned off": {
+    "ages": 1,
+    "facings": 1,
+    "age": 0,
+    "playing": false
+   },
+   "a run, off again": {
+    "ages": 1,
+    "facings": 2,
+    "age": 250,
+    "playing": false
+   },
+   "passed": true
+  },
+  "where it asks for nothing": {
+   "control": {
+    "shown": false,
+    "says": null,
+    "pressed": "true",
+    "told": "Motion is on for this visit, though your device asks websites for less. This turns it off again.",
+    "html": false,
+    "box": null
+   },
+   "by itself": {
+    "ages": 1,
+    "facings": 10,
+    "age": 0,
+    "playing": false
+   },
+   "fade": "0.14s",
+   "a run": {
+    "ages": 6,
+    "facings": 6,
+    "age": 23.4,
+    "playing": true
+   },
+   "passed": true
+  },
+  "when the setting changes with the page open": {
+   "before": false,
+   "the device now asks for less": {
+    "shown": true,
+    "says": "Motion: off, as your device asks",
+    "pressed": "false",
+    "told": "Your device asks websites for less motion, so this site jumps where it would have moved. This turns motion on, for this visit.",
+    "html": false,
+    "box": [
+     1083,
+     26,
+     1260,
+     58
+    ]
+   },
+   "by itself": {
+    "ages": 1,
+    "facings": 1,
+    "age": 0,
+    "playing": false
+   },
+   "and no longer asks": false,
+   "by itself, after": {
+    "ages": 1,
+    "facings": 9,
+    "age": 0,
+    "playing": false
+   },
+   "passed": true
+  },
+  "the room the control takes": {
+   "phone": {
+    "says": "Motion: off",
+    "nearest": {
+     "gap": 8,
+     "what": "period-button"
+    },
+    "tall": 32,
+    "in_the_stage": true,
+    "stage": 220,
+    "page": 664,
+    "stage without it": 220,
+    "page without it": 664,
+    "passed": true
+   },
+   "phone, a place pinned in the past": {
+    "says": "Motion: off",
+    "nearest": {
+     "gap": 8,
+     "what": "period-button"
+    },
+    "tall": 32,
+    "in_the_stage": true,
+    "stage": 179,
+    "page": 664,
+    "stage without it": 179,
+    "page without it": 664,
+    "passed": true
+   },
+   "computer": {
+    "says": "Motion: off, as your device asks",
+    "nearest": {
+     "gap": 602,
+     "what": "play-today"
+    },
+    "tall": 32,
+    "in_the_stage": true,
+    "stage": 624,
+    "page": 800,
+    "stage without it": 624,
+    "page without it": 800,
+    "passed": true
+   },
+   "phone on its side": {
+    "says": "Motion: off",
+    "nearest": {
+     "gap": 235,
+     "what": "latitude"
+    },
+    "tall": 32,
+    "in_the_stage": true,
+    "stage": 305,
+    "page": 390,
+    "stage without it": 305,
+    "page without it": 390,
+    "passed": true
+   },
+   "passed": true
+  },
+  "in the other engines": {
+   "Firefox": {
+    "ran": true,
+    "version": "155.0",
+    "state": "unsupported",
+    "control": {
+     "shown": false,
+     "says": null,
+     "pressed": "false",
+     "told": "",
+     "html": false,
+     "box": null
+    },
+    "passed": true
+   },
+   "WebKit": {
+    "ran": true,
+    "version": "26.6",
+    "state": "ready",
+    "control": {
+     "shown": true,
+     "says": "Motion: off, as your device asks",
+     "pressed": "false",
+     "told": "Your device asks websites for less motion, so this site jumps where it would have moved. This turns motion on, for this visit.",
+     "html": false,
+     "box": [
+      1082,
+      26,
+      1260,
+      58
+     ]
+    },
+    "a run, as the device asks": {
+     "ages": 1,
+     "facings": 2,
+     "age": 250,
+     "playing": false
+    },
+    "control, pressed": {
+     "shown": true,
+     "says": "Motion: on",
+     "pressed": "true",
+     "told": "Motion is on for this visit, though your device asks websites for less. This turns it off again.",
+     "html": true,
+     "box": [
+      1196,
+      26,
+      1260,
+      58
+     ]
+    },
+    "a run, motion on": {
+     "ages": 9,
+     "facings": 9,
+     "age": 164.8,
+     "playing": true
+    },
+    "passed": true
+   },
+   "passed": true
+  }
+ },
+ "page_errors": [],
+ "passed": true
+}
