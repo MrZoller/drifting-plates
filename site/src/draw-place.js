@@ -63,15 +63,17 @@ export function drawPlace(rows, { random = Math.random, drawn = null, lastBox = 
   const all = boxes(rows);
   if (!all.size) return null;
   const fresh = (row) => !drawn || !drawn.has(placeId(row));
-  const passed = new Set();          // places this draw has tried and put back
+  const afloat = new Set();          // places found to have no ground to pin: never given, whatever is wished
   // Each round gives up one wish, so that a short list still gives a place: first a new box and a new
-  // plate, then any box, then any plate, and last a place drawn before.
+  // plate, then any box, then any plate, and last a place drawn before. A round ends only when every
+  // place it allows has been tried, so a wish that can be met always is.
   for (const wish of [{ box: true, plate: true, fresh: true }, { box: false, plate: true, fresh: true }, { box: false, plate: false, fresh: true }, { box: false, plate: false, fresh: false }]) {
-    for (let tries = 0; tries < 12; tries += 1) {
+    const passed = new Set();          // places this round has tried and put back
+    for (;;) {
       const open = [];
       for (const [box, list] of all) {
         if (wish.box && box === lastBox) continue;
-        const left = list.filter((row) => !passed.has(row) && (!wish.fresh || fresh(row)));
+        const left = list.filter((row) => !afloat.has(row) && !passed.has(row) && (!wish.fresh || fresh(row)));
         if (left.length) open.push({ box, list, left });
       }
       if (!open.length) break;
@@ -79,13 +81,16 @@ export function drawPlace(rows, { random = Math.random, drawn = null, lastBox = 
       const from = weighted(open, (o) => Math.sqrt(o.list.length), random());
       const row = weighted(from.left, weightOf, random());
       const plate = plateOf ? plateOf(row) : undefined;
-      if (plate === null || (wish.plate && plateOf && lastPlate !== null && plate === lastPlate)) {
+      if (plate === null) {
+        afloat.add(row);
+        continue;
+      }
+      if (wish.plate && plateOf && lastPlate !== null && plate === lastPlate) {
         passed.add(row);
         continue;
       }
       return { row, box: from.box, plate: plate ?? null };
     }
-    passed.clear();
   }
   return null;
 }

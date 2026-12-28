@@ -225,7 +225,7 @@
   "what a browser may keep": {
    "rows": [
     {
-     "address": "assets/main-D12bWQK2.js",
+     "address": "assets/main-BylQ1boU.js",
      "status": 200,
      "header": "public, max-age=31536000, immutable",
      "seconds": 31536000,
@@ -694,7 +694,7 @@
      "lacks": []
     },
     {
-     "address": "assets/main-D12bWQK2.js",
+     "address": "assets/main-BylQ1boU.js",
      "lacks": []
     },
     {
@@ -730,7 +730,7 @@
      "x-robots-tag": null
     },
     {
-     "address": "assets/main-D12bWQK2.js",
+     "address": "assets/main-BylQ1boU.js",
      "x-robots-tag": null
     },
     {

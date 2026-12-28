@@ -192,6 +192,16 @@ test('a short list still gives a place, and an empty one gives none', () => {
   assert.equal(drawPlace(one, { plateOf: () => null }), null);
   const two = [row('Afloat', 10, 10), row('Aground', 12, 12)];
   for (let i = 0; i < 20; i += 1) assert.equal(drawPlace(two, { random: dice(i), plateOf: (r) => (r.name === 'Afloat' ? null : 7) }).row.name, 'Aground');
+  // A wish that can be met is met, however long it takes to find the place: thirteen places on the plate of
+  // the draw before and one on another, with dice that always land on the first of what is left.
+  const crowd = Array.from({ length: 13 }, (_, i) => row(`Same ${i}`, 10 + i * 0.1, 10)).concat([row('Other', 11.9, 12)]);
+  const lone = drawPlace(crowd, { random: () => 0, lastPlate: 5, plateOf: (r) => (r.name === 'Other' ? 6 : 5) });
+  assert.equal(lone.row.name, 'Other');
+  assert.equal(lone.plate, 6);
+  // and so is the wish for another part of the world, when the only other plate is in the last one's box
+  const far = [row('Near, same plate', 10, 10), row('Near, other plate', 12, 12), ...Array.from({ length: 20 }, (_, i) => row(`Far ${i}`, 50, 100 + i * 0.5))];
+  const kept = drawPlace(far, { random: () => 0, lastBox: boxOf(far[0]), lastPlate: 5, plateOf: (r) => (r.name === 'Near, other plate' ? 6 : 5) });
+  assert.equal(kept.row.name, 'Near, other plate', 'the plate is kept to before the part of the world');
   // without a way to tell plates apart, plates are not looked at
   assert.equal(drawPlace(one, { lastPlate: 101 }).plate, null);
   // the ends of the dice: 0, and as near 1 as a number gets
