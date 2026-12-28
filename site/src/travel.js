@@ -52,15 +52,23 @@ export function cmAYear(travel, age) {
   return (kmSince(travel, to) - kmSince(travel, from)) / (to - from) / 10;       // 1 km in a million years is a tenth of a centimeter a year
 }
 
-// What the card says for a pin at an age: { km, over, cm } or null where the site gives no number.
-// km: traveled since `age`, or at today over the whole measured span; over: that span in millions of
-// years, when it is not "since then"; cm: the speed at that age, or null if the model has the plate
-// lurch there.
+// What the card says for a pin at an age: { cm, km, over, whole } or null where the site gives no number.
+// cm: the speed at that age, or null if the model has the plate lurch there.
+// km: at today, how far the place has traveled over the whole measured span; over: that span in millions of
+// years; whole: the span is all 180 million years, not the shorter life of young ground.
+//
+// At a time in the past there is a speed and no distance. The card there also says how far the place has
+// moved in latitude since, and latitude is measured against the Earth's spin axis, as the globe is drawn.
+// A distance over the mantle beside it reads as a contradiction, and often: London has moved 10 degrees
+// north since 77 million years ago, which is 1,110 km, and 880 km over the mantle. On a grid of the whole
+// globe the distance is the smaller of the two in a third of all places and times. Two yardsticks cannot
+// sit side by side as if they were one, so the distance is given only at today, where the card says nothing
+// of a change in latitude.
 export function travelAt(travel, pin, age) {
   if (!travel || age < 0 || age > MEASURED + 1e-9 || age > pin.until + 1e-6) return null;
+  const pace = cmAYear(travel, age);
+  const cm = pace !== null && pace <= TOO_FAST ? pace : null;
+  if (age >= 0.0005) return cm === null ? null : { cm, km: null, over: null, whole: false };
   const span = Math.min(MEASURED, travel.reach);
-  const today = age < 0.0005;
-  const speed = cmAYear(travel, age);
-  return { km: kmSince(travel, today ? span : age), over: today ? span : null, whole: today && pin.until > MEASURED,
-    cm: speed !== null && speed <= TOO_FAST ? speed : null };
+  return { cm, km: kmSince(travel, span), over: span, whole: pin.until > MEASURED };
 }
