@@ -139,3 +139,29 @@ test('the address in a link is the moment as a view, and never a place found by 
   assert.equal(encodeLink({ age: 445, pin }), '#t=445&p=6.455,3.394&c=760&n=Lagos');
   assert.equal(encodeLink({ age: 15, pin: { ...pin, personal: true } }), '#t=15');
 });
+
+test('the device pass found the links on nine screens, taking no room and going where they say', () => {
+  const record = JSON.parse(read('../passes/results/sizes.json')).own_moments;
+  assert.ok(record, 'the record has the check: python3 passes/sizes.py');
+  assert.equal(record.screens.length, 9);
+  assert.ok(record.screens.some((r) => r.screen === '320x568') && record.screens.some((r) => r.screen === '844x390') && record.screens.some((r) => r.screen === '1440x900'));
+  for (const row of record.screens) {
+    assert.equal(row.passed, true, row.screen);
+    assert.deepEqual(row.links, ['about 15 million years ago', 'An ice sheet covered it']);
+    // with the links taken out and their words left, every box of the card and the globe is where it was
+    assert.equal(row['the same with plain words'], true, row.screen);
+    assert.equal(row['on a control'], false);
+    assert.deepEqual([row.pressed['the sea'].age, row.pressed['the ice'].age], [15, 445]);
+    assert.match(row.pressed['the sea'].says, /It lay under a shallow sea\.$/);
+    assert.match(row.pressed['the ice'].says, /It lay under an ice sheet\.$/);
+    assert.deepEqual(row['back at today'], row.links);
+  }
+  const more = record.elsewhere;
+  assert.equal(more.passed, true);
+  assert.deepEqual(Object.keys(more).filter((k) => k !== 'passed'), ['a run where motion is allowed', 'by keyboard', 'the address in the link', 'a moment older than the ground', 'a pin placed by location']);
+  assert.ok(more['a run where motion is allowed'].ages >= 5);
+  assert.equal(more['by keyboard'].focus, 'card');
+  assert.equal(more['the address in the link'].address, '#t=445&p=6.455,3.394&c=760&n=Lagos');
+  assert.deepEqual(more['a moment older than the ground'].links, []);
+  assert.ok(more['a pin placed by location'].addresses.length === 2 && more['a pin placed by location'].addresses.every((a) => /^#t=\d+$/.test(a)));
+});

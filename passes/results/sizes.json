@@ -851,5 +851,315 @@
    "in a story": false,
    "passed": true
   }
- ]
+ ],
+ "own_moments": {
+  "screens": [
+   {
+    "screen": "320x568",
+    "links": [
+     "about 15 million years ago",
+     "An ice sheet covered it"
+    ],
+    "on a control": false,
+    "the same with plain words": true,
+    "pressed": {
+     "the sea": {
+      "age": 15,
+      "says": "15 million years ago, Lagos sat on the equator. It lay under a shallow sea.",
+      "focus": "card",
+      "links left": 0,
+      "passed": true
+     },
+     "the ice": {
+      "age": 445,
+      "says": "445 million years ago, Lagos sat about 61\u00b0 south of the equator. It lay under an ice sheet.",
+      "focus": "card",
+      "links left": 0,
+      "passed": true
+     }
+    },
+    "back at today": [
+     "about 15 million years ago",
+     "An ice sheet covered it"
+    ],
+    "passed": true
+   },
+   {
+    "screen": "360x640",
+    "links": [
+     "about 15 million years ago",
+     "An ice sheet covered it"
+    ],
+    "on a control": false,
+    "the same with plain words": true,
+    "pressed": {
+     "the sea": {
+      "age": 15,
+      "says": "15 million years ago, Lagos sat on the equator. It lay under a shallow sea.",
+      "focus": "card",
+      "links left": 0,
+      "passed": true
+     },
+     "the ice": {
+      "age": 445,
+      "says": "445 million years ago, Lagos sat about 61\u00b0 south of the equator. It lay under an ice sheet.",
+      "focus": "card",
+      "links left": 0,
+      "passed": true
+     }
+    },
+    "back at today": [
+     "about 15 million years ago",
+     "An ice sheet covered it"
+    ],
+    "passed": true
+   },
+   {
+    "screen": "390x664",
+    "links": [
+     "about 15 million years ago",
+     "An ice sheet covered it"
+    ],
+    "on a control": false,
+    "the same with plain words": true,
+    "pressed": {
+     "the sea": {
+      "age": 15,
+      "says": "15 million years ago, Lagos sat on the equator. It lay under a shallow sea.",
+      "focus": "card",
+      "links left": 0,
+      "passed": true
+     },
+     "the ice": {
+      "age": 445,
+      "says": "445 million years ago, Lagos sat about 61\u00b0 south of the equator. It lay under an ice sheet.",
+      "focus": "card",
+      "links left": 0,
+      "passed": true
+     }
+    },
+    "back at today": [
+     "about 15 million years ago",
+     "An ice sheet covered it"
+    ],
+    "passed": true
+   },
+   {
+    "screen": "430x932",
+    "links": [
+     "about 15 million years ago",
+     "An ice sheet covered it"
+    ],
+    "on a control": false,
+    "the same with plain words": true,
+    "pressed": {
+     "the sea": {
+      "age": 15,
+      "says": "15 million years ago, Lagos sat on the equator. It lay under a shallow sea.",
+      "focus": "card",
+      "links left": 0,
+      "passed": true
+     },
+     "the ice": {
+      "age": 445,
+      "says": "445 million years ago, Lagos sat about 61\u00b0 south of the equator. It lay under an ice sheet.",
+      "focus": "card",
+      "links left": 0,
+      "passed": true
+     }
+    },
+    "back at today": [
+     "about 15 million years ago",
+     "An ice sheet covered it"
+    ],
+    "passed": true
+   },
+   {
+    "screen": "844x390",
+    "links": [
+     "about 15 million years ago",
+     "An ice sheet covered it"
+    ],
+    "on a control": false,
+    "the same with plain words": true,
+    "pressed": {
+     "the sea": {
+      "age": 15,
+      "says": "15 million years ago, Lagos sat on the equator. It lay under a shallow sea.",
+      "focus": "card",
+      "links left": 0,
+      "passed": true
+     },
+     "the ice": {
+      "age": 445,
+      "says": "445 million years ago, Lagos sat about 61\u00b0 south of the equator. It lay under an ice sheet.",
+      "focus": "card",
+      "links left": 0,
+      "passed": true
+     }
+    },
+    "back at today": [
+     "about 15 million years ago",
+     "An ice sheet covered it"
+    ],
+    "passed": true
+   },
+   {
+    "screen": "932x430",
+    "links": [
+     "about 15 million years ago",
+     "An ice sheet covered it"
+    ],
+    "on a control": false,
+    "the same with plain words": true,
+    "pressed": {
+     "the sea": {
+      "age": 15,
+      "says": "15 million years ago, Lagos sat on the equator. It lay under a shallow sea.",
+      "focus": "card",
+      "links left": 0,
+      "passed": true
+     },
+     "the ice": {
+      "age": 445,
+      "says": "445 million years ago, Lagos sat about 61\u00b0 south of the equator. It lay under an ice sheet.",
+      "focus": "card",
+      "links left": 0,
+      "passed": true
+     }
+    },
+    "back at today": [
+     "about 15 million years ago",
+     "An ice sheet covered it"
+    ],
+    "passed": true
+   },
+   {
+    "screen": "900x600",
+    "links": [
+     "about 15 million years ago",
+     "An ice sheet covered it"
+    ],
+    "on a control": false,
+    "the same with plain words": true,
+    "pressed": {
+     "the sea": {
+      "age": 15,
+      "says": "15 million years ago, Lagos sat on the equator. It lay under a shallow sea.",
+      "focus": "card",
+      "links left": 0,
+      "passed": true
+     },
+     "the ice": {
+      "age": 445,
+      "says": "445 million years ago, Lagos sat about 61\u00b0 south of the equator. It lay under an ice sheet.",
+      "focus": "card",
+      "links left": 0,
+      "passed": true
+     }
+    },
+    "back at today": [
+     "about 15 million years ago",
+     "An ice sheet covered it"
+    ],
+    "passed": true
+   },
+   {
+    "screen": "1280x720",
+    "links": [
+     "about 15 million years ago",
+     "An ice sheet covered it"
+    ],
+    "on a control": false,
+    "the same with plain words": true,
+    "pressed": {
+     "the sea": {
+      "age": 15,
+      "says": "15 million years ago, Lagos sat on the equator. It lay under a shallow sea.",
+      "focus": "card",
+      "links left": 0,
+      "passed": true
+     },
+     "the ice": {
+      "age": 445,
+      "says": "445 million years ago, Lagos sat about 61\u00b0 south of the equator. It lay under an ice sheet.",
+      "focus": "card",
+      "links left": 0,
+      "passed": true
+     }
+    },
+    "back at today": [
+     "about 15 million years ago",
+     "An ice sheet covered it"
+    ],
+    "passed": true
+   },
+   {
+    "screen": "1440x900",
+    "links": [
+     "about 15 million years ago",
+     "An ice sheet covered it"
+    ],
+    "on a control": false,
+    "the same with plain words": true,
+    "pressed": {
+     "the sea": {
+      "age": 15,
+      "says": "15 million years ago, Lagos sat on the equator. It lay under a shallow sea.",
+      "focus": "card",
+      "links left": 0,
+      "passed": true
+     },
+     "the ice": {
+      "age": 445,
+      "says": "445 million years ago, Lagos sat about 61\u00b0 south of the equator. It lay under an ice sheet.",
+      "focus": "card",
+      "links left": 0,
+      "passed": true
+     }
+    },
+    "back at today": [
+     "about 15 million years ago",
+     "An ice sheet covered it"
+    ],
+    "passed": true
+   }
+  ],
+  "elsewhere": {
+   "a run where motion is allowed": {
+    "ages": 13,
+    "ms": 2937,
+    "age": 445,
+    "passed": true
+   },
+   "by keyboard": {
+    "tab from Remove pin reaches": "about 15 million years ago",
+    "enter goes to": 15,
+    "focus": "card",
+    "passed": true
+   },
+   "the address in the link": {
+    "address": "#t=445&p=6.455,3.394&c=760&n=Lagos",
+    "name": "An ice sheet covered it: go to the last time it did",
+    "opens on": "Lagos",
+    "at": 445,
+    "says": "445 million years ago, Lagos sat about 61\u00b0 south of the equator. It lay under an ice sheet.",
+    "passed": true
+   },
+   "a moment older than the ground": {
+    "says": "Under the sea for about 190 million of the last 540 million years, and near the shoreline for about 120 million more. It was last under the sea about 350 million years ago.",
+    "the ground goes back": 250,
+    "links": [],
+    "passed": true
+   },
+   "a pin placed by location": {
+    "addresses": [
+     "#t=15",
+     "#t=445"
+    ],
+    "passed": true
+   },
+   "passed": true
+  }
+ }
 }

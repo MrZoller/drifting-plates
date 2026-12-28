@@ -206,6 +206,134 @@ def summarize(rows, missed, stories):
             'missed': missed, 'passed': not missed, 'screens': screens}
 
 
+# A place whose card names two moments of its own past: the last time under the sea, and an ice sheet.
+LAGOS = '#p=6.455,3.394&c=760&n=Lagos'
+# One whose last time under the sea, by the maps, is older than the ground the plate model follows: no link.
+MEXICO_CITY = '#p=19.428,-99.128&n=Mexico%20City'
+MOMENTS = """() => { const note = document.getElementById('readout-note'), card = document.getElementById('card'), dp = window.driftingPlates;
+  const box = (e) => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map((v) => Math.round(v * 10) / 10); };
+  const links = [...note.querySelectorAll('a.own-moment')];
+  const controls = [...document.querySelectorAll('button, input')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.height && getComputedStyle(e).visibility !== 'hidden'; });
+  const on = (a) => controls.some((e) => { const r = e.getBoundingClientRect(); return [...a.getClientRects()].some((m) => Math.min(r.right, m.right) - Math.max(r.left, m.left) > 0.5 && Math.min(r.bottom, m.bottom) - Math.max(r.top, m.top) > 0.5); });
+  return { text: note.textContent, links: links.map((a) => ({ words: a.textContent, to: a.getAttribute('href'), name: a.getAttribute('aria-label'), on_a_control: on(a) })),
+    note: box(note), card: box(card), card_runs_over: card.scrollHeight - card.clientHeight, actions: box(document.querySelector('#pinned .actions')), stage: Math.round(document.getElementById('stage').getBoundingClientRect().height),
+    age: dp.state.age, playing: Boolean(dp.state.playing), main: document.getElementById('readout-main').textContent, focus: document.activeElement?.id ?? '', name: document.getElementById('pin-name').textContent }; }"""
+LINKS_IN = "document.querySelectorAll('#readout-note a.own-moment').length > 0"
+# For up to eight seconds: how many whole ages a frame showed before time came to rest at `age`.
+RUN_TO = """(age) => new Promise((done) => { const dp = window.driftingPlates, seen = new Set(), t0 = performance.now();
+  const tick = () => { seen.add(Math.round(dp.state.age));
+    if ((!dp.state.playing && dp.state.age === age) || performance.now() - t0 > 8000) return done({ ages: seen.size, ms: Math.round(performance.now() - t0), age: dp.state.age });
+    requestAnimationFrame(tick); };
+  tick(); })"""
+
+
+def own_moments(browser, base, screens=None):
+    """The links in a pinned place's card to the moments it names: there, on no control, and taking no room."""
+    rows = []
+    for w, h in screens or TODAY_ON:
+        touch = w < 1000
+        ctx = browser.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1, has_touch=touch, is_mobile=touch, reduced_motion='reduce')
+        page = ctx.new_page()
+        page.goto(base + LAGOS)
+        ready(page)
+        page.wait_for_function(PIN_MEASURED, timeout=20000)
+        page.wait_for_function(LINKS_IN, timeout=20000)
+        page.wait_for_timeout(500)
+        linked = page.evaluate(MOMENTS)
+        # the same card with the links taken out and their words left: every box must be where it was
+        page.evaluate("(() => { const n = document.getElementById('readout-note'); n.textContent = n.textContent; })()")
+        page.wait_for_timeout(200)
+        plain = page.evaluate(MOMENTS)
+        row = {'screen': f'{w}x{h}', 'links': [link['words'] for link in linked['links']], 'on a control': any(link['on_a_control'] for link in linked['links']),
+               'the same with plain words': all(linked[k] == plain[k] for k in ('text', 'note', 'card', 'card_runs_over', 'actions', 'stage')) and not plain['links']}
+        went = {}
+        for n, (kind, age, says) in enumerate((('the sea', 15, 'It lay under a shallow sea.'), ('the ice', 445, 'It lay under an ice sheet.'))):
+            page.goto('about:blank')
+            page.goto(base + LAGOS)
+            ready(page)
+            page.wait_for_function(LINKS_IN, timeout=20000)
+            page.click(f'#readout-note a.own-moment >> nth={n}')
+            page.wait_for_timeout(400)
+            there = page.evaluate(MOMENTS)
+            went[kind] = {'age': there['age'], 'says': there['main'], 'focus': there['focus'], 'links left': len(there['links']),
+                          'passed': there['age'] == age and there['main'].endswith(says) and there['focus'] == 'card' and not there['links'] and not there['playing']}
+        # and back at today the links are there again
+        page.click('#go-today')
+        page.wait_for_timeout(500)
+        back = page.evaluate(MOMENTS)
+        row.update({'pressed': went, 'back at today': [link['words'] for link in back['links']]})
+        row['passed'] = bool(row['links'] == ['about 15 million years ago', 'An ice sheet covered it'] and not row['on a control'] and row['the same with plain words']
+                             and all(g['passed'] for g in went.values()) and row['back at today'] == row['links'])
+        rows.append(row)
+        ctx.close()
+    return rows
+
+
+def own_moments_elsewhere(browser, base):
+    """What one screen is enough for: a run where motion is allowed, the keyboard, a new tab, a moment the ground does not reach, and a pin placed by location."""
+    out = {}
+    ctx = browser.new_context(viewport={'width': 1280, 'height': 720}, device_scale_factor=1, geolocation={'latitude': 6.455, 'longitude': 3.394}, permissions=['geolocation'])
+    page = ctx.new_page()
+    page.goto(base + LAGOS)
+    ready(page)
+    page.wait_for_function(LINKS_IN, timeout=20000)
+    page.wait_for_timeout(1500)
+    first = page.evaluate(MOMENTS)
+    # where the device allows motion, time runs there: more than one age is shown on the way
+    page.click('#readout-note a.own-moment >> nth=1')
+    ages = page.evaluate(RUN_TO, 445)
+    out['a run where motion is allowed'] = {**ages, 'passed': ages['age'] == 445 and ages['ages'] >= 5 and 1500 <= ages['ms'] <= 5000}
+    # by keyboard: the link takes focus in its turn, and Enter presses it
+    page.goto('about:blank')
+    page.goto(base + LAGOS)
+    ready(page)
+    page.wait_for_function(LINKS_IN, timeout=20000)
+    page.focus('#remove-pin')
+    page.keyboard.press('Tab')
+    reached = page.evaluate("document.activeElement.textContent")
+    page.keyboard.press('Enter')
+    arrived = page.evaluate(RUN_TO, 15)
+    there = page.evaluate(MOMENTS)
+    out['by keyboard'] = {'tab from Remove pin reaches': reached, 'enter goes to': arrived['age'], 'focus': there['focus'],
+                          'passed': reached == 'about 15 million years ago' and arrived['age'] == 15 and there['focus'] == 'card'}
+    # the link's own address, opened as a new tab would open it
+    fresh = ctx.new_page()
+    fresh.goto(base + first['links'][1]['to'])
+    ready(fresh)
+    fresh.wait_for_function(PIN_MEASURED, timeout=20000)
+    fresh.wait_for_timeout(800)
+    opened = fresh.evaluate(MOMENTS)
+    fresh.close()
+    out['the address in the link'] = {'address': first['links'][1]['to'], 'name': first['links'][1]['name'], 'opens on': opened['name'], 'at': opened['age'], 'says': opened['main'],
+                                      'passed': first['links'][1]['to'] == '#t=445&p=6.455,3.394&c=760&n=Lagos' and first['links'][1]['name'].startswith('An ice sheet covered it: ')
+                                      and opened['name'] == 'Lagos' and opened['age'] == 445 and opened['main'].endswith('It lay under an ice sheet.')}
+    # a moment older than the ground the plate model follows: the words are there, and are not a link
+    page.goto('about:blank')
+    page.goto(base + MEXICO_CITY)
+    ready(page)
+    page.wait_for_function("document.getElementById('readout-note').textContent.includes('last under the sea')", timeout=20000)
+    page.wait_for_timeout(600)
+    old = page.evaluate(MOMENTS)
+    until = page.evaluate("window.driftingPlates.state.pin.until")
+    out['a moment older than the ground'] = {'says': old['text'], 'the ground goes back': round(until), 'links': [link['words'] for link in old['links']],
+                                             'passed': 'It was last under the sea about 350 million years ago.' in old['text'] and until < 350 and not old['links']}
+    # a pin placed by device location: the links are there, and the place is in none of their addresses
+    page.goto('about:blank')
+    page.goto(base)
+    ready(page)
+    page.wait_for_timeout(800)
+    page.click('#locate')
+    page.wait_for_function("!document.getElementById('pinned').hidden && window.driftingPlates.state.playing", timeout=20000)      # a place found this way sets off the first run back
+    page.click('#go-today')
+    page.wait_for_function(LINKS_IN, timeout=20000)
+    mine = page.evaluate(MOMENTS)
+    out['a pin placed by location'] = {'addresses': [link['to'] for link in mine['links']],
+                                       'passed': len(mine['links']) == 2 and all(link['to'].startswith('#t=') and 'p=' not in link['to'] and 'n=' not in link['to'] for link in mine['links'])}
+    ctx.close()
+    out['passed'] = all(check['passed'] for check in out.values())
+    return out
+
+
 def main():
     stories = '--stories' in sys.argv[1:]
     only = {tuple(map(int, a.split('x'))) for a in sys.argv[1:] if re.fullmatch(r'\d+x\d+', a)}
@@ -278,6 +406,7 @@ def main():
                           '; '.join(f"{r['view']} (tall {r['tall']}, wide {r['wide']}, globe {r['globe']})" for r in missed if r['screen'] == f'{w}x{h}')))
             resized = refits(browser, base) if not only or '--resized' in sys.argv[1:] else None
             today = back_to_today(browser, base) if not only or '--today' in sys.argv[1:] else None
+            moments = (own_moments(browser, base), own_moments_elsewhere(browser, base)) if not only or '--moments' in sys.argv[1:] else None
             browser.close()
     finally:
         server.shutdown()
@@ -293,6 +422,14 @@ def main():
         for r in today:
             print(f"back to today on {r['screen']}: " + (f"there when wanted, {r['nearest']['gap']} px from {r['nearest']['what']}, the globe {r['globe with it']} px with it and {r['globe without it']} without"
                                                           if r['passed'] else f'MISSED: {r}'))
+    if moments is not None:
+        result['own_moments'] = {'screens': moments[0], 'elsewhere': moments[1]}
+        result['passed'] = result['passed'] and all(r['passed'] for r in moments[0]) and moments[1]['passed']
+        for r in moments[0]:
+            print(f"a place's own moments on {r['screen']}: " + ('two links, on no control, and every box where it was without them; each goes where it says' if r['passed'] else f'MISSED: {r}'))
+        for name, check in moments[1].items():
+            if isinstance(check, dict):
+                print(f"  {name}: " + ('passed' if check['passed'] else f'MISSED: {check}'))
     if not only:
         write_json(RESULTS / 'sizes.json', result)
     print(f"{len(rows)} views measured on {result['screens_measured']} screens: " + ('all fit' if not missed else f'{len(missed)} do not fit'))
