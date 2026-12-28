@@ -1811,6 +1811,14 @@ function showMotion() {
   el.motion.title = words.title;
   el.motion.setAttribute('aria-pressed', String(words.pressed));
   document.documentElement.classList.toggle('motion-on', lessMotion.asked && lessMotion.chosen);
+  // Motion turned off while a run with a named end is under way: a cut to that end, as it would have been
+  // had the run begun this way. (A camera move and an easing map finish at the next frame by themselves.)
+  if (lessMotion.still && state.playing && state.stopAt !== null) {
+    state.target = state.stopAt;
+    state.age = state.stopAt;
+    stopPlaying(true);
+    setPlayButtons();
+  }
   requestFrame();
 }
 

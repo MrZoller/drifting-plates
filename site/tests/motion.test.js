@@ -100,6 +100,8 @@ test('the page asks one place whether to move, and nothing else reads the device
   // the control: pressing it chooses the opposite of how things stand, and the page's styles follow
   assert.match(main, /el\.motion\.addEventListener\('click', \(\) => lessMotion\.choose\(lessMotion\.still\)\);/);
   assert.match(main, /document\.documentElement\.classList\.toggle\('motion-on', lessMotion\.asked && lessMotion\.chosen\);/);
+  // turned off with a run under way: that run is cut to its end, as it would have been had it begun that way
+  assert.match(main, /if \(lessMotion\.still && state\.playing && state\.stopAt !== null\) \{\s+state\.target = state\.stopAt;\s+state\.age = state\.stopAt;\s+stopPlaying\(true\);/);
 });
 
 test('the control is on the page, hidden until wanted, and the styles honor the choice', () => {

@@ -264,6 +264,10 @@ Where the device asks for less motion, and only there, a control sits in the top
 - **The control sat 2 px under the period's name on a phone.** It is 6 px lower, 8 px clear.
 - **Its reason ran into the North Pole's label on a phone held on its side.** The words "as your device asks" now show only on screens 1024 px wide or more.
 
+### Found in review
+
+- **Motion turned off with a run under way did not stop it.** The control read "Motion: off" while time ran on to the run's end, because the cut was only made when a run began. A run with a named end is now cut to that end the moment motion is turned off. The pass turns motion off 0.7 seconds into a run and looks: it fails on the build before the fix.
+
 ### What was checked
 
 - **Tests.** 8 in `site/tests/motion.test.js`: the device asks and the visitor chooses; a change found by the page's own frame and told once; the words; nothing kept in the browser; one place that asks; the markup, the styles and the About page's line. 191 site tests in all.

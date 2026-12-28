@@ -8,7 +8,8 @@ they cannot see is whether the globe then moves, so this pass watches a running 
 1. Where the device asks for less motion: the control is there and says so, the globe does not turn by
    itself, and a run with a named end is a cut.
 2. Pressed: the control says motion is on, the globe turns again, the same run now takes its time, and the
-   page's own styles move again. Pressed once more: cuts again.
+   page's own styles move again. Pressed once more, with a run under way: that run ends at once, and the
+   next is a cut again.
 3. Where the device asks for nothing: no control, and the page moves as it always has.
 4. The device's setting changed while the page is open: the control comes and goes with it.
 5. The choice lasts for the visit and is kept nowhere: nothing in the browser's storage, and a page opened
@@ -108,8 +109,8 @@ def asked(browser, base, errors):
     page.click('#motion')
     page.click('#go-today')
     out['a run, motion on'] = page.evaluate(WATCH, 700)
-    page.wait_for_function('!window.driftingPlates.state.playing && window.driftingPlates.state.age === window.driftingPlates.state.target', timeout=30000)
-    page.click('#motion')
+    page.click('#motion')                 # off, with that run still under way: it must end there and then
+    out['that run, once motion is turned off'] = page.evaluate(WATCH, 500)
     page.click('#go-back')
     out['a run, off again'] = page.evaluate(WATCH, 700)
     ctx.close()
@@ -125,7 +126,8 @@ def asked(browser, base, errors):
         and out['kept in the browser'] == {'local': 0, 'session': 0, 'cookies': ''}
         and opened_again['says'] == 'Motion: off, as your device asks' and not opened_again['html']
         and cut(out['a run, as the device asks']) and cut(out['a run, off again'])
-        and out['a run, motion on']['ages'] >= 5 and out['a run, motion on']['playing'])
+        and out['a run, motion on']['ages'] >= 5 and out['a run, motion on']['playing']
+        and out['that run, once motion is turned off'] == {'ages': 1, 'facings': out['that run, once motion is turned off']['facings'], 'age': 0, 'playing': False})
     return out
 
 
