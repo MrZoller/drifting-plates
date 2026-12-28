@@ -595,5 +595,25 @@
     "the past with a pin": "speed and distance"
    }
   }
+ ],
+ "a_screen_that_changes_size": [
+  {
+   "from": "900x600",
+   "to": "900x720",
+   "opened small": "speed",
+   "opened large": "speed and distance",
+   "small made large": "speed and distance",
+   "large made small": "speed",
+   "passed": true
+  },
+  {
+   "from": "390x740",
+   "to": "390x844",
+   "opened small": "speed",
+   "opened large": "speed and distance",
+   "small made large": "speed and distance",
+   "large made small": "speed",
+   "passed": true
+  }
  ]
 }
