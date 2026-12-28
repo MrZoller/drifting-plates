@@ -232,3 +232,48 @@ The review then found one more: a window made taller kept the shorter line. Besi
 
 The postcard pass read the file to be saved as soon as a postcard showed. A postcard the page has overtaken stays on show, with nothing to save, until the next lands, and one of today's runs caught that moment and stopped. The pass now waits for Save image to be ready, as a person has to. Nothing in the site changed.
 
+## Motion, where a device asks for less
+
+27 December 2026. Not in the spec: Chris found it on his work computer, where "none of the animations happen. It just jumps immediately to the end state."
+
+### What was happening
+
+The site was doing what it was built to do. A device can ask websites for less motion, and the page then cuts where it would have moved: a run with a named end, a camera move, a story's step. The globe does not turn by itself. On Windows the setting is "Animation effects", and a work computer often has it off for everyone. The visitor then gets a lesser site and no word of why.
+
+Chris chose, of two options, a switch on the page over leaving it alone.
+
+### What a visitor gets
+
+Where the device asks for less motion, and only there, a control sits in the top right corner of the globe's stage.
+
+- **"Motion: off"**, and on a wide screen **"Motion: off, as your device asks"**. Nothing else changes: the page still cuts, as the device asked.
+- Pressed, it reads **"Motion: on"**. Runs take their time, the camera moves, and the globe turns by itself again. Pressed once more, it is off again.
+- A device that asks for nothing never sees it.
+- The About page says what it is, under "If something looks wrong", where a visitor who thinks the site is broken would look.
+
+### The rules it keeps
+
+- **The device's setting is the default, every visit.** The visitor's choice lasts for the visit. It is kept in the page's memory and nowhere in the browser, because the About page says the site stores nothing there. The cost is one press at each visit. Remembering the choice would mean changing that promise, which is Chris's call.
+- **Only the visitor turns motion on.** Nothing does it for them, and no link can carry the choice to someone else's device.
+- **It takes no room.** The control sits over a corner of the stage, clear of the other controls, so no view on any screen is a pixel taller for it.
+- **One question, asked in one place.** Every cut the page makes asks `lessMotion.still` (`site/src/motion.js`). The three style rules that stop for the device's setting stand down under `html.motion-on`.
+
+### Found while building
+
+- **A change of the device's setting, with the page open, never reached the control.** The page asked the browser for the setting at every frame. In Chromium, a page that asks between a change and the browser's own telling of it is then never told. The globe followed the device and the control did not appear. Now one function reads the setting and tells the page of a change, whoever finds it first: the browser's event or the page's next frame.
+- **The control sat 2 px under the period's name on a phone.** It is 6 px lower, 8 px clear.
+- **Its reason ran into the North Pole's label on a phone held on its side.** The words "as your device asks" now show only on screens 1024 px wide or more.
+
+### What was checked
+
+- **Tests.** 8 in `site/tests/motion.test.js`: the device asks and the visitor chooses; a change found by the page's own frame and told once; the words; nothing kept in the browser; one place that asks; the markup, the styles and the About page's line. 191 site tests in all.
+- **A new pass, `passes/motion.py`**, which watches a running page. Where the device asks: the globe by itself holds one facing, and a run with a named end shows one age, there at once. With motion on: ten facings in 1.2 seconds, and seven ages in 0.7 seconds of the same run. Off again: one and one. Where the device asks for nothing: no control, and everything moves. The setting changed with the page open: the control comes and goes. Nothing in the browser's storage, and a page opened again starts from what the device asks. The control takes no height on a phone, a phone with a place pinned, a phone on its side and a computer, and is 8 px or more from any other control.
+- **In WebKit**, the engine under Safari: a cut, then a run of nine ages with motion on. Firefox cannot draw the globe on this machine; it shows the still picture, and no control.
+- **The other passes, on this build.** Access: the audit of 31 views finds nothing, and the keyboard reaches the new control; that pass runs as a device that asks for less motion, so the control is on show in every view it audits. Speed, browsers, taps and the postcard pass. The device pass was run on six screens, from 320 by 568 to 1280 by 720, and every number matches the kept record: the control sits over the stage and moves nothing.
+
+### What was not
+
+- **A real work computer.** The pass flips a test's switch. On Chris's own machine the setting comes from Windows, and he is the one who can try it.
+- **Firefox with a globe.** This machine cannot give Firefox the graphics it needs.
+- **The device pass in full.** Six of its 38 screens were measured again, for the reason given above.
+

@@ -10,6 +10,7 @@ import { DATA_DIR } from './data-dir.js';
 import { Globe, webglAvailable } from './globe/renderer.js';
 import { Controls } from './globe/controls.js';
 import { Overlay } from './globe/overlay.js';
+import { LESS_MOTION, motionWords, watchMotion } from './motion.js';
 import { Paleo, layersAt } from './globe/paleo.js';
 import { loadOutlines } from './globe/outlines.js';
 import { loadPlates, outlinesAt, streaksAt, stretchesAt } from './globe/plates.js';
@@ -45,14 +46,16 @@ const JUMP_SECONDS = 2.5;      // a jump to a named moment takes this long, howe
 const MOMENT_NOTICE_MS = 8000;      // a moment's line is two sentences: it stays long enough to read while looking
 // Playback speeds, in million years per second. Normal is the pace of the first run.
 const SPEEDS = [{ name: 'slow', rate: 8 }, { name: 'normal', rate: PLAY_RATE }, { name: 'fast', rate: 125 }];
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+// Where the visitor's device asks for less motion, `lessMotion.still` is true until the visitor turns motion on (motion.js).
+// (`motion`, further down, is the plates' motion: the data the globe moves by.)
+const lessMotion = watchMotion(window.matchMedia(LESS_MOTION), () => showMotion());
 
 const $ = (id) => document.getElementById(id);
 const app = $('app');
 const el = {
   when: $('when'), period: $('period'), stage: $('stage'), shadow: $('shadow'), toast: $('toast'),
   pick: $('pick'), pinned: $('pinned'), form: $('place-form'), input: $('place'), matches: $('matches'),
-  pinName: $('pin-name'), pinWhere: $('pin-where'), speed: $('speed'), outlines: $('outlines'), latitude: $('latitude'), plates: $('plates'), platesLegend: $('plates-legend'),
+  pinName: $('pin-name'), pinWhere: $('pin-where'), speed: $('speed'), outlines: $('outlines'), latitude: $('latitude'), motion: $('motion'), motionName: $('motion-name'), motionWhy: $('motion-why'), plates: $('plates'), platesLegend: $('plates-legend'),
   formNote: $('form-note'), main: $('readout-main'), note: $('readout-note'), travel: $('readout-travel'), travelFirst: $('travel-first'), travelMore: $('travel-more'), status: $('status'),
   track: $('track'), periods: $('periods'), sure: $('sure'), handle: $('handle'), periodChip: $('period-chip'),
   whenPeriod: $('when-period'), periodButton: $('period-button'), periodNote: $('period-note-text'), periodMore: $('period-note-more'),
@@ -290,7 +293,7 @@ function stepAhead(dt) {
   let turns = turnsAt(far);
   let moving = false;
   if (ahead.swap) {
-    ahead.swap.t = reducedMotion.matches ? 1 : Math.min(1, ahead.swap.t + dt / SWAP_S);
+    ahead.swap.t = lessMotion.still ? 1 : Math.min(1, ahead.swap.t + dt / SWAP_S);
     const t = ahead.swap.t;
     if (t >= 1) ahead.swap = null;
     else {
@@ -326,6 +329,7 @@ let timeWasMoving = false;
 let zoomedIn = false;
 
 function frame(time) {
+  lessMotion.sync();        // the device's setting may have changed since the last frame (motion.js)
   frameRequested = false;
   const dt = Math.min(0.25, lastTime ? (time - lastTime) / 1000 : 0.016);     // on a slow device time keeps its pace and the picture steps
   lastTime = time;
@@ -368,7 +372,7 @@ function frame(time) {
 
   if (controls.step(dt)) viewMoving = true;
   // The slow turn of a globe nobody has touched yet. It holds still under the Share sheet, which is of one view.
-  if (state.idle && !reducedMotion.matches && !card.open) {
+  if (state.idle && !lessMotion.still && !card.open) {
     globe.view.lon = ((globe.view.lon + 2.4 * dt + 540) % 360) - 180;
     moving = true;
   }
@@ -393,8 +397,8 @@ function frame(time) {
     landAway = landInView(ahead.data, ahead.turns, lonLatToVec(globe.view.lon, globe.view.lat)) < LAND_AWAY;
     el.faceLand.classList.toggle('away', landAway);
   }
-  const mapsEasing = globe.easeMaps(reducedMotion.matches ? 1 : dt);
-  const platesEasing = globe.easePlates(reducedMotion.matches ? 1 : dt);
+  const mapsEasing = globe.easeMaps(lessMotion.still ? 1 : dt);
+  const platesEasing = globe.easePlates(lessMotion.still ? 1 : dt);
   if (mapsEasing || platesEasing) moving = true;
   const platesStrength = plates.data ? globe.uniforms.uPlates.value : 0;
   // (not ahead of today: the plate model has no boundaries there, and the sketched ones are worked out below)
@@ -432,7 +436,7 @@ function frame(time) {
   // over a third of a second, as the view does in the past, and with the sketch itself just past today.
   const wantSketch = state.plates && wasAhead && sketch.data ? 1 : 0;
   if (sketch.shown !== wantSketch) {
-    const step = reducedMotion.matches ? 1 : dt / 0.35;
+    const step = lessMotion.still ? 1 : dt / 0.35;
     sketch.shown = wantSketch ? Math.min(1, sketch.shown + step) : Math.max(0, sketch.shown - step);
     moving = true;
   }
@@ -787,7 +791,7 @@ function play(direction, { stopAt = null, rate = null, through = false, moment =
   state.rate = rate ?? SPEEDS[state.speed].rate;
   state.follow = true;         // the pin, or ahead of today and with no pin, the land
   state.landTarget = null;
-  if (reducedMotion.matches && stopAt !== null) {        // no long animations: go straight there
+  if (lessMotion.still && stopAt !== null) {        // no long animations: go straight there
     state.target = stopAt;
     state.age = stopAt;
     stopPlaying(true);
@@ -1409,7 +1413,7 @@ function easeView(lon, lat, dt, seconds, near = 0.02) {
   const dLon = ((lon - v.lon + 540) % 360) - 180;
   const dLat = lat - v.lat;
   if (Math.abs(dLon) < near && Math.abs(dLat) < near) return false;
-  const k = reducedMotion.matches ? 1 : 1 - Math.exp(-dt / seconds);
+  const k = lessMotion.still ? 1 : 1 - Math.exp(-dt / seconds);
   v.lon = ((v.lon + dLon * k + 540) % 360) - 180;
   v.lat = Math.max(-85, Math.min(85, v.lat + dLat * k));
   return true;
@@ -1420,7 +1424,7 @@ function easeView(lon, lat, dt, seconds, near = 0.02) {
 // slow: a turn to watch, as a story makes between steps, not a quick move to a place just picked.
 function flyTo(lon, lat, then, { clears = false, slow = false } = {}) {
   controls.stop();
-  state.flight = { lon, lat, then, clears, ease: slow ? 0.5 : 0.22, left: reducedMotion.matches ? 0 : (slow ? 2.4 : 0.9) };
+  state.flight = { lon, lat, then, clears, ease: slow ? 0.5 : 0.22, left: lessMotion.still ? 0 : (slow ? 2.4 : 0.9) };
   requestFrame();
 }
 
@@ -1429,8 +1433,8 @@ function stepFlight(dt) {
   f.left -= dt;
   const moving = easeView(f.lon, f.lat, dt, f.ease);
   // A move that lets the facing back into links runs until it has truly arrived, not until its time is up.
-  if ((f.left <= 0 && !(f.clears && state.viewPrivate && !reducedMotion.matches)) || !moving) {
-    if (reducedMotion.matches) Object.assign(globe.view, { lon: f.lon, lat: f.lat });
+  if ((f.left <= 0 && !(f.clears && state.viewPrivate && !lessMotion.still)) || !moving) {
+    if (lessMotion.still) Object.assign(globe.view, { lon: f.lon, lat: f.lat });
     state.flight = null;
     state.follow = Boolean(state.pin);
     if (f.clears) state.viewPrivate = false;
@@ -1793,7 +1797,21 @@ function bindUi() {
   $('open-sources').addEventListener('click', () => el.sources.showModal());
   $('close-sources').addEventListener('click', () => el.sources.close());
   el.sources.addEventListener('click', (e) => { if (e.target === el.sources) el.sources.close(); });
-  reducedMotion.addEventListener?.('change', requestFrame);
+  // Motion, where the device asks for less of it: off until the visitor turns it on, for this visit.
+  el.motion.addEventListener('click', () => lessMotion.choose(lessMotion.still));
+  showMotion();
+}
+
+// The control is there only where the device asks for less motion. The page's own styles follow the choice too.
+function showMotion() {
+  const words = motionWords(lessMotion);
+  el.motion.hidden = !words.show;
+  el.motionName.textContent = words.name;
+  el.motionWhy.textContent = words.why;
+  el.motion.title = words.title;
+  el.motion.setAttribute('aria-pressed', String(words.pressed));
+  document.documentElement.classList.toggle('motion-on', lessMotion.asked && lessMotion.chosen);
+  requestFrame();
 }
 
 function showMatches(list, onChoose) {
