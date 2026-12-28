@@ -252,6 +252,8 @@ The lesson for the record: the first build checked every number against pyGPlate
 
 Tests: London at 77 million years, number by number; and for eight places at every million years, that no moment in the past gives a distance.
 
+The device pass on the fixed build: 612 views on 38 screens, all fit, and no screen is worse than before. The past views now show the speed on 32 of the 38 screens and nothing on 6.
+
 ### Found after the first push
 
 Chris found it, on his phone: the distance never showed. The first version dropped the second sentence below a fixed height, 820 px where the card sits under the globe. That height came from screen sizes, and a phone's browser leaves the page about 660 px.
