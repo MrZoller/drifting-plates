@@ -456,3 +456,56 @@ By the automatic review. Each round of the draw tried twelve places and then gav
 - **Whether a drawn name means something to the person looking at it.** The rule is a stand-in for that.
 - **GeoNames' standing for each of the 840.** Ten that size alone let through are tested as left out. The rest are taken as GeoNames has them.
 - **A real phone.**
+
+## The moments a place's card names
+
+28 December 2026. The second half of the idea behind "Pick one for me": not a random time, but a moment from the place's own past. Chris chose where it lives: links in the card's own text.
+
+### What a visitor gets
+
+At today, the note under a pinned place's sentence already said when the place was last under the sea and whether an ice sheet ever covered it. The words that name those moments are now links:
+
+> Under the sea for about 40 million of the last 540 million years, and near the shoreline for about 140 million more. It was last under the sea **about 15 million years ago**. **An ice sheet covered it** for about 20 million of those years.
+
+- **Pressed, time runs there** in two and a half seconds, as it does to a named moment, and cuts where the device asks for less motion. The globe keeps to the pin.
+- **The card then says what the link said**, of that time: "445 million years ago, Lagos sat about 61° south of the equator. It lay under an ice sheet."
+- **It works for any pin**, however it was placed: by name, by a tap, by "Pick one for me", from a link.
+- **A link is a link.** Its address is that moment as a view of the page, so a new tab opened from it, or its address copied, shows it. A pin placed by device location is left out of that address, as it is left out of every other.
+
+### Where each link goes
+
+To the map that last shows the place so: the last of the maps, about 5 million years apart, on which it is under the sea, or under an ice sheet. That is the time the note's own sentence names for the sea, and a time at which the card can say it of the place.
+
+Of the 840 places "Pick one for me" draws from, 748 have at least one link, and 275 have both. 661 can be followed to their last time under the sea, 362 to an ice sheet. Fifty name no such moment: dry land all along, never clearly under the sea, or under water today.
+
+### A moment the ground does not reach
+
+The maps of land and sea and the plate model are two sources. For about one place in ten, the maps reach back further than the model follows the place's ground: Mexico City's note says it was last under the sea about 350 million years ago, and its ground, in the model, is 250 million years old. At 350 million years ago its card says "This ground did not exist yet."
+
+That was already so, for anyone who moved the timeline there. A link would have led straight to it. So a moment older than the pin's own ground stays plain words: 103 of the 1,126 moments those 840 notes name. The list of things to keep in mind now says this, on the methods page and in the Sources sheet.
+
+### How
+
+The line and the moments it names come from one function, so the words in a link cannot drift from the words in the line. The page lays the line out as text, a link, text, a link, text: the same letters in the same order, in the same face and weight. A link, unlike a button, wraps with its sentence.
+
+### Decided on the way
+
+- **Links in the card's text**, of three ways offered: these, a section in the sheet of named moments, or one button on the card named for the most unusual moment. The button would have taken a second row on a phone, about 50 px from the globe.
+- **No "most surprising" moment is chosen.** The card offers the moments its own sentence states, and the visitor picks. Which is the more surprising is not something the data says.
+- **The last time, not the longest or the oldest.** It is the time the sentence about the sea already names, and the nearest and best known of them.
+- **Nothing for the latitude it once had.** Lagos sat near the South Pole 425 million years ago, and no sentence on the card says so. That belongs to the place story the spec lists, not to a link with no words to hang on.
+- **The time a place's ground formed is not a link.** The card rounds that age to the nearest million years, and the nearest can be a million years before the ground exists.
+
+### What was checked
+
+- **Tests.** 220 in all, 6 of them new, in `site/tests/jumps.test.js`. The line and the moments it names, on made-up histories: one of each, none where the place is under water or under ice today, the later of two stretches of ice. For each of the 840 places, on the real data: every link's words stand once in its line, its age is one of the maps, and at that age the card's sentence ends with what the link said. The page's wiring, the address a link carries, and the record below.
+- **The device pass, a new check on nine screens**, from 320 by 568 to 1440 by 900, with two phones on their side. Lagos's card has its two links, and neither lies on a control. With the links taken out and their words left, every box of the card and the globe is where it was. Each link goes to its time, the card then says what the link said, focus is on the card, and back at today the links are there again.
+- **And on one screen**: where motion is allowed, time runs there in about two and a half seconds and shows the ages on the way; by keyboard the first link is the next stop after "Remove pin", and Enter presses it; the link's own address, opened fresh, shows Lagos 445 million years ago under an ice sheet; Mexico City's "about 350 million years ago" is words and not a link; and a pin placed by device location has two links whose addresses hold a time and no place.
+- **Every pass, on the final build, in one run.** The device pass: 612 views on 38 screens, all fit, and its record is the same as before on every screen; the new check is the one thing added. Speed, access (31 views, none with a violation, and the lowest contrast 4.71 to 1), the other engines, taps, postcard, motion and draw all passed.
+- **Cloudflare's preview of the branch**: the ice link pressed there took Lagos to 445 million years ago.
+- **By eye**, on a phone and a computer.
+
+### What was not
+
+- **A real phone.**
+- **Whether the maps or the plate model is right** about the places where they differ. The site says they differ.

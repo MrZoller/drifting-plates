@@ -28,7 +28,7 @@ import { linesAhead, loadFutureLines } from './globe/future-lines.js';
 import { PERIOD_NOTES } from './period-notes.js';
 import { Places, placeLabel } from './places.js';
 import { drawPlace, placeId } from './draw-place.js';
-import { NONE, SEA_WORDS, Sea, readingAt, seaSummary, spans } from './sea.js';
+import { NONE, SEA_WORDS, Sea, readingAt, seaStory, spans } from './sea.js';
 import { crustToday, makePin, pinPosition } from './pin.js';
 import { decodeLink, encodeLink, shareAddress } from './link.js';
 import { MOMENTS, momentAt } from './moments.js';
@@ -1171,7 +1171,8 @@ function setReadout(now) {
   const r = shown < 0 ? readoutAhead(state.pin, -shown, lat, scenarioNamed(state.scenario)?.name ?? null)
     : readout(state.pin, shown, lat, seaFor(state.pin, shown));
   if (el.main.textContent !== r.main) el.main.textContent = r.main;
-  if (el.note.textContent !== r.note) el.note.textContent = r.note;
+  // At today the note is the line on the place's whole record, and the moments it names are ways to go there.
+  showNote(r.note, shown === 0 && r.note === state.pin.seaSummary ? state.pin.seaJumps ?? [] : []);
   // How fast and how far, for the last 180 million years: never ahead of today, and not where the ground did not
   // exist yet. Nor in the plates view, whose streaks show motion against the spin axis: two speeds by two
   // yardsticks do not belong side by side.
@@ -1192,6 +1193,50 @@ function setReadout(now) {
     cardHolds = holds;
     fitTravel();
   }
+}
+
+// The note under the place's sentence. Where its words name a moment of the place's own past, those words are
+// a link to it: the same letters in the same places, so the card is laid out exactly as it was. The link's
+// address is that moment as a view of the page, which is what a new tab opened from it shows; pressed in
+// place, time runs there (ownMoment). A pin placed by device location is left out of the address, as it is
+// left out of every other.
+let noteShown = null;
+function showNote(text, jumps) {
+  const pin = state.pin;
+  const key = [text, pin.lat, pin.lon, ...jumps.map((jump) => `${jump.words}@${jump.age}`)].join('|');
+  if (key === noteShown) return;
+  noteShown = key;
+  const parts = [];
+  let rest = text;
+  for (const jump of [...jumps].sort((a, b) => text.indexOf(a.words) - text.indexOf(b.words))) {
+    const at = rest.indexOf(jump.words);
+    if (at < 0) continue;
+    if (at > 0) parts.push(rest.slice(0, at));
+    const a = document.createElement('a');
+    a.className = 'own-moment';
+    a.href = encodeLink({ age: jump.age, pin }) || '#';
+    a.dataset.age = String(jump.age);
+    a.textContent = jump.words;
+    // the name starts with the words on show, and then says what pressing them does
+    a.setAttribute('aria-label', `${jump.words}: go to ${jump.kind === 'ice' ? 'the last time it did' : 'that time'}`);
+    parts.push(a);
+    rest = rest.slice(at + jump.words.length);
+  }
+  if (rest) parts.push(rest);
+  el.note.replaceChildren(...parts);
+}
+
+// Goes to a moment of the pinned place's own past that its card names: time runs there in a couple of
+// seconds, as it does to a named moment, and on arriving the card says what the link said of it.
+function ownMoment(age) {
+  if (!state.pin || state.story) return;
+  touched();
+  if (state.playing) stopPlaying();
+  hideToast();
+  if (Math.abs(state.target - age) >= 0.5) {
+    play(age > state.target ? 1 : -1, { stopAt: age, rate: Math.max(PLAY_RATE, Math.abs(age - state.target) / JUMP_SECONDS), through: true });
+  }
+  el.card.focus({ preventScroll: true });          // the link pressed goes as soon as time moves
 }
 
 // How much of the travel line the card has room for: both sentences, the speed alone, or neither.
@@ -1276,7 +1321,12 @@ function attachSea() {
   if (!pin) return drawSea();
   const read = () => {
     pin.sea = sea.history(pin.lat, pin.lon);
-    pin.seaSummary = seaSummary(pin.sea, sea.meta.ages);
+    const story = seaStory(pin.sea, sea.meta.ages);
+    pin.seaSummary = story.line;
+    // The moments that line names, as far as the card can go to them. The maps and the plate model are two
+    // sources, and for some places the maps reach back further than the model follows the ground: there the
+    // card would say "This ground did not exist yet", so the words stay plain words.
+    pin.seaJumps = story.jumps.filter((jump) => jump.age <= pin.until);
   };
   if (sea.ready) read();
   else {
@@ -1614,6 +1664,14 @@ function bindUi() {
     flyTo(lon, lat, () => { state.follow = false; });
   });
   $('remove-pin').addEventListener('click', clearPin);
+  // A moment the card's note names. With a key held, or another button, the browser does what it does with
+  // any link: the address is that moment, in a new tab or window.
+  el.note.addEventListener('click', (e) => {
+    const link = e.target.closest?.('a.own-moment');
+    if (!link || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    ownMoment(Number(link.dataset.age));
+  });
 
   // Place search
   let active = -1;

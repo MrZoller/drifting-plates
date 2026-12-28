@@ -110,11 +110,18 @@ const nearest5 = (years) => Math.round(years / 5) * 5;
 // A line or two on the whole record: how long under the sea and when last, and how long under
 // ice. Empty when the maps hold nothing older than today for this place, as for most of the
 // present-day sea floor.
-export function seaSummary(reads, ages) {
+//
+// With it, the moments the line names, so that the card can make their words a way to go there:
+// jumps: [{ kind: 'sea' | 'ice', age, words }]. `words` are the words of the line that name the
+// moment, exactly as they stand in it. `age` is the map that last shows the place so, which is a
+// time the card can then say it of: "It lay under a shallow sea."
+export function seaStory(reads, ages) {
+  const jumps = [];
+  const half = (ages[1] - ages[0]) / 2;
   const parts = spans(reads, ages);
   const years = (test) => parts.filter((p) => test(p.code)).reduce((sum, p) => sum + (p.to - p.from), 0);
   const onRecord = nearest5(years((c) => c !== NONE));
-  if (onRecord < 10) return '';
+  if (onRecord < 10) return { line: '', jumps };
   const whole = onRecord >= ages[ages.length - 1];
   const under = nearest5(years(wet));
   const shore = nearest5(years((c) => c === SHORE));
@@ -132,11 +139,19 @@ export function seaSummary(reads, ages) {
     if (youngestWet.from <= ages[0]) line += ' It is under water today.';
     else {
       // the map that last shows it under the sea, not the edge of the stretch that map stands for
-      const lastMap = youngestWet.from + (ages[1] - ages[0]) / 2;
-      line += ` It was last under the sea about ${ageWords(lastMap)}.`;
+      const lastMap = youngestWet.from + half;
+      const when = `about ${ageWords(lastMap)}`;
+      line += ` It was last under the sea ${when}.`;
+      jumps.push({ kind: 'sea', age: lastMap, words: when });
     }
   }
   if (reads[0] === ICE) line += ' It lies under an ice sheet today.';
-  else if (ice > 0) line += ` An ice sheet covered it for about ${ice} million of those years.`;
-  return line;
+  else if (ice > 0) {
+    const covered = 'An ice sheet covered it';
+    line += ` ${covered} for about ${ice} million of those years.`;
+    jumps.push({ kind: 'ice', age: parts.find((p) => p.code === ICE).from + half, words: covered });
+  }
+  return { line, jumps };
 }
+
+export const seaSummary = (reads, ages) => seaStory(reads, ages).line;
