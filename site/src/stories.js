@@ -16,7 +16,8 @@
 // A story about one place carries a `pin`: its name, the state or country, and where it is today.
 // The story drops that pin while it runs, so the strip under the timeline shows the place's own sea
 // history, and its steps face the place unless they say otherwise. The visitor's own pin, or none, is
-// put back when the story is left.
+// put back when the story is left. Its last button is the exception: where that goes on to another
+// moment, the story's place stays pinned, so that what comes next is still about it (main.js).
 //
 // A step ahead of today has a negative age and, past the fork, names the scenario it shows. It needs
 // no place: the globe turns to wherever that scenario has gathered the most land. Its words keep the
@@ -285,6 +286,59 @@ export const STORIES = [
       },
     ],
     after: { label: 'See what may come next', moment: 'fork' },
+  },
+  {
+    // Every step is at the age of one of the maps the globe draws ice from, so what it shows is that map's
+    // ice and not a blend of two. Where a study and this globe put a place at different latitudes, the step
+    // says only what is true of both: "inside the polar circle", not a distance from the pole.
+    key: 'ice',
+    title: 'Ice at the poles',
+    lead: 'Two old ice ages, a long green gap, and the ice of today.',
+    steps: [
+      {
+        age: 445, at: [10.07, 24.92],
+        text: 'Start 445 million years ago. The South Pole is in North Africa, under an ice sheet. Its scratches still mark the rock of the Sahara.',
+        from: ['IUGS Geoheritage', 'https://iugs-geoheritage.org/geoheritage_sites/the-ordovician-glacial-pavements-of-the-tassili-najjer/'],
+      },
+      {
+        age: 300, at: [24.77, -28.74],
+        text: '300 million years ago Gondwana, the joined southern lands, lies over the pole under ice: the longest ice age of the past 540 million years.',
+        from: ['Montañez and Poulsen, 2013', 'https://doi.org/10.1146/annurev.earth.031208.100118'],
+      },
+      {
+        age: 250, look: [14, -70],
+        text: 'Then the ice goes. Land still lies at the South Pole, but from about 285 to 50 million years ago these maps show no ice sheet anywhere.',
+        from: ['Scotese and Wright, 2018', 'https://doi.org/10.5281/zenodo.5460860'],
+      },
+      {
+        age: 90, look: [-102, -70],
+        text: '90 million years ago Antarctica is at the South Pole, and green. Rainforest grows on the coast of West Antarctica through months of night.',
+        from: ['Imperial College London', 'https://www.imperial.ac.uk/news/196516/traces-ancient-rainforest-antarctica-point-warmer/'],
+      },
+      {
+        age: 50, look: [-18, 70],
+        text: 'The north is warm too. About 50 million years ago alligators and giant tortoises live on Ellesmere Island, inside the Arctic Circle.',
+        from: ['University of Colorado Boulder', 'https://www.colorado.edu/today/2010/08/24/new-study-shows-how-tortoises-alligators-thrived-high-arctic-some-50-million-years-ago'],
+      },
+      {
+        age: 30, look: [130, -70],
+        text: 'Ice gathers on Antarctica, and about 34 million years ago, as carbon dioxide in the air falls, it spreads across the continent.',
+        from: ['Yale University', 'https://news.yale.edu/2011/12/01/yale-led-team-finds-co2-levels-plunged-antarctica-froze'],
+      },
+      {
+        age: 0, look: [-40, 62],
+        text: 'The north freezes last. From about 2.7 million years ago ice sheets grow over North America and Scandinavia, and melt back, dozens of times.',
+        from: ['University of Exeter', 'https://news-archive.exeter.ac.uk/2016/april/title_504264_en.html'],
+      },
+      {
+        age: 0, look: [0, 70],
+        text: 'The North Pole is sea: its ice floats, and is not drawn here. Times with ice sheets are rare, about a quarter of the last 540 million years.',
+        from: ['Griffis and others, 2023', 'https://doi.org/10.1144/SP535-2022-256'],
+      },
+    ],
+    // The other written stories end by going on to the fork. This one does not: the scenarios say where the land
+    // may go and nothing about ice, and a button offering what comes next would seem to promise that.
+    after: { label: 'Done', moment: 'today' },
   },
 ];
 
