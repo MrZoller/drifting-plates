@@ -265,6 +265,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pin-head .link { min-height: 40px; font-size: 13px; white-space: nowrap; }
 .pin-where { font-weight: 500; color: var(--ink-soft); }
 .pin-where:empty { display: none; }
+/* A pinned place's name is the way in to its own story, where its record has one to tell. It is the same
+   name in the same letters, so the card is laid out as it was. The button is a run of text in the heading:
+   its padding reaches up and down into the head's spare room and moves nothing. */
+.name-link {
+  display: inline; border: 0; background: none; margin: 0; padding: 11px 0;
+  font: inherit; letter-spacing: inherit; text-align: left;
+  color: var(--link); text-decoration: underline; text-underline-offset: 3px;
+}
+.name-link:hover { color: var(--link-hover); }
 
 /* A story: a way in beside the card's heading, and the card's third face, one step at a time. The link
    at the top right of the card always changes what the card is for. The step's words are the size of
