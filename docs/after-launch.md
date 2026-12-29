@@ -763,3 +763,77 @@ Along the way the note at the top of `site/src/stories.js` was corrected. It sti
 
 - **A geoscientist's reading.** The story adds eight sentences, and the list of limits one, that none has read.
 - **Real devices**, beyond Chris trying the story on the preview.
+
+## Before Pangaea
+
+29 December 2026. The seventh written story, and the last of the three the spec left for after launch.
+
+### The story
+
+Eight steps, forward in time, from the start of the globe's record to Pangaea, where "Pangaea breaks apart" begins. It follows no pin.
+
+| Step | Time | Faces | What it says | Rests on |
+| --- | --- | --- | --- | --- |
+| 1 | 1 billion years ago | The core of North America | No map is this old. The globe draws the continents' old cores, as one model has them | [Cao and others, 2024](https://doi.org/10.1016/j.gsf.2024.101922), the plate model |
+| 2 | 900 million | The same | Many of the cores have gathered around North America's as a supercontinent, Rodinia, which lasts 150 million years | [Li and others, 2008](https://doi.org/10.1016/j.precamres.2007.04.021) |
+| 3 | 750 | The ocean opening west of it | Rodinia starts to break up along North America's western side. On this globe Australia and Antarctica pull away | Li and others, 2008 |
+| 4 | 700 | The core of North America, on the equator | Ice reaches the sea even at the equator: Snowball Earth. No map is this old, so the globe draws none of it | [Hoffman and others, 2017](https://doi.org/10.1126/sciadv.1600983) |
+| 5 | 500 | Southern Africa | The maps begin at 540. By 500 the southern cores are one continent, Gondwana, which holds most of the world's land | [ConnectSci](https://connectsci.au/news/news-parent/10084/Gondwana-was-a-supercontinent-after-all) |
+| 6 | 420 | Scotland | An ocean closes. North America and northern Europe have met, raising mountains from Scandinavia through Scotland | [The Geological Society](https://www.geolsoc.org.uk/Plate-Tectonics/Chap4-Plate-Tectonics-of-the-UK/Caledonian-Orogeney) |
+| 7 | 300 | The Appalachians | Gondwana arrives. Africa meets North America, and the Appalachians rise, probably as high as today's Alps | [National Park Service](https://www.nps.gov/subjects/geology/plate-tectonics-collisional-mountain-ranges.htm) |
+| 8 | 250 | Pangaea | Nearly all the land is one continent, Pangaea, at least the fourth supercontinent in 2 billion years | ConnectSci |
+
+Its last button is "See what may come next", and goes on to the fork. Where motion is allowed the run there takes under five seconds and passes through Pangaea's whole break-up on the way.
+
+### Half of it is older than the maps
+
+The first four steps are before 540 million years ago. The globe has no maps there, draws the old cores of the continents in flat tones, and marks the timeline with a dotted line. Published models differ this far back. So each of the four says what it is showing:
+
+- Step 1 says no map is this old, and that the cores are drawn "as one model has them".
+- Step 2 says "many" of the cores, because on this globe India and central Africa are an ocean away from Rodinia.
+- Step 3 says "on this globe" before it names Australia and Antarctica. Which continent lay off North America's western side has long been argued, and Li and others' own picture puts South China there, between the two.
+- Step 4 tells what the ice did and says outright that the globe draws none of it.
+
+"Ice at the poles" left Snowball Earth out because the globe has nothing to show for it. Here the step is about that time, and leaving it out would be the stranger choice.
+
+### Held to the data
+
+The plate model moves each piece of land rigidly, so two places are on one continent for as long as the distance between them does not change. A new test reads every step that way.
+
+- **Rodinia.** From 900 to 800 million years ago the core of North America keeps a fixed distance from places in northern Europe, Siberia, Amazonia, West Africa, southern Africa, Australia and Antarctica, all within 7,500 km. India and central Africa are more than 9,000 km off.
+- **The break-up.** Australia and Antarctica ride with North America's core from 930 to 780. By 750 Australia has gone from 3,570 km to 6,580 km from the middle of that core, and Antarctica from 4,080 to 5,760. Northern Europe, Amazonia, West Africa and southern Africa have not moved against it. Siberia has, from 790 on, but nearer by 1,400 km and not away, so the step says Australia and Antarctica "pull away" and does not say "first".
+- **Gondwana.** Amazonia and West Africa are 7,800 km apart at 600 million years ago and 1,990 km from 520 on. From 500 to 250 no southern core moves against another.
+- **The ocean that closed.** North America's core and northern Europe's ride together until 600, and are twice as far apart by 500. Scotland and Stockholm are 6,480 km apart at 500 and 1,310 km from 420 on, as they are today.
+- **Africa's arrival.** New York and Casablanca are 8,300 km apart at 500, 4,800 at 400, and 1,590 from 300 on.
+- **Pangaea.** By 250 the cores of north and south all ride together, and Siberia is as near northern Europe as it is today.
+
+### Where the sources differ
+
+- **When Rodinia came apart.** Li and others have rifting from about 825 million years ago and the first break along North America's western side "possibly as early as 750". On this globe Australia and Antarctica begin to leave at about 770. The step says "about 750" and "starts".
+- **Snowball Earth came twice.** Hoffman and others date one glaciation from about 717 to 659 million years ago and a second, shorter one that ended about 635. The step stands at 700, inside the first, and tells of one.
+- **When Gondwana was whole.** The ConnectSci piece has it coming together from 750 to 550. On this globe its last joins are between 550 and 520, so the step says "by 500".
+- **When Pangaea was made.** The same piece puts the merger at about 335 million years ago, the National Park Service has the continents colliding 300 million years ago, and the U.S. Geological Survey has Africa meeting North America around 270. On this globe New York and Casablanca stop closing at 300. The step says "about 300".
+- **How many supercontinents.** "At least the fourth in 2 billion years" is the count in the ConnectSci piece, whose subject is that Gondwana should be counted at all. Counts differ with the definition.
+- **How high the Appalachians were.** The Park Service says probably as high as the ranges from the Himalaya to the Alps today. The step takes the lower end.
+
+### Decided on the way
+
+- **It runs forward and stops at Pangaea.** The first story starts there, so the two read as one. And a story about the making of a supercontinent ends well on the button that leads to the four scenarios for the next.
+- **Plain names.** "The core of North America" and "northern Europe", not Laurentia and Baltica. Rodinia, Gondwana and Pangaea are the only names a visitor has to carry.
+- **No older supercontinents.** The globe goes back a billion years, and the ones before Rodinia are older than that.
+- **No Cambrian explosion.** Step 5 is where the maps begin and where animal life takes off, and it only has room for one of them. The globe is about the land.
+
+### What was checked
+
+- **Tests.** 241 in all. Two are new, in `site/tests/stories.test.js`. One holds the story's shape: forward from the start of the globe's record, ending at Pangaea where the first story begins, with each of its four oldest steps saying what the globe is and is not showing. The other reads each step against the plate model, as set out under "Held to the data".
+- **All eight passes**, run on the finished build, each passed.
+- **The device pass.** 712 views on 38 screens, and all fit. That is 20 more than before: one more written story walked on each of the 20 phones, every step measured. The record is the same as before on every screen but for that count.
+- **Access**: 33 views audited, none with violations. The lowest contrast is 4.71 to 1.
+- **Speed**: the first visit is 2.18 MB against a budget of 2.5, and the page can be used in about 2.3 seconds on a good mobile connection. The story adds no file.
+- **By hand, on three phone sizes and a computer size**: the eight steps read with their sources and each fits its card. A picture of every step was looked at, and for step 3 the globe was tried facing three ways before the one that shows the ocean opening between North America's core and Australia was kept. The last button was pressed with motion and without it: both arrive at the fork with the notice asking for a scenario.
+- **On the preview Cloudflare builds for the branch**: the eight steps and their sources, with no errors on the page.
+
+### What was not
+
+- **A geoscientist's reading.** The story adds eight sentences that none has read, and four of them are about a time where published models differ most.
+- **Real devices**, beyond Chris trying the story on the preview.

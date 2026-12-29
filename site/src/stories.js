@@ -43,6 +43,10 @@ const MIT_INDIA = ['MIT News', 'https://news.mit.edu/2015/india-drift-eurasia-05
 const MENG_2012 = ['Meng and others, 2012', 'https://doi.org/10.1038/srep00925'];
 // the same page the named moment "India runs into Asia" rests on (moments.js)
 const GEOLSOC_HIMALAYA = ['The Geological Society', 'https://geolsoc.org.uk/Plate-Tectonics/Chap3-Plate-Margins/Convergent/Continental-Collision'];
+// Rodinia: gathered around the core of North America, whole for about 150 million years, and breaking first along that core's western side
+const LI_2008 = ['Li and others, 2008', 'https://doi.org/10.1016/j.precamres.2007.04.021'];
+// the same page the named moment "Gondwana" rests on (moments.js): its share of the world's land, and how many supercontinents there have been
+const CONNECTSCI_GONDWANA = ['ConnectSci', 'https://connectsci.au/news/news-parent/10084/Gondwana-was-a-supercontinent-after-all'];
 
 export const STORIES = [
   {
@@ -339,6 +343,58 @@ export const STORIES = [
     // The other written stories end by going on to the fork. This one does not: the scenarios say where the land
     // may go and nothing about ice, and a button offering what comes next would seem to promise that.
     after: { label: 'Done', moment: 'today' },
+  },
+  {
+    // The first four steps are older than any map the globe has, and it draws only the old cores of the
+    // continents there, where one plate model puts them. Published models differ this far back, most of all
+    // about which continent lay off North America's western side in Rodinia. So the story says "on this globe"
+    // where it names one, and tells what the ice of Snowball Earth did without pretending the globe shows it.
+    key: 'before-pangaea',
+    title: 'Before Pangaea',
+    lead: 'Rodinia, Gondwana, and how Pangaea was put together.',
+    steps: [
+      {
+        age: 1000, at: [-95, 55],
+        text: 'Start a billion years ago, as far back as this globe goes. No map is this old. It draws the continents’ old cores, as one model has them.',
+        from: ['Cao and others, 2024', 'https://doi.org/10.1016/j.gsf.2024.101922'],
+      },
+      {
+        age: 900, at: [-95, 55],
+        text: 'By 900 million years ago many of them have gathered around the core of North America: a supercontinent, Rodinia. It lasts 150 million years.',
+        from: LI_2008,
+      },
+      {
+        age: 750, look: [100, 8],
+        text: 'About 750 million years ago Rodinia starts to break up along North America’s western side. On this globe Australia and Antarctica pull away.',
+        from: LI_2008,
+      },
+      {
+        age: 700, at: [-95, 55],
+        text: 'About 700 million years ago ice reaches the sea even at the equator: Snowball Earth. No map is this old, so the globe draws none of it.',
+        from: ['Hoffman and others, 2017', 'https://doi.org/10.1126/sciadv.1600983'],
+      },
+      {
+        age: 500, at: [25, -28],
+        text: 'The maps begin 540 million years ago. By 500 the southern cores are one continent, Gondwana, which holds most of the world’s land.',
+        from: CONNECTSCI_GONDWANA,
+      },
+      {
+        age: 420, at: [-4.2, 57.5],
+        text: 'An ocean closes. By 420 million years ago North America and northern Europe have met, raising mountains from Scandinavia through Scotland.',
+        from: ['The Geological Society', 'https://www.geolsoc.org.uk/Plate-Tectonics/Chap4-Plate-Tectonics-of-the-UK/Caledonian-Orogeney'],
+      },
+      {
+        age: 300, at: [-78, 38],
+        text: 'Then Gondwana arrives. About 300 million years ago Africa meets North America, and the Appalachians rise, probably as high as today’s Alps.',
+        from: ['National Park Service', 'https://www.nps.gov/subjects/geology/plate-tectonics-collisional-mountain-ranges.htm'],
+      },
+      {
+        age: 250, at: [-8, 28],
+        text: 'By 250 million years ago nearly all the land is one continent, Pangaea. It is at least the fourth supercontinent in 2 billion years.',
+        from: CONNECTSCI_GONDWANA,
+      },
+    ],
+    after: { label: 'See what may come next', moment: 'fork' },
   },
 ];
 
