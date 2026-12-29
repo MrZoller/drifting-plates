@@ -13,7 +13,7 @@
     {
      "file": "frame.json",
      "bytes": 14127,
-     "on the wire": 4104,
+     "on the wire": 4078,
      "wrapped in": "zstd",
      "type": "application/json",
      "as the manifest describes": true
@@ -29,7 +29,7 @@
     {
      "file": "future.json",
      "bytes": 53327,
-     "on the wire": 8164,
+     "on the wire": 8144,
      "wrapped in": "zstd",
      "type": "application/json",
      "as the manifest describes": true
@@ -45,7 +45,7 @@
     {
      "file": "mesh.json",
      "bytes": 12815,
-     "on the wire": 2927,
+     "on the wire": 2954,
      "wrapped in": "zstd",
      "type": "application/json",
      "as the manifest describes": true
@@ -149,7 +149,7 @@
     {
      "file": "places-1.json",
      "bytes": 319815,
-     "on the wire": 137399,
+     "on the wire": 137379,
      "wrapped in": "zstd",
      "type": "application/json",
      "as the manifest describes": true
@@ -157,7 +157,7 @@
     {
      "file": "places-2.json",
      "bytes": 1235007,
-     "on the wire": 512606,
+     "on the wire": 512600,
      "wrapped in": "zstd",
      "type": "application/json",
      "as the manifest describes": true
@@ -225,7 +225,7 @@
   "what a browser may keep": {
    "rows": [
     {
-     "address": "assets/main-BylQ1boU.js",
+     "address": "assets/main-BYpJKeT2.css",
      "status": 200,
      "header": "public, max-age=31536000, immutable",
      "seconds": 31536000,
@@ -234,7 +234,7 @@
      "right": true
     },
     {
-     "address": "assets/main-p7SIh4pZ.css",
+     "address": "assets/main-ZiironPh.js",
      "status": 200,
      "header": "public, max-age=31536000, immutable",
      "seconds": 31536000,
@@ -243,7 +243,7 @@
      "right": true
     },
     {
-     "address": "assets/manifest-Dx3DBvZk.js",
+     "address": "assets/manifest-D9txodQ-.js",
      "status": 200,
      "header": "public, max-age=31536000, immutable",
      "seconds": 31536000,
@@ -694,7 +694,7 @@
      "lacks": []
     },
     {
-     "address": "assets/main-BylQ1boU.js",
+     "address": "assets/main-BYpJKeT2.css",
      "lacks": []
     },
     {
@@ -730,7 +730,7 @@
      "x-robots-tag": null
     },
     {
-     "address": "assets/main-BylQ1boU.js",
+     "address": "assets/main-BYpJKeT2.css",
      "x-robots-tag": null
     },
     {
