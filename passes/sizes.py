@@ -26,7 +26,7 @@ import sys
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
-from common import RESULTS, SOFTWARE, build_site, ready, serve, write_json  # noqa: E402
+from common import RESULTS, SITE, SOFTWARE, build_site, ready, serve, write_json  # noqa: E402
 
 GLOBE_AT_LEAST = 170
 ONE_SCREEN_FROM = (360, 600)         # an upright phone at least this wide and tall shows every view in one screen
@@ -439,6 +439,8 @@ def place_story(browser, base, screens=None):
 
 WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
 SHEET_ROWS = "[...document.querySelectorAll('#moment-list .story-row')].map((r) => r.textContent)"
+# how many written stories the site has: the list shows that many rows, and one more for a pinned place's own
+WRITTEN = len(re.findall(r"\n    key: '", (SITE / 'src' / 'stories.js').read_text(encoding='utf-8')))
 
 
 def place_story_elsewhere(browser, base):
@@ -512,7 +514,7 @@ def place_story_elsewhere(browser, base):
     page.wait_for_timeout(500)
     from_row = page.evaluate(STEP)
     out['the row in the list'] = {'rows': [text[:60] for text in listed], 'starts': [from_row['key'], from_row['count']],
-                                  'passed': len(listed) == 5 and listed[0] == 'Lagos through timeA story in seven steps. Where it has been, written from its own record.' and from_row['key'] == 'place' and from_row['count'] == 'Step 1 of 7'}
+                                  'passed': WRITTEN >= 4 and len(listed) == WRITTEN + 1 and listed[0] == 'Lagos through timeA story in seven steps. Where it has been, written from its own record.' and from_row['key'] == 'place' and from_row['count'] == 'Step 1 of 7'}
     # Another pin dropped while the story runs: the card says the step has been left, the way back puts the place
     # back as it was, and the story's end leaves it pinned.
     for _ in range(6):
@@ -558,7 +560,7 @@ def place_story_elsewhere(browser, base):
     restored = page.evaluate(STEP)
     name = page.evaluate(NAME)
     out['a written story over the pin'] = {'its pin': texas['pin'], 'rows during it': len(during), 'after': [restored['face'], restored['pin']], 'the name is the way in again': name['offered'] and name['says'],
-                                           'passed': texas['key'] == 'texas-sea' and texas['pin'] == 'San Antonio' and len(during) == 4 and restored['face'] == 'pinned' and restored['pin'] == 'Lagos'
+                                           'passed': texas['key'] == 'texas-sea' and texas['pin'] == 'San Antonio' and len(during) == WRITTEN and restored['face'] == 'pinned' and restored['pin'] == 'Lagos'
                                            and name['offered'] and name['book'] is not None and name['says'] == 'Lagos: its story, in seven steps'}
     # a place whose record is too short: a plain name, and no row
     page.goto('about:blank')
@@ -579,7 +581,7 @@ def place_story_elsewhere(browser, base):
     out['a place with too short a record'] = {'the ground goes back': round(until), 'offered': none['offered'], 'can take focus': none['can_take_focus'], 'book': none['book'], 'underline': none['underline'], 'rows': len(rows),
                                               'a press on the name': pressed['face'],
                                               'passed': not none['offered'] and not none['can_take_focus'] and none['book'] is None and none['underline'] == 'none' and none['says'] is None
-                                              and len(rows) == 4 and until < 50 and pressed['face'] == 'pinned'}
+                                              and len(rows) == WRITTEN and until < 50 and pressed['face'] == 'pinned'}
     # a pin placed by device location has its story too, and the place is in no address while it runs
     page.goto('about:blank')
     page.goto(base)

@@ -21,9 +21,11 @@ export const MOMENTS = [
   },
   {
     key: 'india', age: 45, name: 'India runs into Asia',
-    line: 'India has crossed an ocean and run into Asia. The Himalaya rise where the two meet.',
+    // the globe shows open water between them here: the part of India that arrived first has not survived
+    // to be drawn (stories.js, "India's run into Asia")
+    line: 'India has crossed an ocean, and its leading edge has run into Asia. That edge is gone now, so a gap still shows here.',
     at: [80, 25],
-    more: ['U.S. Geological Survey', 'https://pubs.usgs.gov/gip/dynamic/himalaya.html'],
+    more: ['The Geological Society', 'https://geolsoc.org.uk/Plate-Tectonics/Chap3-Plate-Margins/Convergent/Continental-Collision'],
   },
   {
     key: 'impact', age: 66, name: 'The dinosaurs’ last day',

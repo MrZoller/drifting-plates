@@ -14,6 +14,8 @@ import { loadMesh } from '../src/geo/mesh.js';
 import { bundleBytes } from '../checks/bundle.mjs';
 import { crustToday, makePin, pinPosition } from '../src/pin.js';
 import { DEEP, ICE, LAND, NONE, SHALLOW, SHORE, Sea, readingAt, spans, unpack } from '../src/sea.js';
+import { travelAt, travelOf } from '../src/travel.js';
+import { loadFrame } from '../src/geo/frame.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const bundle = path.join(here, '..', 'public', 'data', 'v1');
@@ -232,6 +234,91 @@ test('each step of Four futures is true of where the scenarios put the continent
   for (const place of [sydney, [-77, -12], [-70.6, -33.4], [115.86, -31.95]]) assert.ok(lat('amasia', place, 200) > 35, 'the southern continents have gone north');
   for (const place of [newYork, tokyo, [10.75, 59.9], [-97.1, 49.9]]) assert.ok(lat('amasia', place, 200) > 35);
   assert.ok(lat('amasia', vostok, 200) < -70, 'all but Antarctica');
+});
+
+test('India’s run into Asia runs forward in time, ends today, and follows a pin in the middle of India', () => {
+  const story = storyNamed('india');
+  const ages = story.steps.map((s) => s.age);
+  assert.deepEqual(ages, [...ages].sort((a, b) => b - a), 'no step is earlier than the one before');
+  assert.equal(ages[0], 140);
+  assert.deepEqual(ages.slice(-2), [0, 0], 'it ends today, with a last look at Everest');
+  assert.equal(story.pin.name, 'Nagpur');
+  assert.match(story.steps[0].text, /The pin is Nagpur, in the middle of India\.$/, 'the first step says what the pin is');
+  assert.equal(story.after.moment, 'fork');
+  // The collision is told where the sources put it, and the gap the globe shows then is owned up to in the
+  // same step: here, at the named moment, and in the story that passes it.
+  const [, , , , meets] = story.steps;
+  assert.equal(meets.age, 50);
+  assert.match(meets.text, /leading edge reaches Asia.*That edge is gone now, which is why a gap still shows here\.$/);
+  const moment = MOMENTS.find((m) => m.key === 'india');
+  assert.match(moment.line, /its leading edge has run into Asia\. That edge is gone now, so a gap still shows here\.$/);
+  const passing = storyNamed('pangaea').steps.find((s) => s.age === moment.age);
+  assert.match(passing.text, /its leading edge has hit Asia\. That edge is gone now, so a gap still shows\.$/);
+  // those two rest on one page, which says both things: the collision began 50 million years ago, and India's edge was lost in it
+  assert.deepEqual(passing.from, moment.more);
+  assert.deepEqual(story.steps.at(-2).from, moment.more);
+});
+
+test('each step of India’s run into Asia is true of what this globe draws at that age', { skip }, () => {
+  const read = (name) => bundleBytes(path.join(bundle, name));
+  const json = (name) => JSON.parse(fs.readFileSync(path.join(bundle, name), 'utf8'));
+  const mesh = loadMesh(json('mesh.json'), read('mesh.bin'));
+  const motion = loadMotion(json('motion.json'), read('motion.bin'));
+  const frame = loadFrame(json('frame.json'));
+  const pinOf = ([lon, lat]) => makePin(motion, crustToday(mesh, motion, lonLatToVec(lon, lat)));
+  const then = (place, age) => pinPosition(motion, pinOf(place), age);
+  const km = (a, b, age) => kmBetween(then(a, age), then(b, age));
+  const story = storyNamed('india');
+  const [gondwana, leaves, alone, races, meets, pressed, today, everest] = story.steps;
+  const nagpur = story.pin.at;
+  const latOf = (age) => vecToLonLat(then(nagpur, age))[1];
+  const pin = pinOf(nagpur);
+  const travel = travelOf(motion, frame, pin);
+  const speed = (age) => travelAt(travel, pin, age).cm;
+
+  // every step has ground to turn the globe to, and the story is told on the plain globe
+  for (const [i, s] of story.steps.entries()) assert.ok(then(s.at ?? nagpur, s.age), `step ${i + 1}: the place it faces exists then`);
+  assert.ok(story.steps.every((s) => !s.plates));
+  assert.ok(pin.until >= gondwana.age, 'the pin can be followed back to the start');
+
+  // 1. far to the south, a piece of Gondwana: against Antarctica and Madagascar
+  const chennai = [80.27, 13.08];
+  const enderby = [50, -67];          // the coast of Antarctica that India's east coast fits against
+  const mangalore = [74.85, 12.9];
+  const toamasina = [49.4, -18.15];   // Madagascar's east coast
+  assert.ok(latOf(gondwana.age) < -40, `Nagpur is at ${latOf(gondwana.age).toFixed(0)}°`);
+  assert.ok(km(chennai, enderby, gondwana.age) < 500 && km(mangalore, toamasina, gondwana.age) < 300, 'joined to Antarctica and to Madagascar');
+  // 2. it has broken away from Antarctica, with Madagascar still at its side, and moves about 5 centimeters a year
+  assert.ok(km(chennai, enderby, leaves.age) > km(chennai, enderby, gondwana.age) + 300, 'a gap has opened to Antarctica');
+  assert.ok(km(mangalore, toamasina, leaves.age) < 300, 'Madagascar has come along');
+  assert.ok(latOf(leaves.age) > latOf(gondwana.age), 'and it has started north');
+  assert.ok(Math.abs(speed(leaves.age) - 5) <= 1.5, `${speed(leaves.age).toFixed(1)} cm a year`);
+  assert.match(leaves.text, /about 5 centimeters a year/);
+  // 3. Madagascar is parting, and a wide ocean lies between India and Asia
+  const thimphu = [89.64, 27.47];     // on India's northern edge today
+  const lhasa = [91.11, 29.65];       // on Asia's southern edge today, 280 km away
+  assert.ok(km(mangalore, toamasina, alone.age) > km(mangalore, toamasina, 100) + 200, 'India and Madagascar have come apart');
+  assert.ok(km(mangalore, toamasina, races.age) > 900, 'and by the next step are far apart');
+  assert.ok(km(thimphu, lhasa, alone.age) > 5000, 'an ocean lies between India and Asia');
+  // 4. about 15 centimeters a year, and far faster than before or since
+  assert.ok(Math.abs(speed(races.age) - 15) <= 2.5, `${speed(races.age).toFixed(1)} cm a year`);
+  assert.ok(speed(races.age) > 2.5 * speed(leaves.age) && speed(races.age) > 2.5 * speed(0));
+  assert.match(races.text, /about 15 centimeters a year/);
+  // 5. India slows: within 5 million years of this step it is moving half as fast. And a gap still shows:
+  // the two edges that touch today are some 1,700 km farther apart than they are now.
+  assert.ok(speed(meets.age - 5) < 0.55 * speed(meets.age), `from ${speed(meets.age).toFixed(1)} to ${speed(meets.age - 5).toFixed(1)} cm a year`);
+  const gap = (age) => km(thimphu, lhasa, age) - km(thimphu, lhasa, 0);
+  assert.ok(gap(meets.age) > 1500 && gap(meets.age) < 2000, `${Math.round(gap(meets.age))} km of gap`);
+  // 6. by 30 million years ago half of that gap has closed, and what the globe draws of the two is in touch
+  assert.ok(gap(pressed.age) < 0.55 * gap(meets.age), `${Math.round(gap(pressed.age))} km left`);
+  // 7. it has not stopped: still about 5 centimeters a year, and it has kept that pace since it slowed
+  assert.ok(Math.abs(speed(0) - 5) <= 1, `${speed(0).toFixed(1)} cm a year today`);
+  for (const age of [10, 20, 30, 40]) assert.ok(Math.abs(speed(age) - 5) <= 1, `${speed(age).toFixed(1)} cm a year, ${age} million years ago`);
+  assert.match(today.text, /about 5 centimeters a year/);
+  assert.ok(latOf(0) - latOf(gondwana.age) > 60, 'Nagpur has come more than 60 degrees north');
+  // 8. the last step looks at Everest, which stands on India's plate
+  assert.deepEqual(everest.at, [86.925, 27.988]);
+  assert.equal(pinOf(everest.at).plateId, pinOf([85.32, 27.71]).plateId);
 });
 
 test('each step of A sea across Texas is true of the sea history this site holds for San Antonio', { skip }, async () => {

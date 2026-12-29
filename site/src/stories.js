@@ -36,6 +36,12 @@ const FUTURES_SUMMARY = ['Green, Davies and Duarte, 2018', 'https://www.weforum.
 const FUTURES_PAPER = ['Davies, Green and Duarte, 2018', 'https://doi.org/10.1016/j.gloplacha.2018.07.015'];
 // written from the Bureau of Economic Geology's account of the state's rocks
 const TEXAS_ALMANAC = ['Texas Almanac', 'https://www.texasalmanac.com/articles/geology-of-texas'];
+// India's run north, for general readers: when it left Gondwana, how fast it went and when it met Asia
+const MIT_INDIA = ['MIT News', 'https://news.mit.edu/2015/india-drift-eurasia-0504'];
+// the collision at about 50 million years ago, the slowing after it, and the part of India lost under Asia since
+const MENG_2012 = ['Meng and others, 2012', 'https://doi.org/10.1038/srep00925'];
+// the same page the named moment "India runs into Asia" rests on (moments.js)
+const GEOLSOC_HIMALAYA = ['The Geological Society', 'https://geolsoc.org.uk/Plate-Tectonics/Chap3-Plate-Margins/Convergent/Continental-Collision'];
 
 export const STORIES = [
   {
@@ -70,8 +76,8 @@ export const STORIES = [
       },
       {
         age: 45, at: [80, 25],
-        text: 'Far to the east, India has crossed the Tethys Sea and run into Asia. The Himalaya rise where the two meet.',
-        from: ['U.S. Geological Survey', 'https://pubs.usgs.gov/gip/dynamic/himalaya.html'],
+        text: 'Far to the east, India has crossed the Tethys Sea and its leading edge has hit Asia. That edge is gone now, so a gap still shows.',
+        from: GEOLSOC_HIMALAYA,
       },
       {
         age: 34, at: [147.3, -42.9],
@@ -223,6 +229,59 @@ export const STORIES = [
         age: 0,
         text: 'The shore still moves: it reached today’s line only about 3,000 years ago. Whether the sea returns, no scenario on this globe can say.',
         from: TEXAS_ALMANAC,
+      },
+    ],
+    after: { label: 'See what may come next', moment: 'fork' },
+  },
+  {
+    // India's leading edge met Asia about 50 million years ago, and this globe shows open water between
+    // them then. Both are right. The globe can only draw ground that still exists, and the part of
+    // India that arrived first does not: it has gone under Asia or been crumpled into the Himalaya.
+    // The story says so at the step where it shows, and does not move the collision to suit the picture.
+    key: 'india',
+    title: 'India’s run into Asia',
+    lead: 'A continent crosses an ocean and raises the Himalaya.',
+    pin: { name: 'Nagpur', context: 'India', at: [79.09, 21.15] },
+    steps: [
+      {
+        age: 140,
+        text: 'Start 140 million years ago. India is far to the south, a piece of the great continent Gondwana. The pin is Nagpur, in the middle of India.',
+        from: MIT_INDIA,
+      },
+      {
+        age: 120,
+        text: 'About 120 million years ago India breaks away from Antarctica and starts north. It is slow at first: about 5 centimeters a year.',
+        from: MIT_INDIA,
+      },
+      {
+        age: 85,
+        text: 'About 88 million years ago India parts from Madagascar too. From here it travels alone, with an ocean between it and Asia.',
+        from: ['Storey and others, 1995', 'https://eprints.soton.ac.uk/52426/'],
+      },
+      {
+        age: 66,
+        text: 'Then India speeds up, to about 15 centimeters a year: twice as fast as any plate moves today. Geologists have long asked why.',
+        from: MIT_INDIA,
+      },
+      {
+        age: 50, at: [85.32, 27.71],
+        text: 'About 50 million years ago India’s leading edge reaches Asia, and India slows. That edge is gone now, which is why a gap still shows here.',
+        from: MENG_2012,
+      },
+      {
+        age: 30, at: [85.32, 27.71],
+        text: 'By about 30 million years ago the lost edge has gone down under Asia, and the India we know today is pressed hard against it.',
+        from: MENG_2012,
+      },
+      {
+        age: 0, at: [85.32, 27.71],
+        text: 'India has not stopped. It still moves north about 5 centimeters a year, and the crust caught between has piled up into the Himalaya.',
+        from: GEOLSOC_HIMALAYA,
+      },
+      {
+        age: 0, at: [86.925, 27.988],
+        text: 'The top of Everest is the proof: gray limestone with sea shells in it, laid down off India’s northern shore 470 million years ago.',
+        from: ['Montana State University', 'https://montana.edu/everest/facts/summit-limestone.html'],
       },
     ],
     after: { label: 'See what may come next', moment: 'fork' },
