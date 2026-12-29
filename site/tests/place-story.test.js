@@ -5,7 +5,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FEWEST, MANTLE, MAPS, MODEL, MOST, ROOM, ROOM_TWO, placeFacts, placeStory } from '../src/place-story.js';
+import { ELSEWHERE, FEWEST, MANTLE, MAPS, MODEL, MOST, ROOM, ROOM_TWO, SPARSE, placeFacts, placeStory } from '../src/place-story.js';
+import { STORIES } from '../src/stories.js';
+import { LIMITS } from '../src/limits.js';
+import { MEASURED } from '../src/travel.js';
 import { MOMENTS } from '../src/moments.js';
 import { DEEP, ICE, LAND, SHALLOW, SHORE, Sea } from '../src/sea.js';
 import { Places } from '../src/places.js';
@@ -231,7 +234,10 @@ test('a place whose record is short has no story, and one with three things to s
   sound(havana, 'Havana');
 });
 
-test('on the real data: every place "Pick one for me" can draw gets a sound story or none, and what a step says is what the data holds', { skip }, () => {
+// How many of the larger listed places have a story, for the page that says so. Filled in by the test below.
+const told = { stories: 0, none: 0, steps: 0 };
+
+test('on the real data: every one of the larger listed places gets a sound story or none, and what a step says is what the data holds', { skip }, () => {
   const data = loadBundle(bundle);
   const sea = new Sea('').use(JSON.parse(fs.readFileSync(path.join(bundle, 'sea.json'), 'utf8')), new Uint8Array(bundleBytes(path.join(bundle, 'sea.bin'))));
   const list = JSON.parse(fs.readFileSync(path.join(bundle, 'places-1.json'), 'utf8'));
@@ -247,9 +253,8 @@ test('on the real data: every place "Pick one for me" can draw gets a sound stor
     const m = text.match(/about (\d+)° (north|south) of the equator/);
     return m ? Number(m[1]) * (m[2] === 'north' ? 1 : -1) : null;
   };
-  const told = { stories: 0, none: 0, steps: 0 };
   const named = {};
-  for (const row of places.rows.filter((r) => r.draw)) {
+  for (const row of places.rows) {
     const pin = pinAt(data, row.lon, row.lat);
     const travel = travelOf(data.motion, data.frame, pin);
     const lats = pin.trail.map((v) => vecToLonLat(v)[1]);
@@ -260,7 +265,7 @@ test('on the real data: every place "Pick one for me" can draw gets a sound stor
       continue;
     }
     told.stories += 1;
-    named[row.name] = story;
+    named[row.name] ??= story;
     sound(story, row.name);
     for (const step of story.steps) {
       told.steps += 1;
@@ -287,9 +292,53 @@ test('on the real data: every place "Pick one for me" can draw gets a sound stor
     }
   }
   // most places have a story, and most stories are full ones
+  assert.ok(told.stories + told.none > 6000);
   assert.ok(told.stories / (told.stories + told.none) > 0.9, `${told.stories} of ${told.stories + told.none} places have a story`);
   assert.ok(told.steps / told.stories > 6, `${(told.steps / told.stories).toFixed(1)} steps a story`);
   // and two that are worth the telling
   assert.equal(named.Lagos.steps.find((s) => s.kind === 'south').text, '425 million years ago Lagos is about 87° south of the equator, inside today’s Antarctic Circle. On this globe it is never farther south.');
   assert.equal(named.Kinshasa.steps.find((s) => s.kind === 'south').text, '381 million years ago Kinshasa is at the South Pole.');
+});
+
+test('the methods page and the list of limits say how a story is written, with the numbers the code uses', { skip }, () => {
+  const read = (file) => fs.readFileSync(path.join(here, '..', file), 'utf8');
+  const said = /<h3 id="place-story">How a place’s own story is written<\/h3>\s*<p>(.*?)<\/p>/s.exec(read('methods.html'))[1];
+  const count = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
+  assert.ok(said.includes(`between ${count[FEWEST]} and ${count[MOST]} steps`));
+  assert.ok(said.includes(`at least ${ELSEWHERE}° from its latitude today`));
+  assert.ok(said.includes(`in the last ${SPARSE} million years`));
+  assert.ok(said.includes('by a person or by an AI') && said.includes('filled in on your device') && said.includes('Each step names the source'));
+  assert.ok(said.includes('An ice sheet is given no latitude'));
+  // "about one place in twenty has no story": of the larger listed places, as the test above counted them
+  const share = told.none / (told.stories + told.none);
+  assert.ok(share >= 0.035 && share < 0.075, `${(share * 100).toFixed(1)}% have no story`);
+  assert.ok(said.includes('About one place in twenty has no story'));
+  const limit = LIMITS.find((text) => text.startsWith('A place\'s own story'));
+  assert.ok(limit.includes(`before ${SPARSE} million years ago`) && limit.includes(`for the last ${MEASURED} million years`) && limit.includes('has none'));
+  // the page adds no source of its own: every page a step can name is one the site already cites
+  const cited = `${read('methods.html')} ${JSON.stringify(MOMENTS)} ${JSON.stringify(STORIES)}`;
+  for (const [, page] of [MODEL, MAPS, MANTLE]) assert.ok(cited.includes(page) || cited.includes(page.replace('https://doi.org/10.5281/zenodo.', 'https://zenodo.org/records/')), page);
+});
+
+test('the card and the player are set up for it: the name is a run of text that becomes a button, with a book after it, and a step can name two sources', () => {
+  const read = (file) => fs.readFileSync(path.join(here, '..', file), 'utf8');
+  const page = read('index.html');
+  // The span around the name is plain in the page as it is served. The book is tied to the name by a space
+  // that cannot break, and is not read out: the button's own name says what it does.
+  const head = /<h2 class="pin-name"><span class="name-link" id="pin-story"><span id="pin-name"><\/span><span class="story-mark" aria-hidden="true">&nbsp;<svg viewBox="0 0 16 16"><path d="[^"]+"\/><\/svg><\/span><\/span> <span class="pin-where" id="pin-where"><\/span><\/h2>/;
+  assert.match(page, head);
+  const styles = read('src/styles.css');
+  const rule = /\.name-link\[role='button'\] \{([^}]*)\}/.exec(styles)[1];
+  assert.ok(!/display|font-size|font-weight|line-height|border/.test(rule), 'it is laid out as the name was');
+  assert.match(rule, /margin: 0 -4px; padding: 11px 4px;/, 'room to press, taken from nothing');
+  assert.match(styles, /\.name-link\[role='button'\] #pin-name \{ text-decoration: underline;/);
+  assert.ok(styles.includes('.story-mark { display: none; }') && styles.includes(".name-link[role='button'] .story-mark { display: inline; }"), 'the book shows only where there is a story');
+  assert.match(styles, /\.story-mark svg \{ width: 14px; height: 14px;[^}]*stroke: currentColor;/);
+  assert.ok(!/\.name-link[^{]*\{[^}]*display: inline-block/.test(styles), 'nothing that would make the name one box');
+  const main = read('src/main.js');
+  assert.ok(main.includes("link.setAttribute('role', 'button');") && main.includes("for (const name of ['role', 'tabindex', 'aria-label', 'title']) link.removeAttribute(name);"));
+  assert.ok(main.includes("sources.length > 1 ? 'Sources: ' : 'Source: '"));
+  assert.ok(main.includes("if (!pin || !sea.ready || !mantle.frame) return null;"), 'no story is offered before the whole record is in');
+  // a written story's steps and a place's own are held to the same room
+  assert.match(read('tests/stories.test.js'), new RegExp(`step\\.text\\.length <= ${ROOM} `));
 });

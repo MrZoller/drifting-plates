@@ -1119,17 +1119,22 @@ function storyOf(pin) {
   return story && { ...story, pin: { name: pin.name, context: pin.context ?? '', at: [pin.lon, pin.lat] }, of: pin };
 }
 
-// Offers the pinned place's story, where it has one: the place's name on the card becomes the way in. The name
-// is the same element either way, inside the button or without it, so nothing on the card moves. Asked again
-// whenever the pin changes, or what is known of it does.
+// Offers the pinned place's story, where it has one: the place's name on the card becomes the way in, with
+// a small open book after it. The span around the name is always there. It is a button, to the keyboard, to
+// a screen reader and to the eye, only while there is a story to start (styles.css). Asked again whenever
+// the pin changes, or what is known of it does.
 function offerStory() {
   const story = storyOf(ownPin());
-  el.pinStory.hidden = !story;
-  if (!story) return el.pinStory.after(el.pinName);
-  el.pinStory.append(el.pinName);
+  const link = el.pinStory;
+  if (!story) {
+    for (const name of ['role', 'tabindex', 'aria-label', 'title']) link.removeAttribute(name);
+    return;
+  }
+  link.setAttribute('role', 'button');
+  link.tabIndex = 0;
   // the name starts with the words on show, and then says what pressing them does
-  el.pinStory.setAttribute('aria-label', `${state.pin.name}: its story, in ${stepsOf(story)}`);
-  el.pinStory.title = `Its story, in ${stepsOf(story)}`;
+  link.setAttribute('aria-label', `${state.pin.name}: its story, in ${stepsOf(story)}`);
+  link.title = `Its story, in ${stepsOf(story)}`;
 }
 
 function startPlaceStory() {
@@ -1900,7 +1905,18 @@ function bindUi() {
   el.storyNext.addEventListener('click', storyNext);
   el.storyReturn.addEventListener('click', () => goToStep(state.story.index));
   $('story-leave').addEventListener('click', leaveStory);
+  // The place's name as the way in to its story is a span, so that it wraps as the name did (styles.css). It
+  // answers to the keys a button answers to: Enter as it goes down, Space as it comes up. With no story to
+  // start it is not a button, cannot take the focus, and a press on it does nothing.
   el.pinStory.addEventListener('click', startPlaceStory);
+  el.pinStory.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    // Space would scroll the page. Enter would press again: the story takes the focus to its Next button as
+    // it starts, and the rest of the same key press would land there and skip the first step.
+    e.preventDefault();
+    if (e.key === 'Enter') startPlaceStory();
+  });
+  el.pinStory.addEventListener('keyup', (e) => { if (e.key === ' ') startPlaceStory(); });
 
   // The moments sheet: a row for each story, then one for each named moment, from just ahead of today back into the past.
   const rows = new Map();

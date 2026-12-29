@@ -61,16 +61,34 @@ def search(page):
     page.wait_for_timeout(900)
 
 
+def offered(page):
+    # a pinned place's name becomes the way in to its own story once its record is in
+    page.wait_for_function("document.getElementById('pin-story').getAttribute('role') === 'button'", timeout=20000)
+    page.wait_for_timeout(300)
+
+
+def own_story(page):
+    # the place's own story, at its Pangaea step: the one whose line names two sources
+    offered(page)
+    page.click('#pin-story')
+    for _ in range(12):
+        page.wait_for_timeout(400)
+        if page.evaluate("document.querySelectorAll('#story-from a').length") == 2 or not page.is_enabled('#story-next'):
+            break
+        page.click('#story-next')
+
+
 # name, address, what to do once the page is ready
 VIEWS = [
     ('on arrival', '', None),
-    ('a place pinned today', f'#{PIN}', None),
+    ('a place pinned today', f'#{PIN}', offered),
     ('the past with a pin', f'#t=90&{PIN}', None),
     ('the plates view', '#t=90', press('#plates')),
     ('the period note open', '#t=90', press('#period-button')),
     ('the fork', '#t=-25', None),
     ('a scenario with a pin', f'#t=-200&s=aurica&{PIN}', None),
     ('a story step', '', story),
+    ('a step of a place’s own story', f'#{PIN}', own_story),
     ('the list of matches', '', search),
     ('the Sources sheet', '', press('#open-sources')),
     ('the moments sheet', '', press('#open-moments')),

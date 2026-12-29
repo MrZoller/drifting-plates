@@ -265,15 +265,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pin-head .link { min-height: 40px; font-size: 13px; white-space: nowrap; }
 .pin-where { font-weight: 500; color: var(--ink-soft); }
 .pin-where:empty { display: none; }
-/* A pinned place's name is the way in to its own story, where its record has one to tell. It is the same
-   name in the same letters, so the card is laid out as it was. The button is a run of text in the heading:
-   its padding reaches up and down into the head's spare room and moves nothing. */
-.name-link {
-  display: inline; border: 0; background: none; margin: 0; padding: 11px 0;
-  font: inherit; letter-spacing: inherit; text-align: left;
-  color: var(--link); text-decoration: underline; text-underline-offset: 3px;
-}
-.name-link:hover { color: var(--link-hover); }
+/* A pinned place's name is the way in to its own story, where its record has one to tell: the name turns
+   the link color and is underlined, and a small open book follows it. The page says so by making the span
+   around the name a button to the keyboard and to a screen reader (offerStory in main.js); a button
+   element would be laid out as one box, whatever it is told, and a long name would stop wrapping where it
+   wraps. The padding reaches up and down into the head's spare room, and 4 px out at each end with a
+   margin that takes the 4 px back, so there is room to press and nothing moves for it. The book is tied
+   to the name's last word by a space that cannot break, and never starts a line of its own. */
+.name-link[role='button'] { margin: 0 -4px; padding: 11px 4px; cursor: pointer; color: var(--link); }
+.name-link[role='button'] #pin-name { text-decoration: underline; text-underline-offset: 3px; }
+.name-link[role='button']:hover { color: var(--link-hover); }
+.story-mark { display: none; }
+.name-link[role='button'] .story-mark { display: inline; }
+.story-mark svg { width: 14px; height: 14px; vertical-align: -2.5px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 
 /* A story: a way in beside the card's heading, and the card's third face, one step at a time. The link
    at the top right of the card always changes what the card is for. The step's words are the size of
