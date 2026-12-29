@@ -2,7 +2,7 @@
  "screens_measured": 38,
  "views": 14,
  "stories_walked": true,
- "measured": 692,
+ "measured": 712,
  "rule": {
   "globe_at_least": 170,
   "one_screen_from": [
@@ -17,7 +17,7 @@
   {
    "screen": "320x568",
    "kind": "phone",
-   "views": 22,
+   "views": 23,
    "one_screen": false,
    "page_past_the_screen_by": 198,
    "globe_at_least": 170,
@@ -31,7 +31,7 @@
   {
    "screen": "360x640",
    "kind": "phone",
-   "views": 22,
+   "views": 23,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 170,
@@ -50,7 +50,7 @@
   {
    "screen": "360x660",
    "kind": "phone",
-   "views": 22,
+   "views": 23,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 170,
@@ -66,7 +66,7 @@
   {
    "screen": "360x680",
    "kind": "phone",
-   "views": 22,
+   "views": 23,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 171,
@@ -80,7 +80,7 @@
   {
    "screen": "375x667",
    "kind": "phone",
-   "views": 22,
+   "views": 23,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 170,
@@ -96,7 +96,7 @@
   {
    "screen": "390x664",
    "kind": "phone",
-   "views": 22,
+   "views": 23,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 175,
@@ -110,7 +110,7 @@
   {
    "screen": "393x659",
    "kind": "phone",
-   "views": 22,
+   "views": 23,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 170,
@@ -124,7 +124,7 @@
   {
    "screen": "384x700",
    "kind": "phone",
-   "views": 22,
+   "views": 23,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 174,
@@ -138,7 +138,7 @@
   {
    "screen": "414x719",
    "kind": "phone",
-   "views": 22,
+   "views": 23,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 198,
@@ -152,7 +152,7 @@
   {
    "screen": "360x740",
    "kind": "phone",
-   "views": 22,
+   "views": 23,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 180,
@@ -169,7 +169,7 @@
   {
    "screen": "390x740",
    "kind": "phone",
-   "views": 22,
+   "views": 23,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 186,
@@ -183,7 +183,7 @@
   {
    "screen": "390x760",
    "kind": "phone",
-   "views": 22,
+   "views": 23,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 188,
@@ -197,7 +197,7 @@
   {
    "screen": "412x780",
    "kind": "phone",
-   "views": 22,
+   "views": 23,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 193,
@@ -211,7 +211,7 @@
   {
    "screen": "430x740",
    "kind": "phone",
-   "views": 22,
+   "views": 23,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 186,
@@ -225,7 +225,7 @@
   {
    "screen": "360x800",
    "kind": "phone",
-   "views": 22,
+   "views": 23,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 188,
@@ -239,7 +239,7 @@
   {
    "screen": "375x812",
    "kind": "phone",
-   "views": 22,
+   "views": 23,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 207,
@@ -253,7 +253,7 @@
   {
    "screen": "390x844",
    "kind": "phone",
-   "views": 22,
+   "views": 23,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 217,
@@ -267,7 +267,7 @@
   {
    "screen": "393x852",
    "kind": "phone",
-   "views": 22,
+   "views": 23,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 225,
@@ -281,7 +281,7 @@
   {
    "screen": "412x915",
    "kind": "phone",
-   "views": 22,
+   "views": 23,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 288,
@@ -295,7 +295,7 @@
   {
    "screen": "430x932",
    "kind": "phone",
-   "views": 22,
+   "views": 23,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 323,
@@ -1127,8 +1127,8 @@
   ],
   "elsewhere": {
    "a run where motion is allowed": {
-    "ages": 13,
-    "ms": 2956,
+    "ages": 15,
+    "ms": 2647,
     "age": 445,
     "passed": true
    },
@@ -1950,8 +1950,8 @@
   ],
   "elsewhere": {
    "a run where motion is allowed": {
-    "ages": 23,
-    "ms": 4173,
+    "ages": 36,
+    "ms": 4017,
     "age": 1000,
     "passed": true
    },
@@ -1992,7 +1992,8 @@
      "Four futuresA story in seven steps. Four published scenarios",
      "A sea across TexasA story in eight steps. When San Antonio l",
      "India\u2019s run into AsiaA story in eight steps. A continent cro",
-     "Ice at the polesA story in eight steps. Two old ice ages, a "
+     "Ice at the polesA story in eight steps. Two old ice ages, a ",
+     "Before PangaeaA story in eight steps. Rodinia, Gondwana, and"
     ],
     "starts": [
      "place",
@@ -2026,7 +2027,7 @@
    },
    "a written story over the pin": {
     "its pin": "San Antonio",
-    "rows during it": 6,
+    "rows during it": 7,
     "after": [
      "pinned",
      "Lagos"
@@ -2040,7 +2041,7 @@
     "can take focus": false,
     "book": null,
     "underline": "none",
-    "rows": 6,
+    "rows": 7,
     "a press on the name": "pinned",
     "passed": true
    },

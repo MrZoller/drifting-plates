@@ -7,22 +7,22 @@
      "picking": true,
      "age": 0
     },
-    "place": "Guayaquil, Guayas, Ecuador",
+    "place": "Jayapura, Papua, Indonesia",
     "fit_to_draw": true,
     "no_run": {
      "ages": 1,
      "ran": false
     },
     "age_after": 0,
-    "turned_by": 12.5,
+    "turned_by": 127.4,
     "off_facing": {
-     "lon": 0.01,
-     "lat": 0.02
+     "lon": 0.02,
+     "lat": 0.0
     },
-    "status": "Picked for you: Guayaquil, Guayas, Ecuador. Today, Quaternary. Guayaquil today, about 2\u00b0 south of the equator.",
+    "status": "Picked for you: Jayapura, Papua, Indonesia. Today, Quaternary. Jayapura today, about 3\u00b0 south of the equator.",
     "focus": "card",
-    "address": "#p=-2.196,-79.886&c=201&n=Guayaquil&v=-80,-2",
-    "address_opens_on": "Guayaquil",
+    "address": "#p=-2.534,140.718&c=697&n=Jayapura&v=141,-2",
+    "address_opens_on": "Jayapura",
     "passed": true
    },
    "computer": {
@@ -30,49 +30,49 @@
      "picking": true,
      "age": 0
     },
-    "place": "Djibouti, Djibouti",
+    "place": "Erzurum, Turkey",
     "fit_to_draw": true,
     "no_run": {
      "ages": 1,
      "ran": false
     },
     "age_after": 0,
-    "turned_by": 136.6,
+    "turned_by": 134.4,
     "off_facing": {
-     "lon": 0.01,
+     "lon": 0.02,
      "lat": 0.0
     },
-    "status": "Picked for you: Djibouti, Djibouti. Today, Quaternary. Djibouti today, about 12\u00b0 north of the equator.",
+    "status": "Picked for you: Erzurum, Turkey. Today, Quaternary. Erzurum today, about 40\u00b0 north of the equator.",
     "focus": "card",
-    "address": "#p=11.589,43.145&c=5901&n=Djibouti&v=43,10",
-    "address_opens_on": "Djibouti",
+    "address": "#p=39.909,41.277&c=526&n=Erzurum&v=41,34",
+    "address_opens_on": "Erzurum",
     "passed": true
    },
    "passed": true
   },
   "pressed again and again": {
    "places": [
-    "Vologda, Vologda Oblast, Russia",
-    "Enugu, Enugu State, Nigeria",
-    "Quito, Pichincha, Ecuador",
-    "Corrientes, Argentina",
-    "Patna, Bihar, India",
-    "New York City, New York, United States",
-    "Dar es Salaam, Dar es Salaam Region, Tanzania",
-    "\u00dcr\u00fcmqi, Xinjiang, China",
-    "Santiago, Santiago Metropolitan, Chile",
-    "Bengaluru, Karnataka, India",
-    "Ibb, Ibb Governorate, Yemen",
-    "Bekasi, West Java, Indonesia",
-    "Karagandy, Karaganda, Kazakhstan",
-    "Taipei, Taiwan"
+    "Bangkok, Thailand",
+    "Helsinki, Uusimaa, Finland",
+    "Chiba, Japan",
+    "Santiago de los Caballeros, Santiago Province, Dominican Republic",
+    "Cuenca, Azuay, Ecuador",
+    "Yamoussoukro, Lacs District, Ivory Coast",
+    "Sarajevo, Federation of B&H, Bosnia and Herzegovina",
+    "Moscow, Russia",
+    "London, England, United Kingdom",
+    "Bissau, Guinea-Bissau",
+    "Edinburgh, Scotland, United Kingdom",
+    "Kupang, East Nusa Tenggara, Indonesia",
+    "Chongqing, China",
+    "Seoul, South Korea"
    ],
    "different_places": 14,
    "presses": 14,
    "same_part_of_the_world_in_a_row": 0,
    "same_plate_in_a_row": 0,
-   "parts_of_the_world": 12,
-   "plates": 14,
+   "parts_of_the_world": 10,
+   "plates": 13,
    "kept_in_the_browser": {
     "local": 0,
     "session": 0,
@@ -82,7 +82,7 @@
   },
   "at another time": {
    "300 million years ago": {
-    "place": "Jakarta, Indonesia",
+    "place": "Addis Ababa, Ethiopia",
     "fit_to_draw": true,
     "age_before": 300,
     "age_after": 300,
@@ -90,12 +90,16 @@
      "ages": 1,
      "ran": false
     },
-    "says": "This ground did not exist yet.",
-    "status": "Picked for you: Jakarta, Indonesia. 300 million years ago, Carboniferous. This ground did not exist yet.",
+    "says": "300 million years ago, Addis Ababa sat about 47\u00b0 south of the equator. It lay under an ice sheet.",
+    "status": "Picked for you: Addis Ababa, Ethiopia. 300 million years ago, Carboniferous. 300 million years ago, Addis Ababa sat about 47\u00b0 south of the equator.",
+    "off_facing": {
+     "lon": 0.01,
+     "lat": 0.01
+    },
     "passed": true
    },
    "100 million years ahead, in a scenario": {
-    "place": "Zaporizhzhya, Zaporizhzhia, Ukraine",
+    "place": "Kinshasa, Democratic Republic of the Congo",
     "fit_to_draw": true,
     "age_before": -100,
     "age_after": -100,
@@ -103,14 +107,14 @@
      "ages": 1,
      "ran": false
     },
-    "says": "100 million years ahead, in the Aurica scenario, Zaporizhzhya would sit about 33\u00b0 north of the equator.",
-    "status": "Picked for you: Zaporizhzhya, Zaporizhzhia, Ukraine. 100 million years ahead, in the Aurica scenario. 100 million years ahead, in the Aurica scenario, Zaporizhzhya would sit about 33\u00b0 north of the equator.",
+    "says": "100 million years ahead, in the Aurica scenario, Kinshasa would sit about 19\u00b0 south of the equator, in the tropics.",
+    "status": "Picked for you: Kinshasa, Democratic Republic of the Congo. 100 million years ahead, in the Aurica scenario. 100 million years ahead, in the Aurica scenario, Kinshasa would sit about 19\u00b0 south of the equator, in the tropics.",
     "passed": true
    },
    "passed": true
   },
   "where the device asks for less motion": {
-   "place": "Nicosia, Cyprus",
+   "place": "Saint Petersburg, St. Petersburg, Russia",
    "off_facing_a_quarter_second_on": {
     "lon": 0.0,
     "lat": 0.0
@@ -127,7 +131,7 @@
     "locate"
    ],
    "tab_from_the_heading_reaches": "pick-one",
-   "enter_pins": "Istanbul",
+   "enter_pins": "Barcelona",
    "focus_after": "card",
    "passed": true
   },
