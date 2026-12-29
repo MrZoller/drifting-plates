@@ -7,22 +7,22 @@
      "picking": true,
      "age": 0
     },
-    "place": "Kinshasa, Democratic Republic of the Congo",
+    "place": "Melbourne, Victoria, Australia",
     "fit_to_draw": true,
     "no_run": {
      "ages": 1,
      "ran": false
     },
     "age_after": 0,
-    "turned_by": 107.6,
+    "turned_by": 122.7,
     "off_facing": {
      "lon": 0.02,
-     "lat": 0.0
+     "lat": 0.01
     },
-    "status": "Picked for you: Kinshasa, Democratic Republic of the Congo. Today, Quaternary. Kinshasa today, about 4\u00b0 south of the equator.",
+    "status": "Picked for you: Melbourne, Victoria, Australia. Today, Quaternary. Melbourne today, about 38\u00b0 south of the equator.",
     "focus": "card",
-    "address": "#p=-4.328,15.314&c=701&n=Kinshasa&v=15,-4",
-    "address_opens_on": "Kinshasa",
+    "address": "#p=-37.814,144.963&c=801&n=Melbourne&v=145,-32",
+    "address_opens_on": "Melbourne",
     "passed": true
    },
    "computer": {
@@ -30,49 +30,49 @@
      "picking": true,
      "age": 0
     },
-    "place": "Kumasi, Ashanti, Ghana",
+    "place": "Shiraz, Fars, Iran",
     "fit_to_draw": true,
     "no_run": {
      "ages": 1,
      "ran": false
     },
     "age_after": 0,
-    "turned_by": 91.3,
+    "turned_by": 145.0,
     "off_facing": {
      "lon": 0.01,
      "lat": 0.0
     },
-    "status": "Picked for you: Kumasi, Ashanti, Ghana. Today, Quaternary. Kumasi today, about 7\u00b0 north of the equator.",
+    "status": "Picked for you: Shiraz, Fars, Iran. Today, Quaternary. Shiraz today, about 30\u00b0 north of the equator.",
     "focus": "card",
-    "address": "#p=6.688,-1.624&c=714&n=Kumasi&v=-2,6",
-    "address_opens_on": "Kumasi",
+    "address": "#p=29.610,52.531&c=5031&n=Shiraz&v=53,25",
+    "address_opens_on": "Shiraz",
     "passed": true
    },
    "passed": true
   },
   "pressed again and again": {
    "places": [
-    "Karagandy, Karaganda, Kazakhstan",
+    "Kaohsiung, Takao, Taiwan",
+    "Delhi, India",
+    "Shanghai, China",
+    "Rio de Janeiro, Brazil",
+    "New York City, New York, United States",
+    "Xalapa de Enr\u00edquez, Veracruz, Mexico",
+    "San Salvador, San Salvador Department, El Salvador",
+    "Jaipur, Rajasthan, India",
+    "Morelia, Michoac\u00e1n, Mexico",
+    "Sariw\u014fn-si, North Hwanghae, North Korea",
+    "Mexico City, Mexico",
+    "Oslo, Norway",
     "Bogot\u00e1, Bogota D.C., Colombia",
-    "Buenos Aires, Buenos Aires F.D., Argentina",
-    "Pretoria, Gauteng, South Africa",
-    "Baghdad, Iraq",
-    "Reykjav\u00edk, Capital Region, Iceland",
-    "Brisbane, Queensland, Australia",
-    "Quito, Pichincha, Ecuador",
-    "Phoenix, Arizona, United States",
-    "Giza, Egypt",
-    "Edmonton, Alberta, Canada",
-    "Bandung, West Java, Indonesia",
-    "Peshawar, Khyber Pakhtunkhwa, Pakistan",
-    "S\u00e3o Paulo, Brazil"
+    "Ilorin, Kwara State, Nigeria"
    ],
    "different_places": 14,
    "presses": 14,
    "same_part_of_the_world_in_a_row": 0,
    "same_plate_in_a_row": 0,
-   "parts_of_the_world": 11,
-   "plates": 13,
+   "parts_of_the_world": 9,
+   "plates": 12,
    "kept_in_the_browser": {
     "local": 0,
     "session": 0,
@@ -82,7 +82,7 @@
   },
   "at another time": {
    "300 million years ago": {
-    "place": "Boa Vista, Roraima, Brazil",
+    "place": "Tashkent, Uzbekistan",
     "fit_to_draw": true,
     "age_before": 300,
     "age_after": 300,
@@ -90,16 +90,16 @@
      "ages": 1,
      "ran": false
     },
-    "says": "300 million years ago, Boa Vista sat about 19\u00b0 south of the equator, in the tropics. It was dry land.",
-    "status": "Picked for you: Boa Vista, Roraima, Brazil. 300 million years ago, Carboniferous. 300 million years ago, Boa Vista sat about 19\u00b0 south of the equator, in the tropics.",
+    "says": "300 million years ago, Tashkent sat about 34\u00b0 north of the equator. It was dry land.",
+    "status": "Picked for you: Tashkent, Uzbekistan. 300 million years ago, Carboniferous. 300 million years ago, Tashkent sat about 34\u00b0 north of the equator.",
     "off_facing": {
-     "lon": 0.02,
-     "lat": 0.01
+     "lon": 0.01,
+     "lat": 0.0
     },
     "passed": true
    },
    "100 million years ahead, in a scenario": {
-    "place": "Djibouti, Djibouti",
+    "place": "Columbus, Ohio, United States",
     "fit_to_draw": true,
     "age_before": -100,
     "age_after": -100,
@@ -107,14 +107,14 @@
      "ages": 1,
      "ran": false
     },
-    "says": "100 million years ahead, in the Aurica scenario, Djibouti would sit about 3\u00b0 south of the equator, in the tropics.",
-    "status": "Picked for you: Djibouti, Djibouti. 100 million years ahead, in the Aurica scenario. 100 million years ahead, in the Aurica scenario, Djibouti would sit about 3\u00b0 south of the equator, in the tropics.",
+    "says": "100 million years ahead, in the Aurica scenario, Columbus would sit about 30\u00b0 north of the equator.",
+    "status": "Picked for you: Columbus, Ohio, United States. 100 million years ahead, in the Aurica scenario. 100 million years ahead, in the Aurica scenario, Columbus would sit about 30\u00b0 north of the equator.",
     "passed": true
    },
    "passed": true
   },
   "where the device asks for less motion": {
-   "place": "Addis Ababa, Ethiopia",
+   "place": "Guangzhou, Guangdong, China",
    "off_facing_a_quarter_second_on": {
     "lon": 0.0,
     "lat": 0.0
@@ -131,7 +131,7 @@
     "locate"
    ],
    "tab_from_the_heading_reaches": "pick-one",
-   "enter_pins": "Perth",
+   "enter_pins": "Nicosia",
    "focus_after": "card",
    "passed": true
   },

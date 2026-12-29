@@ -1128,7 +1128,7 @@
   "elsewhere": {
    "a run where motion is allowed": {
     "ages": 14,
-    "ms": 2692,
+    "ms": 2647,
     "age": 445,
     "passed": true
    },
@@ -1950,8 +1950,8 @@
   ],
   "elsewhere": {
    "a run where motion is allowed": {
-    "ages": 34,
-    "ms": 3392,
+    "ages": 35,
+    "ms": 4034,
     "age": 1000,
     "passed": true
    },
@@ -1972,6 +1972,11 @@
      0,
      "card"
     ],
+    "while space is down": {
+     "target": 0,
+     "playing": false,
+     "in_story": false
+    },
     "space starts": "Step 1 of 7",
     "it is a": [
      "button",
