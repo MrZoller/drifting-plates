@@ -1,8 +1,8 @@
 # Drifting Plates: product spec
 
-28 December 2026 · Chris Zoller
+29 December 2026 · Chris Zoller
 
-> Exported on 28 December 2026 from the working doc, which is kept privately. Re-export this file when the doc changes.
+> Exported on 29 December 2026 from the working doc, which is kept privately. Re-export this file when the doc changes.
 
 ## Summary
 
@@ -142,7 +142,7 @@ v1 is five groups of features. Must items define the launch, Should items follow
 | Futures | Sketch-style drawing for every future view | Must |
 | Futures | Future plate boundaries drawn as sketches that change by time slice. The data has no moving boundaries for the future. Built before launch | Should |
 | Stories | Two guided stories at launch: “Pangaea breaks apart” and “How we know” | Must |
-| Stories | More stories. Before launch: “Four futures”, down each scenario from the fork, and “A sea across Texas”, on the sea history. After launch, one at a time: a story for whatever place is pinned, built from fixed templates filled with that place’s own data (built on 28 December 2026: the place story, under Follow a place); India’s run into Asia; ice at the poles; before Pangaea. The Atlantic’s opening and Australia’s parting from Antarctica are steps of “Pangaea breaks apart” and get no story of their own | Should |
+| Stories | More stories. Before launch: “Four futures”, down each scenario from the fork, and “A sea across Texas”, on the sea history. After launch, one at a time: a story for whatever place is pinned, built from fixed templates filled with that place’s own data (built on 28 December 2026: the place story, under Follow a place); India’s run into Asia (built on 29 December 2026); ice at the poles; before Pangaea. The Atlantic’s opening and Australia’s parting from Antarctica are steps of “Pangaea breaks apart” and get no story of their own | Should |
 | Stories | Narration for guided stories: recorded ahead from the checked script in one voice, off until the visitor turns it on, with the same words on screen | Should |
 | Stories | Video versions of the narrated stories, recorded from the site | Later |
 | Sharing | Every view has a link that restores time, camera, pins and scenario | Must |
