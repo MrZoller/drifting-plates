@@ -444,7 +444,7 @@ WRITTEN = len(re.findall(r"\n    key: '", (SITE / 'src' / 'stories.js').read_tex
 
 
 def place_story_elsewhere(browser, base):
-    """What one screen is enough for: a run with motion, the keyboard, the list, another pin dropped midway, a written story over the pin, a place with no story, a pin placed by location."""
+    """What one screen is enough for: a run with motion, the keyboard, the list, another pin dropped midway, a written story over the pin, a place with no story, a pin placed by location, a written story's last button."""
     out = {}
     ctx = browser.new_context(viewport={'width': 1280, 'height': 720}, device_scale_factor=1, geolocation={'latitude': 6.455, 'longitude': 3.394}, permissions=['geolocation'])
     page = ctx.new_page()
@@ -594,6 +594,43 @@ def place_story_elsewhere(browser, base):
     steps = walk(page)
     out['a pin placed by location'] = {'steps': len(steps), 'addresses': sorted({s['link'] for s in steps}),
                                        'passed': len(steps) == 7 and steps[0]['key'] == 'place' and all('p=' not in s['link'] and 'n=' not in s['link'] for s in steps)}
+
+    # A written story's last button goes on to the fork in the future. A story about a place takes its place along:
+    # it stays pinned, as the visitor's own from there, so that what comes next is still about the place the story
+    # was about. That holds over a pin of the visitor's own, and over one placed by device location, which is then
+    # in no address. A story about no one place leaves the visitor's pin as it was.
+    def to_last(title):
+        page.click('#open-moments')
+        page.wait_for_timeout(300)
+        page.click(f'#moment-list .story-row:has-text("{title}")')
+        page.wait_for_timeout(700)
+        return walk(page)[-1]
+
+    def onward():
+        page.click('#story-next')
+        page.wait_for_function("(() => { const s = window.driftingPlates.state; return !s.story && !s.playing && Math.abs(s.age + 25) < 0.01; })()", timeout=30000)
+        page.wait_for_timeout(900)
+        return {**page.evaluate(STEP), 'name': page.evaluate(NAME), 'notice': page.evaluate("(() => { const t = document.getElementById('toast'); return t.hidden ? null : t.textContent; })()")}
+
+    to_last('A sea across Texas')          # over the pin placed by location, with that pin's own story still on its last step
+    located = onward()
+    pinned(LAGOS)
+    last = to_last('India')
+    india = onward()
+    pinned(LAGOS)
+    to_last('Pangaea breaks apart')
+    pangaea = onward()
+    out['a written story’s last button'] = {
+        'it says': last['next'],
+        'after a story about a place': {'card': india['face'], 'pin': india['pin'], 'age': india['age'], 'the name says': india['name']['says'], 'the card says': india['main'], 'the notice': india['notice'], 'focus': india['focus']},
+        'after one over a pin placed by location': {'pin': located['pin'], 'address': located['link']},
+        'after a story about no one place': {'card': pangaea['face'], 'pin': pangaea['pin'], 'age': pangaea['age']},
+        'passed': last['key'] == 'india' and last['pin'] == 'Nagpur' and last['next'] == 'See what may come next'
+        and india['face'] == 'pinned' and india['pin'] == 'Nagpur' and india['age'] == -25 and india['focus'] == 'card'
+        and india['name']['offered'] and india['name']['says'].startswith('Nagpur: its story, in ') and india['main'].startswith('25 million years ahead') and 'Nagpur' in india['main']
+        and (india['notice'] or '').startswith('Four scenarios part here.')
+        and located['pin'] == 'San Antonio' and 'n=San%20Antonio' in located['link'] and '6.4' not in located['link'] and '3.39' not in located['link'] and 'Lagos' not in located['link']
+        and pangaea['face'] == 'pinned' and pangaea['pin'] == 'Lagos' and pangaea['age'] == -25}
     ctx.close()
     out['passed'] = all(check['passed'] for check in out.values())
     return out

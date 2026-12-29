@@ -7,22 +7,22 @@
      "picking": true,
      "age": 0
     },
-    "place": "Melbourne, Victoria, Australia",
+    "place": "Chattogram, Chittagong, Bangladesh",
     "fit_to_draw": true,
     "no_run": {
      "ages": 1,
      "ran": false
     },
     "age_after": 0,
-    "turned_by": 122.7,
+    "turned_by": 176.4,
     "off_facing": {
      "lon": 0.02,
-     "lat": 0.01
+     "lat": 0.0
     },
-    "status": "Picked for you: Melbourne, Victoria, Australia. Today, Quaternary. Melbourne today, about 38\u00b0 south of the equator.",
+    "status": "Picked for you: Chattogram, Chittagong, Bangladesh. Today, Quaternary. Chattogram today, about 22\u00b0 north of the equator.",
     "focus": "card",
-    "address": "#p=-37.814,144.963&c=801&n=Melbourne&v=145,-32",
-    "address_opens_on": "Melbourne",
+    "address": "#p=22.338,91.832&c=607&n=Chattogram&v=92,19",
+    "address_opens_on": "Chattogram",
     "passed": true
    },
    "computer": {
@@ -30,49 +30,49 @@
      "picking": true,
      "age": 0
     },
-    "place": "Shiraz, Fars, Iran",
+    "place": "Aracaju, Sergipe, Brazil",
     "fit_to_draw": true,
     "no_run": {
      "ages": 1,
      "ran": false
     },
     "age_after": 0,
-    "turned_by": 145.0,
+    "turned_by": 55.0,
     "off_facing": {
      "lon": 0.01,
-     "lat": 0.0
+     "lat": 0.01
     },
-    "status": "Picked for you: Shiraz, Fars, Iran. Today, Quaternary. Shiraz today, about 30\u00b0 north of the equator.",
+    "status": "Picked for you: Aracaju, Sergipe, Brazil. Today, Quaternary. Aracaju today, about 11\u00b0 south of the equator.",
     "focus": "card",
-    "address": "#p=29.610,52.531&c=5031&n=Shiraz&v=53,25",
-    "address_opens_on": "Shiraz",
+    "address": "#p=-10.911,-37.072&c=22056&n=Aracaju&v=-37,-9",
+    "address_opens_on": "Aracaju",
     "passed": true
    },
    "passed": true
   },
   "pressed again and again": {
    "places": [
-    "Kaohsiung, Takao, Taiwan",
-    "Delhi, India",
-    "Shanghai, China",
-    "Rio de Janeiro, Brazil",
-    "New York City, New York, United States",
-    "Xalapa de Enr\u00edquez, Veracruz, Mexico",
-    "San Salvador, San Salvador Department, El Salvador",
-    "Jaipur, Rajasthan, India",
-    "Morelia, Michoac\u00e1n, Mexico",
-    "Sariw\u014fn-si, North Hwanghae, North Korea",
-    "Mexico City, Mexico",
-    "Oslo, Norway",
-    "Bogot\u00e1, Bogota D.C., Colombia",
-    "Ilorin, Kwara State, Nigeria"
+    "Riyadh, Riyadh Region, Saudi Arabia",
+    "Dar es Salaam, Dar es Salaam Region, Tanzania",
+    "Istanbul, Turkey",
+    "Sacramento, California, United States",
+    "Kigali, Rwanda",
+    "Dili, Dili Municipality, Timor Leste",
+    "Johannesburg, Gauteng, South Africa",
+    "Zanjan, Iran",
+    "Chongqing, China",
+    "Benguela, Angola",
+    "Kampala, Central Region, Uganda",
+    "Kahramanmara\u015f, Turkey",
+    "Singapore, Singapore",
+    "Port Moresby, National Capital, Papua New Guinea"
    ],
    "different_places": 14,
    "presses": 14,
    "same_part_of_the_world_in_a_row": 0,
    "same_plate_in_a_row": 0,
-   "parts_of_the_world": 9,
-   "plates": 12,
+   "parts_of_the_world": 8,
+   "plates": 13,
    "kept_in_the_browser": {
     "local": 0,
     "session": 0,
@@ -82,7 +82,7 @@
   },
   "at another time": {
    "300 million years ago": {
-    "place": "Tashkent, Uzbekistan",
+    "place": "Durban, KwaZulu-Natal, South Africa",
     "fit_to_draw": true,
     "age_before": 300,
     "age_after": 300,
@@ -90,16 +90,16 @@
      "ages": 1,
      "ran": false
     },
-    "says": "300 million years ago, Tashkent sat about 34\u00b0 north of the equator. It was dry land.",
-    "status": "Picked for you: Tashkent, Uzbekistan. 300 million years ago, Carboniferous. 300 million years ago, Tashkent sat about 34\u00b0 north of the equator.",
+    "says": "300 million years ago, Durban sat about 72\u00b0 south of the equator, inside the Antarctic Circle as it lies today. It lay under an ice sheet.",
+    "status": "Picked for you: Durban, KwaZulu-Natal, South Africa. 300 million years ago, Carboniferous. 300 million years ago, Durban sat about 72\u00b0 south of the equator, inside the Antarctic Circle as it lies today.",
     "off_facing": {
      "lon": 0.01,
-     "lat": 0.0
+     "lat": 0.02
     },
     "passed": true
    },
    "100 million years ahead, in a scenario": {
-    "place": "Columbus, Ohio, United States",
+    "place": "Santiago de los Caballeros, Santiago Province, Dominican Republic",
     "fit_to_draw": true,
     "age_before": -100,
     "age_after": -100,
@@ -107,14 +107,14 @@
      "ages": 1,
      "ran": false
     },
-    "says": "100 million years ahead, in the Aurica scenario, Columbus would sit about 30\u00b0 north of the equator.",
-    "status": "Picked for you: Columbus, Ohio, United States. 100 million years ahead, in the Aurica scenario. 100 million years ahead, in the Aurica scenario, Columbus would sit about 30\u00b0 north of the equator.",
+    "says": "100 million years ahead, in the Aurica scenario, Santiago de los Caballeros would sit about 9\u00b0 north of the equator, in the tropics.",
+    "status": "Picked for you: Santiago de los Caballeros, Santiago Province, Dominican Republic. 100 million years ahead, in the Aurica scenario. 100 million years ahead, in the Aurica scenario, Santiago de los Caballeros would sit about 9\u00b0 north of the equator, in the tropics.",
     "passed": true
    },
    "passed": true
   },
   "where the device asks for less motion": {
-   "place": "Guangzhou, Guangdong, China",
+   "place": "Islamabad, Pakistan",
    "off_facing_a_quarter_second_on": {
     "lon": 0.0,
     "lat": 0.0
@@ -131,7 +131,7 @@
     "locate"
    ],
    "tab_from_the_heading_reaches": "pick-one",
-   "enter_pins": "Nicosia",
+   "enter_pins": "Port Harcourt",
    "focus_after": "card",
    "passed": true
   },

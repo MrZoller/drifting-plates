@@ -177,8 +177,8 @@
     "starts as a JPEG": true
    },
    "said after saving": "Saved with your downloads.",
-   "copied": "http://127.0.0.1:38965/at?t=90&p=29.424,-98.494&c=101&n=San%20Antonio&v=-59,28",
-   "the address": "http://127.0.0.1:38965/#t=90&p=29.424,-98.494&c=101&n=San%20Antonio&v=-59,28",
+   "copied": "http://127.0.0.1:45095/at?t=90&p=29.424,-98.494&c=101&n=San%20Antonio&v=-59,28",
+   "the address": "http://127.0.0.1:45095/#t=90&p=29.424,-98.494&c=101&n=San%20Antonio&v=-59,28",
    "said after copying": "Link copied.",
    "link button reads": "Copy link",
    "the view": {
@@ -186,7 +186,7 @@
     "place": "San Antonio"
    },
    "opening what was copied": {
-    "address": "http://127.0.0.1:38965/#t=90&p=29.424,-98.494&c=101&n=San%20Antonio&v=-59,28",
+    "address": "http://127.0.0.1:45095/#t=90&p=29.424,-98.494&c=101&n=San%20Antonio&v=-59,28",
     "time": 90,
     "place": "San Antonio"
    },
@@ -196,7 +196,7 @@
    "the pin is the device's own": true,
    "drawn": true,
    "the sheet says": "The link opens this time. Your location is not in it. The picture does show your pin, and it goes only where you send it.",
-   "copied": "http://127.0.0.1:38965/at?t=250",
+   "copied": "http://127.0.0.1:45095/at?t=250",
    "said after copying": "Link copied. Your location is not in it.",
    "the picture is titled": "San Antonio",
    "passed": true
@@ -205,48 +205,48 @@
    "time was running": true,
    "drawn": true,
    "when the sheet opened": {
-    "age": 97,
+    "age": 102,
     "playing": 0,
     "open": true,
-    "link": "#t=97&p=29.424,-98.494&c=101&n=San%20Antonio&v=-55,28",
-    "when": "97 million years ago",
+    "link": "#t=102&p=29.424,-98.494&c=101&n=San%20Antonio&v=-53,28",
+    "when": "102 million years ago",
     "facing": [
-     -55,
+     -53,
      28
     ],
-    "alt": "Postcard: San Antonio, Texas, United States. 97 million years ago. About 33\u00b0 north of the equator. It lay under a shallow sea."
+    "alt": "Postcard: San Antonio, Texas, United States. 102 million years ago. About 33\u00b0 north of the equator. It lay under a shallow sea."
    },
    "after the keys that move time": {
     "close-share": {
-     "age": 97,
+     "age": 102,
      "playing": 0,
      "open": true,
-     "link": "#t=97&p=29.424,-98.494&c=101&n=San%20Antonio&v=-55,28",
-     "when": "97 million years ago",
+     "link": "#t=102&p=29.424,-98.494&c=101&n=San%20Antonio&v=-53,28",
+     "when": "102 million years ago",
      "facing": [
-      -55,
+      -53,
       28
      ]
     },
     "share-link": {
-     "age": 97,
+     "age": 102,
      "playing": 0,
      "open": true,
-     "link": "#t=97&p=29.424,-98.494&c=101&n=San%20Antonio&v=-55,28",
-     "when": "97 million years ago",
+     "link": "#t=102&p=29.424,-98.494&c=101&n=San%20Antonio&v=-53,28",
+     "when": "102 million years ago",
      "facing": [
-      -55,
+      -53,
       28
      ]
     },
     "share-sheet": {
-     "age": 97,
+     "age": 102,
      "playing": 0,
      "open": true,
-     "link": "#t=97&p=29.424,-98.494&c=101&n=San%20Antonio&v=-55,28",
-     "when": "97 million years ago",
+     "link": "#t=102&p=29.424,-98.494&c=101&n=San%20Antonio&v=-53,28",
+     "when": "102 million years ago",
      "facing": [
-      -55,
+      -53,
       28
      ]
     }
@@ -331,7 +331,7 @@
       0
      ]
     ],
-    "postcards made by the time the page had everything": 5,
+    "postcards made by the time the page had everything": 6,
     "the postcard": {
      "drawn": true,
      "when": "Today",
@@ -346,17 +346,17 @@
    },
    "a globe nobody has touched": {
     "degrees turned in 0.7 s": {
-     "before": 1.68,
+     "before": 1.64,
      "under the sheet": 0.0,
      "under the sheet, later": 0.0,
      "after": 1.8
     },
     "drawn": true,
     "postcards made, once the page had everything and 2.5 s on": [
-     5,
-     5
+     4,
+     4
     ],
-    "the link copied": "http://127.0.0.1:38965/",
+    "the link copied": "http://127.0.0.1:45095/",
     "passed": true
    },
    "passed": true
