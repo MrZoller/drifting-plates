@@ -694,3 +694,72 @@ In code it is one argument: `storyNext` in `site/src/main.js` leaves the story w
 
 - **A geoscientist's reading.** The story adds eight sentences that none has read, and the corrected sentence for the moment at 45 million years ago is one more.
 - **Real devices**, beyond Chris trying the story on the preview, where he found the last button.
+
+## Ice at the poles
+
+29 December 2026. The sixth written story, and the second of the three the spec left for after launch.
+
+### The story
+
+Eight steps, forward in time. It follows no pin, because no one place can show both poles: each step turns the globe to the pole it is about.
+
+| Step | Time | Faces | What it says | Rests on |
+| --- | --- | --- | --- | --- |
+| 1 | 445 million years ago | The Tassili n'Ajjer, in the Sahara | The South Pole is in North Africa, under an ice sheet, and its scratches still mark the rock of the Sahara | [IUGS Geoheritage](https://iugs-geoheritage.org/geoheritage_sites/the-ordovician-glacial-pavements-of-the-tassili-najjer/) |
+| 2 | 300 | Southern Africa | Gondwana lies over the pole under ice, in the longest ice age of the past 540 million years | [Montañez and Poulsen, 2013](https://doi.org/10.1146/annurev.earth.031208.100118) |
+| 3 | 250 | The South Pole | The ice goes. Land still lies at the pole, but from about 285 to 50 million years ago these maps show no ice sheet anywhere | [Scotese and Wright, 2018](https://doi.org/10.5281/zenodo.5460860), the maps themselves |
+| 4 | 90 | West Antarctica | Antarctica is at the South Pole, and green. Rainforest grows on the coast of West Antarctica through months of night | [Imperial College London](https://www.imperial.ac.uk/news/196516/traces-ancient-rainforest-antarctica-point-warmer/) |
+| 5 | 50 | The Arctic | Alligators and giant tortoises live on Ellesmere Island, inside the Arctic Circle | [University of Colorado Boulder](https://www.colorado.edu/today/2010/08/24/new-study-shows-how-tortoises-alligators-thrived-high-arctic-some-50-million-years-ago) |
+| 6 | 30 | Antarctica | Ice gathers on Antarctica, and about 34 million years ago, as carbon dioxide falls, it spreads across the continent | [Yale University](https://news.yale.edu/2011/12/01/yale-led-team-finds-co2-levels-plunged-antarctica-froze) |
+| 7 | Today | Greenland, between North America and Scandinavia | The north freezes last. From about 2.7 million years ago ice sheets grow over North America and Scandinavia, and melt back, dozens of times | [University of Exeter](https://news-archive.exeter.ac.uk/2016/april/title_504264_en.html) |
+| 8 | Today | The Arctic Ocean | The North Pole is sea: its ice floats, and is not drawn here. Times with ice sheets are rare, about a quarter of the last 540 million years | [Griffis and others, 2023](https://doi.org/10.1144/SP535-2022-256) |
+
+### What the globe shows
+
+The story was written from the globe's own ice first, and then from the studies. The ice is read from 109 maps, 5 million years apart, back to 540 million years ago.
+
+- **29 of the 109 maps show an ice sheet**, 27 in a hundred. Griffis and others put icehouse climates at about a quarter of the same stretch of time.
+- **455 to 445 million years ago**: all of what is now the Sahara is under ice. At 445 the ground at the South Pole is ground of north-west Africa today.
+- **335 to 290**: ice on ground that is now South America, Africa, India and Antarctica, and from 310 Australia too, with Antarctic ground at the pole. There is a smaller patch from 365 to 350.
+- **285 to 50**: no ice on any map, for 235 million years. For part of that time land lies at the South Pole all the same: at 250, and again from about 100.
+- **45 to today**: ice on Antarctica, on a third of it at 45, most of it at 40, and all of it from 30.
+- **5 and today**: ice on Greenland as well. No map from 45 to 10 has any ice in the north.
+
+### Every step is at the age of a map
+
+Between two maps the globe blends them. A step at such an age would show a picture nobody checked, so each of the eight is at the age of one map. The story's test fails if a step is moved off one.
+
+### Where the globe and the sources differ
+
+Where a study and this globe disagree, the step says only what is true of both.
+
+- **The rainforest.** The study puts the drill site within 900 km of the South Pole then, which is about 82° south, with four months of polar night. This globe's plate model has the same ground at 74° south. So the step says "the coast of West Antarctica" and "months of night", and gives no distance.
+- **Ellesmere Island.** The press release has it well above the Arctic Circle. On this globe it is at 71° north 50 million years ago, so the step says "inside the Arctic Circle".
+- **When Antarctica froze.** The atlas shows ice on about a third of Antarctica 45 million years ago and on most of it by 40. Studies date the ice sheet that covered the continent to about 34 million years ago ([Pagani and others, 2011](https://doi.org/10.1126/science.1203909)), with glaciers reaching the sea in East Antarctica well before that ([Gulick and others, 2017](https://doi.org/10.1038/nature25026)). The step says ice "gathers" and then spreads across the continent about 34 million years ago, and it stands at 30, where the map shows the whole continent white. A new line in the list of limits gives the difference in numbers.
+- **How long the old ice ages lasted.** The maps show the Sahara under ice on three maps in a row, and ice on Gondwana from 335 to 290. The list of limits already says that an ice age shorter than the gap between maps can be missed or stretched. Step 3 gives "about 285 to 50" as what these maps show, which is all it claims.
+- **"Dozens of times".** The Exeter release counts more than 50 switches between cold and warm since 2.7 million years ago. Whether that is 50 ice ages or 25 depends on how a switch is counted, so the step says "dozens".
+
+### Decided on the way
+
+- **It ends at today, with "Done".** The other written stories end by going on to the fork. The scenarios say where the land may go and nothing about ice, and a button offering what may come next, at the end of a story about ice, would seem to promise that.
+- **The North Pole gets the last step.** When ice was first drawn on the globe, Chris asked whether it was right that the North Pole so often shows as open sea. It is, and a story called "Ice at the poles" that ended on a blue North Pole without a word would raise the same question in every visitor.
+- **No Snowball Earth.** The ice ages of more than 600 million years ago are older than the maps, so the globe has nothing to show for them.
+- **No last ice age.** The ice that reached Long Island 20,000 years ago ([Paleontological Research Institution](https://earthathome.org/hoe/ne/glaciers/)) came and went too quickly for a globe whose steps are a million years. Step 7 says the northern sheets "melt back, dozens of times", and today's map, with ice on Greenland alone, is one of the melted-back times.
+- **"Green".** The study's word is that Antarctica was covered in dense vegetation, and the globe draws bare land in the same tan as anywhere else.
+
+Along the way the note at the top of `site/src/stories.js` was corrected. It still said a story about a place always puts the visitor's pin back, which stopped being true with the last button.
+
+### What was checked
+
+- **Tests.** 239 in all. Two are new, in `site/tests/stories.test.js`. One holds the story's shape: forward in time, every step at the age of a map, ending at today. The other reads each step against the globe's data, as set out under "What the globe shows", and reads the new line in the list of limits against the same numbers.
+- **All eight passes**, run on the finished build, each passed.
+- **The device pass.** 692 views on 38 screens, and all fit. That is 20 more than before: one more written story walked on each of the 20 phones, every step measured. The record is the same as before on every screen but for that count.
+- **Access**: 33 views audited, none with violations. The lowest contrast is 4.71 to 1.
+- **Speed**: the first visit is 2.18 MB against a budget of 2.5, and the page can be used in about 2.4 seconds on a good mobile connection. The story adds no file.
+- **By hand, on three phone sizes and a computer size**: the eight steps read with their sources, each fits its card, and a picture of every step was looked at: the ice sheet with the South Pole inside it at 445 and at 300, bare land at the pole at 250 and at 90, the Arctic without ice at 50, Antarctica white at 30, and Greenland's ice beside an open Arctic Ocean today.
+- **On the preview Cloudflare builds for the branch**: the eight steps and their sources, with no errors on the page.
+
+### What was not
+
+- **A geoscientist's reading.** The story adds eight sentences, and the list of limits one, that none has read.
+- **Real devices**, beyond Chris trying the story on the preview.

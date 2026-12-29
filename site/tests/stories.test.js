@@ -16,6 +16,7 @@ import { crustToday, makePin, pinPosition } from '../src/pin.js';
 import { DEEP, ICE, LAND, NONE, SHALLOW, SHORE, Sea, readingAt, spans, unpack } from '../src/sea.js';
 import { travelAt, travelOf } from '../src/travel.js';
 import { loadFrame } from '../src/geo/frame.js';
+import { LIMITS } from '../src/limits.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const bundle = path.join(here, '..', 'public', 'data', 'v1');
@@ -368,3 +369,118 @@ test('each step of A sea across Texas is true of the sea history this site holds
   }
 });
 
+
+test('Ice at the poles runs forward in time, ends today, and stops only at ages one of the ice maps is drawn for', () => {
+  const story = storyNamed('ice');
+  const ages = story.steps.map((s) => s.age);
+  assert.deepEqual(ages, [...ages].sort((a, b) => b - a), 'no step is earlier than the one before');
+  assert.deepEqual(ages.slice(-2), [0, 0], 'the last two steps are today, at two places');
+  // the ice is read from maps 5 million years apart: a step between two would show a blend of land the story did not check
+  assert.ok(ages.every((age) => age % 5 === 0 && age <= 540), 'every step is at the age of a map');
+  assert.equal(story.pin, undefined, 'no one place can show both poles: the story follows none');
+  assert.ok(story.steps.every((s) => !s.plates), 'and it is told on the plain globe, where the ice is drawn');
+  // It ends at today, and does not go on to the fork: the scenarios say nothing about ice.
+  assert.deepEqual(story.after, { label: 'Done', moment: 'today' });
+  // the two poles, by where each step faces: south, south, south, south, north, south, north, north
+  assert.deepEqual(story.steps.slice(2).map((s) => Math.sign(s.look[1])), [-1, -1, 1, -1, 1, 1]);
+});
+
+test('each step of Ice at the poles is true of what this globe draws at that age', { skip }, async () => {
+  const read = (name) => bundleBytes(path.join(bundle, name));
+  const json = (name) => JSON.parse(fs.readFileSync(path.join(bundle, name), 'utf8'));
+  const mesh = loadMesh(json('mesh.json'), read('mesh.bin'));
+  const motion = loadMotion(json('motion.json'), read('motion.bin'));
+  const meta = json('sea.json');
+  const sea = new Sea('').use(meta, await unpack(read('sea.bin')));
+  const pinOf = ([lon, lat]) => makePin(motion, crustToday(mesh, motion, lonLatToVec(lon, lat)));
+  const latThen = (place, age) => vecToLonLat(pinPosition(motion, pinOf(place), age))[1];
+  const reads = ([lon, lat], age) => readingAt(sea.history(lat, lon), meta.ages, age);
+  const dry = (code) => code === LAND || code === SHORE || code === ICE;
+  const story = storyNamed('ice');
+  const [sahara, gondwana, bare, forest, arctic, antarctic, north, today] = story.steps;
+
+  // A grid of today's Earth, each cell with its readings from the maps: enough to say where the ice is at an
+  // age, how much of a region it covers, and which ground lies nearest a pole.
+  const cells = [];
+  for (let lat = -88.5; lat <= 89; lat += 3) {
+    for (let lon = -178.5; lon <= 179; lon += 3) cells.push({ lon, lat, history: sea.history(lat, lon), w: Math.cos(lat * Math.PI / 180) });
+  }
+  const at = (cell, age) => readingAt(cell.history, meta.ages, age);
+  const iced = (age) => cells.filter((c) => at(c, age) === ICE);
+  const share = (inside, age) => {
+    const ground = cells.filter((c) => inside(c) && dry(at(c, age)));
+    return ground.filter((c) => at(c, age) === ICE).reduce((sum, c) => sum + c.w, 0) / ground.reduce((sum, c) => sum + c.w, 0);
+  };
+  const inSahara = (c) => c.lon >= -17 && c.lon <= 35 && c.lat >= 16 && c.lat <= 32;
+  const inAntarctica = (c) => c.lat < -62;
+  // the dry ground nearest the South Pole at an age, with its latitude then
+  const southmost = (age) => {
+    let best = null;
+    for (const c of cells) {
+      if (!dry(at(c, age))) continue;
+      const pin = pinOf([c.lon, c.lat]);
+      if (!pin || pin.until < age) continue;
+      const lat = vecToLonLat(pinPosition(motion, pin, age))[1];
+      if (!best || lat < best.then) best = { today: c, then: lat, code: at(c, age) };
+    }
+    return best;
+  };
+
+  // 1. the South Pole is in North Africa, under an ice sheet, and so is the ground of the Sahara, where the step faces
+  const pole445 = southmost(sahara.age);
+  assert.ok(pole445.then < -85 && pole445.code === ICE, `the ground at the pole, ${pole445.then.toFixed(0)}°, is under ice`);
+  assert.ok(pole445.today.lat > 15 && pole445.today.lon > -20 && pole445.today.lon < 40, 'and it is ground of North Africa today');
+  assert.equal(reads(sahara.at, sahara.age), ICE, 'the Tassili n’Ajjer is under ice');
+  assert.ok(latThen(sahara.at, sahara.age) < -70, 'and deep in the south');
+  assert.ok(share(inSahara, sahara.age) > 0.95, 'as is the whole of what is now the Sahara');
+  // 2. Gondwana lies over the pole under ice: ice at the pole, on Antarctic ground, and on each of the southern lands
+  const pole300 = southmost(gondwana.age);
+  assert.ok(pole300.then < -85 && pole300.code === ICE);
+  assert.ok(inAntarctica(pole300.today), 'the pole is on ground that is Antarctica today');
+  assert.equal(reads(gondwana.at, gondwana.age), ICE, 'southern Africa, where the step faces, is under ice');
+  for (const [name, place] of [['South America', [-46.63, -23.55]], ['India', [79.09, 21.15]], ['Australia', [138.6, -34.93]], ['Antarctica', [106.8, -78.5]]]) {
+    assert.equal(reads(place, gondwana.age), ICE, `${name} too`);
+    assert.ok(latThen(place, gondwana.age) < -45, `${name} is far to the south`);
+  }
+  // 3. the ice goes: no map from 285 to 50 shows any, the maps either side do, and land lies at the pole at this step
+  const none = meta.ages.filter((age) => iced(age).length === 0);
+  for (let age = 50; age <= 285; age += 5) assert.ok(none.includes(age), `no ice at ${age}`);
+  assert.ok(iced(290).length > 0 && iced(45).length > 0, 'ice at 290 and at 45');
+  assert.match(bare.text, /from about 285 to 50 million years ago/);
+  const pole250 = southmost(bare.age);
+  assert.ok(pole250.then < -85 && pole250.code === LAND, 'bare land at the South Pole');
+  // 4. Antarctica is at the pole and has no ice; the coast where the forest soil was drilled is inside the polar circle
+  const drilled = [-107.09, -73.57];
+  assert.equal(iced(forest.age).length, 0);
+  const pole90 = southmost(forest.age);
+  assert.ok(inAntarctica(pole90.today) && pole90.then < -85 && pole90.code === LAND, 'Antarctic ground lies at the pole, bare');
+  assert.ok(latThen(drilled, forest.age) < -66.5, `the drill site is at ${latThen(drilled, forest.age).toFixed(0)}°`);
+  // 5. Ellesmere Island is land inside the Arctic Circle, and there is no ice anywhere
+  const ellesmere = [-82.8, 78.6];
+  assert.equal(iced(arctic.age).length, 0);
+  assert.ok(latThen(ellesmere, arctic.age) > 66.5 && dry(reads(ellesmere, arctic.age)), `Ellesmere is at ${latThen(ellesmere, arctic.age).toFixed(0)}°`);
+  // 6. ice gathers, then covers the continent: none at 50, part of it from 45, nearly all of it by this step, and ever since
+  assert.equal(share(inAntarctica, 50), 0);
+  assert.ok(share(inAntarctica, 45) > 0.1 && share(inAntarctica, 35) < 0.9, 'the maps show it gathering before the step');
+  // the maps run ahead of the studies here, and the list of limits says by how much
+  const early = LIMITS.find((line) => line.startsWith('The atlas can also show ice earlier'));
+  assert.match(early, /45 million years ago has ice on about a third of Antarctica, and its map for 40 million on most of it/);
+  assert.ok(Math.abs(share(inAntarctica, 45) - 1 / 3) < 0.1, `${Math.round(100 * share(inAntarctica, 45))}% at 45`);
+  assert.ok(share(inAntarctica, 40) > 0.6 && share(inAntarctica, 40) < 0.9, `${Math.round(100 * share(inAntarctica, 40))}% at 40`);
+  assert.match(early, /about 34 million years ago/);
+  assert.match(antarctic.text, /about 34 million years ago/);
+  assert.ok(share(inAntarctica, antarctic.age) > 0.95, 'and over the whole continent at the step');
+  for (let age = antarctic.age; age >= 0; age -= 5) assert.ok(share(inAntarctica, age) > 0.95, `still there at ${age}`);
+  // 7. the north freezes last: no ice north of the equator on any map before 5 million years ago. Today the sheets
+  // over North America and Scandinavia are melted back, and Greenland's is the one the map shows.
+  const northern = (age) => iced(age).filter((c) => c.lat > 0);
+  for (const age of meta.ages.filter((a) => a >= 10 && a <= 45)) assert.equal(northern(age).length, 0, `no northern ice at ${age}`);
+  assert.ok(northern(5).length > 0 && northern(0).length > 0);
+  assert.ok(northern(0).every((c) => c.lon > -75 && c.lon < -10 && c.lat > 58), 'the only northern ice today is Greenland’s');
+  for (const place of [[-73.6, 45.5], [-87.6, 41.9], [-79.4, 43.7], [18.07, 59.33], [10.75, 59.91]]) assert.notEqual(reads(place, 0), ICE);
+  // 8. the North Pole is deep sea, and about a quarter of the maps show an ice sheet
+  assert.equal(reads([0, 89.5], today.age), DEEP);
+  const withIce = meta.ages.filter((age) => iced(age).length > 0).length / meta.ages.length;
+  assert.ok(withIce > 0.2 && withIce < 0.3, `${Math.round(100 * withIce)}% of the maps show ice`);
+  assert.match(today.text, /about a quarter of the last 540 million years/);
+});
