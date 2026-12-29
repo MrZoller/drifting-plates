@@ -8,7 +8,8 @@ import { seaThen } from './sea.js';
 
 const round = (lat) => Math.round(Math.abs(lat));
 
-function where(lat) {
+// "about 31° south of the equator". The place's own story says where a place is with the same words (place-story.js).
+export function where(lat) {
   const n = round(lat);
   if (n === 0) return 'on the equator';
   const side = lat > 0 ? 'north' : 'south';

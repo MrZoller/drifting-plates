@@ -35,6 +35,7 @@ import { MOMENTS, momentAt } from './moments.js';
 import { shareWords } from './share.js';
 import { FACES, STILL_SIDE, drawPostcard, postcardWords } from './postcard.js';
 import { REWIND_SECONDS, STEP_SECONDS, STORIES } from './stories.js';
+import { placeStory } from './place-story.js';
 import { fillLimits } from './limits.js';
 import { creditLine } from './manifest.js';
 import { unpacked } from './unpack.js';
@@ -56,7 +57,7 @@ const app = $('app');
 const el = {
   when: $('when'), period: $('period'), stage: $('stage'), shadow: $('shadow'), toast: $('toast'),
   pick: $('pick'), pinned: $('pinned'), form: $('place-form'), input: $('place'), matches: $('matches'),
-  pinName: $('pin-name'), pinWhere: $('pin-where'), speed: $('speed'), outlines: $('outlines'), latitude: $('latitude'), motion: $('motion'), motionName: $('motion-name'), motionWhy: $('motion-why'), plates: $('plates'), platesLegend: $('plates-legend'),
+  pinName: $('pin-name'), pinStory: $('pin-story'), pinWhere: $('pin-where'), speed: $('speed'), outlines: $('outlines'), latitude: $('latitude'), motion: $('motion'), motionName: $('motion-name'), motionWhy: $('motion-why'), plates: $('plates'), platesLegend: $('plates-legend'),
   formNote: $('form-note'), main: $('readout-main'), note: $('readout-note'), travel: $('readout-travel'), travelFirst: $('travel-first'), travelMore: $('travel-more'), status: $('status'),
   track: $('track'), periods: $('periods'), sure: $('sure'), handle: $('handle'), periodChip: $('period-chip'),
   whenPeriod: $('when-period'), periodButton: $('period-button'), periodNote: $('period-note-text'), periodMore: $('period-note-more'),
@@ -906,6 +907,9 @@ async function startStory(story) {
   // takes over that story's record: the view may be on only because the step being left turned it on.
   const was = state.story ?? { platesWas: state.plates, scenarioWas: state.scenario };
   state.story = { story, index: 0, running: false, away: false, legs: [], platesWas: was.platesWas, scenarioWas: was.scenarioWas };
+  // A place's own story is about the pin the visitor already has: it is the story's pin from the start, and
+  // theirs to keep when the story is left.
+  if (story.of) Object.assign(state.story, { pin: story.of, pinWas: story.of });
   showCard();
   goToStep(0);
   el.storyNext.focus({ preventScroll: true });
@@ -924,7 +928,9 @@ function goToStep(index) {
   // A story about a place pins it, so the strip under the timeline is that place's own history. If the
   // visitor has dropped a pin of their own since, that one is now theirs to get back.
   const place = s.story.pin;
-  if (place && state.pin !== s.pin) {
+  const own = s.story.of;
+  if (own && state.pin !== own) usePin(own, true);          // the visitor's own pin, as it was: back from one dropped since
+  else if (place && state.pin !== s.pin) {
     s.pinWas = state.pin;
     pinToday(place.at[0], place.at[1], place.name, { run: false, stay: true, context: place.context });
     s.pin = state.pin;
@@ -932,7 +938,10 @@ function goToStep(index) {
   s.legs = legsTo(step);
   runLeg();
   renderStory();
-  const facing = step.look ?? (step.age < 0 ? landAhead(step) : placeThen(step.at ?? place.at, step.age));
+  // the visitor's own pin is followed as the piece of crust it is: looked up again from where it is today, it
+  // could land on another plate where two outlines overlap (pin.js)
+  const there = own ? pinPosition(motion, own, step.age) : null;
+  const facing = step.look ?? (step.age < 0 ? landAhead(step) : own ? (there && vecToLonLat(there)) : placeThen(step.at ?? place.at, step.age));
   if (facing) flyTo(facing[0], Math.max(-70, Math.min(70, facing[1])), undefined, { clears: true, slow: true });
   requestFrame();
 }
@@ -977,12 +986,18 @@ function landAhead(step) {
 }
 
 // Puts back the pin the visitor had before a story about a place dropped its own, or none. If they have
-// dropped another since, that one stays.
+// dropped another since, that one stays. A place's own story dropped no pin, and has none to put back.
 function restorePin() {
   const s = state.story;
   if (!s?.pin || state.pin !== s.pin) return;
   const pin = s.pinWas ?? null;
   s.pin = null;
+  if (pin !== state.pin) usePin(pin);
+}
+
+// Makes a pin the visitor had before the pinned place again, or leaves none pinned. stay: the globe is
+// about to be turned by whoever asked, and is not to follow the pin there itself.
+function usePin(pin, stay = false) {
   placeChoice += 1;
   state.pin = pin;
   if (pin) {
@@ -990,9 +1005,11 @@ function restorePin() {
     el.pinWhere.textContent = pin.context ?? '';
     refreshPinAhead();
   }
+  if (stay) state.follow = false;
   el.status.textContent = '';
   attachSea();
   attachTravel();
+  offerStory();
   drawnAge = NaN;
   requestFrame();
 }
@@ -1014,7 +1031,10 @@ function renderStory() {
   el.storyTitle.textContent = story.title;
   el.storyCount.textContent = `Step ${index + 1} of ${story.steps.length}`;
   el.storyText.textContent = step.text;
-  el.storyFrom.replaceChildren('Source: ', Object.assign(document.createElement('a'), { href: step.from[1], textContent: step.from[0], target: '_blank', rel: 'noopener' }), '.');
+  // one source, or for a step written from a place's record as many as its sentence rests on
+  const sources = Array.isArray(step.from[0]) ? step.from : [step.from];
+  const links = sources.flatMap(([who, url], i) => [i ? '; ' : '', Object.assign(document.createElement('a'), { href: url, textContent: who, target: '_blank', rel: 'noopener' })]);
+  el.storyFrom.replaceChildren(sources.length > 1 ? 'Sources: ' : 'Source: ', ...links, '.');
   // Back has nowhere to go on the first step. If the keyboard was on it, Next takes the focus before it greys out.
   if (index === 0 && document.activeElement === el.storyBack) el.storyNext.focus({ preventScroll: true });
   el.storyBack.disabled = index === 0;
@@ -1073,6 +1093,55 @@ function storyNext() {
   if (moment) jumpTo(moment);
 }
 
+// ---------- the pinned place's own story ----------
+
+const COUNT_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const stepsOf = (story) => `${COUNT_WORDS[story.steps.length] ?? story.steps.length} steps`;
+
+// The pin that is the visitor's own: not one that a written story about a place has put down while it runs.
+const ownPin = () => (state.story && !state.story.story.of && state.story.pin === state.pin ? null : state.pin);
+
+// The story a pin's record can tell (place-story.js), or null: for a place whose record is too short for one,
+// and until the sea maps and the mantle table have both arrived, since a story written without them would be
+// a poorer one than the same place gets a moment later.
+function storyOf(pin) {
+  if (!pin || !sea.ready || !mantle.frame) return null;
+  const story = placeStory({
+    name: pin.name,
+    subject: pin.subject,
+    lats: pin.trail.map((v) => vecToLonLat(v)[1]),
+    sea: pin.sea ?? null,
+    ages: sea.meta.ages,
+    speed: (age) => travelAt(pin.travel, pin, age)?.cm ?? null,
+    traveled: travelAt(pin.travel, pin, 0),
+  });
+  // `of` is the pin the story is about. The player keeps to it while the story runs, and leaves it pinned after.
+  return story && { ...story, pin: { name: pin.name, context: pin.context ?? '', at: [pin.lon, pin.lat] }, of: pin };
+}
+
+// Offers the pinned place's story, where it has one: the place's name on the card becomes the way in, with
+// a small open book after it. The span around the name is always there. It is a button, to the keyboard, to
+// a screen reader and to the eye, only while there is a story to start (styles.css). Asked again whenever
+// the pin changes, or what is known of it does.
+function offerStory() {
+  const story = storyOf(ownPin());
+  const link = el.pinStory;
+  if (!story) {
+    for (const name of ['role', 'tabindex', 'aria-label', 'title']) link.removeAttribute(name);
+    return;
+  }
+  link.setAttribute('role', 'button');
+  link.tabIndex = 0;
+  // the name starts with the words on show, and then says what pressing them does
+  link.setAttribute('aria-label', `${state.pin.name}: its story, in ${stepsOf(story)}`);
+  link.title = `Its story, in ${stepsOf(story)}`;
+}
+
+function startPlaceStory() {
+  const story = storyOf(ownPin());
+  if (story) startStory(story);
+}
+
 // ---------- the pin ----------
 
 function pinNow() {
@@ -1122,6 +1191,7 @@ function dropPin(crust, name, { run = true, stay = false, personal = false, subj
   el.formNote.textContent = '';
   attachSea();
   attachTravel();
+  offerStory();
   touched();
   drawnAge = NaN;
   if (run && !state.story && Math.abs(state.age) < 0.5) {
@@ -1149,6 +1219,7 @@ function clearPin() {
   state.pin = null;
   state.follow = false;
   attachSea();
+  offerStory();
   showCard();
   el.input.value = '';
   showMatches([]);
@@ -1309,6 +1380,7 @@ function attachTravel() {
   mantle.loading.then(() => {
     if (state.pin !== pin) return;               // the pin was changed while the table was on its way
     pin.travel = travelOf(motion, mantle.frame, pin);
+    offerStory();
     setReadout(pinNow());
     requestFrame();
   }).catch(() => {});                            // without the table the card says where the place was, and no more
@@ -1334,6 +1406,7 @@ function attachSea() {
       if (state.pin !== pin) return;             // the pin was changed while the grid was on its way
       read();
       drawSea();
+      offerStory();
       setReadout(pinNow());
       requestFrame();                            // a postcard on show was drawn without the record
     }).catch(() => {});                          // without the grid the site works as before, with no strip
@@ -1425,6 +1498,7 @@ function nameLater(pin, lat, lon) {
     Object.assign(pin, { name, subject, context });
     el.pinName.textContent = name;
     el.pinWhere.textContent = context;
+    offerStory();            // its story calls the place by its name
     drawnAge = NaN;          // the readout's sentence and the tag on the globe both name the pin, and so does a postcard
     requestFrame();
   }).catch(() => {});
@@ -1610,7 +1684,9 @@ function bindUi() {
   };
   const onKey = (e) => {
     // Under an open sheet the keys belong to the sheet, whichever sheet it is: the time behind it stays where it was.
-    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLButtonElement && e.key === ' ' || document.querySelector('dialog[open]')) return;
+    // And Space on a button presses the button: a button element, or the place's name where it is one (role="button").
+    const onButton = e.target instanceof HTMLButtonElement || Boolean(e.target.closest?.('[role="button"]'));
+    if (e.target instanceof HTMLInputElement || onButton && e.key === ' ' || document.querySelector('dialog[open]')) return;
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.target.id === 'overlay' && e.key.startsWith('Arrow')) return;       // with the globe in focus the arrows turn it (controls.js)
     const big = e.shiftKey ? 10 : 1;
@@ -1825,18 +1901,36 @@ function bindUi() {
   el.toast.addEventListener('click', hideToast);        // a notice in the way can be tapped away
 
   // Stories: a way in from the card when no place is picked, and from the top of the moments sheet.
-  const countWords = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
-  const stepsOf = (story) => `${countWords[story.steps.length] ?? story.steps.length} steps`;
   // With one story the link starts it. With more it opens the sheet with only the stories in it.
   el.storyOffer.addEventListener('click', () => (STORIES.length === 1 ? startStory(STORIES[0]) : openMoments(true)));
   el.storyBack.addEventListener('click', () => { if (state.story.index > 0) goToStep(state.story.index - 1); });
   el.storyNext.addEventListener('click', storyNext);
   el.storyReturn.addEventListener('click', () => goToStep(state.story.index));
   $('story-leave').addEventListener('click', leaveStory);
+  // The place's name as the way in to its story is a span, so that it wraps as the name did (styles.css). It
+  // answers to the keys a button answers to: Enter as it goes down, Space as it comes up. With no story to
+  // start it is not a button, cannot take the focus, and a press on it does nothing.
+  el.pinStory.addEventListener('click', startPlaceStory);
+  el.pinStory.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    // Space would scroll the page. Enter would press again: the story takes the focus to its Next button as
+    // it starts, and the rest of the same key press would land there and skip the first step.
+    e.preventDefault();
+    if (e.key === 'Enter') startPlaceStory();
+  });
+  el.pinStory.addEventListener('keyup', (e) => { if (e.key === ' ') startPlaceStory(); });
 
   // The moments sheet: a row for each story, then one for each named moment, from just ahead of today back into the past.
   const rows = new Map();
   const part = (cls, text) => Object.assign(document.createElement('span'), { className: cls, textContent: text });
+  // First, the pinned place's own story, where it has one: its row is put in, and filled in, each time the sheet opens.
+  const ownItem = document.createElement('li');
+  const ownRow = Object.assign(document.createElement('button'), { type: 'button', className: 'moment story-row', id: 'own-story-row' });
+  ownRow.addEventListener('click', () => {
+    el.moments.close();
+    startPlaceStory();
+  });
+  ownItem.append(ownRow);
   for (const story of STORIES) {
     const row = Object.assign(document.createElement('button'), { type: 'button', className: 'moment story-row' });
     const line = part('moment-line', story.lead);
@@ -1869,6 +1963,13 @@ function bindUi() {
   const openMoments = (storiesOnly = false) => {
     setNoteOpen(false);
     const here = storiesOnly ? null : momentAt(state.target);
+    const own = storyOf(ownPin());
+    if (own) {
+      const line = part('moment-line', own.lead);
+      line.prepend(part('moment-when', `A story in ${stepsOf(own)}.`), ' ');
+      ownRow.replaceChildren(part('moment-name', own.title), line);
+      el.momentList.prepend(ownItem);
+    } else ownItem.remove();
     for (const [key, row] of rows) {
       if (key === here?.key) row.setAttribute('aria-current', 'true');
       else row.removeAttribute('aria-current');

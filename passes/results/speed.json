@@ -3,11 +3,11 @@
   "budget_bytes": 2500000,
   "by_the_first_view": {
    "files": 14,
-   "bytes": 1959003
+   "bytes": 1961602
   },
   "by_itself_in_all": {
    "files": 19,
-   "bytes": 2179131
+   "bytes": 2181730
   },
   "heavy_files_fetched_unasked": [],
   "on_first_use": {
@@ -27,7 +27,12 @@
   "files": [
    {
     "file": "index.html",
-    "bytes": 3965,
+    "bytes": 4074,
+    "when": "by the first view"
+   },
+   {
+    "file": "assets/manifest-D9txodQ-.js",
+    "bytes": 7798,
     "when": "by the first view"
    },
    {
@@ -36,18 +41,13 @@
     "when": "by the first view"
    },
    {
-    "file": "assets/main-p7SIh4pZ.css",
-    "bytes": 6071,
+    "file": "assets/main-BYpJKeT2.css",
+    "bytes": 6156,
     "when": "by the first view"
    },
    {
-    "file": "assets/manifest-CSupRH7g.js",
-    "bytes": 7648,
-    "when": "by the first view"
-   },
-   {
-    "file": "assets/main-UbUNJUh1.js",
-    "bytes": 180372,
+    "file": "assets/main-ZiironPh.js",
+    "bytes": 182627,
     "when": "by the first view"
    },
    {
@@ -61,6 +61,11 @@
     "when": "by the first view"
    },
    {
+    "file": "data/ee5393bc29cb518d/mesh.json",
+    "bytes": 2799,
+    "when": "by the first view"
+   },
+   {
     "file": "data/ee5393bc29cb518d/mesh.bin",
     "bytes": 793550,
     "when": "by the first view"
@@ -68,11 +73,6 @@
    {
     "file": "data/ee5393bc29cb518d/motion.json",
     "bytes": 4232,
-    "when": "by the first view"
-   },
-   {
-    "file": "data/ee5393bc29cb518d/mesh.json",
-    "bytes": 2799,
     "when": "by the first view"
    },
    {
@@ -134,11 +134,11 @@
    },
    "processor_slowed": 1,
    "seconds": [
-    2.34,
-    2.32,
-    2.32
+    2.35,
+    2.38,
+    2.36
    ],
-   "middle": 2.32
+   "middle": 2.36
   },
   "for_information": [
    {
@@ -150,9 +150,9 @@
     },
     "processor_slowed": 1,
     "seconds": [
-     11.66
+     11.69
     ],
-    "middle": 11.66
+    "middle": 11.69
    },
    {
     "connection": {
@@ -163,9 +163,9 @@
     },
     "processor_slowed": 4,
     "seconds": [
-     2.68
+     2.77
     ],
-    "middle": 2.68
+    "middle": 2.77
    }
   ],
   "note": "Headless Chromium drawing in software on this machine. A phone draws the first frame faster and may parse the script slower.",

@@ -509,3 +509,93 @@ The line and the moments it names come from one function, so the words in a link
 
 - **A real phone.**
 - **Whether the maps or the plate model is right** about the places where they differ. The site says they differ.
+
+## A place's own story
+
+28 December 2026. The spec's "place story": a short history of the pin, assembled from its data by fixed templates. Chris chose its form: a guided story in the story player, of two offered. The other was a sheet with every line at once.
+
+### What a visitor gets
+
+A pinned place's name, on its card, is now a link, with a small open book after it. Pressed, it starts that place's own story: three to seven steps, from as far back as the place can be followed to today. Each step runs the globe to its time, turns it to the place, and says one thing. This is Lagos:
+
+1. Start 1 billion years ago, as far back as this globe goes. Sparse evidence puts Lagos about 53° south of the equator.
+2. 445 million years ago an ice sheet covers Lagos. No later map shows ice here.
+3. 425 million years ago Lagos is about 87° south of the equator, inside today's Antarctic Circle. On this globe it is never farther south.
+4. 250 million years ago most of the world's land is one continent, Pangaea. Lagos is about 18° south of the equator.
+5. 66 million years ago, on the dinosaurs' last day, Lagos is about 7° south of the equator.
+6. 15 million years ago Lagos lies under a shallow sea. No later map shows the sea here.
+7. Today Lagos is about 6° north of the equator. It has traveled about 3,600 km over the mantle in 180 million years.
+
+- **It is the same player as the written stories**: Back and Next, "Leave story", the card saying so when time is moved away by hand, and cuts in place of runs where the device asks for less motion. The last button says "Done" and leaves the place pinned, at today.
+- **With a place pinned it is also the first row in the list of stories**, under "Jump to a moment": "Lagos through time. A story in seven steps. Where it has been, written from its own record."
+- **It works for any pin**: one picked by name, a tap ("this spot near Lima"), "Pick one for me", a link, or the visitor's own location, which stays out of every address as before.
+
+### What a story can say
+
+Ten things, each a fixed sentence with the place's numbers in it. A step is told only where the record makes it worth telling.
+
+| Step | Told when | Read from |
+| --- | --- | --- |
+| Where the story starts | always: a billion years ago, or as far back as the plate model follows the ground | plate model |
+| The farthest south, and the farthest north | it is at least 10° from the place's latitude today, and not the start again | plate model |
+| The last sea to cover it | the maps show one, and the place is not under water today | maps of land and sea |
+| The last ice sheet | the maps show one, and the place is not under ice today | maps of land and sea |
+| Where it was when Pangaea was whole | its ground is at least 250 million years old | the named moment's source, and the plate model |
+| Where it was on the dinosaurs' last day | its ground is at least 66 million years old | the named moment's source, and the plate model |
+| The last crossing of the equator | it was in the last 540 million years, and the place reached at least 3° on the other side | plate model |
+| The last crossing into or out of the tropics | the same | plate model |
+| When it moved fastest | that was at least 5 cm a year and twice what it moves now, with at least 50 million years of speeds to choose from | path over the mantle |
+| Today | always: where it is, and how far it has traveled | path over the mantle |
+
+A story keeps at most seven. The start and today are always in; the rest are preferred in the table's order, with the lesser of the two ends after the equator. A step within 5 million years of one already kept is dropped, and the steps are told in the order they happened.
+
+Of the 34,304 listed places, 32,759 have a story, and 28,828 of those have all seven steps. Of the 840 places "Pick one for me" draws, 798 have one. The 1,545 without are on young ground, whose record gives fewer than three steps: Osaka's ground, in the plate model, is 30 million years old, and nothing has happened to it in that time that these sentences tell. Such a place keeps a plain name.
+
+### What a story does not say
+
+- **Nothing about east or west.** Only latitude, as everywhere on the site.
+- **"The farthest" is looked for in the last 540 million years.** A position older than that is inferred from sparse evidence, which is too little to hang a superlative on. Where the globe does put the place farther that way before then, the step says "It has not been farther south since" and not "never". A story that starts before 540 million years ago says "Sparse evidence puts" in its first step.
+- **An ice sheet has no latitude beside it.** The maps and the plate model are two reconstructions, and each puts a place at its own latitude. The first draft said "an ice sheet covers Lima, then about 26° south of the equator", which reads as ice near the tropics and is one model's ice at another model's latitude.
+- **Nothing the maps show before the model follows the ground**, for the reason the card's links leave those out.
+- **Nothing ahead of today.** The scenarios are sketches, and the story ends at "Done".
+
+### How
+
+`site/src/place-story.js` takes a place's record and returns the story, and holds no data of its own and nothing about any one place. The page gives it the pin's latitude at every million years, its readings from the maps, and its speed and distance as the card works them out, and the story player plays what comes back. A step's sentence about the world, at the Pangaea step and the dinosaurs' step, is the named moment's own line or name, with the moment's own source, so the two cannot drift apart.
+
+Each step is written the fullest way that fits the card. A long name gives way to "this place" before a fact does, and the note about a polar circle or the tropics gives way before that.
+
+The player needed three small changes: a story about the visitor's own pin keeps that pin and leaves it in place after; a step can name two sources; and a step faces the pin as the piece of crust it is, not looked up again from where it is today.
+
+### Found on the way
+
+- **A button cannot be a run of text.** The name was first a button set to lay out inline. Browsers lay a button out as one box whatever it is told, so a long name stopped wrapping where it had wrapped and the card's head grew. The device pass's "same card with a plain name" check failed on all nine screens. The name is now a span, always there, that the page makes a button to the keyboard and to a screen reader only while there is a story to start.
+- **Enter pressed twice.** The story moves the focus to its Next button as it starts. Started by Enter on the name, the rest of the same key press landed on Next and skipped the first step.
+- **Space played time as well.** Found by the review of the pull request. Space anywhere on the page plays and stops time, except on a button. The name is a span, so Space on it set time running as the key went down and started the story as it came up. The page's key handler now takes anything with a button's role as a button, and the device pass holds Space down on the name and checks that time has not moved.
+- **A step with two sources needs fewer words.** On a phone the line "Sources: National Park Service; Cao and others, 2024." wraps to two lines. With 140 characters of words above it, the step ran 5 px past the card on a 360 by 640 phone. Every sentence the templates could write for every listed place was laid out at that width: none took more than five lines, and none under 131 characters that names two sources took more than four. Those steps are now held to 124 characters. Laid out again on the final templates, 273,560 sentences: none takes more than five lines, and none that names two sources more than four.
+- **The crossing was a degree late.** The equator step first went to the first million years at which the rounded latitude was on the other side, where the card says "about 1° south". It now goes to the crossing itself, where the card says "on the equator".
+
+### Decided on the way
+
+- **A guided story, not a sheet of lines.** Chris's choice.
+- **The name and a small open book are the way in.** The first version had the name alone, underlined in the link color. Chris, on the preview: "The link feels hidden though. What about like a little story book icon or similar to the right of the name of the place?" The book is 14 px, in the link color, and tied to the name's last word by a space that cannot break, so it never starts a line of its own. Name and book are one thing to press. Words beside the name ("Its story") would have wrapped the head to a third line for some names on a small phone. The book does not: with a short name and with the longest on the list, on nine screens, the card's head and everything under it are where they are with a plain name.
+- **Three steps is a story.** The spec said five to seven lines. Held to five, Los Angeles and Havana would have none; with three, Havana's is its start, its last sea, and today.
+- **The dinosaurs' last day and Pangaea are in.** They are the two times most visitors already know, and "where was my town then" is the question they bring.
+- **"Done", not "See what may come next".** The written stories end by going to the fork in the future. A place's own story ends on its own card, where "Into the future" is one press away, and for an island the scenarios do not carry there is nothing next to see.
+- **No story until the whole record is in.** The sea maps and the table for the mantle arrive a moment after the first pin. A story written without them would be a poorer one than the same place gets a second later, so the name becomes a link only then.
+
+### What was checked
+
+- **Tests.** 235 in all, 15 of them new, in `site/tests/place-story.test.js`. Each of the ten kinds of step on made-up records: when it is told, when it is not, and its exact words. Names: a spot with no place name, a name too long for a sentence, a name too long for a title. A record too short for a story. Then the real data, for each of the 6,292 larger listed places: every story has three to seven steps that start at the start and end at today, none within 5 million years of the next, none over its room, none with a word about east or west; each latitude a step gives is the pin's own at that time; each sea and each ice sheet is on that map and on no later one; each "never farther" and each "ever since" holds for every million years it claims. The methods page and the list of limits are held to the numbers in the code.
+- **The device pass, a new check on nine screens**, from 320 by 568 to 1440 by 900, with two phones on their side, for Lagos and for the longest name on the list. The name is a button with its book after it, on the line the name ends on, 38 px tall to press and on no other control. With the name made plain again, the card's head and every box under it are where they were. The story starts at its first step with the focus on Next, every step is in sight down to its buttons, and "Done" leaves the place pinned at today.
+- **And on one screen**: where motion is allowed, time runs to the first step in a few seconds and shows the ages on the way; leaving midway keeps the place and the time; by keyboard, Enter and Space both start it, Space does not also set time running, and seven more presses of Enter finish it; the story is the first row in the list and starts from there; another pin dropped midway is said on the card, and the way back puts the place back; a written story about a place, started over the pin, hands the pin back with its link; Osaka has a plain name, no book and no row, and a press on its name does nothing; and a pin placed by device location has its story with the place in no address.
+- **Every story on every phone.** With `--stories` the device pass now also walks the pinned place's own story, and the story of the longest name, on each of the 20 upright phones, and holds them to more than a written story: on a phone that shows the page in one screen, nothing of the card may be out of sight.
+- **Every pass, on the final build, in one run.** The device pass: 652 views on 38 screens, all fit. That is 40 more than before, the two stories on 20 phones, and its record is otherwise the same as before on every screen. Access: 33 views, the two new ones a step of a place's own story on a phone and on a computer, none with a violation, and the lowest contrast 4.71 to 1. Speed, the other engines, taps, postcard, motion and draw all passed.
+- **Cloudflare's preview of the branch**: Lagos's seven steps, read there one by one.
+- **By eye**, at a phone's size and a computer's, and by Chris on the preview.
+
+### What was not
+
+- **Real devices**, beyond what Chris looked at on the preview.
+- **A geoscientist's reading.** The sentences are the card's own facts in other words, from the same data, and no surer than it.
+- **Whether a story reads well for every place.** The tests hold every story to its rules and its data. Nobody has read 32,759 stories.
