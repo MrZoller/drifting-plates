@@ -1684,7 +1684,9 @@ function bindUi() {
   };
   const onKey = (e) => {
     // Under an open sheet the keys belong to the sheet, whichever sheet it is: the time behind it stays where it was.
-    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLButtonElement && e.key === ' ' || document.querySelector('dialog[open]')) return;
+    // And Space on a button presses the button: a button element, or the place's name where it is one (role="button").
+    const onButton = e.target instanceof HTMLButtonElement || Boolean(e.target.closest?.('[role="button"]'));
+    if (e.target instanceof HTMLInputElement || onButton && e.key === ' ' || document.querySelector('dialog[open]')) return;
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.target.id === 'overlay' && e.key.startsWith('Arrow')) return;       // with the globe in focus the arrows turn it (controls.js)
     const big = e.shiftKey ? 10 : 1;

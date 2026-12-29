@@ -486,17 +486,21 @@ def place_story_elsewhere(browser, base):
         page.keyboard.press('Enter')
         page.wait_for_timeout(300)
     done = page.evaluate(STEP)
+    # Space presses it as it comes up, as it does a button, and is not also the page's key for play and stop
     page.focus('#pin-story')
-    page.keyboard.press('Space')
+    page.keyboard.down('Space')
+    page.wait_for_timeout(300)
+    held = page.evaluate("(() => { const s = window.driftingPlates.state; return { target: s.target, playing: Boolean(s.playing), in_story: Boolean(s.story) }; })()")
+    page.keyboard.up('Space')
     page.wait_for_timeout(500)
     spaced = page.evaluate(STEP)
     page.click('#story-leave')
     page.wait_for_timeout(300)
     role = page.evaluate("[document.getElementById('pin-story').getAttribute('role'), document.getElementById('pin-story').tabIndex]")
     out['by keyboard'] = {'tab from the name reaches': after_name, 'enter starts': started['count'], 'focus then': started['focus'], 'seven more': [done['face'], done['age'], done['focus']],
-                          'space starts': spaced['count'], 'it is a': role,
+                          'while space is down': held, 'space starts': spaced['count'], 'it is a': role,
                           'passed': after_name == 'remove-pin' and started['count'] == 'Step 1 of 7' and started['focus'] == 'story-next' and done['face'] == 'pinned' and done['age'] == 0 and done['focus'] == 'card'
-                          and spaced['count'] == 'Step 1 of 7' and spaced['tall'] <= 0 and role == ['button', 0]}
+                          and held == {'target': 0, 'playing': False, 'in_story': False} and spaced['count'] == 'Step 1 of 7' and spaced['tall'] <= 0 and role == ['button', 0]}
     # the list of stories has the place's own first, and it starts from there
     if page.is_visible('#go-today'):
         page.click('#go-today')

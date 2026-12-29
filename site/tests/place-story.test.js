@@ -340,6 +340,8 @@ test('the card and the player are set up for it: the name is a run of text that 
   assert.ok(!/\.name-link[^{]*\{[^}]*display: inline-block/.test(styles), 'nothing that would make the name one box');
   const main = read('src/main.js');
   assert.ok(main.includes("link.setAttribute('role', 'button');") && main.includes("for (const name of ['role', 'tabindex', 'aria-label', 'title']) link.removeAttribute(name);"));
+  // Space on the name presses the name, and is not also the page's key for play and stop
+  assert.ok(main.includes(`const onButton = e.target instanceof HTMLButtonElement || Boolean(e.target.closest?.('[role="button"]'));`) && main.includes("onButton && e.key === ' '"));
   assert.ok(main.includes("sources.length > 1 ? 'Sources: ' : 'Source: '"));
   assert.ok(main.includes("if (!pin || !sea.ready || !mantle.frame) return null;"), 'no story is offered before the whole record is in');
   // a written story's steps and a place's own are held to the same room
