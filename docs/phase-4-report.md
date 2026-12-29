@@ -263,7 +263,7 @@ It runs backward from today, as the question does, and comes back to today at th
 | Piece | What it does |
 | --- | --- |
 | A story can pin its place | A story about one place carries that place. It is pinned while the story runs, so the strip under the timeline is the place's own history and its trail shows on the globe, and each step faces it |
-| The visitor's pin comes back | A pin the visitor had before the story is put back when the story is left, or when another story replaces it. With none before, none is left behind |
+| The visitor's pin comes back | A pin the visitor had before the story is put back when the story is left, or when another story replaces it. With none before, none is left behind. Since 29 December 2026 the story's last button is the exception: it goes on to the fork with the story's place still pinned ([after launch](after-launch.md)) |
 | A pin of their own | A tap on the globe during such a story drops the visitor's own pin. The card then says "You have moved away", since the strip is no longer San Antonio's. Return pins San Antonio again, and the tapped pin is the one that comes back on leaving |
 | A located pin stays private | A pin placed by device location is held back the same way. The globe faces Texas when the story is left, which gives nothing away, and the facing goes private again as soon as the globe turns back to that pin |
 

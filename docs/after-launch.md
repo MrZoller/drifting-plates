@@ -599,3 +599,98 @@ The player needed three small changes: a story about the visitor's own pin keeps
 - **Real devices**, beyond what Chris looked at on the preview.
 - **A geoscientist's reading.** The sentences are the card's own facts in other words, from the same data, and no surer than it.
 - **Whether a story reads well for every place.** The tests hold every story to its rules and its data. Nobody has read 32,759 stories.
+
+## India's run into Asia
+
+29 December 2026. The fifth written story, and the first of the three the spec left for after launch. Chris: "let's start working through the stories."
+
+### The story
+
+Eight steps, forward in time, following a pin on Nagpur, in the middle of India, so that the pin's trail draws the run north.
+
+| Step | Time | What it says | Rests on |
+| --- | --- | --- | --- |
+| 1 | 140 million years ago | India is far to the south, a piece of Gondwana | [MIT News](https://news.mit.edu/2015/india-drift-eurasia-0504) |
+| 2 | 120 | It breaks away from Antarctica and starts north, at about 5 centimeters a year | MIT News |
+| 3 | 85 | It parts from Madagascar, about 88 million years ago, and travels alone | [Storey and others, 1995](https://eprints.soton.ac.uk/52426/) |
+| 4 | 66 | It speeds up to about 15 centimeters a year, twice as fast as any plate moves today | MIT News |
+| 5 | 50 | Its leading edge reaches Asia and it slows. That edge is gone now, which is why a gap still shows | [Meng and others, 2012](https://doi.org/10.1038/srep00925) |
+| 6 | 30 | The lost edge has gone down under Asia, and the India we know is pressed against it | Meng and others, 2012 |
+| 7 | Today | It still moves north about 5 centimeters a year, and the crust caught between has piled up into the Himalaya | [The Geological Society](https://geolsoc.org.uk/Plate-Tectonics/Chap3-Plate-Margins/Convergent/Continental-Collision) |
+| 8 | Today, at Everest | The summit is gray limestone with sea shells in it, laid down off India's northern shore 470 million years ago | [Montana State University](https://montana.edu/everest/facts/summit-limestone.html) |
+
+Its last button goes on to the fork in the future, as the other written stories do, and Nagpur stays pinned there, so a scenario picked next shows where India goes ([below](#the-last-button-keeps-the-place)). Left by "Leave story", it puts back the pin the visitor had, or none.
+
+### The gap
+
+The sources put India's first contact with Asia at about 50 million years ago. This globe, at 50 million years ago, shows open water between the two.
+
+Both are right. The globe draws ground that exists today, carried back on its plate. The part of India that reached Asia first does not exist today: it went down under Asia or was crumpled into the Himalaya. The Geological Society's page puts it at "some 2500 km of India's continental crust". Meng and others have that lost part consumed a little after 34 million years ago, when the thicker India of today came up against Asia.
+
+In the globe's data the two edges that touch today, measured from Thimphu to Lhasa, are about 1,700 km farther apart at 50 million years ago than they are now, about 870 km at 30 million, and close steadily to today. By eye the drawn land is in touch by 30 million years ago.
+
+So the story tells the collision where the sources put it, and owns up to the gap in the same step. It does not move the collision to suit the picture, and it does not pass over the gap.
+
+### Two sentences corrected
+
+Two sentences already on the site said India had run into Asia, at 45 million years ago, over that same visible gap:
+
+- The named moment "India runs into Asia" said: "India has crossed an ocean and run into Asia. The Himalaya rise where the two meet." It now says: "India has crossed an ocean, and its leading edge has run into Asia. That edge is gone now, so a gap still shows here."
+- The sixth step of "Pangaea breaks apart" said the same, and now ends the same way.
+
+Both now rest on the Geological Society's page, which says both things: that the collision began 50 million years ago, and that India's edge was lost in it. The list of things to keep in mind has a new line for land lost in a collision.
+
+When those two were written, the check was only that India had closed most of the ocean it crossed. It had. Nobody had looked at whether the two were in touch.
+
+### Held to the data
+
+A test reads each step against the globe's own data at the step's time (`site/tests/stories.test.js`):
+
+- **140 million years ago** Nagpur is at 46° south, with India's east coast 340 km from Antarctica's and its west coast 210 km from Madagascar's.
+- **120**: 790 km from Antarctica, Madagascar still at its side, moving 5.4 centimeters a year over the mantle.
+- **85**: the gap to Madagascar has opened from 60 km to 360 km, and is 1,000 km by the next step. Asia's edge is 5,800 km away.
+- **66**: 16 centimeters a year, three times its speed before and since.
+- **50**: 14 centimeters a year, and 7 by 45 million years ago.
+- **Since 40**: between 5.0 and 5.5 centimeters a year, and 5.1 today.
+- **Today** Nagpur is at 21° north: 67 degrees of latitude from where the story starts.
+
+### Where the sources differ
+
+- **How fast.** MIT News says about 15 centimeters a year; the Geological Society gives 9 to 16; Meng and others about 18. The globe's own fastest is 17. The story says "about 15".
+- **When the India of today met Asia.** Meng and others say a little after 34 million years ago. Van Hinsbergen and others (2012) put the "hard" collision at 25 to 20 million. The story says "by about 30", which is what this globe shows.
+- **Why India sped up.** MIT's article is about one answer, two sinking plates pulling at once, and names an earlier one, a plume of hot rock. The story says only that geologists have long asked.
+
+### Decided on the way
+
+- **A pin on Nagpur, not on Everest.** A pin gives the story its trail, which is the run itself drawn on the globe. Everest was the first thought, with the story as the journey of its summit. But the rock of the Himalaya was scraped off India's lost northern edge and pushed south, so a pin on Everest carried back with today's India does not mark where that rock was. Nagpur is on ground that rode with India the whole way, and its strip under the timeline is plain land throughout.
+- **Everest is the last step, not the subject.** The summit's limestone is the one piece of the lost edge a visitor can picture.
+- **No Deccan Traps.** The lava that flooded western India 66 million years ago is a story of its own, and a step on it here would have been a step off the road.
+
+### The last button keeps the place
+
+A story about a place puts its own pin down while it runs. Until now it gave back the visitor's pin, or none, however it ended. So "See what may come next", pressed at the end of a story about India, went to the fork with India no longer pinned, and the futures that followed were about no place at all. Chris found this on the preview.
+
+Now the last button takes the story's place along. Nagpur stays pinned at the fork, as the visitor's own from there: the card says where it would sit 25 million years ahead, a scenario picked next carries it on, and its name is the way into its own story. "Leave story" still puts back the pin the visitor had.
+
+- **It holds for "A sea across Texas" too.** That story ends on the same button, and now arrives at the fork with San Antonio pinned.
+- **A pin the visitor had before is replaced**, as it would be by pinning any other place. The other choice was their own place at the fork after a story about another, which reads as a change of subject.
+- **A pin placed by device location is replaced the same way**, and nothing of it is in the address afterwards. The address then holds the story's place.
+- **A story about no one place leaves the visitor's pin alone**, as before: "Pangaea breaks apart", "How we know" and "Four futures".
+
+In code it is one argument: `storyNext` in `site/src/main.js` leaves the story with `onward` set when its last button names a moment to go on to.
+
+### What was checked
+
+- **Tests.** 237 in all. Two are new, in `site/tests/stories.test.js`: the story runs forward in time, ends today and follows a pin in the middle of India; and each step is true of what the globe draws at that step's time, as set out under "Held to the data". The test that reads the device pass's record of stories now also reads what the last button did.
+- **All eight passes**, run on the finished build, each passed.
+- **The device pass.** 672 views on 38 screens, and all fit. That is 20 more than before: one more written story walked on each of the 20 phones, every step measured. The record is the same as before on every screen but for that count. On the smallest phone that shows the page in one screen, each of the eight steps fits with nothing of the card out of sight.
+- **The last button, a new check on one screen.** After India's story started over a pin on Lagos, the fork is reached with Nagpur pinned, its name the way into its own story, the card saying where it would sit 25 million years ahead, and the notice asking for a scenario. After "A sea across Texas" started over a pin placed by device location, San Antonio is pinned and the address holds San Antonio and nothing of the location. After "Pangaea breaks apart" started over Lagos, Lagos is still pinned. Run against the code as it was before the change, the check fails: Lagos is back at the fork.
+- **Access**: 33 views audited, none with violations. The lowest contrast is 4.71 to 1.
+- **Speed**: the first visit is 2.18 MB against a budget of 2.5, and the page can be used in about 2.3 seconds on a good mobile connection. The story adds no file.
+- **By hand, on a phone size and a computer size**: the eight steps read with their sources; pictures of the first step, the two steps at the gap, and Everest were looked at. With motion and without it, the last button went to the fork with Nagpur pinned, and a scenario picked there ran to its end with the pin carried along.
+- **On the preview Cloudflare builds for the branch**: the eight steps and their sources, the last button, and a scenario run on from it, with no errors on the page.
+
+### What was not
+
+- **A geoscientist's reading.** The story adds eight sentences that none has read, and the corrected sentence for the moment at 45 million years ago is one more.
+- **Real devices**, beyond Chris trying the story on the preview, where he found the last button.

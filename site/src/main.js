@@ -1062,16 +1062,20 @@ function markStory(force = false) {
 }
 
 // Leaves the story where it stands: the time and the way the globe faces stay as they are.
-function leaveStory() {
+// onward: the story's last button is taking the visitor on to another moment. A story about a place then leaves
+// its place pinned, as the visitor's own from here on, so that what comes next is still about the place the
+// story was about. Left any other way, the story puts back the pin the visitor had, or none.
+function leaveStory({ onward = false } = {}) {
   storyAsked += 1;          // a story still waiting for its data does not start after this
   if (!state.story) return;
   if (state.story.running && state.playing) stopPlaying();
   cancelFlight();
   setPlatesView(state.story.platesWas);
   restoreScenario();          // unless time is ahead of today: there the scenario on show stays, with the view
-  restorePin();
+  if (!onward) restorePin();
   state.story = null;
   state.follow = false;
+  offerStory();          // a place the story has left pinned has a story of its own to offer now
   showCard();
   drawnAge = NaN;       // the place card comes back up to date
   requestFrame();
@@ -1088,8 +1092,8 @@ function setPlatesView(on) {
 function storyNext() {
   const { story, index } = state.story;
   if (index < story.steps.length - 1) return goToStep(index + 1);
-  leaveStory();
   const moment = MOMENTS.find((m) => m.key === story.after.moment);
+  leaveStory({ onward: Boolean(moment) });
   if (moment) jumpTo(moment);
 }
 
@@ -1906,7 +1910,7 @@ function bindUi() {
   el.storyBack.addEventListener('click', () => { if (state.story.index > 0) goToStep(state.story.index - 1); });
   el.storyNext.addEventListener('click', storyNext);
   el.storyReturn.addEventListener('click', () => goToStep(state.story.index));
-  $('story-leave').addEventListener('click', leaveStory);
+  $('story-leave').addEventListener('click', () => leaveStory());
   // The place's name as the way in to its story is a span, so that it wraps as the name did (styles.css). It
   // answers to the keys a button answers to: Enter as it goes down, Space as it comes up. With no story to
   // start it is not a button, cannot take the focus, and a press on it does nothing.

@@ -372,7 +372,23 @@ test('the device pass walked a place’s own story on a running page and found i
   }
   const checks = Object.entries(record.elsewhere).filter(([, check]) => typeof check === 'object');
   assert.deepEqual(checks.map(([name]) => name), ['a run where motion is allowed', 'leaving midway', 'by keyboard', 'the row in the list', 'another pin dropped midway',
-    'a written story over the pin', 'a place with too short a record', 'a pin placed by location']);
+    'a written story over the pin', 'a place with too short a record', 'a pin placed by location', 'a written story’s last button']);
   for (const [name, check] of checks) assert.equal(check.passed, true, name);
   assert.equal(record.elsewhere.passed, true);
+  // A written story's last button goes on to the fork, and a story about a place takes its place along: what comes
+  // next is still about the place the story was about, and its name is the way into that place's own story.
+  const onward = record.elsewhere['a written story’s last button'];
+  assert.equal(onward['it says'], 'See what may come next');
+  const place = onward['after a story about a place'];
+  assert.deepEqual([place.card, place.pin, place.age, place.focus], ['pinned', 'Nagpur', -25, 'card']);
+  assert.match(place['the name says'], /^Nagpur: its story, in \w+ steps$/);
+  assert.match(place['the card says'], /^25 million years ahead.*Nagpur/);
+  assert.match(place['the notice'], /^Four scenarios part here\./);
+  // over a pin placed by device location the story's place takes its place, and the address holds nothing of it
+  const located = onward['after one over a pin placed by location'];
+  assert.equal(located.pin, 'San Antonio');
+  assert.match(located.address, /n=San%20Antonio/);
+  assert.doesNotMatch(located.address, /6\.4|3\.39|Lagos/);
+  // and a story about no one place leaves the visitor's pin as it was
+  assert.deepEqual(onward['after a story about no one place'], { card: 'pinned', pin: 'Lagos', age: -25 });
 });

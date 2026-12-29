@@ -80,7 +80,7 @@
    },
    "a run, as the device asks": {
     "ages": 1,
-    "facings": 1,
+    "facings": 2,
     "age": 250,
     "playing": false
    },
@@ -115,7 +115,7 @@
    },
    "by itself": {
     "ages": 1,
-    "facings": 8,
+    "facings": 9,
     "age": 0,
     "playing": false
    },
@@ -251,7 +251,7 @@
     },
     "a run, as the device asks": {
      "ages": 1,
-     "facings": 2,
+     "facings": 1,
      "age": 250,
      "playing": false
     },
@@ -270,8 +270,8 @@
     },
     "a run, motion on": {
      "ages": 7,
-     "facings": 6,
-     "age": 175.4,
+     "facings": 7,
+     "age": 161.6,
      "playing": true
     },
     "passed": true
