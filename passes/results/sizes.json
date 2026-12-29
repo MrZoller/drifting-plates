@@ -2,7 +2,7 @@
  "screens_measured": 38,
  "views": 14,
  "stories_walked": true,
- "measured": 612,
+ "measured": 652,
  "rule": {
   "globe_at_least": 170,
   "one_screen_from": [
@@ -17,7 +17,7 @@
   {
    "screen": "320x568",
    "kind": "phone",
-   "views": 18,
+   "views": 20,
    "one_screen": false,
    "page_past_the_screen_by": 198,
    "globe_at_least": 170,
@@ -31,7 +31,7 @@
   {
    "screen": "360x640",
    "kind": "phone",
-   "views": 18,
+   "views": 20,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 170,
@@ -50,7 +50,7 @@
   {
    "screen": "360x660",
    "kind": "phone",
-   "views": 18,
+   "views": 20,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 170,
@@ -66,7 +66,7 @@
   {
    "screen": "360x680",
    "kind": "phone",
-   "views": 18,
+   "views": 20,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 171,
@@ -80,7 +80,7 @@
   {
    "screen": "375x667",
    "kind": "phone",
-   "views": 18,
+   "views": 20,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 170,
@@ -96,7 +96,7 @@
   {
    "screen": "390x664",
    "kind": "phone",
-   "views": 18,
+   "views": 20,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 175,
@@ -110,7 +110,7 @@
   {
    "screen": "393x659",
    "kind": "phone",
-   "views": 18,
+   "views": 20,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 170,
@@ -124,7 +124,7 @@
   {
    "screen": "384x700",
    "kind": "phone",
-   "views": 18,
+   "views": 20,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 174,
@@ -138,7 +138,7 @@
   {
    "screen": "414x719",
    "kind": "phone",
-   "views": 18,
+   "views": 20,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 198,
@@ -152,7 +152,7 @@
   {
    "screen": "360x740",
    "kind": "phone",
-   "views": 18,
+   "views": 20,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 180,
@@ -169,7 +169,7 @@
   {
    "screen": "390x740",
    "kind": "phone",
-   "views": 18,
+   "views": 20,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 186,
@@ -183,7 +183,7 @@
   {
    "screen": "390x760",
    "kind": "phone",
-   "views": 18,
+   "views": 20,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 188,
@@ -197,7 +197,7 @@
   {
    "screen": "412x780",
    "kind": "phone",
-   "views": 18,
+   "views": 20,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 193,
@@ -211,7 +211,7 @@
   {
    "screen": "430x740",
    "kind": "phone",
-   "views": 18,
+   "views": 20,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 186,
@@ -225,7 +225,7 @@
   {
    "screen": "360x800",
    "kind": "phone",
-   "views": 18,
+   "views": 20,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 188,
@@ -239,7 +239,7 @@
   {
    "screen": "375x812",
    "kind": "phone",
-   "views": 18,
+   "views": 20,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 207,
@@ -253,7 +253,7 @@
   {
    "screen": "390x844",
    "kind": "phone",
-   "views": 18,
+   "views": 20,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 217,
@@ -267,7 +267,7 @@
   {
    "screen": "393x852",
    "kind": "phone",
-   "views": 18,
+   "views": 20,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 225,
@@ -281,7 +281,7 @@
   {
    "screen": "412x915",
    "kind": "phone",
-   "views": 18,
+   "views": 20,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 288,
@@ -295,7 +295,7 @@
   {
    "screen": "430x932",
    "kind": "phone",
-   "views": 18,
+   "views": 20,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 323,
@@ -1127,8 +1127,8 @@
   ],
   "elsewhere": {
    "a run where motion is allowed": {
-    "ages": 13,
-    "ms": 2937,
+    "ages": 14,
+    "ms": 2692,
     "age": 445,
     "passed": true
    },
@@ -1156,6 +1156,897 @@
     "addresses": [
      "#t=15",
      "#t=445"
+    ],
+    "passed": true
+   },
+   "passed": true
+  }
+ },
+ "place_story": {
+  "screens": [
+   {
+    "screen": "320x568",
+    "Lagos": {
+     "the way in": {
+      "offered": true,
+      "can_take_focus": true,
+      "says": "Lagos: its story, in seven steps",
+      "hint": "Its story, in seven steps",
+      "book": {
+       "size": [
+        14,
+        14
+       ],
+       "on_the_names_last_line": true,
+       "after_it": 2.5
+      },
+      "press": [
+       62,
+       38
+      ],
+      "on": []
+     },
+     "the same with a plain name": true,
+     "steps": 7,
+     "the worst step": {
+      "tall": 59,
+      "wide": 0,
+      "globe": 170,
+      "card_hidden": 0
+     },
+     "every step in sight": true,
+     "after the last": {
+      "face": "pinned",
+      "pin": "Lagos",
+      "age": 0,
+      "focus": "card"
+     },
+     "passed": true,
+     "says": [
+      "Start 1 billion years ago, as far back as this globe goes. Sparse evidence puts Lagos about 53\u00b0 south of the equator.",
+      "445 million years ago an ice sheet covers Lagos. No later map shows ice here.",
+      "425 million years ago Lagos is about 87\u00b0 south of the equator, inside today\u2019s Antarctic Circle. On this globe it is never farther south.",
+      "250 million years ago most of the world\u2019s land is one continent, Pangaea. Lagos is about 18\u00b0 south of the equator.",
+      "66 million years ago, on the dinosaurs\u2019 last day, Lagos is about 7\u00b0 south of the equator.",
+      "15 million years ago Lagos lies under a shallow sea. No later map shows the sea here.",
+      "Today Lagos is about 6\u00b0 north of the equator. It has traveled about 3,600 km over the mantle in 180 million years."
+     ]
+    },
+    "the longest name": {
+     "the way in": {
+      "offered": true,
+      "can_take_focus": true,
+      "says": "Rosignano Solvay-Castiglioncello: its story, in seven steps",
+      "hint": "Its story, in seven steps",
+      "book": {
+       "size": [
+        14,
+        14
+       ],
+       "on_the_names_last_line": true,
+       "after_it": 2.5
+      },
+      "press": [
+       118,
+       38
+      ],
+      "on": []
+     },
+     "the same with a plain name": true,
+     "steps": 7,
+     "the worst step": {
+      "tall": 59,
+      "wide": 0,
+      "globe": 170,
+      "card_hidden": 0
+     },
+     "every step in sight": true,
+     "after the last": {
+      "face": "pinned",
+      "pin": "Rosignano Solvay-Castiglioncello",
+      "age": 0,
+      "focus": "card"
+     },
+     "passed": true
+    },
+    "passed": true
+   },
+   {
+    "screen": "360x640",
+    "Lagos": {
+     "the way in": {
+      "offered": true,
+      "can_take_focus": true,
+      "says": "Lagos: its story, in seven steps",
+      "hint": "Its story, in seven steps",
+      "book": {
+       "size": [
+        14,
+        14
+       ],
+       "on_the_names_last_line": true,
+       "after_it": 2.5
+      },
+      "press": [
+       62,
+       38
+      ],
+      "on": []
+     },
+     "the same with a plain name": true,
+     "steps": 7,
+     "the worst step": {
+      "tall": 0,
+      "wide": 0,
+      "globe": 188,
+      "card_hidden": 0
+     },
+     "every step in sight": true,
+     "after the last": {
+      "face": "pinned",
+      "pin": "Lagos",
+      "age": 0,
+      "focus": "card"
+     },
+     "passed": true,
+     "says": [
+      "Start 1 billion years ago, as far back as this globe goes. Sparse evidence puts Lagos about 53\u00b0 south of the equator.",
+      "445 million years ago an ice sheet covers Lagos. No later map shows ice here.",
+      "425 million years ago Lagos is about 87\u00b0 south of the equator, inside today\u2019s Antarctic Circle. On this globe it is never farther south.",
+      "250 million years ago most of the world\u2019s land is one continent, Pangaea. Lagos is about 18\u00b0 south of the equator.",
+      "66 million years ago, on the dinosaurs\u2019 last day, Lagos is about 7\u00b0 south of the equator.",
+      "15 million years ago Lagos lies under a shallow sea. No later map shows the sea here.",
+      "Today Lagos is about 6\u00b0 north of the equator. It has traveled about 3,600 km over the mantle in 180 million years."
+     ]
+    },
+    "the longest name": {
+     "the way in": {
+      "offered": true,
+      "can_take_focus": true,
+      "says": "Rosignano Solvay-Castiglioncello: its story, in seven steps",
+      "hint": "Its story, in seven steps",
+      "book": {
+       "size": [
+        14,
+        14
+       ],
+       "on_the_names_last_line": true,
+       "after_it": 2.5
+      },
+      "press": [
+       118,
+       38
+      ],
+      "on": []
+     },
+     "the same with a plain name": true,
+     "steps": 7,
+     "the worst step": {
+      "tall": 0,
+      "wide": 0,
+      "globe": 188,
+      "card_hidden": 0
+     },
+     "every step in sight": true,
+     "after the last": {
+      "face": "pinned",
+      "pin": "Rosignano Solvay-Castiglioncello",
+      "age": 0,
+      "focus": "card"
+     },
+     "passed": true
+    },
+    "passed": true
+   },
+   {
+    "screen": "390x664",
+    "Lagos": {
+     "the way in": {
+      "offered": true,
+      "can_take_focus": true,
+      "says": "Lagos: its story, in seven steps",
+      "hint": "Its story, in seven steps",
+      "book": {
+       "size": [
+        14,
+        14
+       ],
+       "on_the_names_last_line": true,
+       "after_it": 2.5
+      },
+      "press": [
+       62,
+       38
+      ],
+      "on": []
+     },
+     "the same with a plain name": true,
+     "steps": 7,
+     "the worst step": {
+      "tall": 0,
+      "wide": 0,
+      "globe": 230,
+      "card_hidden": 0
+     },
+     "every step in sight": true,
+     "after the last": {
+      "face": "pinned",
+      "pin": "Lagos",
+      "age": 0,
+      "focus": "card"
+     },
+     "passed": true,
+     "says": [
+      "Start 1 billion years ago, as far back as this globe goes. Sparse evidence puts Lagos about 53\u00b0 south of the equator.",
+      "445 million years ago an ice sheet covers Lagos. No later map shows ice here.",
+      "425 million years ago Lagos is about 87\u00b0 south of the equator, inside today\u2019s Antarctic Circle. On this globe it is never farther south.",
+      "250 million years ago most of the world\u2019s land is one continent, Pangaea. Lagos is about 18\u00b0 south of the equator.",
+      "66 million years ago, on the dinosaurs\u2019 last day, Lagos is about 7\u00b0 south of the equator.",
+      "15 million years ago Lagos lies under a shallow sea. No later map shows the sea here.",
+      "Today Lagos is about 6\u00b0 north of the equator. It has traveled about 3,600 km over the mantle in 180 million years."
+     ]
+    },
+    "the longest name": {
+     "the way in": {
+      "offered": true,
+      "can_take_focus": true,
+      "says": "Rosignano Solvay-Castiglioncello: its story, in seven steps",
+      "hint": "Its story, in seven steps",
+      "book": {
+       "size": [
+        14,
+        14
+       ],
+       "on_the_names_last_line": true,
+       "after_it": 2.5
+      },
+      "press": [
+       231,
+       38
+      ],
+      "on": []
+     },
+     "the same with a plain name": true,
+     "steps": 7,
+     "the worst step": {
+      "tall": 0,
+      "wide": 0,
+      "globe": 230,
+      "card_hidden": 0
+     },
+     "every step in sight": true,
+     "after the last": {
+      "face": "pinned",
+      "pin": "Rosignano Solvay-Castiglioncello",
+      "age": 0,
+      "focus": "card"
+     },
+     "passed": true
+    },
+    "passed": true
+   },
+   {
+    "screen": "430x932",
+    "Lagos": {
+     "the way in": {
+      "offered": true,
+      "can_take_focus": true,
+      "says": "Lagos: its story, in seven steps",
+      "hint": "Its story, in seven steps",
+      "book": {
+       "size": [
+        14,
+        14
+       ],
+       "on_the_names_last_line": true,
+       "after_it": 2.5
+      },
+      "press": [
+       62,
+       38
+      ],
+      "on": []
+     },
+     "the same with a plain name": true,
+     "steps": 7,
+     "the worst step": {
+      "tall": 0,
+      "wide": 0,
+      "globe": 354,
+      "card_hidden": 0
+     },
+     "every step in sight": true,
+     "after the last": {
+      "face": "pinned",
+      "pin": "Lagos",
+      "age": 0,
+      "focus": "card"
+     },
+     "passed": true,
+     "says": [
+      "Start 1 billion years ago, as far back as this globe goes. Sparse evidence puts Lagos about 53\u00b0 south of the equator.",
+      "445 million years ago an ice sheet covers Lagos. No later map shows ice here.",
+      "425 million years ago Lagos is about 87\u00b0 south of the equator, inside today\u2019s Antarctic Circle. On this globe it is never farther south.",
+      "250 million years ago most of the world\u2019s land is one continent, Pangaea. Lagos is about 18\u00b0 south of the equator.",
+      "66 million years ago, on the dinosaurs\u2019 last day, Lagos is about 7\u00b0 south of the equator.",
+      "15 million years ago Lagos lies under a shallow sea. No later map shows the sea here.",
+      "Today Lagos is about 6\u00b0 north of the equator. It has traveled about 3,600 km over the mantle in 180 million years."
+     ]
+    },
+    "the longest name": {
+     "the way in": {
+      "offered": true,
+      "can_take_focus": true,
+      "says": "Rosignano Solvay-Castiglioncello: its story, in seven steps",
+      "hint": "Its story, in seven steps",
+      "book": {
+       "size": [
+        14,
+        14
+       ],
+       "on_the_names_last_line": true,
+       "after_it": 2.5
+      },
+      "press": [
+       231,
+       38
+      ],
+      "on": []
+     },
+     "the same with a plain name": true,
+     "steps": 7,
+     "the worst step": {
+      "tall": 0,
+      "wide": 0,
+      "globe": 354,
+      "card_hidden": 0
+     },
+     "every step in sight": true,
+     "after the last": {
+      "face": "pinned",
+      "pin": "Rosignano Solvay-Castiglioncello",
+      "age": 0,
+      "focus": "card"
+     },
+     "passed": true
+    },
+    "passed": true
+   },
+   {
+    "screen": "844x390",
+    "Lagos": {
+     "the way in": {
+      "offered": true,
+      "can_take_focus": true,
+      "says": "Lagos: its story, in seven steps",
+      "hint": "Its story, in seven steps",
+      "book": {
+       "size": [
+        14,
+        14
+       ],
+       "on_the_names_last_line": true,
+       "after_it": 2.5
+      },
+      "press": [
+       62,
+       38
+      ],
+      "on": []
+     },
+     "the same with a plain name": true,
+     "steps": 7,
+     "the worst step": {
+      "tall": 0,
+      "wide": 0,
+      "globe": 294,
+      "card_hidden": 1
+     },
+     "every step in sight": true,
+     "after the last": {
+      "face": "pinned",
+      "pin": "Lagos",
+      "age": 0,
+      "focus": "card"
+     },
+     "passed": true,
+     "says": [
+      "Start 1 billion years ago, as far back as this globe goes. Sparse evidence puts Lagos about 53\u00b0 south of the equator.",
+      "445 million years ago an ice sheet covers Lagos. No later map shows ice here.",
+      "425 million years ago Lagos is about 87\u00b0 south of the equator, inside today\u2019s Antarctic Circle. On this globe it is never farther south.",
+      "250 million years ago most of the world\u2019s land is one continent, Pangaea. Lagos is about 18\u00b0 south of the equator.",
+      "66 million years ago, on the dinosaurs\u2019 last day, Lagos is about 7\u00b0 south of the equator.",
+      "15 million years ago Lagos lies under a shallow sea. No later map shows the sea here.",
+      "Today Lagos is about 6\u00b0 north of the equator. It has traveled about 3,600 km over the mantle in 180 million years."
+     ]
+    },
+    "the longest name": {
+     "the way in": {
+      "offered": true,
+      "can_take_focus": true,
+      "says": "Rosignano Solvay-Castiglioncello: its story, in seven steps",
+      "hint": "Its story, in seven steps",
+      "book": {
+       "size": [
+        14,
+        14
+       ],
+       "on_the_names_last_line": true,
+       "after_it": 2.5
+      },
+      "press": [
+       231,
+       38
+      ],
+      "on": []
+     },
+     "the same with a plain name": true,
+     "steps": 7,
+     "the worst step": {
+      "tall": 0,
+      "wide": 0,
+      "globe": 294,
+      "card_hidden": 20
+     },
+     "every step in sight": true,
+     "after the last": {
+      "face": "pinned",
+      "pin": "Rosignano Solvay-Castiglioncello",
+      "age": 0,
+      "focus": "card"
+     },
+     "passed": true
+    },
+    "passed": true
+   },
+   {
+    "screen": "932x430",
+    "Lagos": {
+     "the way in": {
+      "offered": true,
+      "can_take_focus": true,
+      "says": "Lagos: its story, in seven steps",
+      "hint": "Its story, in seven steps",
+      "book": {
+       "size": [
+        14,
+        14
+       ],
+       "on_the_names_last_line": true,
+       "after_it": 2.5
+      },
+      "press": [
+       62,
+       38
+      ],
+      "on": []
+     },
+     "the same with a plain name": true,
+     "steps": 7,
+     "the worst step": {
+      "tall": 0,
+      "wide": 0,
+      "globe": 331,
+      "card_hidden": 0
+     },
+     "every step in sight": true,
+     "after the last": {
+      "face": "pinned",
+      "pin": "Lagos",
+      "age": 0,
+      "focus": "card"
+     },
+     "passed": true,
+     "says": [
+      "Start 1 billion years ago, as far back as this globe goes. Sparse evidence puts Lagos about 53\u00b0 south of the equator.",
+      "445 million years ago an ice sheet covers Lagos. No later map shows ice here.",
+      "425 million years ago Lagos is about 87\u00b0 south of the equator, inside today\u2019s Antarctic Circle. On this globe it is never farther south.",
+      "250 million years ago most of the world\u2019s land is one continent, Pangaea. Lagos is about 18\u00b0 south of the equator.",
+      "66 million years ago, on the dinosaurs\u2019 last day, Lagos is about 7\u00b0 south of the equator.",
+      "15 million years ago Lagos lies under a shallow sea. No later map shows the sea here.",
+      "Today Lagos is about 6\u00b0 north of the equator. It has traveled about 3,600 km over the mantle in 180 million years."
+     ]
+    },
+    "the longest name": {
+     "the way in": {
+      "offered": true,
+      "can_take_focus": true,
+      "says": "Rosignano Solvay-Castiglioncello: its story, in seven steps",
+      "hint": "Its story, in seven steps",
+      "book": {
+       "size": [
+        14,
+        14
+       ],
+       "on_the_names_last_line": true,
+       "after_it": 2.5
+      },
+      "press": [
+       231,
+       38
+      ],
+      "on": []
+     },
+     "the same with a plain name": true,
+     "steps": 7,
+     "the worst step": {
+      "tall": 0,
+      "wide": 0,
+      "globe": 331,
+      "card_hidden": 0
+     },
+     "every step in sight": true,
+     "after the last": {
+      "face": "pinned",
+      "pin": "Rosignano Solvay-Castiglioncello",
+      "age": 0,
+      "focus": "card"
+     },
+     "passed": true
+    },
+    "passed": true
+   },
+   {
+    "screen": "900x600",
+    "Lagos": {
+     "the way in": {
+      "offered": true,
+      "can_take_focus": true,
+      "says": "Lagos: its story, in seven steps",
+      "hint": "Its story, in seven steps",
+      "book": {
+       "size": [
+        14,
+        14
+       ],
+       "on_the_names_last_line": true,
+       "after_it": 2.5
+      },
+      "press": [
+       62,
+       38
+      ],
+      "on": []
+     },
+     "the same with a plain name": true,
+     "steps": 7,
+     "the worst step": {
+      "tall": 0,
+      "wide": 0,
+      "globe": 427,
+      "card_hidden": 0
+     },
+     "every step in sight": true,
+     "after the last": {
+      "face": "pinned",
+      "pin": "Lagos",
+      "age": 0,
+      "focus": "card"
+     },
+     "passed": true,
+     "says": [
+      "Start 1 billion years ago, as far back as this globe goes. Sparse evidence puts Lagos about 53\u00b0 south of the equator.",
+      "445 million years ago an ice sheet covers Lagos. No later map shows ice here.",
+      "425 million years ago Lagos is about 87\u00b0 south of the equator, inside today\u2019s Antarctic Circle. On this globe it is never farther south.",
+      "250 million years ago most of the world\u2019s land is one continent, Pangaea. Lagos is about 18\u00b0 south of the equator.",
+      "66 million years ago, on the dinosaurs\u2019 last day, Lagos is about 7\u00b0 south of the equator.",
+      "15 million years ago Lagos lies under a shallow sea. No later map shows the sea here.",
+      "Today Lagos is about 6\u00b0 north of the equator. It has traveled about 3,600 km over the mantle in 180 million years."
+     ]
+    },
+    "the longest name": {
+     "the way in": {
+      "offered": true,
+      "can_take_focus": true,
+      "says": "Rosignano Solvay-Castiglioncello: its story, in seven steps",
+      "hint": "Its story, in seven steps",
+      "book": {
+       "size": [
+        14,
+        14
+       ],
+       "on_the_names_last_line": true,
+       "after_it": 2.5
+      },
+      "press": [
+       231,
+       38
+      ],
+      "on": []
+     },
+     "the same with a plain name": true,
+     "steps": 7,
+     "the worst step": {
+      "tall": 0,
+      "wide": 0,
+      "globe": 427,
+      "card_hidden": 0
+     },
+     "every step in sight": true,
+     "after the last": {
+      "face": "pinned",
+      "pin": "Rosignano Solvay-Castiglioncello",
+      "age": 0,
+      "focus": "card"
+     },
+     "passed": true
+    },
+    "passed": true
+   },
+   {
+    "screen": "1280x720",
+    "Lagos": {
+     "the way in": {
+      "offered": true,
+      "can_take_focus": true,
+      "says": "Lagos: its story, in seven steps",
+      "hint": "Its story, in seven steps",
+      "book": {
+       "size": [
+        14,
+        14
+       ],
+       "on_the_names_last_line": true,
+       "after_it": 2.5
+      },
+      "press": [
+       62,
+       38
+      ],
+      "on": []
+     },
+     "the same with a plain name": true,
+     "steps": 7,
+     "the worst step": {
+      "tall": 0,
+      "wide": 0,
+      "globe": 530,
+      "card_hidden": 0
+     },
+     "every step in sight": true,
+     "after the last": {
+      "face": "pinned",
+      "pin": "Lagos",
+      "age": 0,
+      "focus": "card"
+     },
+     "passed": true,
+     "says": [
+      "Start 1 billion years ago, as far back as this globe goes. Sparse evidence puts Lagos about 53\u00b0 south of the equator.",
+      "445 million years ago an ice sheet covers Lagos. No later map shows ice here.",
+      "425 million years ago Lagos is about 87\u00b0 south of the equator, inside today\u2019s Antarctic Circle. On this globe it is never farther south.",
+      "250 million years ago most of the world\u2019s land is one continent, Pangaea. Lagos is about 18\u00b0 south of the equator.",
+      "66 million years ago, on the dinosaurs\u2019 last day, Lagos is about 7\u00b0 south of the equator.",
+      "15 million years ago Lagos lies under a shallow sea. No later map shows the sea here.",
+      "Today Lagos is about 6\u00b0 north of the equator. It has traveled about 3,600 km over the mantle in 180 million years."
+     ]
+    },
+    "the longest name": {
+     "the way in": {
+      "offered": true,
+      "can_take_focus": true,
+      "says": "Rosignano Solvay-Castiglioncello: its story, in seven steps",
+      "hint": "Its story, in seven steps",
+      "book": {
+       "size": [
+        14,
+        14
+       ],
+       "on_the_names_last_line": true,
+       "after_it": 2.5
+      },
+      "press": [
+       231,
+       38
+      ],
+      "on": []
+     },
+     "the same with a plain name": true,
+     "steps": 7,
+     "the worst step": {
+      "tall": 0,
+      "wide": 0,
+      "globe": 530,
+      "card_hidden": 0
+     },
+     "every step in sight": true,
+     "after the last": {
+      "face": "pinned",
+      "pin": "Rosignano Solvay-Castiglioncello",
+      "age": 0,
+      "focus": "card"
+     },
+     "passed": true
+    },
+    "passed": true
+   },
+   {
+    "screen": "1440x900",
+    "Lagos": {
+     "the way in": {
+      "offered": true,
+      "can_take_focus": true,
+      "says": "Lagos: its story, in seven steps",
+      "hint": "Its story, in seven steps",
+      "book": {
+       "size": [
+        14,
+        14
+       ],
+       "on_the_names_last_line": true,
+       "after_it": 2.5
+      },
+      "press": [
+       62,
+       38
+      ],
+      "on": []
+     },
+     "the same with a plain name": true,
+     "steps": 7,
+     "the worst step": {
+      "tall": 0,
+      "wide": 0,
+      "globe": 710,
+      "card_hidden": 0
+     },
+     "every step in sight": true,
+     "after the last": {
+      "face": "pinned",
+      "pin": "Lagos",
+      "age": 0,
+      "focus": "card"
+     },
+     "passed": true,
+     "says": [
+      "Start 1 billion years ago, as far back as this globe goes. Sparse evidence puts Lagos about 53\u00b0 south of the equator.",
+      "445 million years ago an ice sheet covers Lagos. No later map shows ice here.",
+      "425 million years ago Lagos is about 87\u00b0 south of the equator, inside today\u2019s Antarctic Circle. On this globe it is never farther south.",
+      "250 million years ago most of the world\u2019s land is one continent, Pangaea. Lagos is about 18\u00b0 south of the equator.",
+      "66 million years ago, on the dinosaurs\u2019 last day, Lagos is about 7\u00b0 south of the equator.",
+      "15 million years ago Lagos lies under a shallow sea. No later map shows the sea here.",
+      "Today Lagos is about 6\u00b0 north of the equator. It has traveled about 3,600 km over the mantle in 180 million years."
+     ]
+    },
+    "the longest name": {
+     "the way in": {
+      "offered": true,
+      "can_take_focus": true,
+      "says": "Rosignano Solvay-Castiglioncello: its story, in seven steps",
+      "hint": "Its story, in seven steps",
+      "book": {
+       "size": [
+        14,
+        14
+       ],
+       "on_the_names_last_line": true,
+       "after_it": 2.5
+      },
+      "press": [
+       231,
+       38
+      ],
+      "on": []
+     },
+     "the same with a plain name": true,
+     "steps": 7,
+     "the worst step": {
+      "tall": 0,
+      "wide": 0,
+      "globe": 710,
+      "card_hidden": 0
+     },
+     "every step in sight": true,
+     "after the last": {
+      "face": "pinned",
+      "pin": "Rosignano Solvay-Castiglioncello",
+      "age": 0,
+      "focus": "card"
+     },
+     "passed": true
+    },
+    "passed": true
+   }
+  ],
+  "elsewhere": {
+   "a run where motion is allowed": {
+    "ages": 34,
+    "ms": 3392,
+    "age": 1000,
+    "passed": true
+   },
+   "leaving midway": {
+    "face": "pinned",
+    "pin": "Lagos",
+    "age": 445,
+    "main": "445 million years ago, Lagos sat about 61\u00b0 south of the equator. It lay under an ice sheet.",
+    "focus": "card",
+    "passed": true
+   },
+   "by keyboard": {
+    "tab from the name reaches": "remove-pin",
+    "enter starts": "Step 1 of 7",
+    "focus then": "story-next",
+    "seven more": [
+     "pinned",
+     0,
+     "card"
+    ],
+    "space starts": "Step 1 of 7",
+    "it is a": [
+     "button",
+     0
+    ],
+    "passed": true
+   },
+   "the row in the list": {
+    "rows": [
+     "Lagos through timeA story in seven steps. Where it has been,",
+     "Pangaea breaks apartA story in eight steps. From one contine",
+     "How we knowA story in eight steps. The evidence behind the g",
+     "Four futuresA story in seven steps. Four published scenarios",
+     "A sea across TexasA story in eight steps. When San Antonio l"
+    ],
+    "starts": [
+     "place",
+     "Step 1 of 7"
+    ],
+    "passed": true
+   },
+   "another pin dropped midway": {
+    "then": [
+     "24.8\u00b0 N, 3.4\u00b0 E",
+     true
+    ],
+    "the way back": [
+     "Lagos",
+     false,
+     "Step 7 of 7"
+    ],
+    "at the end": [
+     "pinned",
+     "Lagos"
+    ],
+    "dropped again": [
+     "21.2\u00b0 N, 15.5\u00b0 E",
+     true
+    ],
+    "left while away": [
+     "pinned",
+     "21.2\u00b0 N, 15.5\u00b0 E"
+    ],
+    "passed": true
+   },
+   "a written story over the pin": {
+    "its pin": "San Antonio",
+    "rows during it": 4,
+    "after": [
+     "pinned",
+     "Lagos"
+    ],
+    "the name is the way in again": "Lagos: its story, in seven steps",
+    "passed": true
+   },
+   "a place with too short a record": {
+    "the ground goes back": 30,
+    "offered": false,
+    "can take focus": false,
+    "book": null,
+    "underline": "none",
+    "rows": 4,
+    "a press on the name": "pinned",
+    "passed": true
+   },
+   "a pin placed by location": {
+    "steps": 7,
+    "addresses": [
+     "#t=1000&v=4,-53",
+     "#t=15&v=3,0",
+     "#t=250&v=-1,-18",
+     "#t=425&v=67,-70",
+     "#t=445&v=160,-61",
+     "#t=66&v=3,-7",
+     "#v=3,6"
     ],
     "passed": true
    },

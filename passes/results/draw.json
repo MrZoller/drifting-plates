@@ -7,22 +7,22 @@
      "picking": true,
      "age": 0
     },
-    "place": "Cairo, Egypt",
+    "place": "Kinshasa, Democratic Republic of the Congo",
     "fit_to_draw": true,
     "no_run": {
      "ages": 1,
      "ran": false
     },
     "age_after": 0,
-    "turned_by": 123.0,
+    "turned_by": 107.6,
     "off_facing": {
      "lon": 0.02,
      "lat": 0.0
     },
-    "status": "Picked for you: Cairo, Egypt. Today, Quaternary. Cairo today, about 30\u00b0 north of the equator.",
+    "status": "Picked for you: Kinshasa, Democratic Republic of the Congo. Today, Quaternary. Kinshasa today, about 4\u00b0 south of the equator.",
     "focus": "card",
-    "address": "#p=30.063,31.250&c=715&n=Cairo&v=31,26",
-    "address_opens_on": "Cairo",
+    "address": "#p=-4.328,15.314&c=701&n=Kinshasa&v=15,-4",
+    "address_opens_on": "Kinshasa",
     "passed": true
    },
    "computer": {
@@ -30,49 +30,49 @@
      "picking": true,
      "age": 0
     },
-    "place": "Durban, KwaZulu-Natal, South Africa",
+    "place": "Kumasi, Ashanti, Ghana",
     "fit_to_draw": true,
     "no_run": {
      "ages": 1,
      "ran": false
     },
     "age_after": 0,
-    "turned_by": 122.6,
+    "turned_by": 91.3,
     "off_facing": {
-     "lon": 0.02,
-     "lat": 0.01
+     "lon": 0.01,
+     "lat": 0.0
     },
-    "status": "Picked for you: Durban, KwaZulu-Natal, South Africa. Today, Quaternary. Durban today, about 30\u00b0 south of the equator.",
+    "status": "Picked for you: Kumasi, Ashanti, Ghana. Today, Quaternary. Kumasi today, about 7\u00b0 north of the equator.",
     "focus": "card",
-    "address": "#p=-29.858,31.029&c=77030&n=Durban&v=31,-25",
-    "address_opens_on": "Durban",
+    "address": "#p=6.688,-1.624&c=714&n=Kumasi&v=-2,6",
+    "address_opens_on": "Kumasi",
     "passed": true
    },
    "passed": true
   },
   "pressed again and again": {
    "places": [
-    "Brisbane, Queensland, Australia",
-    "Abidjan, Abidjan Autonomous District, Ivory Coast",
-    "Al \u1e28udaydah, Al Hudaydah, Yemen",
-    "Marrakesh, Marrakesh-Safi, Morocco",
-    "New York City, New York, United States",
+    "Karagandy, Karaganda, Kazakhstan",
+    "Bogot\u00e1, Bogota D.C., Colombia",
+    "Buenos Aires, Buenos Aires F.D., Argentina",
+    "Pretoria, Gauteng, South Africa",
+    "Baghdad, Iraq",
     "Reykjav\u00edk, Capital Region, Iceland",
-    "Dammam, Eastern Province, Saudi Arabia",
-    "Taipei, Taiwan",
-    "Mexico City, Mexico",
-    "Georgetown, Demerara-Mahaica, Guyana",
-    "Cotabato, Autonomous Region in Muslim Mindanao, Philippines",
-    "Paramaribo, Paramaribo District, Suriname",
-    "New Taipei City, Taipei, Taiwan",
-    "Luanda, Angola"
+    "Brisbane, Queensland, Australia",
+    "Quito, Pichincha, Ecuador",
+    "Phoenix, Arizona, United States",
+    "Giza, Egypt",
+    "Edmonton, Alberta, Canada",
+    "Bandung, West Java, Indonesia",
+    "Peshawar, Khyber Pakhtunkhwa, Pakistan",
+    "S\u00e3o Paulo, Brazil"
    ],
    "different_places": 14,
    "presses": 14,
    "same_part_of_the_world_in_a_row": 0,
    "same_plate_in_a_row": 0,
-   "parts_of_the_world": 10,
-   "plates": 12,
+   "parts_of_the_world": 11,
+   "plates": 13,
    "kept_in_the_browser": {
     "local": 0,
     "session": 0,
@@ -82,7 +82,7 @@
   },
   "at another time": {
    "300 million years ago": {
-    "place": "Bursa, Bursa Province, Turkey",
+    "place": "Boa Vista, Roraima, Brazil",
     "fit_to_draw": true,
     "age_before": 300,
     "age_after": 300,
@@ -90,16 +90,16 @@
      "ages": 1,
      "ran": false
     },
-    "says": "300 million years ago, Bursa sat about 3\u00b0 south of the equator, in the tropics. It was near the shoreline.",
-    "status": "Picked for you: Bursa, Bursa Province, Turkey. 300 million years ago, Carboniferous. 300 million years ago, Bursa sat about 3\u00b0 south of the equator, in the tropics.",
+    "says": "300 million years ago, Boa Vista sat about 19\u00b0 south of the equator, in the tropics. It was dry land.",
+    "status": "Picked for you: Boa Vista, Roraima, Brazil. 300 million years ago, Carboniferous. 300 million years ago, Boa Vista sat about 19\u00b0 south of the equator, in the tropics.",
     "off_facing": {
      "lon": 0.02,
-     "lat": 0.0
+     "lat": 0.01
     },
     "passed": true
    },
    "100 million years ahead, in a scenario": {
-    "place": "Cape Town, Western Cape, South Africa",
+    "place": "Djibouti, Djibouti",
     "fit_to_draw": true,
     "age_before": -100,
     "age_after": -100,
@@ -107,14 +107,14 @@
      "ages": 1,
      "ran": false
     },
-    "says": "100 million years ahead, in the Aurica scenario, Cape Town would sit about 49\u00b0 south of the equator.",
-    "status": "Picked for you: Cape Town, Western Cape, South Africa. 100 million years ahead, in the Aurica scenario. 100 million years ahead, in the Aurica scenario, Cape Town would sit about 49\u00b0 south of the equator.",
+    "says": "100 million years ahead, in the Aurica scenario, Djibouti would sit about 3\u00b0 south of the equator, in the tropics.",
+    "status": "Picked for you: Djibouti, Djibouti. 100 million years ahead, in the Aurica scenario. 100 million years ahead, in the Aurica scenario, Djibouti would sit about 3\u00b0 south of the equator, in the tropics.",
     "passed": true
    },
    "passed": true
   },
   "where the device asks for less motion": {
-   "place": "Changchun, Jilin, China",
+   "place": "Addis Ababa, Ethiopia",
    "off_facing_a_quarter_second_on": {
     "lon": 0.0,
     "lat": 0.0
@@ -131,7 +131,7 @@
     "locate"
    ],
    "tab_from_the_heading_reaches": "pick-one",
-   "enter_pins": "Yola",
+   "enter_pins": "Perth",
    "focus_after": "card",
    "passed": true
   },

@@ -7,7 +7,7 @@
    "wcag21aa",
    "wcag22aa"
   ],
-  "views": 31,
+  "views": 33,
   "with_violations": 0,
   "passed": true,
   "rows": [
@@ -69,6 +69,14 @@
    },
    {
     "view": "a story step",
+    "screen": "phone",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "a step of a place\u2019s own story",
     "screen": "phone",
     "violations": [],
     "could_not_tell": [
@@ -181,6 +189,14 @@
    },
    {
     "view": "a story step",
+    "screen": "computer",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "a step of a place\u2019s own story",
     "screen": "computer",
     "violations": [],
     "could_not_tell": [

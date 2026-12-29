@@ -234,8 +234,10 @@ test('a place whose record is short has no story, and one with three things to s
   sound(havana, 'Havana');
 });
 
-// How many of the larger listed places have a story, for the page that says so. Filled in by the test below.
+// How many of the larger listed places have a story, for the page that says so, and the story the real data
+// writes for Lagos, for the record of the device pass. Both are filled in by the test below.
 const told = { stories: 0, none: 0, steps: 0 };
+const written = {};
 
 test('on the real data: every one of the larger listed places gets a sound story or none, and what a step says is what the data holds', { skip }, () => {
   const data = loadBundle(bundle);
@@ -298,6 +300,7 @@ test('on the real data: every one of the larger listed places gets a sound story
   // and two that are worth the telling
   assert.equal(named.Lagos.steps.find((s) => s.kind === 'south').text, '425 million years ago Lagos is about 87° south of the equator, inside today’s Antarctic Circle. On this globe it is never farther south.');
   assert.equal(named.Kinshasa.steps.find((s) => s.kind === 'south').text, '381 million years ago Kinshasa is at the South Pole.');
+  written.Lagos = named.Lagos;
 });
 
 test('the methods page and the list of limits say how a story is written, with the numbers the code uses', { skip }, () => {
@@ -341,4 +344,33 @@ test('the card and the player are set up for it: the name is a run of text that 
   assert.ok(main.includes("if (!pin || !sea.ready || !mantle.frame) return null;"), 'no story is offered before the whole record is in');
   // a written story's steps and a place's own are held to the same room
   assert.match(read('tests/stories.test.js'), new RegExp(`step\\.text\\.length <= ${ROOM} `));
+});
+
+test('the device pass walked a place’s own story on a running page and found it as these files say', { skip }, () => {
+  const record = JSON.parse(fs.readFileSync(path.join(here, '..', '..', 'passes', 'results', 'sizes.json'), 'utf8')).place_story;
+  assert.equal(record.screens.length, 9);
+  for (const row of record.screens) {
+    assert.equal(row.passed, true, row.screen);
+    for (const place of ['Lagos', 'the longest name']) {
+      const mine = row[place];
+      const way = mine['the way in'];
+      assert.ok(way.offered && way.can_take_focus, `${row.screen}, ${place}: the name is a button`);
+      assert.deepEqual(way.book.size, [14, 14]);
+      assert.ok(way.book.on_the_names_last_line, `${row.screen}, ${place}: the book is on the line the name ends on`);
+      assert.ok(way.press[0] >= 24 && way.press[1] >= 24, `${row.screen}, ${place}: ${way.press} px to press`);
+      assert.deepEqual(way.on, [], 'and it lies on no other control');
+      assert.equal(mine['the same with a plain name'], true, `${row.screen}, ${place}: nothing under the head moved for it`);
+      assert.equal(mine['every step in sight'], true);
+      assert.equal(mine.steps, 7);
+      assert.deepEqual(mine['after the last'], { face: 'pinned', pin: place === 'Lagos' ? 'Lagos' : 'Rosignano Solvay-Castiglioncello', age: 0, focus: 'card' });
+    }
+    // the record is of this code and this data: the page said what the real data writes for Lagos
+    assert.deepEqual(row.Lagos.says, written.Lagos.steps.map((s) => s.text), row.screen);
+    assert.equal(row.Lagos['the way in'].says, 'Lagos: its story, in seven steps');
+  }
+  const checks = Object.entries(record.elsewhere).filter(([, check]) => typeof check === 'object');
+  assert.deepEqual(checks.map(([name]) => name), ['a run where motion is allowed', 'leaving midway', 'by keyboard', 'the row in the list', 'another pin dropped midway',
+    'a written story over the pin', 'a place with too short a record', 'a pin placed by location']);
+  for (const [name, check] of checks) assert.equal(check.passed, true, name);
+  assert.equal(record.elsewhere.passed, true);
 });

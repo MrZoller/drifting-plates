@@ -114,7 +114,7 @@ v1 is five groups of features. Must items define the launch, Should items follow
 | Globe and time | Smooth motion from 1,000 Ma to +200 or +250 Myr, depending on the scenario. Each plate’s rotations are stored as keyframes and blended between | Must |
 | Globe and time | Land, shallow sea, deep ocean and ice that change with time, from 540 Ma to today | Must |
 | Globe and time | See-through oceans: the sea floor is drawn in shaded relief under a thin water tint, so ridges and trenches show at a glance | Must |
-| Globe and time | Surviving sea floor carried back: ocean floor that still exists keeps its measured shapes as it moves back in time, and floor since lost is one plain tone | Should |
+| Globe and time | Surviving sea floor carried back: ocean floor that still exists keeps its measured shapes as it moves back in time, and floor since lost is one plain tone. Built before launch | Should |
 | Globe and time | Plainer drawing before 540 Ma, where only continental blocks are known | Must |
 | Globe and time | Play at three speeds, scrub and step controls, plus jump buttons for about 8 named moments | Must |
 | Globe and time | The equator, latitude circles and both poles, each with a short axis pin, drawn to keep visitors oriented; the latitude lines can be turned off. Faint modern coastlines and borders, on by default | Must |
@@ -134,20 +134,20 @@ v1 is five groups of features. Must items define the launch, Should items follow
 | Follow a place | The moments a place’s card names: at today the card says when a pinned place was last under the sea and whether an ice sheet ever covered it, and the words that name those moments are links. Pressed, time runs there, and the card says of that time what the link said. The card is laid out exactly as before. A moment older than the ground the plate model follows stays plain words. Not in the first spec: asked for and built on 28 December 2026 | Should |
 | Follow a place | Distance between two pins through time, past and future, such as Florida and West Africa | Should |
 | Follow a place | Up to three pins at once, to compare places | Should |
-| Follow a place | Place story: a 5 to 7 line history of the pin, assembled from the data by fixed templates | Should |
+| Follow a place | Place story: a history of the pin in three to seven steps, assembled from its data by fixed templates and played as a guided story, opened from the place’s name on its card. A place whose record gives fewer than three steps has none. Built on 28 December 2026 | Should |
 | Follow a place | Model spread: ghost markers where other published models put the same spot | Later |
 | Futures | One track to +25 Myr, the path three scenarios share. Novopangaea, when chosen, moves Australia and Antarctica its own way from today | Must |
 | Futures | A fork at +25 Myr into four named scenarios. The visitor picks one. Two end at +200 Myr and two at +250 Myr | Must |
 | Futures | Scenario cards: the assumption, the reference, and what would have to happen | Must |
 | Futures | Sketch-style drawing for every future view | Must |
-| Futures | Future plate boundaries drawn as sketches that change by time slice. The data has no moving boundaries for the future | Should |
+| Futures | Future plate boundaries drawn as sketches that change by time slice. The data has no moving boundaries for the future. Built before launch | Should |
 | Stories | Two guided stories at launch: “Pangaea breaks apart” and “How we know” | Must |
-| Stories | More stories. Before launch: “Four futures”, down each scenario from the fork, and “A sea across Texas”, on the sea history. After launch, one at a time: a story for whatever place is pinned, built from fixed templates filled with that place’s own data; India’s run into Asia; ice at the poles; before Pangaea. The Atlantic’s opening and Australia’s parting from Antarctica are steps of “Pangaea breaks apart” and get no story of their own | Should |
+| Stories | More stories. Before launch: “Four futures”, down each scenario from the fork, and “A sea across Texas”, on the sea history. After launch, one at a time: a story for whatever place is pinned, built from fixed templates filled with that place’s own data (built on 28 December 2026: the place story, under Follow a place); India’s run into Asia; ice at the poles; before Pangaea. The Atlantic’s opening and Australia’s parting from Antarctica are steps of “Pangaea breaks apart” and get no story of their own | Should |
 | Stories | Narration for guided stories: recorded ahead from the checked script in one voice, off until the visitor turns it on, with the same words on screen | Should |
 | Stories | Video versions of the narrated stories, recorded from the site | Later |
 | Sharing | Every view has a link that restores time, camera, pins and scenario | Must |
 | Sharing | A preview for each link copied from Share: its title names the place and time, and its picture is the globe of about that time, turned to the place’s side of the Earth. Built on 27 December 2026. The postcard itself as the picture is not built, because the host cannot draw the globe | Should |
-| Sharing | Save the postcard as an image, from the same Share control that copies the link | Should |
+| Sharing | Save the postcard as an image, from the same Share control that copies the link. Built on 27 December 2026 | Should |
 | Sharing | Embed mode for classrooms and articles; clip export | Later |
 
 ## How we know
