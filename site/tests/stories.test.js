@@ -484,3 +484,89 @@ test('each step of Ice at the poles is true of what this globe draws at that age
   assert.ok(withIce > 0.2 && withIce < 0.3, `${Math.round(100 * withIce)}% of the maps show ice`);
   assert.match(today.text, /about a quarter of the last 540 million years/);
 });
+
+test('Before Pangaea runs forward from the start of the globe’s record and ends at Pangaea, where the first story begins', () => {
+  const story = storyNamed('before-pangaea');
+  const ages = story.steps.map((s) => s.age);
+  assert.deepEqual(ages, [...ages].sort((a, b) => b - a));
+  assert.equal(new Set(ages).size, ages.length, 'each step is later than the one before');
+  assert.equal(ages[0], SPAN, 'it starts as far back as the globe goes');
+  assert.equal(ages[ages.length - 1], storyNamed('pangaea').steps[0].age, 'and ends where "Pangaea breaks apart" begins');
+  assert.equal(ages[ages.length - 1], MOMENTS.find((m) => m.key === 'pangaea').age);
+  assert.equal(story.pin, undefined);
+  assert.ok(story.steps.every((s) => !s.plates));
+  // the making of a supercontinent ends by offering the next one: the fork, where four scenarios for it part
+  assert.deepEqual(story.after, { label: 'See what may come next', moment: 'fork' });
+  // Four steps are older than the maps, and each of those says so or says whose picture this is. The line under
+  // the timeline is dotted there.
+  const old = story.steps.filter((s) => s.age > 540);
+  assert.equal(old.length, 4);
+  for (const s of old) assert.equal(certaintyAt(s.age).word, 'inferred');
+  assert.match(old[0].text, /No map is this old.*as one model has them/);
+  assert.match(old[2].text, /On this globe/);
+  assert.match(old[3].text, /No map is this old, so the globe draws none of it/);
+});
+
+test('each step of Before Pangaea is true of what this globe draws at that age', { skip }, async () => {
+  const read = (name) => bundleBytes(path.join(bundle, name));
+  const json = (name) => JSON.parse(fs.readFileSync(path.join(bundle, name), 'utf8'));
+  const mesh = loadMesh(json('mesh.json'), read('mesh.bin'));
+  const motion = loadMotion(json('motion.json'), read('motion.bin'));
+  const meta = json('sea.json');
+  const sea = new Sea('').use(meta, await unpack(read('sea.bin')));
+  const pinOf = ([lon, lat]) => makePin(motion, crustToday(mesh, motion, lonLatToVec(lon, lat)));
+  const then = (place, age) => pinPosition(motion, pinOf(place), age);
+  const km = (a, b, age) => kmBetween(then(a, age), then(b, age));
+  // two places ride as one piece of land between two ages if the distance between them does not change
+  const together = (a, b, from, to) => Math.abs(km(a, b, from) - km(a, b, to)) < 20;
+  const story = storyNamed('before-pangaea');
+  const [start, rodinia, breakup, snowball, gondwana, caledonian, arrives, pangaea] = story.steps;
+  // the old cores, by a place on each today
+  const northAmerica = [-95, 55];
+  const cores = { 'northern Europe': [35, 58], Siberia: [110, 62], Amazonia: [-60, -3], 'West Africa': [-8, 12], 'southern Africa': [24.8, -28.7], Australia: [133.9, -23.7], Antarctica: [106.8, -78.5] };
+  const india = [79.1, 21.2];
+  const congo = [22, -4];
+
+  // every step that follows a place has ground there to turn to
+  for (const [i, s] of story.steps.entries()) if (s.at) assert.ok(pinOf(s.at).until >= s.age && then(s.at, s.age), `step ${i + 1}`);
+  // 1. as far back as the globe goes, and older than any map
+  assert.equal(readingAt(sea.history(55, -95), meta.ages, start.age), null, 'no map reads at a billion years');
+  // 2. many of the cores are gathered around North America's, and stay so: one continent from 900 to 800
+  for (const [name, place] of Object.entries(cores)) {
+    assert.ok(km(northAmerica, place, rodinia.age) < 7500, `${name} is near: ${Math.round(km(northAmerica, place, rodinia.age))} km`);
+    assert.ok(together(northAmerica, place, rodinia.age, 800), `${name} rides with North America`);
+  }
+  // "many", not all: on this globe India and central Africa are an ocean away
+  assert.ok(km(northAmerica, india, rodinia.age) > 9000 && km(northAmerica, congo, rodinia.age) > 9000);
+  assert.match(rodinia.text, /many of them/);
+  // 3. Australia and Antarctica go first: they have drawn away by this step, and the others have not
+  for (const name of ['Australia', 'Antarctica']) assert.ok(km(northAmerica, cores[name], breakup.age) > km(northAmerica, cores[name], 800) + 1500, `${name} has left`);
+  for (const name of ['northern Europe', 'Amazonia', 'West Africa', 'southern Africa']) assert.ok(together(northAmerica, cores[name], 800, breakup.age), `${name} has not`);
+  // 4. the globe draws no ice here because it has no map: the step is inside the first of the two long glaciations
+  assert.ok(snowball.age <= 717 && snowball.age >= 659);
+  assert.equal(readingAt(sea.history(55, -95), meta.ages, snowball.age), null);
+  // 5. the maps begin at 540, and by this step the southern lands ride as one
+  assert.equal(Math.max(...meta.ages), 540);
+  assert.notEqual(readingAt(sea.history(-28.7, 24.8), meta.ages, 540), null);
+  assert.equal(readingAt(sea.history(-28.7, 24.8), meta.ages, 546), null);
+  const south = [[-60, -3], [-8, 12], [22, -4], [24.8, -28.7], india, [133.9, -23.7], [106.8, -78.5]];
+  for (const a of south) for (const b of south) if (a !== b) assert.ok(together(a, b, gondwana.age, pangaea.age), 'the southern cores are one continent from here to Pangaea');
+  assert.ok(km([-60, -3], [-8, 12], 650) > km([-60, -3], [-8, 12], gondwana.age) + 3000, 'and were not before: Amazonia and West Africa were far apart');
+  // 6. an ocean has closed between North America and northern Europe: Scotland, on North America's side, and
+  // Scandinavia were three times as far apart 80 million years before, and are joined from here on
+  const scotland = [-4.2, 57.5];
+  const stockholm = [18.07, 59.33];
+  assert.ok(km(scotland, stockholm, 500) > 3 * km(scotland, stockholm, caledonian.age), `${Math.round(km(scotland, stockholm, 500))} km, then ${Math.round(km(scotland, stockholm, caledonian.age))}`);
+  assert.ok(together(scotland, stockholm, caledonian.age, pangaea.age));
+  // the two cores settle against each other by under 100 km over the next 70 million years, and then ride as one
+  assert.ok(Math.abs(km(northAmerica, cores['northern Europe'], caledonian.age) - km(northAmerica, cores['northern Europe'], pangaea.age)) < 100);
+  assert.ok(km(northAmerica, cores['northern Europe'], 500) > 2 * km(northAmerica, cores['northern Europe'], caledonian.age), 'from twice as far apart');
+  // 7. Africa has met North America: New York and Casablanca close in from thousands of kilometers and then ride together
+  const newYork = [-74, 40.7];
+  const casablanca = [-7.6, 33.6];
+  assert.ok(km(newYork, casablanca, 400) > 4000 && km(newYork, casablanca, arrives.age) < 2000);
+  assert.ok(together(newYork, casablanca, arrives.age, pangaea.age));
+  // 8. nearly all the land is one continent: the cores of north and south ride together, and Siberia is alongside
+  for (const place of [cores['northern Europe'], cores['West Africa'], cores.Amazonia, india, cores.Antarctica, cores.Australia]) assert.ok(together(northAmerica, place, 260, pangaea.age));
+  assert.ok(km(cores['northern Europe'], cores.Siberia, pangaea.age) < 1.05 * km(cores['northern Europe'], cores.Siberia, 0), 'Siberia is as near northern Europe as it is today');
+});
