@@ -11,7 +11,7 @@
     {
      "list late by, ms": 0,
      "tapped at, Ma": 63.9,
-     "pin landed at, Ma": 94.1,
+     "pin landed at, Ma": 95.2,
      "pin": [
       18.98,
       16.1
@@ -26,7 +26,7 @@
     {
      "list late by, ms": 700,
      "tapped at, Ma": 63.9,
-     "pin landed at, Ma": 107.7,
+     "pin landed at, Ma": 95.2,
      "pin": [
       18.98,
       16.1
@@ -41,7 +41,7 @@
     {
      "list late by, ms": 3000,
      "tapped at, Ma": 48.3,
-     "pin landed at, Ma": 102.0,
+     "pin landed at, Ma": 87.4,
      "pin": [
       19.55,
       14.58
@@ -55,8 +55,8 @@
     }
    ],
    "time moved on while the late ones waited, Myr": [
-    44,
-    54
+    31,
+    39
    ],
    "passed": true
   },
@@ -90,8 +90,8 @@
     true
    ],
    "time, before and after, Ma": [
-    8.3,
-    94.2
+    23.9,
+    105.2
    ],
    "still running": true
   },
