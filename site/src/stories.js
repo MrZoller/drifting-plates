@@ -365,7 +365,7 @@ export const STORIES = [
       },
       {
         age: 750, look: [100, 8],
-        text: 'About 750 million years ago Rodinia starts to break up along North America’s western side. On this globe Australia and Antarctica go first.',
+        text: 'About 750 million years ago Rodinia starts to break up along North America’s western side. On this globe Australia and Antarctica pull away.',
         from: LI_2008,
       },
       {

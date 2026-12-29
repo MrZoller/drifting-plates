@@ -539,9 +539,12 @@ test('each step of Before Pangaea is true of what this globe draws at that age',
   // "many", not all: on this globe India and central Africa are an ocean away
   assert.ok(km(northAmerica, india, rodinia.age) > 9000 && km(northAmerica, congo, rodinia.age) > 9000);
   assert.match(rodinia.text, /many of them/);
-  // 3. Australia and Antarctica go first: they have drawn away by this step, and the others have not
+  // 3. Australia and Antarctica pull away: they have drawn off by this step, while northern Europe, Amazonia and both
+  // African cores have not moved against North America. (Siberia has slid nearer along it, so the step does not say "first".)
   for (const name of ['Australia', 'Antarctica']) assert.ok(km(northAmerica, cores[name], breakup.age) > km(northAmerica, cores[name], 800) + 1500, `${name} has left`);
   for (const name of ['northern Europe', 'Amazonia', 'West Africa', 'southern Africa']) assert.ok(together(northAmerica, cores[name], 800, breakup.age), `${name} has not`);
+  assert.match(breakup.text, /Australia and Antarctica pull away/);
+  assert.ok(!/first/.test(breakup.text));
   // 4. the globe draws no ice here because it has no map: the step is inside the first of the two long glaciations
   assert.ok(snowball.age <= 717 && snowball.age >= 659);
   assert.equal(readingAt(sea.history(55, -95), meta.ages, snowball.age), null);
