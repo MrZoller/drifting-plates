@@ -863,7 +863,7 @@ What the build recorded (`pipeline/results/floor_age.json`):
 - **The picture against the grid.** At the middle of the million pixels that are all sea floor, the picture is a median 0.37 million years from the grid, within 1 million years at 95.9% of them and within 3 at 99.6%. The worst single pixel is 60.5 million years off.
 - **How much floor, and how old.** 57.4% of the globe has an age. Half of that floor is younger than 55 million years and nine tenths younger than 133. Under six parts in a thousand are older than 180, and the oldest patch is 339 million years old.
 
-**The license.** CC BY 4.0. The dataset's own license file says so: [`LICENSE.txt`](https://earthbyte.org/webdav/ftp/earthbyte/agegrid/2020/LICENSE.txt) at the top of its 2020 folder, one folder above the grids. It was found after the pull request for this was opened. Until then the license rested on the dataset's page, which says the work is under Creative Commons Attribution 4.0 without saying which files that covers, because the README beside the grids names no license. Phase 0 had left it as "to confirm".
+**The license.** CC BY 4.0. The dataset's own license file says so: [`LICENSE.txt`](https://earthbyte.org/webdav/ftp/earthbyte/agegrid/2020/LICENSE.txt) at the top of its 2020 folder, one folder above the grids. Its first line reads: "This work is licensed under the Creative Commons Attribution 4.0 International License." It was found after the pull request for this was opened. Until then the license rested on the dataset's page, which says the work is under Creative Commons Attribution 4.0 without saying which files that covers, because the README beside the grids names no license. Phase 0 had left it as "to confirm".
 
 ### The grid, not the plate model's strips
 
@@ -912,6 +912,5 @@ Two lines under "What to keep in mind" say all of this in the app and on the met
 ### What was not
 
 - **A geoscientist's reading.** Two new lines under "What to keep in mind", one sentence on the methods page and the layer's note in the Sources sheet are unread, and so is the choice to show a strip's age less the time gone back.
-- **The license file, a second time.** One of Chris's agents found the file and read it. The fetcher used for this write-up is turned away by the site's robots rule, so the file was not opened again: the folder's listing shows it there, 255 bytes.
 - **Color vision.** The order of the colors rests on lightness, which a test holds, but the colors were not put through a simulation of color-vision differences or tried by anyone who has one.
 - **Real devices.** None yet. Safari on an iPhone and Firefox with WebGL 2 are not covered by any pass.
