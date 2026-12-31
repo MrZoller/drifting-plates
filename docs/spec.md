@@ -1,8 +1,8 @@
 # Drifting Plates: product spec
 
-29 December 2026 · Chris Zoller
+31 December 2026 · Chris Zoller
 
-> Exported on 29 December 2026 from the working doc, which is kept privately. Re-export this file when the doc changes.
+> Exported on 31 December 2026 from the working doc, which is kept privately. Re-export this file when the doc changes.
 
 ## Summary
 
@@ -119,7 +119,7 @@ v1 is five groups of features. Must items define the launch, Should items follow
 | Globe and time | Play at three speeds, scrub and step controls, plus jump buttons for about 8 named moments | Must |
 | Globe and time | The equator, latitude circles and both poles, each with a short axis pin, drawn to keep visitors oriented; the latitude lines can be turned off. Faint modern coastlines and borders, on by default | Must |
 | Globe and time | Plates view: one toggle fades the terrain and shows each plate, its boundaries by type, and streaks for direction and speed. Outlines, pins, trails and labels stay | Must |
-| Globe and time | Sea floor colored by age in the plates view | Should |
+| Globe and time | Sea floor colored by age in the plates view: a second switch there colors the sea floor that survives today by its age at the moment shown, from a published grid of today’s ages, with a key. Built on 31 December 2026 | Should |
 | Globe and time | Cross-section cards: tapping a boundary shows a labeled diagram of what happens beneath that kind of boundary | Should |
 | Globe and time | Why cards: about 20 short cards, each opened from the thing it explains, saying what it is, why it happens and how we know | Should |
 | Globe and time | Lens: a draggable circle that reveals the plates view inside it | Later |
@@ -175,7 +175,7 @@ Each evidence layer is real data tied to one claim, shown on the globe at the mo
 
 | Layer | What the visitor sees | Claim it supports | Priority |
 | --- | --- | --- | --- |
-| Seafloor age | Ocean floor colored by age, youngest at the ridges | Oceans grow outward from ridges, and the floor records it | Should |
+| Seafloor age | Ocean floor colored by age, youngest at the ridges. Built on 31 December 2026 as “Sea-floor age” in the plates view | Oceans grow outward from ridges, and the floor records it | Should |
 | Matching fossils | Finds of a few land species that sit an ocean apart today and join up as time runs back | The continents were once joined | Should |
 | Today’s motion | Arrows from GPS stations | Plates are moving now, about as fast as fingernails grow | Should |
 | Hotspot trails | Island chains with their ages, such as Hawaii | Plates slide over long-lived sources of heat | Later |
@@ -255,10 +255,10 @@ v1 can be built from open, citable datasets. The future scenarios are licensed f
 | Cross-check model, and the mantle frame a pin’s speed and distance are measured against | Müller et al. 2022 | 1,000 Ma to today | CC BY 4.0, confirmed in Phase 0 | [Zenodo](https://zenodo.org/records/13636799) |
 | Ancient land, sea and ocean depth | Scotese & Wright 2018, PaleoDEMs | 540 Ma to today, every 5 Myr, 1° grid | CC BY 4.0 | [Zenodo](https://zenodo.org/records/5460860), [EarthByte](https://www.earthbyte.org/paleodem-resource-scotese-and-wright-2018/) |
 | Future scenarios | Davies, Green & Duarte 2018 | Four scenarios; time steps to inspect | CC BY-NC 3.0 | [Mendeley Data](https://data.mendeley.com/datasets/342zcbtvw9/1) |
-| Seafloor age through time | Age grids released with Müller et al. 2022 | To inspect | To confirm | [Zenodo](https://zenodo.org/records/13636799) |
+| Seafloor age | Seton et al. 2020, the present-day age grid | Today’s sea floor, a value every 6 arc-minutes; the globe carries it back on the plates | CC BY 4.0, as the dataset’s page states; the folder the grid is downloaded from names none | [EarthByte](https://earthbyte.org/a-global-dataset-of-present-day-oceanic-crustal-age-and-seafloor-spreading-parameters/) |
 | Fossil finds | Paleobiology Database | Global | CC BY 4.0 | [paleobiodb.org](https://paleobiodb.org) |
 
-Licenses were read on 21 December 2026 from each dataset’s own record, except the Paleobiology Database’s, which comes from its GBIF listing. The city list is GeoNames, places of 15,000 people or more, under CC BY 4.0; that license was read from the readme in its download folder on 24 December 2026. Phase 0 recommended sources for three more small datasets, which are still to confirm: a GPS station velocity set, modern coastlines and borders, and a present-day sea floor depth grid.
+Licenses were read on 21 December 2026 from each dataset’s own record, except the Paleobiology Database’s, which comes from its GBIF listing, and the age grid’s, which was read on 31 December 2026 from its dataset’s page. The city list is GeoNames, places of 15,000 people or more, under CC BY 4.0; that license was read from the readme in its download folder on 24 December 2026. Phase 0 recommended sources for three more small datasets, which are still to confirm: a GPS station velocity set, modern coastlines and borders, and a present-day sea floor depth grid.
 
 Reconstruction runs offline with the [GPlates](https://gplates.org/) tools. The public [GPlates Web Service](https://gws.gplates.org/) is an independent check: on 21 December 2026 it returned reconstructed points and listed 15 models, the Cao 2024 model among them.
 

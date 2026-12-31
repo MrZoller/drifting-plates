@@ -24,7 +24,7 @@ The MIT License does not cover data. No dataset is committed to this repository 
 | [GeoNames](https://download.geonames.org/export/dump/), cities15000 | Place names | CC BY 4.0 | `results/places.json` |
 | [Davies, Green and Duarte, 2018](https://data.mendeley.com/datasets/342zcbtvw9/1) | The four future scenarios and their sketched ridges and trenches | **CC BY-NC 3.0** | `results/future.json`, `future-lines.json`; fixture `future.json`; `docs/img/four-futures-test.webp`, `future-view.webp`, `plates-view-ahead.webp` |
 | [Müller and others, 2022](https://zenodo.org/records/13636799), version 1.2.4 | The yardstick for a place's speed and distance: the turn between this model's mantle frame and the frame the globe is drawn in. Also a comparison in Phase 0 | CC BY 4.0 | `results/frame.json` |
-| [Seton and others, 2020](https://earthbyte.org/a-global-dataset-of-present-day-oceanic-crustal-age-and-seafloor-spreading-parameters/), the present-day age grid at 6 arc-minutes | The sea floor colored by its age, in the plates view | CC BY 4.0, as the dataset's page states. The folder the grid is downloaded from names no license | `results/floor_age.json` |
+| [Seton and others, 2020](https://earthbyte.org/a-global-dataset-of-present-day-oceanic-crustal-age-and-seafloor-spreading-parameters/), the present-day age grid at 6 arc-minutes | The sea floor colored by its age, in the plates view | CC BY 4.0, as the dataset's page states. The folder the grid is downloaded from names no license | `results/floor_age.json`; `docs/img/sea-floor-age.webp` |
 
 ### In the data bundle
 
