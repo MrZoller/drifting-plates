@@ -149,10 +149,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* The switch for the plates view: a paper button in the stage's top left corner, where the round globe leaves room.
    While that view is on it has a second switch, which colors the sea floor by its age. Where the stage is large
    that one is a button above the first. On a phone or a small window the corner has no room for two, and it is a
-   link under the timeline instead, with the other settings (#floor-age-small). */
+   link at the end of the plates view's key instead (#floor-age-small). */
 .stage-switches { position: absolute; left: 0; top: 0; z-index: 3; display: flex; gap: 8px; }
 .stage-switch { height: 28px; padding: 0 9px; font-size: 12px; }
 #floor-age, #floor-age-small[hidden] { display: none; }
+/* The link sits on a row of the key and must not make that row taller, or the plates view would cost a phone's
+   globe some of its height. So it is as tall as the row's words, and the room a finger needs, 24 px, reaches up
+   over the row above, which holds nothing to press. */
+#floor-age-small { min-height: 0; min-width: 0; padding: 8px 2px 0; margin-top: -8px; line-height: 16px; text-align: left; }
 #floor-age-small[aria-busy='true'] { opacity: 0.6; }
 .stage-switch[aria-pressed='true'] { background: var(--ink); color: var(--paper); box-shadow: 0 2px 0 rgba(27, 29, 30, 0.35); }
 .stage-switch[aria-busy='true'] { opacity: 0.6; }

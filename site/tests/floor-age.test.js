@@ -102,11 +102,15 @@ test('the build recorded how well the picture keeps the grid, and how far the pl
 
 // ---- the two switches
 
-test('the switch is a button above "Plates view" on a large stage, and a link under the timeline elsewhere', () => {
+test('the switch is a button above "Plates view" on a large stage, and a link at the end of the plates view\'s key elsewhere', () => {
   const html = read('index.html');
   assert.match(html, /<div class="stage-switches">\s+<button type="button" class="quiet stage-switch" id="plates" aria-pressed="false">Plates view<\/button>\s+<button type="button" class="quiet stage-switch" id="floor-age" aria-pressed="false" hidden>Sea-floor age<\/button>\s+<\/div>/);
-  assert.match(html, /<button type="button" class="link" id="floor-age-small" aria-pressed="false" hidden>Sea-floor age: off<\/button>\s+<button type="button" class="link" id="speed">Speed: normal<\/button>/);
+  const key = html.slice(html.indexOf('id="plates-legend"'), html.indexOf('id="sketch-legend"'));
+  assert.match(key, /Path over 10 million years<\/span>\s+<button type="button" class="link" id="floor-age-small" aria-pressed="false" hidden>Sea-floor age: off<\/button>\s+<\/div>/, 'the link is the last thing in the plates view\'s key');
   const css = read('src/styles.css');
+  // It must not make its row of the key taller, or the plates view would cost a phone's globe some height. So it is as
+  // tall as the row's words, and the 24 px a finger needs reach up over the row above, which holds nothing to press.
+  assert.match(css, /#floor-age-small \{ min-height: 0; min-width: 0; padding: 8px 2px 0; margin-top: -8px; line-height: 16px; text-align: left; \}/);
   // one of the two, never both: the wide stage's button only in the wide layout, the link everywhere else
   assert.match(css, /#floor-age, #floor-age-small\[hidden\] \{ display: none; \}/);
   const within = (media) => {
@@ -205,4 +209,49 @@ test('the methods page says what the colors show, beside how the sea floor is da
   const part = methods.slice(methods.indexOf('<h3>The sea floor</h3>'), methods.indexOf('<h3>The continents</h3>'));
   assert.match(part, /On this globe, “Sea-floor age” in the plates view colors the floor by that record: palest at the ridges, where it is new, and darkest where it is oldest\./);
   assert.equal(LIMITS.filter((l) => /Sea-floor age/.test(l)).length, 1);
+});
+
+// ---- the records the passes keep
+
+test('the device pass keeps the record of the switch on phones, small windows and large stages', () => {
+  const record = json('../passes/results/sizes.json').sea_floor_age;
+  assert.ok(record.screens.length >= 10 && record.screens.every((r) => r.passed));
+  assert.deepEqual([...new Set(record.screens.map((r) => r.where))].sort(), ['floor-age', 'floor-age-small'], 'the button and the link are both covered');
+  for (const r of record.screens) {
+    assert.deepEqual([r['out of the plates view'], r['in the plates view'], r['ahead of today']], [0, 1, 0], `${r.screen}: one switch, and only where it can do something`);
+    assert.ok(r.tall >= 24 && r.overlaps === null, `${r.screen}: large enough to press, and under no other control`);
+    assert.deepEqual(r['fetched before it was pressed'], { 'floor-age.json': 0, 'floor-age.webp': 0 });
+    assert.deepEqual(r['fetched in all'], { 'floor-age.json': 1, 'floor-age.webp': 1 }, 'fetched once, however often it is switched');
+    if (r.where === 'floor-age') {
+      assert.ok(r['clear of the globe by'] >= 0, `${r.screen}: the button stands clear of the globe`);
+    }
+    assert.ok(Math.abs(r['globe with them'] - r['globe without the ages']) < 1, `${r.screen}: pressing it leaves the globe its size`);
+    assert.ok(r['page taller by'] <= (r.screen === '320x568' ? 18 : 0), `${r.screen}: and the page its length, but on the one phone too small for one screen`);
+  }
+  assert.ok(record['a phone turned on its side'].passed, 'put away with the keys, and back when the phone is upright again');
+  assert.ok(record['in a story'].passed);
+  assert.equal(record['in a story']['steps with a switch, a key or the colors'], 0, 'a story is drawn as it was written');
+});
+
+test('the device pass read the colors the globe draws, at spots of known age', () => {
+  const colors = json('../passes/results/sizes.json').sea_floor_age.colors;
+  assert.ok(colors.passed);
+  assert.equal(colors.spots.length, 3);
+  for (const s of colors.spots) assert.ok(Math.abs(s['reads as'].age - s['age today']) <= 10, `${s.spot}: drawn in the color of ${s['reads as'].age} million years`);
+  assert.ok(colors.spots[0]['reads as'].age < 10 && colors.spots[2]['reads as'].age > 150, 'from new floor to old');
+  // the old spot has no sea floor at the same longitude south of the equator: a picture read upside down would not pass
+  const then = colors['an earlier time'];
+  assert.equal(then['age then'], then['age today'] - 50);
+  assert.ok(then.passed && Math.abs(then['reads as'].age - then['age then']) <= 10, 'the same floor, 50 million years back, in the color of the age it had then');
+  assert.ok(colors['no age'].length === 2 && colors['no age'].every((s) => s.passed), 'land and a shelf sea take no color');
+});
+
+test('the other passes cover it: never in a first visit, audited for access, and drawn by other engines', () => {
+  assert.match(read('../passes/speed.py'), /HEAVY = re\.compile\(r'[^']*\|floor-age'\)/);
+  assert.deepEqual(json('../passes/results/speed.json').first_visit.heavy_files_fetched_unasked, []);
+  assert.match(read('../passes/access.py'), /\('the sea floor by its age', '#t=90', ages\),/);
+  const browsers = json('../passes/results/browsers.json');
+  for (const engine of browsers.engines.filter((e) => e.state === 'ready')) {
+    assert.deepEqual(engine.sea_floor_age, { key: true, colored: 1, picture: [2048, 1024], step: 1.4 }, `${engine.engine} takes the picture of ages as it is stored`);
+  }
 });

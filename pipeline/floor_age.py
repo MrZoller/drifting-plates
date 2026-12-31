@@ -36,7 +36,7 @@ sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from lib import OUT, RAW, RESULTS, write_json  # noqa: E402
 
 NAME = 'age.2020.1.GTS2012.6m.nc'
-URL = f'https://www.earthbyte.org/webdav/ftp/earthbyte/agegrid/2020/Grids/{NAME}'
+URL = f'https://earthbyte.org/webdav/ftp/earthbyte/agegrid/2020/Grids/{NAME}'
 SHA256 = '3abeed4f6e9bfe9332ac6b5dff4c4f19c8a6374528a185f87e677db8152ba39e'
 WIDTH, HEIGHT = 2048, 1024
 AGE_STEP = 1.4                 # million years to one step of the red channel: 255 steps reach 357, past the oldest floor

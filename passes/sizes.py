@@ -192,9 +192,10 @@ def back_to_today(browser, base, screens=None):
 # The switch for the sea floor's age, within the plates view. On each of these screens: that one switch shows there
 # and none out of that view or ahead of today, that it is at least 24 px tall and under no other control, that a
 # button on the stage stands clear of the globe, that pressing it brings the key and the colors, and that the
-# picture of ages is fetched when it is first pressed and only then. A button on the stage changes the size of
-# nothing. Where the switch is a link, the key may take one more row from the globe, as it does on the widest
-# phones, and never takes the globe under its least height.
+# picture of ages is fetched when it is first pressed and only then. Pressing it changes the size of nothing: the
+# globe is as tall with the ages as without, to within a point, and the page no taller. The one exception is a
+# phone too small for one screen, where the key takes a row more and the page, which scrolls there already, may be
+# that much longer.
 # A phone on its side has no keys under the timeline, so it has no switch and no colors: one screen turned on its
 # side with the ages on must put them away, and bring them back when it is turned upright again. A story is told
 # without them too, and they come back when it is left.
@@ -347,11 +348,12 @@ def sea_floor_age(browser, base, log, screens=None):
         is_on = lambda m: m == {'pressed': 'true', 'key': True, 'colored': 1, 'says': label('on')}
         is_off = lambda m: m == {'pressed': 'false', 'key': False, 'colored': 0, 'says': label('off')}
         given_up = row['globe without the ages'] - row['globe with them']
+        one_screen = (w, h) not in PHONES or (w >= ONE_SCREEN_FROM[0] and h >= ONE_SCREEN_FROM[1])
         row['passed'] = bool(terrain['shown'] == 0 and off['shown'] == 1 and ahead['shown'] == 0 and row['tall'] >= 24 and row['overlaps'] is None
                              and (row['clear of the globe by'] is None or row['clear of the globe by'] >= 0)
                              and is_off(row['before']) and is_on(row['pressed']) and is_off(row['pressed again']) and is_on(row['by keyboard'])
-                             and (given_up == 0 if off['where'] == 'floor-age' else 0 <= given_up <= A_ROW and row['globe with them'] >= GLOBE_AT_LEAST)
-                             and row['page taller by'] <= 0 and row['page wider than the screen by'] <= 0
+                             and abs(given_up) < 1 and row['globe with them'] >= GLOBE_AT_LEAST
+                             and row['page taller by'] <= (0 if one_screen else A_ROW) and row['page wider than the screen by'] <= 0
                              and unasked == {'floor-age.json': 0, 'floor-age.webp': 0} and asked == {'floor-age.json': 1, 'floor-age.webp': 1}
                              and (row['credit'] is None or 'Sea-floor ages from Seton and others, 2020' in row['credit']))
         rows.append(row)
@@ -897,11 +899,15 @@ def main():
                         ready(page)
                         page.wait_for_function(PIN_MEASURED, timeout=20000)
                         page.wait_for_timeout(500)
+                        pressed = []
                         for selector in presses:
                             if page.is_visible(selector) and page.is_enabled(selector):      # on a wide screen the period's note is always open
                                 page.click(selector)
                                 page.wait_for_timeout(400)
-                        if '#floor-age' in presses:        # the ages are fetched when first asked for, and their key comes with them
+                                pressed.append(selector)
+                        # The ages are fetched when first asked for, and their key comes with them. A phone on its side
+                        # has no switch for them, and the view there is the plates view as it stands.
+                        if '#floor-age' in pressed or '#floor-age-small' in pressed:
                             page.wait_for_function(KEY_SHOWN, timeout=20000)
                             page.wait_for_timeout(300)
                         m = page.evaluate(MEASURE)
@@ -1007,10 +1013,9 @@ def main():
         result['sea_floor_age'] = {'screens': floor[0], 'colors': floor[1], 'a phone turned on its side': floor[2], 'in a story': floor[3]}
         result['passed'] = result['passed'] and all(r['passed'] for r in floor[0]) and floor[1]['passed'] and floor[2]['passed'] and floor[3]['passed']
         for r in floor[0]:
-            kept = r['globe with them'] == r['globe without the ages'] if r['passed'] else None
-            print(f"sea-floor age on {r['screen']}: " + ((f"a button on the stage, {r['clear of the globe by']} px clear of the globe" if r['where'] == 'floor-age' else 'a link under the timeline')
-                                                         + f", {r['tall']} px tall; pressing it brings the key and the colors, and the globe "
-                                                         + (f"stays {r['globe with them']} px" if kept else f"gives the key a row: {r['globe without the ages']} px to {r['globe with them']}") if r['passed'] else f'MISSED: {r}'))
+            print(f"sea-floor age on {r['screen']}: " + ((f"a button on the stage, {r['clear of the globe by']} px clear of the globe" if r['where'] == 'floor-age' else "a link at the end of the plates view's key")
+                                                         + f", {r['tall']} px tall; pressing it brings the key and the colors, and the globe stays {r['globe with them']} px"
+                                                         + (f"; the page is {r['page taller by']} px longer" if r['page taller by'] > 0 else '') if r['passed'] else f'MISSED: {r}'))
         print('a phone turned on its side with the ages on: ' + ('they are put away with the keys, and come back when it is upright again' if floor[2]['passed'] else f'MISSED: {floor[2]}'))
         print('a story begun with the ages on: ' + (f"none of the {floor[3]['steps']} steps of “{floor[3]['story']}” has them, {floor[3]['steps with the plates view']} in the plates view, and they come back when it is left" if floor[3]['passed'] else f'MISSED: {floor[3]}'))
         for r in floor[1]['spots'] + [floor[1]['an earlier time']]:
