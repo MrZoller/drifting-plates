@@ -19,6 +19,7 @@ Usage: python3 passes/sizes.py [--stories] [390x664 ...]
   --resized    with screens named, also check that the line is fitted again when a screen changes size
   --today      with screens named, also check "Back to today" beside the time
   --story      with screens named, also check a pinned place's own story
+  --floor      with screens named, also check the switch for the sea floor's age, and the colors it draws
 """
 import re
 import sys
@@ -46,6 +47,9 @@ VIEWS = [
     ('before the maps, with a pin', f'#t=750&{PIN}', []),
     ('the plates view with its key', '#t=90', ['#plates']),
     ('the plates view with a pin', f'#t=90&{PIN}', ['#plates']),
+    # the sea floor by its age: the switch is a button on a large stage and a link elsewhere, and only the one that shows is pressed
+    ('the sea floor by its age', '#t=90', ['#plates', '#floor-age', '#floor-age-small']),
+    ('the sea floor by its age, with a pin', f'#t=90&{PIN}', ['#plates', '#floor-age', '#floor-age-small']),
     ('the period note open', '#t=90', ['#period-button']),
     ('the fork', '#t=-25', []),
     ('the fork with a pin', f'#t=-25&{PIN}', []),
@@ -183,6 +187,240 @@ def back_to_today(browser, base, screens=None):
                              and row['pressed'] == {'age': 0, 'playing': False, 'still shown': False})
         rows.append(row)
     return rows
+
+
+# The switch for the sea floor's age, within the plates view. On each of these screens: that one switch shows there
+# and none out of that view or ahead of today, that it is at least 24 px tall and under no other control, that a
+# button on the stage stands clear of the globe, that pressing it brings the key and the colors, and that the
+# picture of ages is fetched when it is first pressed and only then. A button on the stage changes the size of
+# nothing. Where the switch is a link, the key may take one more row from the globe, as it does on the widest
+# phones, and never takes the globe under its least height.
+# A phone on its side has no keys under the timeline, so it has no switch and no colors: one screen turned on its
+# side with the ages on must put them away, and bring them back when it is turned upright again. A story is told
+# without them too, and they come back when it is left.
+FLOOR_ON = [(320, 568), (360, 640), (390, 664), (430, 932), (900, 600), (1024, 600), (1024, 768), (1280, 720), (1440, 900), (1920, 1080)]
+A_ROW = 18
+TURNED = ((390, 844), (844, 390))
+KEY_SHOWN = "!document.getElementById('floor-key').hidden"
+FLOOR = """() => { const dp = window.driftingPlates;
+  const both = [document.getElementById('floor-age'), document.getElementById('floor-age-small')].filter((e) => !e.hidden && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
+  const b = both[0] ?? null, m = b ? b.getBoundingClientRect() : null;
+  let nearest = null, overlaps = null;
+  if (b) for (const e of document.querySelectorAll('button, a, input')) {
+    if (e === b) continue;
+    const r = e.getBoundingClientRect();
+    if (!r.width || !r.height || getComputedStyle(e).visibility === 'hidden') continue;
+    const dx = Math.max(0, r.left - m.right, m.left - r.right), dy = Math.max(0, r.top - m.bottom, m.top - r.bottom), gap = Math.round(Math.hypot(dx, dy) * 10) / 10;
+    const what = e.id || e.textContent.trim().slice(0, 24);
+    if (!nearest || gap < nearest.gap) nearest = { gap, what };
+    if (Math.min(r.right, m.right) - Math.max(r.left, m.left) > 0.5 && Math.min(r.bottom, m.bottom) - Math.max(r.top, m.top) > 0.5) overlaps = what;
+  }
+  const stage = document.getElementById('stage').getBoundingClientRect(), key = document.getElementById('floor-key'), paths = document.querySelector('#plates-legend .path-key'), credit = document.getElementById('credit');
+  // how far the switch stands from the globe's disc, which is drawn about the middle of the stage
+  const cx = stage.left + stage.width / 2, cy = stage.top + stage.height / 2;
+  const clear = m ? Math.round(Math.hypot(Math.min(Math.max(cx, m.left), m.right) - cx, Math.min(Math.max(cy, m.top), m.bottom) - cy) - dp.globe.size.radius) : null;
+  return { shown: both.length, where: b ? b.id : null, says: b ? b.textContent.trim() : null, pressed: b ? b.getAttribute('aria-pressed') : null, tall: m ? Math.round(m.height) : null, nearest, overlaps, clear,
+    key: !key.hidden && key.getClientRects().length > 0, paths_key: paths.getClientRects().length > 0, colored: dp.globe.uniforms.uFloor.value,
+    stage: Math.round(stage.height * 10) / 10, page: document.documentElement.scrollHeight, wide: document.documentElement.scrollWidth - innerWidth,
+    credit: credit.getClientRects().length ? credit.innerText.trim() : null }; }"""
+# The color the globe itself draws at the middle of the stage: the middle value of a patch nine points across, read from
+# the globe's own picture, which holds no pin, label or trail.
+MIDDLE = """() => { const g = window.driftingPlates.globe, k = g.canvas.width / g.size.width, n = Math.max(3, Math.round(9 * k));
+  g.render();
+  const c = document.createElement('canvas'); c.width = c.height = n;
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.drawImage(g.canvas, Math.round(g.canvas.width / 2 - n / 2), Math.round(g.canvas.height / 2 - n / 2), n, n, 0, 0, n, n);
+  const d = x.getImageData(0, 0, n, n).data, mid = (o) => [...d].filter((_, i) => i % 4 === o).sort((a, b) => a - b)[(n * n) >> 1];
+  return [mid(0), mid(1), mid(2)]; }"""
+# Spots of sea floor whose age today the picture of ages holds steady for a degree or two around, in million years,
+# and two with no age: land, and a shallow sea over a continent's edge. The old one has no sea floor at all at the
+# same longitude south of the equator, so a picture read upside down would show.
+SPOTS = [('new floor at the East Pacific Rise', '-113.2,-17', 1), ('the middle of the Pacific', '-160,17', 104), ('old floor in the west Pacific', '155,17', 166)]
+NO_AGE = [('land, at San Antonio', '-98.5,29.4'), ('the shelf off Louisiana', '-91,28.5')]
+AGE_STOPS = [(int(a), [int(h[i:i + 2], 16) for i in (0, 2, 4)]) for a, h in
+             re.findall(r"\[(\d+), '#([0-9A-Fa-f]{6})'\]", re.search(r'FLOOR_AGE_STOPS = (.*);', (SITE / 'src' / 'globe' / 'tints.js').read_text(encoding='utf-8')).group(1))]
+
+
+def reads_as(rgb):
+    """The age whose color in the site's key a drawn color is, whatever its shade: the globe shades every color by the relief under it."""
+    best = None
+    for tenth in range(AGE_STOPS[-1][0] * 10 + 1):
+        age = tenth / 10
+        (a0, c0), (a1, c1) = next((lo, hi) for lo, hi in zip(AGE_STOPS, AGE_STOPS[1:]) if age <= hi[0])
+        color = [x + (y - x) * (age - a0) / (a1 - a0) for x, y in zip(c0, c1)]
+        shade = sum(s * c for s, c in zip(rgb, color)) / sum(c * c for c in color)
+        off = sum((s - shade * c) ** 2 for s, c in zip(rgb, color)) ** 0.5
+        if best is None or off < best[0]:
+            best = (off, age, shade)
+    return {'age': best[1], 'shade': round(best[2], 2), 'off by': round(best[0], 1)}
+
+
+def sea_floor_colors(browser, base):
+    """On one screen, what the globe draws: each spot in the color of its age, the same spot paler at an earlier time, and no color where there is no age."""
+    ctx = browser.new_context(viewport={'width': 1280, 'height': 720}, device_scale_factor=1, reduced_motion='reduce')
+    page = ctx.new_page()
+
+    def middle(link):
+        page.goto('about:blank')
+        page.goto(base + link)
+        ready(page)
+        page.wait_for_function(PIN_MEASURED, timeout=20000)
+        page.wait_for_timeout(600)
+        page.click('#plates')
+        page.wait_for_function("document.getElementById('plates').getAttribute('aria-busy') === null", timeout=20000)
+        page.wait_for_timeout(900)
+        plain = page.evaluate(MIDDLE)
+        page.click('#floor-age')
+        page.wait_for_function(KEY_SHOWN, timeout=20000)
+        page.wait_for_timeout(900)
+        return plain, page.evaluate(MIDDLE)
+
+    out = {'spots': [], 'no age': []}
+    for name, at, age in SPOTS:
+        plain, drawn = middle(f'#t=0&v={at}')
+        read = reads_as(drawn)
+        out['spots'].append({'spot': name, 'age today': age, 'drawn': drawn, 'reads as': read, 'without the ages': plain,
+                             'passed': abs(read['age'] - age) <= 10 and read['off by'] <= 12 and 0.6 <= read['shade'] <= 1.0})
+    # the same spot of the Pacific, pinned so that the globe keeps it in the middle, 50 million years back: it was 54 then
+    lon, lat = SPOTS[1][1].split(',')
+    _, then = middle(f'#t=50&p={lat},{lon}&n=A%20spot')
+    read = reads_as(then)
+    out['an earlier time'] = {'spot': SPOTS[1][0], 'age today': SPOTS[1][2], 'shown': '50 million years ago', 'age then': SPOTS[1][2] - 50, 'drawn': then, 'reads as': read,
+                              'passed': abs(read['age'] - (SPOTS[1][2] - 50)) <= 10 and read['off by'] <= 12}
+    for name, at in NO_AGE:
+        _, drawn = middle(f'#t=0&v={at}')
+        out['no age'].append({'spot': name, 'drawn': drawn, 'most and least of its three colors apart by': max(drawn) - min(drawn), 'passed': max(drawn) - min(drawn) <= 24 and min(drawn) >= 150})
+    ctx.close()
+    out['passed'] = all(r['passed'] for r in out['spots'] + out['no age']) and out['an earlier time']['passed']
+    return out
+
+
+def sea_floor_age(browser, base, log, screens=None):
+    rows = []
+    for w, h in screens or FLOOR_ON:
+        touch = (w, h) not in COMPUTERS
+        ctx = browser.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1, has_touch=touch, is_mobile=touch, reduced_motion='reduce')
+        page = ctx.new_page()
+        fetched = lambda since: {name: sum(1 for path, _ in log[since:] if path.endswith(name)) for name in ('floor-age.json', 'floor-age.webp')}
+
+        def plates_view(link, wait=600):
+            page.goto('about:blank')
+            page.goto(base + link)
+            ready(page)
+            page.wait_for_timeout(wait)
+            before = page.evaluate(FLOOR)
+            page.click('#plates')
+            page.wait_for_function("document.getElementById('plates').getAttribute('aria-busy') === null && !document.getElementById('plates-legend').hidden", timeout=20000)
+            page.wait_for_timeout(900)
+            return before, page.evaluate(FLOOR)
+
+        mark = len(log)
+        terrain, off = plates_view('#t=90')
+        unasked = fetched(mark)
+        if not off['where']:        # nothing to press: the switch is not on this screen at all
+            ctx.close()
+            rows.append({'screen': f'{w}x{h}', 'out of the plates view': terrain['shown'], 'in the plates view': 0, 'where': None, 'passed': False})
+            continue
+        where = f"#{off['where']}"
+        page.click(where)
+        page.wait_for_function(KEY_SHOWN, timeout=20000)
+        page.wait_for_timeout(700)
+        on = page.evaluate(FLOOR)
+        page.click(where)
+        page.wait_for_timeout(600)
+        again = page.evaluate(FLOOR)
+        # by keyboard: it takes focus, and Enter presses it
+        page.focus(where)
+        page.keyboard.press('Enter')
+        page.wait_for_timeout(700)
+        keyed = page.evaluate(FLOOR)
+        asked = fetched(mark)
+        _, ahead = plates_view('#t=-120&s=aurica', wait=1500)
+        ctx.close()
+        told = lambda m: {'pressed': m['pressed'], 'key': m['key'], 'colored': m['colored'], 'says': m['says']}
+        label = (lambda state: 'Sea-floor age') if off['where'] == 'floor-age' else (lambda state: f'Sea-floor age: {state}')
+        row = {'screen': f'{w}x{h}', 'out of the plates view': terrain['shown'], 'in the plates view': off['shown'], 'ahead of today': ahead['shown'], 'where': off['where'],
+               'tall': off['tall'], 'nearest': off['nearest'], 'overlaps': off['overlaps'] or on['overlaps'], 'clear of the globe by': on['clear'] if off['where'] == 'floor-age' else None,
+               'before': told(off), 'pressed': told(on), 'pressed again': told(again), 'by keyboard': told(keyed), 'the key to the paths, with the ages': on['paths_key'],
+               'globe without the ages': off['stage'], 'globe with them': on['stage'], 'page taller by': on['page'] - off['page'], 'page wider than the screen by': max(off['wide'], on['wide']),
+               'fetched before it was pressed': unasked, 'fetched in all': asked, 'credit': on['credit']}
+        is_on = lambda m: m == {'pressed': 'true', 'key': True, 'colored': 1, 'says': label('on')}
+        is_off = lambda m: m == {'pressed': 'false', 'key': False, 'colored': 0, 'says': label('off')}
+        given_up = row['globe without the ages'] - row['globe with them']
+        row['passed'] = bool(terrain['shown'] == 0 and off['shown'] == 1 and ahead['shown'] == 0 and row['tall'] >= 24 and row['overlaps'] is None
+                             and (row['clear of the globe by'] is None or row['clear of the globe by'] >= 0)
+                             and is_off(row['before']) and is_on(row['pressed']) and is_off(row['pressed again']) and is_on(row['by keyboard'])
+                             and (given_up == 0 if off['where'] == 'floor-age' else 0 <= given_up <= A_ROW and row['globe with them'] >= GLOBE_AT_LEAST)
+                             and row['page taller by'] <= 0 and row['page wider than the screen by'] <= 0
+                             and unasked == {'floor-age.json': 0, 'floor-age.webp': 0} and asked == {'floor-age.json': 1, 'floor-age.webp': 1}
+                             and (row['credit'] is None or 'Sea-floor ages from Seton and others, 2020' in row['credit']))
+        rows.append(row)
+    return rows
+
+
+def sea_floor_in_a_story(browser, base):
+    """The ages on, then a story begun and left: a story's steps are drawn as they were written."""
+    ctx = browser.new_context(viewport={'width': 1280, 'height': 720}, device_scale_factor=1, reduced_motion='reduce')
+    page = ctx.new_page()
+    page.goto(base + '#t=90')
+    ready(page)
+    page.wait_for_timeout(600)
+    page.click('#plates')
+    page.wait_for_function("document.getElementById('plates').getAttribute('aria-busy') === null && !document.getElementById('plates-legend').hidden", timeout=20000)
+    page.click('#floor-age')
+    page.wait_for_function(KEY_SHOWN, timeout=20000)
+    page.wait_for_timeout(700)
+    seen = lambda: {**{k: v for k, v in page.evaluate(FLOOR).items() if k in ('shown', 'key', 'colored')}, 'the plates view': page.get_attribute('#plates', 'aria-pressed')}
+    out = {'before': seen()}
+    page.click('#story-offer')
+    page.wait_for_timeout(250)
+    page.click('.story-row >> nth=1')          # "How we know": its steps show the plates view
+    page.wait_for_timeout(1200)
+    steps = page.evaluate('window.driftingPlates.state.story.story.steps.length')
+    during = []
+    for i in range(steps):
+        if i:
+            page.click('#story-next')
+            page.wait_for_timeout(700)
+        during.append(seen())
+    out['story'] = page.evaluate('window.driftingPlates.state.story.story.title')
+    out['steps'] = steps
+    out['steps with the plates view'] = sum(1 for s in during if s['the plates view'] == 'true')
+    out['steps with a switch, a key or the colors'] = sum(1 for s in during if s['shown'] or s['key'] or s['colored'])
+    page.click('#story-leave')
+    page.wait_for_timeout(900)
+    out['after'] = seen()
+    ctx.close()
+    shows = {'shown': 1, 'key': True, 'colored': 1, 'the plates view': 'true'}
+    out['passed'] = out['before'] == shows and out['steps with the plates view'] >= 1 and out['steps with a switch, a key or the colors'] == 0 and out['after'] == shows
+    return out
+
+
+def sea_floor_turned(browser, base):
+    """A phone with the ages on, turned on its side and back."""
+    (w, h), side = TURNED
+    ctx = browser.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1, has_touch=True, is_mobile=True, reduced_motion='reduce')
+    page = ctx.new_page()
+    page.goto(base + '#t=90')
+    ready(page)
+    page.wait_for_timeout(600)
+    page.click('#plates')
+    page.wait_for_function("document.getElementById('plates').getAttribute('aria-busy') === null && !document.getElementById('plates-legend').hidden", timeout=20000)
+    page.click('#floor-age-small')
+    page.wait_for_function(KEY_SHOWN, timeout=20000)
+    page.wait_for_timeout(700)
+    seen = lambda: {k: v for k, v in page.evaluate(FLOOR).items() if k in ('shown', 'key', 'colored')}
+    out = {'screen': f'{w}x{h}', 'upright': seen()}
+    page.set_viewport_size({'width': side[0], 'height': side[1]})
+    page.wait_for_timeout(900)
+    out['on its side'] = {**seen(), 'the plates view': page.get_attribute('#plates', 'aria-pressed')}
+    page.set_viewport_size({'width': w, 'height': h})
+    page.wait_for_timeout(900)
+    out['upright again'] = seen()
+    ctx.close()
+    shows = {'shown': 1, 'key': True, 'colored': 1}
+    out['passed'] = out['upright'] == shows and out['on its side'] == {'shown': 0, 'key': False, 'colored': 0, 'the plates view': 'true'} and out['upright again'] == shows
+    return out
 
 
 def judge(m, one_screen=True):
@@ -640,7 +878,7 @@ def main():
     stories = '--stories' in sys.argv[1:]
     only = {tuple(map(int, a.split('x'))) for a in sys.argv[1:] if re.fullmatch(r'\d+x\d+', a)}
     build_site()
-    server, base, _ = serve()
+    server, base, log = serve()
     rows, missed = [], []
     try:
         with sync_playwright() as p:
@@ -663,6 +901,9 @@ def main():
                             if page.is_visible(selector) and page.is_enabled(selector):      # on a wide screen the period's note is always open
                                 page.click(selector)
                                 page.wait_for_timeout(400)
+                        if '#floor-age' in presses:        # the ages are fetched when first asked for, and their key comes with them
+                            page.wait_for_function(KEY_SHOWN, timeout=20000)
+                            page.wait_for_timeout(300)
                         m = page.evaluate(MEASURE)
                         row = {'screen': f'{w}x{h}', 'kind': kind, 'view': name, **m, 'one_screen': one_screen, 'fits': judge(m, one_screen)}
                         rows.append(row)
@@ -728,6 +969,7 @@ def main():
             today = back_to_today(browser, base) if not only or '--today' in sys.argv[1:] else None
             moments = (own_moments(browser, base), own_moments_elsewhere(browser, base)) if not only or '--moments' in sys.argv[1:] else None
             story = (place_story(browser, base), place_story_elsewhere(browser, base)) if not only or '--story' in sys.argv[1:] else None
+            floor = (sea_floor_age(browser, base, log), sea_floor_colors(browser, base), sea_floor_turned(browser, base), sea_floor_in_a_story(browser, base)) if not only or '--floor' in sys.argv[1:] else None
             browser.close()
     finally:
         server.shutdown()
@@ -761,6 +1003,20 @@ def main():
         for name, check in story[1].items():
             if isinstance(check, dict):
                 print(f"  {name}: " + ('passed' if check['passed'] else f'MISSED: {check}'))
+    if floor is not None:
+        result['sea_floor_age'] = {'screens': floor[0], 'colors': floor[1], 'a phone turned on its side': floor[2], 'in a story': floor[3]}
+        result['passed'] = result['passed'] and all(r['passed'] for r in floor[0]) and floor[1]['passed'] and floor[2]['passed'] and floor[3]['passed']
+        for r in floor[0]:
+            kept = r['globe with them'] == r['globe without the ages'] if r['passed'] else None
+            print(f"sea-floor age on {r['screen']}: " + ((f"a button on the stage, {r['clear of the globe by']} px clear of the globe" if r['where'] == 'floor-age' else 'a link under the timeline')
+                                                         + f", {r['tall']} px tall; pressing it brings the key and the colors, and the globe "
+                                                         + (f"stays {r['globe with them']} px" if kept else f"gives the key a row: {r['globe without the ages']} px to {r['globe with them']}") if r['passed'] else f'MISSED: {r}'))
+        print('a phone turned on its side with the ages on: ' + ('they are put away with the keys, and come back when it is upright again' if floor[2]['passed'] else f'MISSED: {floor[2]}'))
+        print('a story begun with the ages on: ' + (f"none of the {floor[3]['steps']} steps of “{floor[3]['story']}” has them, {floor[3]['steps with the plates view']} in the plates view, and they come back when it is left" if floor[3]['passed'] else f'MISSED: {floor[3]}'))
+        for r in floor[1]['spots'] + [floor[1]['an earlier time']]:
+            print(f"  {r['spot']}{', ' + r['shown'] if 'shown' in r else ''}: " + (f"drawn in the color of {r['reads as']['age']} million years, for {r.get('age then', r['age today'])}" if r['passed'] else f'MISSED: {r}'))
+        for r in floor[1]['no age']:
+            print(f"  {r['spot']}: " + ('a plain tone' if r['passed'] else f'MISSED: {r}'))
     if not only:
         write_json(RESULTS / 'sizes.json', result)
     print(f"{len(rows)} views measured on {result['screens_measured']} screens: " + ('all fit' if not missed else f'{len(missed)} do not fit'))

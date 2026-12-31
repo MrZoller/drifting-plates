@@ -41,6 +41,13 @@ def press(*selectors):
     return go
 
 
+def ages(page):
+    # the plates view with the sea floor colored by its age: the switch is a button on a large stage and a link elsewhere
+    press('#plates', '#floor-age', '#floor-age-small')(page)
+    page.wait_for_function("!document.getElementById('floor-key').hidden", timeout=20000)
+    page.wait_for_timeout(300)
+
+
 def story(page):
     page.click('#story-offer' if page.is_visible('#story-offer') else '#open-moments')
     page.wait_for_timeout(300)
@@ -84,6 +91,7 @@ VIEWS = [
     ('a place pinned today', f'#{PIN}', offered),
     ('the past with a pin', f'#t=90&{PIN}', None),
     ('the plates view', '#t=90', press('#plates')),
+    ('the sea floor by its age', '#t=90', ages),
     ('the period note open', '#t=90', press('#period-button')),
     ('the fork', '#t=-25', None),
     ('a scenario with a pin', f'#t=-200&s=aurica&{PIN}', None),
