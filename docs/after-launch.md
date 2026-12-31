@@ -863,7 +863,7 @@ What the build recorded (`pipeline/results/floor_age.json`):
 - **The picture against the grid.** At the middle of the million pixels that are all sea floor, the picture is a median 0.37 million years from the grid, within 1 million years at 95.9% of them and within 3 at 99.6%. The worst single pixel is 60.5 million years off.
 - **How much floor, and how old.** 57.4% of the globe has an age. Half of that floor is younger than 55 million years and nine tenths younger than 133. Under six parts in a thousand are older than 180, and the oldest patch is 339 million years old.
 
-**The license.** The dataset's page says the work is licensed under Creative Commons Attribution 4.0 and does not say which files that covers. The README in the folder the grid is downloaded from names no license. Phase 0 left this license as "to confirm", and it still rests on that one statement: the manifest, the notice of licenses and the Sources sheet say "CC BY 4.0, as the dataset's page states".
+**The license.** CC BY 4.0. The dataset's own license file says so: [`LICENSE.txt`](https://earthbyte.org/webdav/ftp/earthbyte/agegrid/2020/LICENSE.txt) at the top of its 2020 folder, one folder above the grids. It was found after the pull request for this was opened. Until then the license rested on the dataset's page, which says the work is under Creative Commons Attribution 4.0 without saying which files that covers, because the README beside the grids names no license. Phase 0 had left it as "to confirm".
 
 ### The grid, not the plate model's strips
 
@@ -902,15 +902,16 @@ Two lines under "What to keep in mind" say all of this in the app and on the met
 - **The colors the globe draws.** The pass reads the globe's own picture at spots whose age the grid holds steady, and finds which age of the key each color is. New floor at the East Pacific Rise, 1 million years old, is drawn as 1.1. The middle of the Pacific, 104, as 102.2. Old floor in the west Pacific, 166, as 165.2. That last spot has no sea floor at the same longitude south of the equator, so a picture read upside down would have failed. The middle of the Pacific 50 million years ago, when it was 54, is drawn as 57.9. Land and a shelf sea are drawn in a plain tone.
 - **Standing down.** A phone turned on its side with the ages on puts them away with the keys and brings them back when it is upright again. A story begun with the ages on has no switch, key or color in any of its steps, and they are back when it is left.
 - **Access**: 35 views audited, the new view among them on a phone and a computer, none with violations. The lowest contrast is 4.71 to 1.
-- **Speed**: the first visit is 2.19 MB against a budget of 2.5, and the page can be used in about 2.4 seconds on a good mobile connection. The speed pass now counts the picture of ages among the files a first visit must not fetch, and it fetched none.
+- **Speed**: the first visit is 2.19 MB against a budget of 2.5, and the page can be used in about 2.3 seconds on a good mobile connection. The speed pass now counts the picture of ages among the files a first visit must not fetch, and it fetched none.
 - **Another engine.** WebKit, the engine under Safari, fetched the picture, handed it to the globe at its stored size and showed the key. Firefox has no WebGL 2 on this machine, so there the globe, and the ages with it, were not drawn at all.
 - **The host pass**, on this machine: 27 data files, each the file the manifest describes, 6.34 MB on the wire.
+- **After the license was recorded from the license file**, which changes the manifest's words and so the name of the folder the data is served from, the host pass and the speed pass were run again on that build. Nothing else in the build changed, and the other six passes stand as run.
 - **By hand**: pictures of the globe with the ages on at today and at 60, 100 and 170 million years ago, on phone sizes and computer sizes, were looked at, and the two tones for land and for water without an age were chosen that way.
 - **On the preview Cloudflare builds for the branch**, on a phone size and a computer size: a first visit fetched neither age file; the switch brought both, each kept by the browser for a year; the key, the colors and the credit showed; and the page had no errors.
 
 ### What was not
 
 - **A geoscientist's reading.** Two new lines under "What to keep in mind", one sentence on the methods page and the layer's note in the Sources sheet are unread, and so is the choice to show a strip's age less the time gone back.
-- **The license, beyond the dataset's page.** Its authors were not asked whether the statement on the page covers the grid files.
+- **The license file, a second time.** One of Chris's agents found the file and read it. The fetcher used for this write-up is turned away by the site's robots rule, so the file was not opened again: the folder's listing shows it there, 255 bytes.
 - **Color vision.** The order of the colors rests on lightness, which a test holds, but the colors were not put through a simulation of color-vision differences or tried by anyone who has one.
 - **Real devices.** None yet. Safari on an iPhone and Firefox with WebGL 2 are not covered by any pass.

@@ -186,12 +186,15 @@ test('the ages\' source is credited wherever the site credits a layer', () => {
   assert.equal(layer.short, 'Seton and others, 2020');
   assert.equal(layer.doi, '10.1029/2020GC009214');
   assert.match(layer.record, /^https:\/\/earthbyte\.org\//);
-  assert.equal(layer.license, 'CC BY 4.0, as the dataset\'s page states', 'the license is said the way it was read');
+  assert.equal(layer.license, 'CC BY 4.0');
   assert.match(layer.processing, /It is a map of today\./);
   const mine = json('../pipeline/sources.json').datasets.find((d) => d.key === 'seton2020');
-  assert.match(mine.license_read_from, /does not say which files that covers\. The README in the folder the grid is downloaded from names no license\./);
+  // the license is the one in the dataset's own license file, one folder above the grids
+  assert.match(mine.license_read_from, /^LICENSE\.txt at the top of the dataset's 2020 folder, https:\/\/earthbyte\.org\/webdav\/ftp\/earthbyte\/agegrid\/2020\/LICENSE\.txt, one folder above the grids\./);
+  assert.ok(read('../pipeline/floor_age.py').includes("URL = f'https://earthbyte.org/webdav/ftp/earthbyte/agegrid/2020/Grids/{NAME}'"), 'and the grid is fetched from that folder');
   const notice = read('../NOTICE.md');
-  assert.match(notice, /\| `floor-age\.webp`, `floor-age\.json` \| Seton and others, 2020 \| CC BY 4\.0, as the dataset's page states \|/);
+  assert.match(notice, /\| `floor-age\.webp`, `floor-age\.json` \| Seton and others, 2020 \| CC BY 4\.0 \|/);
+  assert.match(notice, /\| CC BY 4\.0, by the \[LICENSE\.txt\]\(https:\/\/earthbyte\.org\/webdav\/ftp\/earthbyte\/agegrid\/2020\/LICENSE\.txt\) at the top of the dataset's folder \|/);
   assert.match(notice, /\[Seton and others, 2020\]\(https:\/\/earthbyte\.org\/[^)]+\)[^|]*\| The sea floor colored by its age, in the plates view \|/);
   assert.match(read('../pipeline/build.py'), /'plates\.py', 'floor_age\.py', 'future\.py'/, 'and the build makes it with the other layers');
 });

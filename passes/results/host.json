@@ -2,7 +2,7 @@
  "asked": "this machine",
  "checks": {
   "the files": {
-   "data folder": "data/0039b0dbf5fbc323/",
+   "data folder": "data/94d999d36e2b96c6/",
    "data files": 27,
    "not as the manifest describes": [],
    "packed files sent as they are": true,
@@ -241,7 +241,7 @@
   "what a browser may keep": {
    "rows": [
     {
-     "address": "assets/main-BOB34QSD.js",
+     "address": "assets/main-CbrX2-QD.js",
      "status": 200,
      "header": "public, max-age=31536000, immutable",
      "seconds": 31536000,
@@ -259,15 +259,6 @@
      "right": true
     },
     {
-     "address": "assets/manifest-GMEDWG1q.js",
-     "status": 200,
-     "header": "public, max-age=31536000, immutable",
-     "seconds": 31536000,
-     "immutable": true,
-     "never": false,
-     "right": true
-    },
-    {
      "address": "assets/manifest-Y-l5UOQY.css",
      "status": 200,
      "header": "public, max-age=31536000, immutable",
@@ -277,7 +268,7 @@
      "right": true
     },
     {
-     "address": "data/0039b0dbf5fbc323/manifest.json",
+     "address": "assets/manifest-cCJwt2EQ.js",
      "status": 200,
      "header": "public, max-age=31536000, immutable",
      "seconds": 31536000,
@@ -286,7 +277,7 @@
      "right": true
     },
     {
-     "address": "data/0039b0dbf5fbc323/mesh.bin",
+     "address": "data/94d999d36e2b96c6/manifest.json",
      "status": 200,
      "header": "public, max-age=31536000, immutable",
      "seconds": 31536000,
@@ -295,7 +286,16 @@
      "right": true
     },
     {
-     "address": "data/0039b0dbf5fbc323/paleo-0.webp",
+     "address": "data/94d999d36e2b96c6/mesh.bin",
+     "status": 200,
+     "header": "public, max-age=31536000, immutable",
+     "seconds": 31536000,
+     "immutable": true,
+     "never": false,
+     "right": true
+    },
+    {
+     "address": "data/94d999d36e2b96c6/paleo-0.webp",
      "status": 200,
      "header": "public, max-age=31536000, immutable",
      "seconds": 31536000,
@@ -387,7 +387,7 @@
      "right": true
     },
     {
-     "address": "data/0039b0dbf5fbc323/no-such-file.bin",
+     "address": "data/94d999d36e2b96c6/no-such-file.bin",
      "asked as": "navigate",
      "status": 404,
      "kept": "no-store",
@@ -395,7 +395,7 @@
      "right": true
     },
     {
-     "address": "data/0039b0dbf5fbc323/no-such-file.bin",
+     "address": "data/94d999d36e2b96c6/no-such-file.bin",
      "asked as": "cors",
      "status": 404,
      "kept": "no-store",
@@ -403,7 +403,7 @@
      "right": true
     },
     {
-     "address": "data/0039b0dbf5fbc323/no-such-file.bin",
+     "address": "data/94d999d36e2b96c6/no-such-file.bin",
      "asked as": "no mode named",
      "status": 404,
      "kept": "no-store",
@@ -710,11 +710,11 @@
      "lacks": []
     },
     {
-     "address": "assets/main-BOB34QSD.js",
+     "address": "assets/main-CbrX2-QD.js",
      "lacks": []
     },
     {
-     "address": "data/0039b0dbf5fbc323/mesh.bin",
+     "address": "data/94d999d36e2b96c6/mesh.bin",
      "lacks": []
     },
     {
@@ -746,11 +746,11 @@
      "x-robots-tag": null
     },
     {
-     "address": "assets/main-BOB34QSD.js",
+     "address": "assets/main-CbrX2-QD.js",
      "x-robots-tag": null
     },
     {
-     "address": "data/0039b0dbf5fbc323/manifest.json",
+     "address": "data/94d999d36e2b96c6/manifest.json",
      "x-robots-tag": null
     },
     {
@@ -861,7 +861,7 @@
    "reports read": 0,
    "script version": [],
    "pages it reported": [],
-   "the address changed with the page still open": 4,
+   "the address changed with the page still open": 3,
    "reports sent while only the address changed": 0,
    "reports read as the page was left, with a place and time in its address": 0,
    "a page opened at a place and time was reported as": [],

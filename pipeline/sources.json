@@ -27,8 +27,8 @@
       "record": "https://earthbyte.org/a-global-dataset-of-present-day-oceanic-crustal-age-and-seafloor-spreading-parameters/",
       "doi": "10.1029/2020GC009214",
       "version": "",
-      "license": "CC BY 4.0, as the dataset's page states",
-      "license_read_from": "The dataset's page on earthbyte.org, which says the work is licensed under a Creative Commons Attribution 4.0 International License and does not say which files that covers. The README in the folder the grid is downloaded from names no license.",
+      "license": "CC BY 4.0",
+      "license_read_from": "LICENSE.txt at the top of the dataset's 2020 folder, https://earthbyte.org/webdav/ftp/earthbyte/agegrid/2020/LICENSE.txt, one folder above the grids. The dataset's page on earthbyte.org carries the same license. The README beside the grids names none.",
       "retrieved": "2026-12-22",
       "file": "age.2020.1.GTS2012.6m.nc, from https://earthbyte.org/webdav/ftp/earthbyte/agegrid/2020/Grids/"
     }
