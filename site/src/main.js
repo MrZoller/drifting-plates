@@ -18,7 +18,7 @@ import { PlateMap } from './globe/platemap.js';
 import { fillRotations, loadMotion, lonLatToVec, rotate, slerp, vecToLonLat } from './geo/rotate.js';
 import { aheadRotation, blockAt, blockCaps, blockMasks, blockUnder, landInView, landView, loadFuture, scenarioOf, strokeGrains, turnsAhead } from './geo/future.js';
 import { findCrust, loadMesh } from './geo/mesh.js';
-import { CERTAINTY, FORK, FUTURE, PERIODS, SPAN, ageToTrack, ageToX, ageWords, letteringOn, periodAt, periodAtX, periodSpan, snapAge, trackToAge } from './time.js';
+import { CERTAINTY, FORK, FUTURE, PERIODS, SPAN, ageToTrack, ageToX, ageWords, letteringOn, oldestRest, periodAt, periodAtX, periodSpan, snapAge, trackToAge } from './time.js';
 import { coordinateName, readout, readoutAhead, travelLine } from './readout.js';
 import { loadFrame } from './geo/frame.js';
 import { travelAt, travelOf } from './travel.js';
@@ -1253,7 +1253,7 @@ function dropPin(crust, name, { run = true, stay = false, personal = false, subj
   touched();
   drawnAge = NaN;
   if (run && !state.story && Math.abs(state.age) < 0.5) {
-    const stop = Math.min(PANGAEA, Math.floor(state.pin.until));
+    const stop = Math.min(PANGAEA, oldestRest(state.pin.until));
     flyTo(lon, lat * 0.85, () => {
       if (stop >= 1) play(1, { stopAt: stop, rate: Math.max(4, stop / FIRST_RUN_SECONDS) });
     });
@@ -1310,7 +1310,9 @@ function setReadout(now) {
   if (el.travelMore.textContent !== (travel?.more ?? '')) el.travelMore.textContent = travel?.more ?? '';
   el.travel.hidden = !travel;
   // two next steps at most: further the way time last went, and back to today
-  $('go-back').hidden = state.age < -0.5 || state.age >= Math.min(state.pin.until, SPAN) - 0.5;
+  // Gone once time is as far back as this ground goes: the same age its run stops at, so the button is never
+  // there with nothing left to do.
+  $('go-back').hidden = state.age < -0.5 || shown >= oldestRest(state.pin.until);
   $('go-back').textContent = state.age < 0.5 ? 'Into the past' : 'Go further back';      // at today nothing has been gone back to yet
   $('go-today').hidden = Math.abs(state.age) < 0.5;
   el.goAhead.hidden = state.age > 0.5 || (ahead.data !== null && state.age <= -limitAhead() + 0.5);
@@ -1771,7 +1773,7 @@ function bindUi() {
   el.playToday.addEventListener('click', toggle(-1));
 
   $('go-back').addEventListener('click', () => {
-    const oldest = Math.floor(Math.min(state.pin?.until ?? SPAN, SPAN));
+    const oldest = oldestRest(state.pin?.until ?? SPAN);
     // From today this is the first run again: to Pangaea, or as far back as the ground goes, at the first
     // run's pace. From anywhere else it goes on to the oldest age the ground has, resting at Pangaea on the way.
     if (state.target < 0.5) {

@@ -20,6 +20,7 @@ Usage: python3 passes/sizes.py [--stories] [390x664 ...]
   --today      with screens named, also check "Back to today" beside the time
   --story      with screens named, also check a pinned place's own story
   --floor      with screens named, also check the switch for the sea floor's age, and the colors it draws
+  --ground     with screens named, also check where a pinned place's ground begins
 """
 import re
 import sys
@@ -41,6 +42,7 @@ VIEWS = [
     ('on arrival', '', []),
     ('a place pinned today', f'#{PIN}', []),
     ('young ground pinned today', '#p=21.307,-157.858&n=Honolulu', []),          # the longest the travel line gets
+    ('young ground at its oldest moment', '#t=83&p=21.307,-157.858&n=Honolulu', []),      # where the card says that this is as far back as it goes
     ('the past, no pin', '#t=90', []),
     ('the past with a pin', f'#t=90&{PIN}', []),
     ('the deep past with a pin', f'#t=450&{PIN}', []),
@@ -423,6 +425,54 @@ def sea_floor_turned(browser, base):
     shows = {'shown': 1, 'key': True, 'colored': 1}
     out['passed'] = out['upright'] == shows and out['on its side'] == {'shown': 0, 'key': False, 'colored': 0, 'the plates view': 'true'} and out['upright again'] == shows
     return out
+
+
+# Where a pinned place's ground begins. A run back through time from the card stops at the oldest age the ground
+# has, and three things have to agree there: time rests at that age, the card says that this is as far back as the
+# place goes, and the button to go further is gone. Sea floor whose age is not a whole number is the case that
+# once left the button standing with nothing to do: 47.9 rests at 47. One step older, the card says the ground
+# did not exist yet. Asked with motion and without, since a run is cut short where the device asks for less.
+YOUNG = [('sea floor in the south Atlantic', '-12.38,-22.88'), ('sea floor off Chile', '-37.38,-85.88'), ('Honolulu', '21.307,-157.858')]
+BEGINS = re.search(r"export const BEGINS = '([^']+)';", (SITE / 'src' / 'readout.js').read_text(encoding='utf-8')).group(1)
+CARD = """() => { const s = window.driftingPlates.state, b = document.getElementById('go-back'), card = document.getElementById('card');
+  return { age: s.age, playing: Boolean(s.playing), until: s.pin ? s.pin.until : null, main: document.getElementById('readout-main').textContent, note: document.getElementById('readout-note').textContent,
+    button: b.hidden ? null : b.textContent, card_hidden: Math.max(0, card.scrollHeight - card.clientHeight), tall: document.documentElement.scrollHeight - innerHeight }; }"""
+
+
+def ground_begins(browser, base):
+    rows = []
+    for (w, h), touch, motion in (((390, 664), True, 'reduce'), ((1280, 720), False, 'no-preference')):
+        ctx = browser.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1, has_touch=touch, is_mobile=touch, reduced_motion=motion)
+        page = ctx.new_page()
+        for name, at in YOUNG:
+            page.goto('about:blank')
+            page.goto(base + f'#p={at}&n=A%20spot')
+            ready(page)
+            page.wait_for_function(PIN_MEASURED, timeout=20000)
+            page.wait_for_timeout(600)
+            today = page.evaluate(CARD)
+            until = today['until']
+            rest = int(until * 10 + 1e-6) / 10 if until < 10 else int(until + 1e-6)          # oldestRest in site/src/time.js
+            page.click('#go-back')
+            page.wait_for_function("!window.driftingPlates.state.playing", timeout=30000)
+            page.wait_for_timeout(700)
+            there = page.evaluate(CARD)
+            pressable = page.is_visible('#go-back')
+            # one step older, by a link: the ground is not there
+            page.goto('about:blank')
+            page.goto(base + f'#t={int(rest) + 1}&p={at}&n=A%20spot')
+            ready(page)
+            page.wait_for_function(PIN_MEASURED, timeout=20000)
+            page.wait_for_timeout(600)
+            older = page.evaluate(CARD)
+            row = {'screen': f'{w}x{h}', 'motion': 'as the device asks: less' if motion == 'reduce' else 'allowed', 'place': name, 'its ground formed': until, 'time may rest at': rest,
+                   'at today the button says': today['button'], 'the run stopped at': there['age'], 'the card says there': there['note'], 'the button there': there['button'],
+                   'the card hides': there['card_hidden'], 'one step older': older['main'], 'the button one step older': older['button']}
+            row['passed'] = bool(today['button'] == 'Into the past' and there['age'] == rest and there['note'].endswith(BEGINS) and there['button'] is None and not pressable
+                                 and there['tall'] <= 0 and older['main'] == 'This ground did not exist yet.' and older['button'] is None)
+            rows.append(row)
+        ctx.close()
+    return rows
 
 
 def judge(m, one_screen=True):
@@ -976,6 +1026,7 @@ def main():
             moments = (own_moments(browser, base), own_moments_elsewhere(browser, base)) if not only or '--moments' in sys.argv[1:] else None
             story = (place_story(browser, base), place_story_elsewhere(browser, base)) if not only or '--story' in sys.argv[1:] else None
             floor = (sea_floor_age(browser, base, log), sea_floor_colors(browser, base), sea_floor_turned(browser, base), sea_floor_in_a_story(browser, base)) if not only or '--floor' in sys.argv[1:] else None
+            ground = ground_begins(browser, base) if not only or '--ground' in sys.argv[1:] else None
             browser.close()
     finally:
         server.shutdown()
@@ -1022,6 +1073,11 @@ def main():
             print(f"  {r['spot']}{', ' + r['shown'] if 'shown' in r else ''}: " + (f"drawn in the color of {r['reads as']['age']} million years, for {r.get('age then', r['age today'])}" if r['passed'] else f'MISSED: {r}'))
         for r in floor[1]['no age']:
             print(f"  {r['spot']}: " + ('a plain tone' if r['passed'] else f'MISSED: {r}'))
+    if ground is not None:
+        result['where_the_ground_begins'] = ground
+        result['passed'] = result['passed'] and all(r['passed'] for r in ground)
+        for r in ground:
+            print(f"where the ground begins, {r['place']} on {r['screen']}, motion {r['motion']}: " + (f"formed {r['its ground formed']} million years ago; the run stops at {r['the run stopped at']}, the card says so and the button is gone" if r['passed'] else f'MISSED: {r}'))
     if not only:
         write_json(RESULTS / 'sizes.json', result)
     print(f"{len(rows)} views measured on {result['screens_measured']} screens: " + ('all fit' if not missed else f'{len(missed)} do not fit'))
