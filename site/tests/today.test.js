@@ -46,7 +46,7 @@ test('it takes no room: it is placed over the layout, so the page is laid out as
 
 test('a phone held on its side has no room beside the time, so the same link sits on the stage there', () => {
   const html = read('index.html');
-  assert.match(html, /id="plates" aria-pressed="false">Plates view<\/button>\s+<button type="button" class="link stage-today" id="stage-today">Back to today<\/button>/);
+  assert.match(html, /id="plates" aria-pressed="false">Plates view<\/button>\s+<button [^>]*id="floor-age"[^>]*>Sea-floor age<\/button>\s+<\/div>\s+<button type="button" class="link stage-today" id="stage-today">Back to today<\/button>/);
   const css = read('src/styles.css');
   assert.match(css, /\.stage-today \{ display: none; position: absolute; left: 0; top: 46px; z-index: 3; min-height: 28px; font-size: 12px; white-space: nowrap; \}/);
   // in that layout, and only there, the stage's link shows and the time's does not: one of the two, never both

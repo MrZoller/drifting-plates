@@ -4,7 +4,8 @@ The spec asks for the current and previous major versions of Safari, Chrome, Fir
 and Edge share Chromium, which every other pass uses. This one runs Playwright's builds of Firefox and
 WebKit, the engine under Safari, through one visit: the page loads and unpacks its data, a place is
 found by typing, time is moved by a link, a story takes two steps, the Sources sheet opens, a postcard
-is drawn, and both reading pages fill in. Nothing may throw an error on the way.
+is drawn, the plates view colors the sea floor by its age, and both reading pages fill in. Nothing may
+throw an error on the way.
 
 A machine without a graphics chip may not give an engine WebGL 2. The page then shows a still picture
 and says why, which is itself checked; the globe in that engine is left for a real device.
@@ -80,8 +81,24 @@ def visit(browser, base, name):
         out['postcard'] = page.evaluate("""() => { const c = window.driftingPlates.postcard, i = document.getElementById('postcard');
           return { drawn: !i.hidden, wide: i.naturalWidth, tall: i.naturalHeight, fits: c.fits, file: c.file && c.file.name, bytes: c.file && c.file.size, spaced: 'letterSpacing' in document.createElement('canvas').getContext('2d') }; }""")
         page.click('#close-share')
+        # the sea floor by its age: the engine has to fetch a picture whose bytes are ages and hand it to the globe as it is stored
+        page.goto('about:blank')
+        page.goto(base + '#t=60')
+        ready(page)
+        page.wait_for_timeout(1500)
+        page.click('#plates')
+        page.wait_for_function("document.getElementById('plates').getAttribute('aria-busy') === null && !document.getElementById('plates-legend').hidden", timeout=30000)
+        page.click('#floor-age')
+        for _ in range(80):
+            if page.evaluate("!document.getElementById('floor-key').hidden"):
+                break
+            page.wait_for_timeout(250)
+        page.wait_for_timeout(2500)
+        out['sea_floor_age'] = page.evaluate("""() => { const u = window.driftingPlates.globe.uniforms, picture = u.uFloorAge.value && u.uFloorAge.value.image;
+          return { key: !document.getElementById('floor-key').hidden, colored: u.uFloor.value, picture: picture ? [picture.width, picture.height] : null, step: u.uFloorStep.value }; }""")
         out['globe_passed'] = (bool(out['pin']) and out['ancient_maps_loaded'] and out['sea_history_unpacked'] and out['story']['age'] == 200 and out['sources_listed'] >= 8
-                               and out['postcard']['drawn'] and out['postcard']['wide'] == 2400 and out['postcard']['fits'] is True and (out['postcard']['bytes'] or 0) > 60_000)
+                               and out['postcard']['drawn'] and out['postcard']['wide'] == 2400 and out['postcard']['fits'] is True and (out['postcard']['bytes'] or 0) > 60_000
+                               and out['sea_floor_age'] == {'key': True, 'colored': 1, 'picture': [2048, 1024], 'step': 1.4})
     else:
         out['fallback'] = {'words': page.inner_text('#pick')[:70].replace('\n', ' '), 'still_picture': page.evaluate("Boolean(document.querySelector('#stage img')?.naturalWidth)")}
         out['globe_passed'] = None

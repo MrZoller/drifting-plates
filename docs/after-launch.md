@@ -837,3 +837,80 @@ The plate model moves each piece of land rigidly, so two places are on one conti
 
 - **A geoscientist's reading.** The story adds eight sentences that none has read, and four of them are about a time where published models differ most.
 - **Real devices**, beyond Chris trying the story on the preview.
+
+## Sea floor colored by age
+
+31 December 2026. The spec's line: "Sea floor colored by age in the plates view", a Should. It is also the first of the spec's three evidence layers: "Ocean floor colored by age, youngest at the ridges", shown for the claim that oceans grow outward from ridges and the floor records it.
+
+### What a visitor gets
+
+The plates view has a second switch, "Sea-floor age": a button above "Plates view" on a computer, and a link at the end of the plates view's key on a phone. With it on, the sea floor takes a color for its age: pale straw where it is new, at the ridges, then amber, clay and plum, to indigo for the oldest. A key under the timeline says so: "Sea floor: new", a bar of the colors, "180 million years or more". The Atlantic shows the idea at a glance, with a pale stripe down its middle and darker bands out to both shores.
+
+Moving time changes the colors, because each strip of floor is shown at the age it had at that moment: its age today less the time gone back. Floor that is plum today is nearer clay 50 million years ago, and is not on the globe before it formed.
+
+While the ages show, the plates give up their tints, land turns one pale tone, and water without an age another. Boundaries, streaks, outlines and labels stay as they are, and the credit under the globe names where the ages come from.
+
+![On a phone and on a computer, 60 million years ago: the Atlantic colored by the age of its floor, pale at the ridge and darker toward both shores](img/sea-floor-age.webp)
+
+### Where the ages come from
+
+The [present-day age grid of Seton and others (2020)](https://earthbyte.org/a-global-dataset-of-present-day-oceanic-crustal-age-and-seafloor-spreading-parameters/): the age of the sea floor today, with a value every 6 arc-minutes. Its authors built it from magnetic anomalies picked out across the oceans and from the plate model of Müller and others (2019).
+
+A new step of the data build, `pipeline/floor_age.py`, makes a picture of it for the globe: 2,048 by 1,024 pixels, the size and layout of the relief picture, so the plates carry both the same way. One channel holds the age in steps of 1.4 million years, and another how much of the pixel is sea floor with an age. It is stored without loss, because a lossy picture would move the ages, and weighs 248 KB. A visit fetches it only when the switch is first pressed.
+
+What the build recorded (`pipeline/results/floor_age.json`):
+
+- **The picture against the grid.** At the middle of the million pixels that are all sea floor, the picture is a median 0.37 million years from the grid, within 1 million years at 95.9% of them and within 3 at 99.6%. The worst single pixel is 60.5 million years off.
+- **How much floor, and how old.** 57.4% of the globe has an age. Half of that floor is younger than 55 million years and nine tenths younger than 133. Under six parts in a thousand are older than 180, and the oldest patch is 339 million years old.
+
+**The license.** CC BY 4.0. The dataset's own license file says so: [`LICENSE.txt`](https://earthbyte.org/webdav/ftp/earthbyte/agegrid/2020/LICENSE.txt) at the top of its 2020 folder, one folder above the grids. Its first line reads: "This work is licensed under the Creative Commons Attribution 4.0 International License." It was found after the pull request for this was opened. Until then the license rested on the dataset's page, which says the work is under Creative Commons Attribution 4.0 without saying which files that covers, because the README beside the grids names no license. Phase 0 had left it as "to confirm".
+
+### The grid, not the plate model's strips
+
+There were two ways to get an age. The plate model already says when each strip of ocean plate begins, so strips could have been colored from the model at no cost in data. The grid is a measurement, and a new file.
+
+The build compares them at 507,958 spots of sea floor. The model has the spot form later than the grid dates it at 93% of them, by a median 5.3 million years, and for a tenth of the floor by 13.8 or more. The two are within 10 million years at 78%. Colored from the model, the floor would have read too young nearly everywhere, and in blocks. Chris was shown both on one picture and chose the grid.
+
+### What it shows at an earlier time, and what it cannot
+
+- **A strip leaves before its color is palest.** The grid is a map of today, and the globe carries it back on the plates. The plate model moves the floor in whole strips, each from the moment the model has it formed. Where the model is later than the grid, a strip is still some millions of years old in color at the moment it leaves the globe, and a plain gap is left between the colored floor and the ridge it came from. In the middle of the Pacific, at 17° north and 160° west, the grid dates the floor to 104 million years and the model's strip there begins at 83. At 90 million years ago the globe draws no floor at that spot, and the nearest floor it does draw has the color of about 40 million years, not of new floor.
+- **Lost floor has no color.** Sea floor that has since sunk into the mantle is on no map of today. The globe already drew it as one plain tone, and still does.
+- **Land and shelf seas have no age.** A shallow sea over a continent's edge lies on continental crust, which the grid does not date.
+- **Nothing ahead of today.** No one has an age for floor that has not formed, so the switch is not there in a scenario.
+
+Two lines under "What to keep in mind" say all of this in the app and on the methods page, and the methods page's passage on the sea floor now points to the switch.
+
+### Decided on the way
+
+- **Color means one thing.** With the ages on, the plates' tints would have been a second meaning of color on the same globe. They give way to two plain tones, and the boundaries alone say where the plates are.
+- **The colors end where the key ends.** The ramp's last stop is 180 million years, and older floor keeps that color, so the key can say "180 million years or more" and be exact.
+- **Every stop is darker than the one before.** The order reads by lightness alone and does not rest on telling the hues apart. A test holds it.
+- **A button where there is room, a link where there is not.** On a stage from 1,000 by 560 px the switch is a second button that comes in above "Plates view", in the corner the round globe leaves free, and nothing else moves. A first try put it beside "Plates view" and pushed the links for outlines and latitude lines along, which ran them into the globe's lower edge and its axis pin on common laptop sizes. On a phone or a small window there is no such corner, and it is a link, "Sea-floor age: off".
+- **The link is the last thing in the plates view's key.** It was first put beside "Speed: normal", with the other settings. The device pass showed what that cost: on phones 700 px tall and taller that row is already full, the link wrapped onto a row of its own, and the keys took 32 px more from the globe and the card in the plates view, whether the ages were on or not. In the plates view's own key it shares a row that is there anyway. It is as tall as the key's words, so the row is no taller for it, and the 24 px a finger needs reach up over the row above, which holds nothing to press.
+- **The key takes the place of the key to the paths.** Under 1,404 px of width the row the keys already take has no room for both, and the key to the paths says the least of the four. So pressing the switch changes the size of nothing: not the globe, not the card, not the page.
+- **Two phones pay a row.** On a phone 430 px wide the plates view's key filled one row exactly, and the link takes it to two: the globe there is 16 px shorter in the plates view than it was. On the smallest phone, 320 px wide, the key runs to a third row while the ages are on, and the page, which scrolls there already, is 15 px longer.
+- **It stands down where it cannot do its job.** Ahead of today. On a phone held on its side, which has no keys under the timeline: colors without their key would be a puzzle, so a phone turned on its side puts them away and brings them back when it is upright again. And while a story is told, because every story was written and checked against the globe as it was drawn then.
+- **Nothing is kept.** The switch is not in the address and not in the browser, which the About page promises stores nothing. A shared link opens without the ages.
+- **Not yet in a story or on a pin's card.** "How we know" has a step about new floor forming at a ridge that could turn the ages on, and a pin on the sea floor could say when its floor formed. Both are left for later.
+
+### What was checked
+
+- **Tests.** 256 in all. Fifteen are new, in `site/tests/floor-age.test.js`: the colors and their order, the key drawn from the same stops, the picture and what the build recorded of it, both forms of the switch and the one rule they follow, that the ages are fetched only when asked for, what the globe's shader does with an age, the credit, and the records below.
+- **All eight passes**, run on the finished build, each passed.
+- **The device pass.** 788 views on 38 screens, and all fit. That is 76 more than before: the plates view with the ages on, with a place pinned and without, on every screen. On every screen the record is what it was before, but for those two views, and each of them takes exactly the room the plates view does.
+- **The switch, on ten screens** from a 320 px phone to a 1,920 px monitor: one switch in the plates view and none out of it or ahead of today; at least 24 px tall and under no other control; where it is a button, clear of the globe, by 9 px at the least; pressing it brings the key and the colors and leaves the globe its size; and the picture of ages is fetched when it is first pressed, once, and not before.
+- **The colors the globe draws.** The pass reads the globe's own picture at spots whose age the grid holds steady, and finds which age of the key each color is. New floor at the East Pacific Rise, 1 million years old, is drawn as 1.1. The middle of the Pacific, 104, as 102.2. Old floor in the west Pacific, 166, as 165.2. That last spot has no sea floor at the same longitude south of the equator, so a picture read upside down would have failed. The middle of the Pacific 50 million years ago, when it was 54, is drawn as 57.9. Land and a shelf sea are drawn in a plain tone.
+- **Standing down.** A phone turned on its side with the ages on puts them away with the keys and brings them back when it is upright again. A story begun with the ages on has no switch, key or color in any of its steps, and they are back when it is left.
+- **Access**: 35 views audited, the new view among them on a phone and a computer, none with violations. The lowest contrast is 4.71 to 1.
+- **Speed**: the first visit is 2.19 MB against a budget of 2.5, and the page can be used in about 2.3 seconds on a good mobile connection. The speed pass now counts the picture of ages among the files a first visit must not fetch, and it fetched none.
+- **Another engine.** WebKit, the engine under Safari, fetched the picture, handed it to the globe at its stored size and showed the key. Firefox has no WebGL 2 on this machine, so there the globe, and the ages with it, were not drawn at all.
+- **The host pass**, on this machine: 27 data files, each the file the manifest describes, 6.34 MB on the wire.
+- **After the license was recorded from the license file**, which changes the manifest's words and so the name of the folder the data is served from, the host pass and the speed pass were run again on that build. Nothing else in the build changed, and the other six passes stand as run.
+- **By hand**: pictures of the globe with the ages on at today and at 60, 100 and 170 million years ago, on phone sizes and computer sizes, were looked at, and the two tones for land and for water without an age were chosen that way.
+- **On the preview Cloudflare builds for the branch**, on a phone size and a computer size: a first visit fetched neither age file; the switch brought both, each kept by the browser for a year; the key, the colors and the credit showed; and the page had no errors.
+
+### What was not
+
+- **A geoscientist's reading.** Two new lines under "What to keep in mind", one sentence on the methods page and the layer's note in the Sources sheet are unread, and so is the choice to show a strip's age less the time gone back.
+- **Color vision.** The order of the colors rests on lightness, which a test holds, but the colors were not put through a simulation of color-vision differences or tried by anyone who has one.
+- **Real devices.** None yet. Safari on an iPhone and Firefox with WebGL 2 are not covered by any pass.

@@ -1,8 +1,18 @@
 {
  "version": "v1",
- "built": "2026-12-28",
+ "built": "2026-12-31",
  "model": "cao2024",
  "files": {
+  "floor-age.json": {
+   "bytes": 302,
+   "gzip_bytes": 220,
+   "sha256": "a9b718f173d20017a2e5898e93107e3eee4d37080c64ca762cedb79ac06ca25b"
+  },
+  "floor-age.webp": {
+   "bytes": 247980,
+   "gzip_bytes": 248078,
+   "sha256": "c5dbcff04613c2246f6b24000284addbaa8422e14c0ac247b58d660da50bb02c"
+  },
   "frame.json": {
    "bytes": 14127,
    "gzip_bytes": 4149,
@@ -207,6 +217,19 @@
    "doi": "10.5281/zenodo.13628813",
    "retrieved": "2026-12-22",
    "processing": "The model describes each plate as a loop of boundary lines: ridges, trenches and faults. pyGPlates worked out, at every million years, which stretch of which line bounds which plates. The site stores each line once and moves it as the model does: a trench or a fault with the plate it belongs to, a ridge halfway between the two plates it parts. Checked against pyGPlates at 25 ages, at least 97% of the model's boundary length lies within 25 km of where the site draws it."
+  },
+  {
+   "key": "floor-age",
+   "label": "Sea floor by age",
+   "short": "Seton and others, 2020",
+   "title": "A global data set of present-day oceanic crustal age and seafloor spreading parameters",
+   "authors": "Seton, M., M\u00fcller, R. D., Zahirovic, S., Williams, S., Wright, N., Cannon, J., Whittaker, J., Matthews, K., McGirr, R.",
+   "license": "CC BY 4.0",
+   "record": "https://earthbyte.org/a-global-dataset-of-present-day-oceanic-crustal-age-and-seafloor-spreading-parameters/",
+   "version": "",
+   "doi": "10.1029/2020GC009214",
+   "retrieved": "2026-12-22",
+   "processing": "The grid of the sea floor's age today (the file age.2020.1.GTS2012.6m.nc: a value every 6 arc-minutes, on the GTS2012 timescale), averaged down to a picture 2,048 pixels by 1,024 that holds ages in steps of 1.4 million years. It is a map of today. The globe carries it back on the plates, so at an earlier time a strip of floor is colored by its age then: its age today less the time gone back. Sea floor that has since sunk into the mantle is on no map of today, and is drawn without an age. The picture is fetched only when the ages are first switched on."
   },
   {
    "key": "outlines",

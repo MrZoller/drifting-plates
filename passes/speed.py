@@ -34,7 +34,7 @@ from common import RESULTS, SOFTWARE, build_site, ready, serve, write_json  # no
 
 BUDGET = 2_500_000
 SECONDS = 3.0
-HEAVY = re.compile(r'paleo-\d|paleo-base|places-|sea\.bin|plates\.bin')      # paleo-known, the small ice mask, is not: today's picture needs it
+HEAVY = re.compile(r'paleo-\d|paleo-base|places-|sea\.bin|plates\.bin|floor-age')      # paleo-known, the small ice mask, is not: today's picture needs it
 GOOD = {'name': 'a good mobile connection', 'down_mbit': 9, 'up_mbit': 1.5, 'delay_ms': 165}
 POOR = {'name': 'a poor mobile connection', 'down_mbit': 1.6, 'up_mbit': 0.75, 'delay_ms': 560}
 PHONE = {'viewport': {'width': 390, 'height': 760}, 'device_scale_factor': 2, 'is_mobile': True, 'has_touch': True}

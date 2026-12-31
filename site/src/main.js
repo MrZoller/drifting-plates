@@ -57,7 +57,7 @@ const app = $('app');
 const el = {
   when: $('when'), period: $('period'), stage: $('stage'), shadow: $('shadow'), toast: $('toast'),
   pick: $('pick'), pinned: $('pinned'), form: $('place-form'), input: $('place'), matches: $('matches'),
-  pinName: $('pin-name'), pinStory: $('pin-story'), pinWhere: $('pin-where'), speed: $('speed'), outlines: $('outlines'), latitude: $('latitude'), motion: $('motion'), motionName: $('motion-name'), motionWhy: $('motion-why'), plates: $('plates'), platesLegend: $('plates-legend'),
+  pinName: $('pin-name'), pinStory: $('pin-story'), pinWhere: $('pin-where'), speed: $('speed'), outlines: $('outlines'), latitude: $('latitude'), motion: $('motion'), motionName: $('motion-name'), motionWhy: $('motion-why'), plates: $('plates'), platesLegend: $('plates-legend'), floorAge: $('floor-age'), floorAgeSmall: $('floor-age-small'), floorKey: $('floor-key'),
   formNote: $('form-note'), main: $('readout-main'), note: $('readout-note'), travel: $('readout-travel'), travelFirst: $('travel-first'), travelMore: $('travel-more'), status: $('status'),
   track: $('track'), periods: $('periods'), sure: $('sure'), handle: $('handle'), periodChip: $('period-chip'),
   whenPeriod: $('when-period'), periodButton: $('period-button'), periodNote: $('period-note-text'), periodMore: $('period-note-more'),
@@ -87,6 +87,7 @@ const state = {
   outlines: true,      // whether today's coasts and borders are drawn over the globe
   latitude: true,      // whether the equator and the other latitude lines are drawn
   plates: false,       // whether the plates view is on
+  floorAge: false,     // within the plates view: whether the sea floor is colored by its age
   scenario: null,      // the future scenario picked, by its key; none until the visitor picks at the fork
   end: 0,              // where the current run stops if nothing else stops it
   ownPace: false,      // the current run set its own rate, such as the first run
@@ -401,7 +402,8 @@ function frame(time) {
   }
   const mapsEasing = globe.easeMaps(lessMotion.still ? 1 : dt);
   const platesEasing = globe.easePlates(lessMotion.still ? 1 : dt);
-  if (mapsEasing || platesEasing) moving = true;
+  const floorEasing = globe.easeFloor(lessMotion.still ? 1 : dt);
+  if (mapsEasing || platesEasing || floorEasing) moving = true;
   const platesStrength = plates.data ? globe.uniforms.uPlates.value : 0;
   // (not ahead of today: the plate model has no boundaries there, and the sketched ones are worked out below)
   if (plates.data && ((state.plates && state.age >= 0) || platesStrength > 0) && plates.shown.age !== state.age) {
@@ -636,6 +638,20 @@ async function showPlatesView() {
     el.platesLegend.hidden = !state.plates;
     el.sketchLegend.hidden = !(state.plates && ahead());
     globe.setPlates(plates.map?.texture ?? null, state.plates && !ahead());
+    // The sea floor's age belongs to the plates view, and to the past and present: ahead of today no one
+    // has an age for a floor that has not formed. Its switch stands only where it can do something. A phone
+    // on its side has no keys at all, and the colors are not shown without theirs. And a story is told with
+    // the globe as its steps were written and checked: the ages wait until it is left.
+    const floorCan = state.plates && !ahead() && !state.story && !NO_KEYS.matches;
+    for (const control of [el.floorAge, el.floorAgeSmall]) {      // a button for a large stage, a link for everywhere else: the styles show whichever fits
+      control.hidden = !floorCan;
+      control.setAttribute('aria-pressed', String(state.floorAge));
+    }
+    el.floorAgeSmall.textContent = `Sea-floor age: ${state.floorAge ? 'on' : 'off'}`;
+    const floorShown = floorCan && state.floorAge && floor.ready;
+    el.floorKey.hidden = !floorShown;
+    app.classList.toggle('floor-by-age', floorShown);      // the credit under the globe names the ages' source while they show
+    globe.setFloor(floorShown);
     if (state.pin) setReadout(pinNow());        // the card says a speed only out of the plates view
     resize();
     requestFrame();
@@ -654,6 +670,42 @@ async function showPlatesView() {
   }
   el.plates.removeAttribute('aria-busy');
   apply();
+}
+
+// The sea floor colored by its age, within the plates view. The picture of ages is fetched the first time
+// it is asked for: most visits never need it, and it is no part of the first load.
+const floor = { ready: false, loading: null };
+// The screens on which the keys under the timeline are put away: a phone on its side (styles.css). When a screen
+// turns into one or out of one, the plates view is brought in line again.
+const NO_KEYS = window.matchMedia('(min-width: 540px) and (max-height: 519px)');
+NO_KEYS.addEventListener('change', () => globe && showPlatesView());
+
+function loadFloorAge() {
+  floor.loading ??= fetch(`${DATA}floor-age.json`).then((r) => {
+    if (!r.ok) throw new Error(`floor-age.json: ${r.status}`);
+    return r.json();
+  }).then((meta) => globe.loadFloorAge(DATA + meta.file, meta.age_step)).then(() => {
+    floor.ready = true;
+  }).catch((error) => {
+    floor.loading = null;
+    throw error;
+  });
+  return floor.loading;
+}
+
+async function showFloorAge() {
+  showPlatesView();
+  if (!state.floorAge || floor.ready) return;
+  for (const control of [el.floorAge, el.floorAgeSmall]) control.setAttribute('aria-busy', 'true');
+  try {
+    await loadFloorAge();
+  } catch (error) {
+    console.warn('The sea-floor ages did not load.', error);
+    state.floorAge = false;
+    toast('The sea-floor ages did not load. Check the connection and try again.');
+  }
+  for (const control of [el.floorAge, el.floorAgeSmall]) control.removeAttribute('aria-busy');
+  showPlatesView();
 }
 
 function setScenarioUi() {
@@ -881,7 +933,9 @@ function showCard() {
   el.pick.hidden = inStory || Boolean(state.pin);
   el.pinned.hidden = inStory || !state.pin;
   el.card.setAttribute('aria-label', inStory ? 'Story' : 'Place');
+  const wasInStory = app.classList.contains('in-story');
   app.classList.toggle('in-story', inStory);
+  if (wasInStory !== inStory && state.plates) showPlatesView();      // the sea floor's ages stand down for a story, and come back after it
   fitTravel();
 }
 
@@ -1783,6 +1837,13 @@ function bindUi() {
     if (state.story) state.story.platesWas = state.plates;      // the visitor's own choice outlasts the story's
     showPlatesView();
   });
+  // Within the plates view: the sea floor by its age, in place of the plates' tints.
+  for (const control of [el.floorAge, el.floorAgeSmall]) {
+    control.addEventListener('click', () => {
+      state.floorAge = !state.floorAge;
+      showFloorAge();
+    });
+  }
   // The latitude lines: on until turned off, for anyone who wants the globe bare.
   el.latitude.addEventListener('click', () => {
     state.latitude = !state.latitude;
@@ -2080,7 +2141,22 @@ function buildSources(sources) {
   // the credit names what is on the screen: the past's sources or, ahead of today, the scenarios'
   const past = document.createElement('span');
   past.className = 'credit-past';
-  past.append('Plate motion from ', link(byKey('motion')), '. Land, sea floor, sea and ice history from ', link(byKey('relief')), more, '.');
+  const relief = document.createElement('span');
+  relief.className = 'credit-relief';
+  relief.append('Land, sea floor, sea and ice history from ', link(byKey('relief')), more);
+  past.append('Plate motion from ', link(byKey('motion')), '. ', relief);
+  // while the sea floor is colored by its age, the ages' source takes that clause's place, and the
+  // clause, shortened, follows where there is room
+  if (byKey('floor-age')) {
+    const ages = document.createElement('span');
+    ages.className = 'credit-floor';
+    const also = document.createElement('span');
+    also.className = 'credit-more';
+    also.append('. Land, sea and ice from ', link(byKey('relief')));
+    ages.append('Sea-floor ages from ', link(byKey('floor-age')), also);
+    past.append(ages);
+  }
+  past.append('.');
   const coming = document.createElement('span');
   coming.className = 'credit-ahead';
   if (byKey('future')) coming.append('Future scenarios from ', link(byKey('future')), ", drawn as published. Today's coasts and borders from ", link(byKey('outlines')), '.');

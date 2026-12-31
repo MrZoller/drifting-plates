@@ -3,7 +3,7 @@
 Steps, in order:
   1. the sampled rotations, keyframes and the point test's places from Phase 0 (run here if they are missing);
   2. mesh.py, motion.py, frame.py, relief.py, places.py, sea.py, paleo.py, base.py, outlines.py, plates.py,
-     future.py, future_lines.py: one layer of the bundle each;
+     floor_age.py, future.py, future_lines.py: one layer of the bundle each;
   3. manifest.json: every file with its size and checksum, and the sources behind each layer;
   4. check.py: the accuracy checks, run with the site's own code on the bundle just built. The build
      fails here, with a non-zero exit, on any miss. Its flags pass through: --accept-pictures,
@@ -57,7 +57,7 @@ def main():
         run('phase0/keyframes.py', MODEL)
     if not (BUILD / MODEL / 'cases.json').exists():
         run('phase0/export_rotations.py', MODEL)          # the 500 places of the point test
-    steps = ('mesh.py', 'motion.py', 'frame.py', 'relief.py', 'places.py', 'sea.py', 'paleo.py', 'base.py', 'outlines.py', 'plates.py', 'future.py', 'future_lines.py')
+    steps = ('mesh.py', 'motion.py', 'frame.py', 'relief.py', 'places.py', 'sea.py', 'paleo.py', 'base.py', 'outlines.py', 'plates.py', 'floor_age.py', 'future.py', 'future_lines.py')
     flags = sys.argv[1:]
     only = None
     if '--only' in flags:

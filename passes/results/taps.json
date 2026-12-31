@@ -10,53 +10,53 @@
    "taps": [
     {
      "list late by, ms": 0,
-     "tapped at, Ma": 63.9,
-     "pin landed at, Ma": 87.4,
+     "tapped at, Ma": 55.1,
+     "pin landed at, Ma": 81.1,
      "pin": [
-      18.98,
-      16.1
+      19.34,
+      15.31
      ],
      "the same tap with time standing still": [
-      18.98,
-      16.1
+      19.34,
+      15.31
      ],
      "apart, degrees": 0.0,
      "passed": true
     },
     {
      "list late by, ms": 700,
-     "tapped at, Ma": 56.1,
-     "pin landed at, Ma": 106.6,
+     "tapped at, Ma": 48.3,
+     "pin landed at, Ma": 83.2,
      "pin": [
-      19.31,
-      15.41
+      19.55,
+      14.58
      ],
      "the same tap with time standing still": [
-      19.31,
-      15.41
+      19.55,
+      14.58
      ],
      "apart, degrees": 0.0,
      "passed": true
     },
     {
      "list late by, ms": 3000,
-     "tapped at, Ma": 63.9,
-     "pin landed at, Ma": 102.0,
+     "tapped at, Ma": 48.3,
+     "pin landed at, Ma": 97.3,
      "pin": [
-      18.98,
-      16.1
+      19.55,
+      14.58
      ],
      "the same tap with time standing still": [
-      18.98,
-      16.1
+      19.55,
+      14.58
      ],
      "apart, degrees": 0.0,
      "passed": true
     }
    ],
    "time moved on while the late ones waited, Myr": [
-    50,
-    38
+    35,
+    49
    ],
    "passed": true
   },
@@ -90,8 +90,8 @@
     true
    ],
    "time, before and after, Ma": [
-    8.3,
-    92.2
+    7.8,
+    93.2
    ],
    "still running": true
   },

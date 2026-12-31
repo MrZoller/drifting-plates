@@ -1,8 +1,8 @@
 {
  "screens_measured": 38,
- "views": 14,
+ "views": 16,
  "stories_walked": true,
- "measured": 712,
+ "measured": 788,
  "rule": {
   "globe_at_least": 170,
   "one_screen_from": [
@@ -17,7 +17,7 @@
   {
    "screen": "320x568",
    "kind": "phone",
-   "views": 23,
+   "views": 25,
    "one_screen": false,
    "page_past_the_screen_by": 198,
    "globe_at_least": 170,
@@ -31,13 +31,14 @@
   {
    "screen": "360x640",
    "kind": "phone",
-   "views": 23,
+   "views": 25,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 170,
    "card_scrolls_inside_itself": {
     "the deep past with a pin": 9,
     "the plates view with a pin": 4,
+    "the sea floor by its age, with a pin": 4,
     "the fork with a pin": 40,
     "a scenario with a pin": 17
    },
@@ -50,7 +51,7 @@
   {
    "screen": "360x660",
    "kind": "phone",
-   "views": 23,
+   "views": 25,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 170,
@@ -66,7 +67,7 @@
   {
    "screen": "360x680",
    "kind": "phone",
-   "views": 23,
+   "views": 25,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 171,
@@ -80,7 +81,7 @@
   {
    "screen": "375x667",
    "kind": "phone",
-   "views": 23,
+   "views": 25,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 170,
@@ -96,7 +97,7 @@
   {
    "screen": "390x664",
    "kind": "phone",
-   "views": 23,
+   "views": 25,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 175,
@@ -110,7 +111,7 @@
   {
    "screen": "393x659",
    "kind": "phone",
-   "views": 23,
+   "views": 25,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 170,
@@ -124,7 +125,7 @@
   {
    "screen": "384x700",
    "kind": "phone",
-   "views": 23,
+   "views": 25,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 174,
@@ -138,7 +139,7 @@
   {
    "screen": "414x719",
    "kind": "phone",
-   "views": 23,
+   "views": 25,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 198,
@@ -152,7 +153,7 @@
   {
    "screen": "360x740",
    "kind": "phone",
-   "views": 23,
+   "views": 25,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 180,
@@ -169,7 +170,7 @@
   {
    "screen": "390x740",
    "kind": "phone",
-   "views": 23,
+   "views": 25,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 186,
@@ -183,7 +184,7 @@
   {
    "screen": "390x760",
    "kind": "phone",
-   "views": 23,
+   "views": 25,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 188,
@@ -197,7 +198,7 @@
   {
    "screen": "412x780",
    "kind": "phone",
-   "views": 23,
+   "views": 25,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 193,
@@ -211,7 +212,7 @@
   {
    "screen": "430x740",
    "kind": "phone",
-   "views": 23,
+   "views": 25,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 186,
@@ -225,7 +226,7 @@
   {
    "screen": "360x800",
    "kind": "phone",
-   "views": 23,
+   "views": 25,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 188,
@@ -239,7 +240,7 @@
   {
    "screen": "375x812",
    "kind": "phone",
-   "views": 23,
+   "views": 25,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 207,
@@ -253,7 +254,7 @@
   {
    "screen": "390x844",
    "kind": "phone",
-   "views": 23,
+   "views": 25,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 217,
@@ -267,7 +268,7 @@
   {
    "screen": "393x852",
    "kind": "phone",
-   "views": 23,
+   "views": 25,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 225,
@@ -281,7 +282,7 @@
   {
    "screen": "412x915",
    "kind": "phone",
-   "views": 23,
+   "views": 25,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 288,
@@ -295,7 +296,7 @@
   {
    "screen": "430x932",
    "kind": "phone",
-   "views": 23,
+   "views": 25,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 323,
@@ -309,7 +310,7 @@
   {
    "screen": "568x320",
    "kind": "phone on its side",
-   "views": 14,
+   "views": 16,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 181,
@@ -321,6 +322,7 @@
     "the deep past with a pin": 103,
     "before the maps, with a pin": 17,
     "the plates view with a pin": 43,
+    "the sea floor by its age, with a pin": 43,
     "the fork": 62,
     "the fork with a pin": 125,
     "a scenario with a pin": 101,
@@ -335,7 +337,7 @@
   {
    "screen": "667x375",
    "kind": "phone on its side",
-   "views": 14,
+   "views": 16,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 236,
@@ -356,7 +358,7 @@
   {
    "screen": "740x360",
    "kind": "phone on its side",
-   "views": 14,
+   "views": 16,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 221,
@@ -366,6 +368,7 @@
     "the past with a pin": 3,
     "the deep past with a pin": 63,
     "the plates view with a pin": 3,
+    "the sea floor by its age, with a pin": 3,
     "the fork": 22,
     "the fork with a pin": 85,
     "a scenario with a pin": 61,
@@ -380,7 +383,7 @@
   {
    "screen": "844x390",
    "kind": "phone on its side",
-   "views": 14,
+   "views": 16,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 251,
@@ -399,7 +402,7 @@
   {
    "screen": "932x430",
    "kind": "phone on its side",
-   "views": 14,
+   "views": 16,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 291,
@@ -416,7 +419,7 @@
   {
    "screen": "768x1024",
    "kind": "tablet",
-   "views": 14,
+   "views": 16,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 478,
@@ -430,7 +433,7 @@
   {
    "screen": "1024x768",
    "kind": "tablet",
-   "views": 14,
+   "views": 16,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 538,
@@ -444,7 +447,7 @@
   {
    "screen": "820x1180",
    "kind": "tablet",
-   "views": 14,
+   "views": 16,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 634,
@@ -458,7 +461,7 @@
   {
    "screen": "1180x820",
    "kind": "tablet",
-   "views": 14,
+   "views": 16,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 590,
@@ -472,7 +475,7 @@
   {
    "screen": "900x600",
    "kind": "computer",
-   "views": 14,
+   "views": 16,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 409,
@@ -486,7 +489,7 @@
   {
    "screen": "1024x600",
    "kind": "computer",
-   "views": 14,
+   "views": 16,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 409,
@@ -500,7 +503,7 @@
   {
    "screen": "1280x650",
    "kind": "computer",
-   "views": 14,
+   "views": 16,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 420,
@@ -514,7 +517,7 @@
   {
    "screen": "1366x650",
    "kind": "computer",
-   "views": 14,
+   "views": 16,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 420,
@@ -528,7 +531,7 @@
   {
    "screen": "1280x720",
    "kind": "computer",
-   "views": 14,
+   "views": 16,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 490,
@@ -542,7 +545,7 @@
   {
    "screen": "1366x768",
    "kind": "computer",
-   "views": 14,
+   "views": 16,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 538,
@@ -556,7 +559,7 @@
   {
    "screen": "1440x900",
    "kind": "computer",
-   "views": 14,
+   "views": 16,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 670,
@@ -570,7 +573,7 @@
   {
    "screen": "1536x864",
    "kind": "computer",
-   "views": 14,
+   "views": 16,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 634,
@@ -584,7 +587,7 @@
   {
    "screen": "1920x1080",
    "kind": "computer",
-   "views": 14,
+   "views": 16,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 850,
@@ -1127,8 +1130,8 @@
   ],
   "elsewhere": {
    "a run where motion is allowed": {
-    "ages": 15,
-    "ms": 2647,
+    "ages": 16,
+    "ms": 2550,
     "age": 445,
     "passed": true
    },
@@ -1950,8 +1953,8 @@
   ],
   "elsewhere": {
    "a run where motion is allowed": {
-    "ages": 36,
-    "ms": 4017,
+    "ages": 40,
+    "ms": 4050,
     "age": 1000,
     "passed": true
    },
@@ -2079,6 +2082,683 @@
      "age": -25
     },
     "passed": true
+   },
+   "passed": true
+  }
+ },
+ "sea_floor_age": {
+  "screens": [
+   {
+    "screen": "320x568",
+    "out of the plates view": 0,
+    "in the plates view": 1,
+    "ahead of today": 0,
+    "where": "floor-age-small",
+    "tall": 24,
+    "nearest": {
+     "gap": 0,
+     "what": "speed"
+    },
+    "overlaps": null,
+    "clear of the globe by": null,
+    "before": {
+     "pressed": "false",
+     "key": false,
+     "colored": 0,
+     "says": "Sea-floor age: off"
+    },
+    "pressed": {
+     "pressed": "true",
+     "key": true,
+     "colored": 1,
+     "says": "Sea-floor age: on"
+    },
+    "pressed again": {
+     "pressed": "false",
+     "key": false,
+     "colored": 0,
+     "says": "Sea-floor age: off"
+    },
+    "by keyboard": {
+     "pressed": "true",
+     "key": true,
+     "colored": 1,
+     "says": "Sea-floor age: on"
+    },
+    "the key to the paths, with the ages": false,
+    "globe without the ages": 170,
+    "globe with them": 170,
+    "page taller by": 15,
+    "page wider than the screen by": 0,
+    "fetched before it was pressed": {
+     "floor-age.json": 0,
+     "floor-age.webp": 0
+    },
+    "fetched in all": {
+     "floor-age.json": 1,
+     "floor-age.webp": 1
+    },
+    "credit": null,
+    "passed": true
+   },
+   {
+    "screen": "360x640",
+    "out of the plates view": 0,
+    "in the plates view": 1,
+    "ahead of today": 0,
+    "where": "floor-age-small",
+    "tall": 24,
+    "nearest": {
+     "gap": 0,
+     "what": "speed"
+    },
+    "overlaps": null,
+    "clear of the globe by": null,
+    "before": {
+     "pressed": "false",
+     "key": false,
+     "colored": 0,
+     "says": "Sea-floor age: off"
+    },
+    "pressed": {
+     "pressed": "true",
+     "key": true,
+     "colored": 1,
+     "says": "Sea-floor age: on"
+    },
+    "pressed again": {
+     "pressed": "false",
+     "key": false,
+     "colored": 0,
+     "says": "Sea-floor age: off"
+    },
+    "by keyboard": {
+     "pressed": "true",
+     "key": true,
+     "colored": 1,
+     "says": "Sea-floor age: on"
+    },
+    "the key to the paths, with the ages": false,
+    "globe without the ages": 211.1,
+    "globe with them": 211.1,
+    "page taller by": 0,
+    "page wider than the screen by": 0,
+    "fetched before it was pressed": {
+     "floor-age.json": 0,
+     "floor-age.webp": 0
+    },
+    "fetched in all": {
+     "floor-age.json": 1,
+     "floor-age.webp": 1
+    },
+    "credit": null,
+    "passed": true
+   },
+   {
+    "screen": "390x664",
+    "out of the plates view": 0,
+    "in the plates view": 1,
+    "ahead of today": 0,
+    "where": "floor-age-small",
+    "tall": 24,
+    "nearest": {
+     "gap": 0,
+     "what": "speed"
+    },
+    "overlaps": null,
+    "clear of the globe by": null,
+    "before": {
+     "pressed": "false",
+     "key": false,
+     "colored": 0,
+     "says": "Sea-floor age: off"
+    },
+    "pressed": {
+     "pressed": "true",
+     "key": true,
+     "colored": 1,
+     "says": "Sea-floor age: on"
+    },
+    "pressed again": {
+     "pressed": "false",
+     "key": false,
+     "colored": 0,
+     "says": "Sea-floor age: off"
+    },
+    "by keyboard": {
+     "pressed": "true",
+     "key": true,
+     "colored": 1,
+     "says": "Sea-floor age: on"
+    },
+    "the key to the paths, with the ages": false,
+    "globe without the ages": 234.3,
+    "globe with them": 234.3,
+    "page taller by": 0,
+    "page wider than the screen by": 0,
+    "fetched before it was pressed": {
+     "floor-age.json": 0,
+     "floor-age.webp": 0
+    },
+    "fetched in all": {
+     "floor-age.json": 1,
+     "floor-age.webp": 1
+    },
+    "credit": null,
+    "passed": true
+   },
+   {
+    "screen": "430x932",
+    "out of the plates view": 0,
+    "in the plates view": 1,
+    "ahead of today": 0,
+    "where": "floor-age-small",
+    "tall": 24,
+    "nearest": {
+     "gap": 36.6,
+     "what": "speed"
+    },
+    "overlaps": null,
+    "clear of the globe by": null,
+    "before": {
+     "pressed": "false",
+     "key": false,
+     "colored": 0,
+     "says": "Sea-floor age: off"
+    },
+    "pressed": {
+     "pressed": "true",
+     "key": true,
+     "colored": 1,
+     "says": "Sea-floor age: on"
+    },
+    "pressed again": {
+     "pressed": "false",
+     "key": false,
+     "colored": 0,
+     "says": "Sea-floor age: off"
+    },
+    "by keyboard": {
+     "pressed": "true",
+     "key": true,
+     "colored": 1,
+     "says": "Sea-floor age: on"
+    },
+    "the key to the paths, with the ages": false,
+    "globe without the ages": 377,
+    "globe with them": 376.9,
+    "page taller by": 0,
+    "page wider than the screen by": 0,
+    "fetched before it was pressed": {
+     "floor-age.json": 0,
+     "floor-age.webp": 0
+    },
+    "fetched in all": {
+     "floor-age.json": 1,
+     "floor-age.webp": 1
+    },
+    "credit": "Plate motion from Cao and others, 2024. Sea-floor ages from Seton and others, 2020.",
+    "passed": true
+   },
+   {
+    "screen": "900x600",
+    "out of the plates view": 0,
+    "in the plates view": 1,
+    "ahead of today": 0,
+    "where": "floor-age-small",
+    "tall": 24,
+    "nearest": {
+     "gap": 0.4,
+     "what": "speed"
+    },
+    "overlaps": null,
+    "clear of the globe by": null,
+    "before": {
+     "pressed": "false",
+     "key": false,
+     "colored": 0,
+     "says": "Sea-floor age: off"
+    },
+    "pressed": {
+     "pressed": "true",
+     "key": true,
+     "colored": 1,
+     "says": "Sea-floor age: on"
+    },
+    "pressed again": {
+     "pressed": "false",
+     "key": false,
+     "colored": 0,
+     "says": "Sea-floor age: off"
+    },
+    "by keyboard": {
+     "pressed": "true",
+     "key": true,
+     "colored": 1,
+     "says": "Sea-floor age: on"
+    },
+    "the key to the paths, with the ages": false,
+    "globe without the ages": 446.2,
+    "globe with them": 446.2,
+    "page taller by": 0,
+    "page wider than the screen by": 0,
+    "fetched before it was pressed": {
+     "floor-age.json": 0,
+     "floor-age.webp": 0
+    },
+    "fetched in all": {
+     "floor-age.json": 1,
+     "floor-age.webp": 1
+    },
+    "credit": null,
+    "passed": true
+   },
+   {
+    "screen": "1024x600",
+    "out of the plates view": 0,
+    "in the plates view": 1,
+    "ahead of today": 0,
+    "where": "floor-age",
+    "tall": 40,
+    "nearest": {
+     "gap": 8,
+     "what": "plates"
+    },
+    "overlaps": null,
+    "clear of the globe by": 12,
+    "before": {
+     "pressed": "false",
+     "key": false,
+     "colored": 0,
+     "says": "Sea-floor age"
+    },
+    "pressed": {
+     "pressed": "true",
+     "key": true,
+     "colored": 1,
+     "says": "Sea-floor age"
+    },
+    "pressed again": {
+     "pressed": "false",
+     "key": false,
+     "colored": 0,
+     "says": "Sea-floor age"
+    },
+    "by keyboard": {
+     "pressed": "true",
+     "key": true,
+     "colored": 1,
+     "says": "Sea-floor age"
+    },
+    "the key to the paths, with the ages": false,
+    "globe without the ages": 446.2,
+    "globe with them": 446.2,
+    "page taller by": 0,
+    "page wider than the screen by": 0,
+    "fetched before it was pressed": {
+     "floor-age.json": 0,
+     "floor-age.webp": 0
+    },
+    "fetched in all": {
+     "floor-age.json": 1,
+     "floor-age.webp": 1
+    },
+    "credit": null,
+    "passed": true
+   },
+   {
+    "screen": "1024x768",
+    "out of the plates view": 0,
+    "in the plates view": 1,
+    "ahead of today": 0,
+    "where": "floor-age",
+    "tall": 40,
+    "nearest": {
+     "gap": 8,
+     "what": "plates"
+    },
+    "overlaps": null,
+    "clear of the globe by": 9,
+    "before": {
+     "pressed": "false",
+     "key": false,
+     "colored": 0,
+     "says": "Sea-floor age"
+    },
+    "pressed": {
+     "pressed": "true",
+     "key": true,
+     "colored": 1,
+     "says": "Sea-floor age"
+    },
+    "pressed again": {
+     "pressed": "false",
+     "key": false,
+     "colored": 0,
+     "says": "Sea-floor age"
+    },
+    "by keyboard": {
+     "pressed": "true",
+     "key": true,
+     "colored": 1,
+     "says": "Sea-floor age"
+    },
+    "the key to the paths, with the ages": false,
+    "globe without the ages": 575.6,
+    "globe with them": 575.6,
+    "page taller by": 0,
+    "page wider than the screen by": 0,
+    "fetched before it was pressed": {
+     "floor-age.json": 0,
+     "floor-age.webp": 0
+    },
+    "fetched in all": {
+     "floor-age.json": 1,
+     "floor-age.webp": 1
+    },
+    "credit": "Plate motion from Cao and others, 2024. Sea-floor ages from Seton and others, 2020. Land, sea and ice from Scotese and Wright, 2018.",
+    "passed": true
+   },
+   {
+    "screen": "1280x720",
+    "out of the plates view": 0,
+    "in the plates view": 1,
+    "ahead of today": 0,
+    "where": "floor-age",
+    "tall": 40,
+    "nearest": {
+     "gap": 8,
+     "what": "plates"
+    },
+    "overlaps": null,
+    "clear of the globe by": 101,
+    "before": {
+     "pressed": "false",
+     "key": false,
+     "colored": 0,
+     "says": "Sea-floor age"
+    },
+    "pressed": {
+     "pressed": "true",
+     "key": true,
+     "colored": 1,
+     "says": "Sea-floor age"
+    },
+    "pressed again": {
+     "pressed": "false",
+     "key": false,
+     "colored": 0,
+     "says": "Sea-floor age"
+    },
+    "by keyboard": {
+     "pressed": "true",
+     "key": true,
+     "colored": 1,
+     "says": "Sea-floor age"
+    },
+    "the key to the paths, with the ages": false,
+    "globe without the ages": 544.4,
+    "globe with them": 544.4,
+    "page taller by": 0,
+    "page wider than the screen by": 0,
+    "fetched before it was pressed": {
+     "floor-age.json": 0,
+     "floor-age.webp": 0
+    },
+    "fetched in all": {
+     "floor-age.json": 1,
+     "floor-age.webp": 1
+    },
+    "credit": "Plate motion from Cao and others, 2024. Sea-floor ages from Seton and others, 2020. Land, sea and ice from Scotese and Wright, 2018.",
+    "passed": true
+   },
+   {
+    "screen": "1440x900",
+    "out of the plates view": 0,
+    "in the plates view": 1,
+    "ahead of today": 0,
+    "where": "floor-age",
+    "tall": 40,
+    "nearest": {
+     "gap": 8,
+     "what": "plates"
+    },
+    "overlaps": null,
+    "clear of the globe by": 138,
+    "before": {
+     "pressed": "false",
+     "key": false,
+     "colored": 0,
+     "says": "Sea-floor age"
+    },
+    "pressed": {
+     "pressed": "true",
+     "key": true,
+     "colored": 1,
+     "says": "Sea-floor age"
+    },
+    "pressed again": {
+     "pressed": "false",
+     "key": false,
+     "colored": 0,
+     "says": "Sea-floor age"
+    },
+    "by keyboard": {
+     "pressed": "true",
+     "key": true,
+     "colored": 1,
+     "says": "Sea-floor age"
+    },
+    "the key to the paths, with the ages": true,
+    "globe without the ages": 724.4,
+    "globe with them": 724.4,
+    "page taller by": 0,
+    "page wider than the screen by": 0,
+    "fetched before it was pressed": {
+     "floor-age.json": 0,
+     "floor-age.webp": 0
+    },
+    "fetched in all": {
+     "floor-age.json": 1,
+     "floor-age.webp": 1
+    },
+    "credit": "Plate motion from Cao and others, 2024. Sea-floor ages from Seton and others, 2020. Land, sea and ice from Scotese and Wright, 2018.",
+    "passed": true
+   },
+   {
+    "screen": "1920x1080",
+    "out of the plates view": 0,
+    "in the plates view": 1,
+    "ahead of today": 0,
+    "where": "floor-age",
+    "tall": 40,
+    "nearest": {
+     "gap": 8,
+     "what": "plates"
+    },
+    "overlaps": null,
+    "clear of the globe by": 138,
+    "before": {
+     "pressed": "false",
+     "key": false,
+     "colored": 0,
+     "says": "Sea-floor age"
+    },
+    "pressed": {
+     "pressed": "true",
+     "key": true,
+     "colored": 1,
+     "says": "Sea-floor age"
+    },
+    "pressed again": {
+     "pressed": "false",
+     "key": false,
+     "colored": 0,
+     "says": "Sea-floor age"
+    },
+    "by keyboard": {
+     "pressed": "true",
+     "key": true,
+     "colored": 1,
+     "says": "Sea-floor age"
+    },
+    "the key to the paths, with the ages": true,
+    "globe without the ages": 904.4,
+    "globe with them": 904.4,
+    "page taller by": 0,
+    "page wider than the screen by": 0,
+    "fetched before it was pressed": {
+     "floor-age.json": 0,
+     "floor-age.webp": 0
+    },
+    "fetched in all": {
+     "floor-age.json": 1,
+     "floor-age.webp": 1
+    },
+    "credit": "Plate motion from Cao and others, 2024. Sea-floor ages from Seton and others, 2020. Land, sea and ice from Scotese and Wright, 2018.",
+    "passed": true
+   }
+  ],
+  "colors": {
+   "spots": [
+    {
+     "spot": "new floor at the East Pacific Rise",
+     "age today": 1,
+     "drawn": [
+      210,
+      199,
+      156
+     ],
+     "reads as": {
+      "age": 1.1,
+      "shade": 0.82,
+      "off by": 0.2
+     },
+     "without the ages": [
+      206,
+      189,
+      157
+     ],
+     "passed": true
+    },
+    {
+     "spot": "the middle of the Pacific",
+     "age today": 104,
+     "drawn": [
+      128,
+      55,
+      95
+     ],
+     "reads as": {
+      "age": 102.2,
+      "shade": 0.77,
+      "off by": 0.1
+     },
+     "without the ages": [
+      191,
+      182,
+      148
+     ],
+     "passed": true
+    },
+    {
+     "spot": "old floor in the west Pacific",
+     "age today": 166,
+     "drawn": [
+      58,
+      39,
+      96
+     ],
+     "reads as": {
+      "age": 165.2,
+      "shade": 0.76,
+      "off by": 0.0
+     },
+     "without the ages": [
+      190,
+      181,
+      147
+     ],
+     "passed": true
+    }
+   ],
+   "no age": [
+    {
+     "spot": "land, at San Antonio",
+     "drawn": [
+      218,
+      215,
+      207
+     ],
+     "most and least of its three colors apart by": 11,
+     "passed": true
+    },
+    {
+     "spot": "the shelf off Louisiana",
+     "drawn": [
+      192,
+      199,
+      200
+     ],
+     "most and least of its three colors apart by": 8,
+     "passed": true
+    }
+   ],
+   "an earlier time": {
+    "spot": "the middle of the Pacific",
+    "age today": 104,
+    "shown": "50 million years ago",
+    "age then": 54,
+    "drawn": [
+     174,
+     94,
+     69
+    ],
+    "reads as": {
+     "age": 57.9,
+     "shade": 0.78,
+     "off by": 0.9
+    },
+    "passed": true
+   },
+   "passed": true
+  },
+  "a phone turned on its side": {
+   "screen": "390x844",
+   "upright": {
+    "shown": 1,
+    "key": true,
+    "colored": 1
+   },
+   "on its side": {
+    "shown": 0,
+    "key": false,
+    "colored": 0,
+    "the plates view": "true"
+   },
+   "upright again": {
+    "shown": 1,
+    "key": true,
+    "colored": 1
+   },
+   "passed": true
+  },
+  "in a story": {
+   "before": {
+    "shown": 1,
+    "key": true,
+    "colored": 1,
+    "the plates view": "true"
+   },
+   "story": "How we know",
+   "steps": 8,
+   "steps with the plates view": 8,
+   "steps with a switch, a key or the colors": 0,
+   "after": {
+    "shown": 1,
+    "key": true,
+    "colored": 1,
+    "the plates view": "true"
    },
    "passed": true
   }

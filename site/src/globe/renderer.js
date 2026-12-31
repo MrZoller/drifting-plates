@@ -12,7 +12,7 @@
 //
 // Axes: x points at longitude 0 on the equator, y at 90 degrees east, z at the north pole.
 
-import { LAND_EXAGGERATION, LAND_STOPS, SEA_EXAGGERATION, SEA_STOPS, rampGlsl } from './tints.js';
+import { FLOOR_AGE_STOPS, LAND_EXAGGERATION, LAND_STOPS, SEA_EXAGGERATION, SEA_STOPS, rampGlsl } from './tints.js';
 import { outlineStrength } from './outlines.js';
 import {
   BufferAttribute, BufferGeometry, DataTexture, FloatType, FrontSide, GLSL3, LinearFilter,
@@ -42,6 +42,7 @@ const SHARED = /* glsl */ `
   uniform float uLatitude;       // 1 draws the latitude lines, 0 leaves them out
   uniform sampler2D uPlateMap;   // each plate filled with its tint, as a flat picture of the globe at this age
   uniform float uPlates;         // 0 shows the terrain, 1 the plates view
+  uniform float uFloor;          // within the plates view: 1 colors the sea floor by its age, and the plates give up their tints
   const float MINOR_PX = 0.75;
   const float EQUATOR_PX = 1.15;
   vec3 light(vec3 color, vec3 n, float wet) {
@@ -52,15 +53,23 @@ const SHARED = /* glsl */ `
     float gloss = pow(max(r, 0.0), 90.0) * 0.20 + pow(max(r, 0.0), 6.0) * 0.10;
     return c + gloss * wet * uShine * (1.0 - 0.85 * uPlates);
   }
+  // While the sea floor is colored by its age, everything without an age is one of two quiet tones:
+  // land, and water. The water is shelf seas, which lie on continents, and sea floor that has since sunk.
+  const vec3 NO_AGE_LAND = vec3(0.925, 0.915, 0.885);
+  const vec3 NO_AGE_SEA = vec3(0.775, 0.810, 0.825);
+  // The terrain as a pale cast of itself, its shading kept.
+  vec3 paleCast(vec3 c) {
+    return mix(vec3(dot(c, vec3(0.299, 0.587, 0.114))), vec3(0.98, 0.975, 0.96), 0.68);
+  }
   // The plates view: the terrain steps back to a pale cast of itself, its shading kept, and each
-  // plate takes its tint. world: where this spot is on the globe at the age shown.
-  vec3 platesView(vec3 c, vec3 world) {
+  // plate takes its tint. world: where this spot is on the globe at the age shown. sea: 1 on water, 0 on land.
+  vec3 platesView(vec3 c, vec3 world, float sea) {
     if (uPlates <= 0.0) return c;
     vec2 uv = vec2(atan(world.y, world.x) / 6.28318530718 + 0.5, asin(clamp(world.z, -1.0, 1.0)) / 3.14159265359 + 0.5);
-    vec3 tint = textureLod(uPlateMap, uv, 0.0).rgb;
-    float gray = dot(c, vec3(0.299, 0.587, 0.114));
-    vec3 pale = mix(vec3(gray), vec3(0.98, 0.975, 0.96), 0.68);
-    return mix(c, pale * mix(vec3(1.0), tint, 0.88) * 1.08, uPlates);
+    // Two meanings of color on one globe would be one too many. While the sea floor is colored by its age,
+    // the plates give up their tints.
+    vec3 tint = mix(textureLod(uPlateMap, uv, 0.0).rgb, mix(NO_AGE_LAND, NO_AGE_SEA, sea), uFloor);
+    return mix(c, paleCast(c) * mix(vec3(1.0), tint, 0.88) * 1.08, uPlates);
   }
   // Latitude lines, the same width at any zoom: the equator, and lighter circles every 30 degrees.
   // Only latitude is drawn. In this reference frame it is the one coordinate that is known through
@@ -158,6 +167,10 @@ const PLATE_FRAGMENT = /* glsl */ `
   uniform vec3 uOutline;         // how strongly to draw coasts and borders, 0 to 1 each, and the distance a full byte stands for
   uniform vec2 uPixel;           // one pixel of a height picture, as a share of the picture
   uniform float uLod;
+  uniform float uAge;
+  uniform sampler2D uFloorAge;   // today's sea floor and its age, laid out as the relief picture is (pipeline/floor_age.py)
+  uniform float uFloorStep;      // million years to one step of that picture's red channel
+${rampGlsl('floorTint', FLOOR_AGE_STOPS)}
   in vec3 vPresent;
   in vec3 vWorld;
   in vec3 vNormal;
@@ -220,7 +233,17 @@ const PLATE_FRAGMENT = /* glsl */ `
     vec3 frozen = ICE_TINT * (0.93 + 0.5 * shade(slope, ${(LAND_EXAGGERATION * 1.5).toFixed(1)}));
     color = mix(color, frozen, ice * uDetail);
     shine *= 1.0 - ice;
-    color = platesView(color, normalize(vWorld));
+    vec3 terrain = color;
+    color = platesView(color, normalize(vWorld), smoothstep(0.02, 0.2, shine));      // water has a shine of its own, and land none
+    if (uFloor * uPlates > 0.0) {
+      // The sea floor by its age. The picture is a map of today, and rides back on the plates with the
+      // floor it describes. So a strip's age at the time shown is its age today less the time gone back.
+      // Floor that has since sunk is on no plate here: the pass under this one draws it, without a color.
+      vec2 floorAge = textureLod(uFloorAge, uv, uLod).rg;
+      float then = max(floorAge.r * 255.0 * uFloorStep - max(uAge, 0.0), 0.0);
+      float isFloor = smoothstep(0.35, 0.65, floorAge.g);
+      color = mix(color, paleCast(terrain) * floorTint(then) * 1.06, isFloor * uFloor * uPlates);
+    }
     if (uOutline.x + uOutline.y > 0.0) {
       // Today's coasts and borders, carried on the plates. The picture says how far the nearest line
       // is; a line is drawn where that is under about a pixel on the screen, in ink on light ground
@@ -281,7 +304,7 @@ const BASE_FRAGMENT = /* glsl */ `
       color = mix(color, filled, on);
       shine = mix(shine, seaShine(z, land) * (1.0 - ice), on);
     }
-    fragColor = vec4(light(latitudeLines(platesView(color, w), w), normalize(vNormal), shine), 1.0);
+    fragColor = vec4(light(latitudeLines(platesView(color, w, smoothstep(0.02, 0.2, shine)), w), normalize(vNormal), shine), 1.0);
   }
 `;
 
@@ -443,6 +466,7 @@ export class Globe {
       uPixel: { value: new Vector2(1 / 512, 1 / 256) }, uMaps: { value: 0 }, uPast: { value: 0 }, uZMax: { value: 7500 },
       uLight: { value: LIGHT }, uShine: { value: 1 }, uDensity: { value: 1 }, uLatitude: { value: 1 },
       uPlateMap: { value: null }, uPlates: { value: 0 },
+      uFloorAge: { value: null }, uFloorStep: { value: 1 }, uFloor: { value: 0 },
       uBlocks: { value: null }, uBlockTurn: { value: new Float32Array(BLOCKS * 4).map((_, i) => (i % 4 === 3 ? 1 : 0)) },
       uBlockGrain: { value: new Float32Array(BLOCKS * 3) }, uBlockCap: { value: new Float32Array(BLOCKS * 4) }, uFuture: { value: 0 }, uStrokes: { value: new Vector2(16, 0) },
       uRim: { value: 0.14 }, uHasOutlines: { value: 0 }, uStepBack: { value: 0 },
@@ -468,6 +492,7 @@ export class Globe {
     this.heightsIn = 0;         // how far the heights of the age on screen have been brought in
     this.pastAtAge = 0;
     this.platesWanted = 0;
+    this.floorWanted = 0;
     this.outlines = null;
     this.outlinesOn = true;
   }
@@ -609,6 +634,35 @@ export class Globe {
     const step = dt / PLATES_IN_S;
     u.value = this.platesWanted ? Math.min(1, u.value + step) : Math.max(0, u.value - step);
     return u.value !== this.platesWanted;
+  }
+
+  // The picture of the sea floor's ages, and how many million years one step of it stands for. It is
+  // fetched when the visitor first asks for the ages, not before.
+  async loadFloorAge(url, step) {
+    const t = await new TextureLoader().loadAsync(url);
+    t.flipY = false;                    // row 0 is the north pole
+    t.colorSpace = NoColorSpace;        // the bytes are ages, not colors
+    t.wrapS = RepeatWrapping;
+    t.wrapT = ClampToEdgeWrapping;
+    t.minFilter = LinearMipmapLinearFilter;
+    t.magFilter = LinearFilter;
+    t.generateMipmaps = true;
+    t.needsUpdate = true;
+    this.uniforms.uFloorAge.value = t;
+    this.uniforms.uFloorStep.value = step;
+  }
+
+  // Within the plates view, the sea floor colored by its age. It comes and goes as the view itself does.
+  setFloor(on) {
+    this.floorWanted = on && this.uniforms.uFloorAge.value ? 1 : 0;
+  }
+
+  easeFloor(dt) {
+    const u = this.uniforms.uFloor;
+    if (u.value === this.floorWanted) return false;
+    const step = dt / PLATES_IN_S;
+    u.value = this.floorWanted ? Math.min(1, u.value + step) : Math.max(0, u.value - step);
+    return u.value !== this.floorWanted;
   }
 
   // The old maps arrive after the first view: first the ice, then, when the visitor first uses the

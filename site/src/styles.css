@@ -146,11 +146,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .stage-controls { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; justify-content: space-between; gap: 14px; pointer-events: none; }
 .stage-control { min-height: 32px; padding: 0 2px; font-size: 12px; pointer-events: auto; }
 #app[data-state='loading'] .stage-controls, #app[data-state='unsupported'] .stage-controls { display: none; }
-/* The switch for the plates view: a paper button in the stage's top left corner, where the round globe leaves room. */
-.stage-switch { position: absolute; left: 0; top: 0; z-index: 3; height: 28px; padding: 0 9px; font-size: 12px; }
+/* The switch for the plates view: a paper button in the stage's top left corner, where the round globe leaves room.
+   While that view is on it has a second switch, which colors the sea floor by its age. Where the stage is large
+   that one is a button above the first. On a phone or a small window the corner has no room for two, and it is a
+   link at the end of the plates view's key instead (#floor-age-small). */
+.stage-switches { position: absolute; left: 0; top: 0; z-index: 3; display: flex; gap: 8px; }
+.stage-switch { height: 28px; padding: 0 9px; font-size: 12px; }
+#floor-age, #floor-age-small[hidden] { display: none; }
+/* The link sits on a row of the key and must not make that row taller, or the plates view would cost a phone's
+   globe some of its height. So it is as tall as the row's words, and the room a finger needs, 24 px, reaches up
+   over the row above, which holds nothing to press. */
+#floor-age-small { min-height: 0; min-width: 0; padding: 8px 2px 0; margin-top: -8px; line-height: 16px; text-align: left; }
+#floor-age-small[aria-busy='true'] { opacity: 0.6; }
 .stage-switch[aria-pressed='true'] { background: var(--ink); color: var(--paper); box-shadow: 0 2px 0 rgba(27, 29, 30, 0.35); }
 .stage-switch[aria-busy='true'] { opacity: 0.6; }
-#app[data-state='loading'] .stage-switch, #app[data-state='unsupported'] .stage-switch { display: none; }
+#app[data-state='loading'] .stage-switches, #app[data-state='unsupported'] .stage-switches { display: none; }
 /* Motion, where the device asks for less of it: a control in the stage's top right corner, clear of the others.
    It says why it is off only where the corner has room for the words beside the North Pole's label: a wide screen. */
 .stage-motion { position: absolute; right: 0; top: 6px; z-index: 3; }          /* 6px: clear of the period's name above it on a phone */
@@ -360,6 +370,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* the credit's last clause is kept for screens with room for it */
 .credit-more { display: none; }
 .credit-ahead, .ahead-of-today .credit-past { display: none; }
+/* while the sea floor is colored by its age, the credit names where the ages come from */
+.credit-floor, .floor-by-age .credit-relief { display: none; }
+.floor-by-age .credit-floor { display: inline; }
 .ahead-of-today .credit-ahead { display: inline; }
 /* a legend sets its own display, which would otherwise win over the hidden attribute */
 .legend[hidden] { display: none; }
@@ -393,6 +406,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .chip.sketch { background: repeating-linear-gradient(135deg, var(--paper) 0 2px, #b9bcbc 2px 3px); }
 .legends { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 56px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
+/* The key to the sea floor's age: the colors the globe uses, from new floor to the oldest that is common (tints.js).
+   Only the widest screens have room for it on the row the keys already take. Everywhere else, while it shows it
+   takes the place of the key to the paths, which says the least of the four, so the globe keeps its size. */
+.age-key[hidden] { display: none; }
+@media (max-width: 1403px), (max-height: 519px) {
+  .plates-legend:has(#floor-key:not([hidden])) .path-key { display: none; }
+}
+.age-bar { display: inline-block; width: 80px; height: 10px; border: 1px solid var(--ink); background: linear-gradient(to right, #FFF4C2 0%, #F7C86B 11.11%, #EE9A56 22.22%, #D96C5B 36.11%, #A9487A 55.56%, #6C3B8A 77.78%, #3A2F78 100%); }
+@media (max-width: 379px) { .age-bar { width: 60px; } }
 /* the plates view's key: the boundary symbols as the globe draws them */
 .sign { flex: 0 0 auto; width: 26px; height: 10px; fill: none; stroke: var(--ink); stroke-width: 1.5; }
 .sign .solid { fill: var(--ink); stroke: none; }
@@ -564,11 +586,21 @@ dialog::backdrop { background: rgba(27, 29, 30, 0.45); }
   .when-words { font-size: 30px; }
 }
 
+/* A stage large enough to keep the globe clear of a second button in its corner: the switch for the sea floor's
+   age is that button. A smaller window keeps the link under the timeline, as a phone does. */
+@media (min-width: 1000px) and (min-height: 560px) {
+  #floor-age { display: inline-block; }
+  #floor-age[hidden], #floor-age-small { display: none; }
+  /* and a notice stands above both buttons */
+  .stage:has(#floor-age:not([hidden])) .toast, .stage:has(#floor-age:not([hidden])) .toast.standing { bottom: 76px; }
+}
+
 /* Room to spare: the card docks at the side and the globe takes the rest. */
 @media (min-width: 860px) and (min-height: 520px) {
   /* the stage is wide here and its left corner is clear, so the two sit together */
   .stage-controls { left: 112px; right: auto; justify-content: flex-start; }
-  .stage-switch { top: auto; bottom: 3px; }
+  /* the switches stand in that corner from the foot up, so the second comes in above the first and moves nothing */
+  .stage-switches { top: auto; bottom: 3px; flex-direction: column-reverse; align-items: flex-start; }
   /* here the button and the links share the foot of the stage, and there is room to stand every notice above them */
   .toast, .toast.standing { bottom: 54px; }
   .track { --ahead: 17%; }

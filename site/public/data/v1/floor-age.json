@@ -1,0 +1,9 @@
+{
+ "file": "floor-age.webp",
+ "size": [
+  2048,
+  1024
+ ],
+ "age_step": 1.4,
+ "layout": "rows north to south, columns from 180 west. red: age in steps of age_step million years, the nearest floor repeated where there is none. green: the share of the pixel that is sea floor with an age, out of 255."
+}
