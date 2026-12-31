@@ -7,7 +7,7 @@
    "wcag21aa",
    "wcag22aa"
   ],
-  "views": 33,
+  "views": 35,
   "with_violations": 0,
   "passed": true,
   "rows": [
@@ -37,6 +37,14 @@
    },
    {
     "view": "the plates view",
+    "screen": "phone",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "the sea floor by its age",
     "screen": "phone",
     "violations": [],
     "could_not_tell": [
@@ -157,6 +165,14 @@
    },
    {
     "view": "the plates view",
+    "screen": "computer",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "the sea floor by its age",
     "screen": "computer",
     "violations": [],
     "could_not_tell": [

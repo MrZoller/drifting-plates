@@ -7,22 +7,22 @@
      "picking": true,
      "age": 0
     },
-    "place": "Jayapura, Papua, Indonesia",
+    "place": "Dili, Dili Municipality, Timor Leste",
     "fit_to_draw": true,
     "no_run": {
      "ages": 1,
      "ran": false
     },
     "age_after": 0,
-    "turned_by": 127.4,
+    "turned_by": 142.7,
     "off_facing": {
      "lon": 0.02,
      "lat": 0.0
     },
-    "status": "Picked for you: Jayapura, Papua, Indonesia. Today, Quaternary. Jayapura today, about 3\u00b0 south of the equator.",
+    "status": "Picked for you: Dili, Dili Municipality, Timor Leste. Today, Quaternary. Dili today, about 9\u00b0 south of the equator.",
     "focus": "card",
-    "address": "#p=-2.534,140.718&c=697&n=Jayapura&v=141,-2",
-    "address_opens_on": "Jayapura",
+    "address": "#p=-8.559,125.574&c=684&n=Dili&v=126,-7",
+    "address_opens_on": "Dili",
     "passed": true
    },
    "computer": {
@@ -30,49 +30,49 @@
      "picking": true,
      "age": 0
     },
-    "place": "Erzurum, Turkey",
+    "place": "Maracaibo, Zulia, Venezuela",
     "fit_to_draw": true,
     "no_run": {
      "ages": 1,
      "ran": false
     },
     "age_after": 0,
-    "turned_by": 134.4,
+    "turned_by": 19.7,
     "off_facing": {
-     "lon": 0.02,
-     "lat": 0.0
+     "lon": 0.01,
+     "lat": 0.01
     },
-    "status": "Picked for you: Erzurum, Turkey. Today, Quaternary. Erzurum today, about 40\u00b0 north of the equator.",
+    "status": "Picked for you: Maracaibo, Zulia, Venezuela. Today, Quaternary. Maracaibo today, about 11\u00b0 north of the equator.",
     "focus": "card",
-    "address": "#p=39.909,41.277&c=526&n=Erzurum&v=41,34",
-    "address_opens_on": "Erzurum",
+    "address": "#p=10.642,-71.611&c=225&n=Maracaibo&v=-72,9",
+    "address_opens_on": "Maracaibo",
     "passed": true
    },
    "passed": true
   },
   "pressed again and again": {
    "places": [
-    "Bangkok, Thailand",
-    "Helsinki, Uusimaa, Finland",
-    "Chiba, Japan",
-    "Santiago de los Caballeros, Santiago Province, Dominican Republic",
-    "Cuenca, Azuay, Ecuador",
-    "Yamoussoukro, Lacs District, Ivory Coast",
-    "Sarajevo, Federation of B&H, Bosnia and Herzegovina",
-    "Moscow, Russia",
-    "London, England, United Kingdom",
-    "Bissau, Guinea-Bissau",
-    "Edinburgh, Scotland, United Kingdom",
-    "Kupang, East Nusa Tenggara, Indonesia",
-    "Chongqing, China",
-    "Seoul, South Korea"
+    "Kumamoto, Japan",
+    "El Obeid, North Kordofan, Sudan",
+    "Denver, Colorado, United States",
+    "Arequipa, Peru",
+    "Taiz, Ta\u2018izz, Yemen",
+    "Saratov, Saratov Oblast, Russia",
+    "Lagos, Nigeria",
+    "Bandung, West Java, Indonesia",
+    "S\u00e3o Paulo, Brazil",
+    "Reykjav\u00edk, Capital Region, Iceland",
+    "Paramaribo, Paramaribo District, Suriname",
+    "Ankara, Turkey",
+    "Ahmedabad, Gujarat, India",
+    "Guayaquil, Guayas, Ecuador"
    ],
    "different_places": 14,
    "presses": 14,
    "same_part_of_the_world_in_a_row": 0,
    "same_plate_in_a_row": 0,
-   "parts_of_the_world": 10,
-   "plates": 13,
+   "parts_of_the_world": 11,
+   "plates": 11,
    "kept_in_the_browser": {
     "local": 0,
     "session": 0,
@@ -82,7 +82,7 @@
   },
   "at another time": {
    "300 million years ago": {
-    "place": "Addis Ababa, Ethiopia",
+    "place": "Sacramento, California, United States",
     "fit_to_draw": true,
     "age_before": 300,
     "age_after": 300,
@@ -90,11 +90,11 @@
      "ages": 1,
      "ran": false
     },
-    "says": "300 million years ago, Addis Ababa sat about 47\u00b0 south of the equator. It lay under an ice sheet.",
-    "status": "Picked for you: Addis Ababa, Ethiopia. 300 million years ago, Carboniferous. 300 million years ago, Addis Ababa sat about 47\u00b0 south of the equator.",
+    "says": "300 million years ago, Sacramento sat about 16\u00b0 north of the equator, in the tropics.",
+    "status": "Picked for you: Sacramento, California, United States. 300 million years ago, Carboniferous. 300 million years ago, Sacramento sat about 16\u00b0 north of the equator, in the tropics.",
     "off_facing": {
-     "lon": 0.01,
-     "lat": 0.01
+     "lon": 0.02,
+     "lat": 0.0
     },
     "passed": true
    },
@@ -114,7 +114,7 @@
    "passed": true
   },
   "where the device asks for less motion": {
-   "place": "Saint Petersburg, St. Petersburg, Russia",
+   "place": "Jakarta, Indonesia",
    "off_facing_a_quarter_second_on": {
     "lon": 0.0,
     "lat": 0.0
@@ -131,7 +131,7 @@
     "locate"
    ],
    "tab_from_the_heading_reaches": "pick-one",
-   "enter_pins": "Barcelona",
+   "enter_pins": "Sacramento",
    "focus_after": "card",
    "passed": true
   },
