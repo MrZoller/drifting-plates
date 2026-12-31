@@ -1,0 +1,32 @@
+{
+ "source": "age.2020.1.GTS2012.6m.nc",
+ "sha256": "3abeed4f6e9bfe9332ac6b5dff4c4f19c8a6374528a185f87e677db8152ba39e",
+ "size": [
+  2048,
+  1024
+ ],
+ "age_step_my": 1.4,
+ "bytes": 247980,
+ "share_of_globe_with_an_age": 0.574,
+ "oldest_my": 338.7,
+ "half_the_floor_is_younger_than_my": 55.3,
+ "nine_tenths_is_younger_than_my": 132.7,
+ "share_of_the_floor_older_than_180_my": 0.0057,
+ "the_model_against_the_grid_my": {
+  "spots": 507958,
+  "a_tenth_below": -13.8,
+  "median": -5.3,
+  "a_tenth_above": -0.5,
+  "within_5_my": 0.452,
+  "within_10_my": 0.782,
+  "model_younger": 0.929,
+  "note": "the model less the grid, by area: below zero, the model has the spot form later than the grid dates it"
+ },
+ "picture_against_grid_my": {
+  "pixels": 1011680,
+  "median": 0.37,
+  "within_1_my": 0.9593,
+  "within_3_my": 0.9958,
+  "worst": 60.5
+ }
+}
