@@ -573,7 +573,7 @@ dialog::backdrop { background: rgba(27, 29, 30, 0.45); }
   #app:has(.track.has-pin) .tagline { display: none; }
   .time-moved .lede { display: none; }
   .ahead-of-today .track.has-pin { height: 52px; }
-  .ahead-of-today .sea { display: none; }
+  .ahead-of-today .sea, .ahead-of-today .sea-begins { display: none; }      /* the strip goes, and the mark at its start with it */
   /* and while the plates view shows its own key, the key to the line under the timeline waits */
   .legends:has(#plates-legend:not([hidden])) #sure-legend span { display: none; }
 }

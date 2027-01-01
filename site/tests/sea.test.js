@@ -172,6 +172,9 @@ test('the page draws that strip, marks where the ground begins, and its key says
   assert.match(body, /if \(x \* el\.past\.offsetWidth < mark\.offsetWidth \+ 4\) mark\.hidden = true;/, 'and only where the row has room for the words');
   assert.match(css, /\.sea-begins\.alone \{ border-right: 1px solid var\(--ink\); \}/);
   assert.match(css, /\.sea-begins \{[^}]*pointer-events: none; \}/, 'it never takes a press meant for the timeline');
+  // wherever a rule of style puts the strip away, it puts the mark away with it: the words never stand without their strip
+  const hides = [...css.matchAll(/([^{}]*)\{ display: none; \}/g)].map((m) => m[1]).filter((sel) => /\.sea(?![-\w])/.test(sel) && !/\.sea\[hidden\]/.test(sel));
+  assert.ok(hides.length >= 1 && hides.every((sel) => sel.includes('.sea-begins')), `the mark goes with the strip in: ${hides.join(' | ')}`);
   // and the list of what to keep in mind says that the strip leaves out what the maps hold from before the ground formed
   assert.match(read('src/limits.js'), /The strip under the timeline goes back only as far as the ground does, so it leaves those older readings out\./);
   // the tag under the pointer says why a place has no reading before its ground formed

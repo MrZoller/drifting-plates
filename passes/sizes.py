@@ -517,6 +517,22 @@ def strip_begins(browser, base):
                 seen[name]['the tag says'] = said
         ctx.close()
         floor, island, older, whole, today = (seen[n] for n, _ in STRIPS)
+        floor['the strip away'] = None
+        if touch:
+            # A short phone puts the strip away ahead of today, to give the scenarios its room. The mark must go with it.
+            short = browser.new_context(viewport={'width': 360, 'height': 640}, device_scale_factor=1, has_touch=True, is_mobile=True, reduced_motion='reduce')
+            page = short.new_page()
+            away = {}
+            for when, link in (('in the past', '#t=20&p=21.307,-157.858&n=Honolulu'), ('ahead of today', '#t=-20&p=21.307,-157.858&n=Honolulu')):
+                page.goto('about:blank')
+                page.goto(base + link)
+                ready(page)
+                page.wait_for_function(SEA_READY, timeout=30000)
+                page.wait_for_timeout(900)
+                m = page.evaluate(STRIP)
+                away[when] = {'the strip': m['strip'] is not None, 'the mark': m['mark'] is not None}
+            short.close()
+            floor['the strip away'] = away
         row = {'screen': f'{w}x{h}', 'places': {n: {'its ground formed': seen[n]['until'], 'the strip': seen[n]['strip'], 'the mark': seen[n]['mark'], 'a stroke of its own': seen[n]['alone'] if seen[n]['mark'] else None, 'the key': seen[n]['key']} for n, _ in STRIPS}}
         ends_at_strip = lambda m: bool(m['strip'] and m['mark'] and not m['alone'] and abs(m['mark']['right'] - m['strip']['left']) <= 1.5 and m['says'] == 'Ground begins')
         names_hatching = lambda m: m['key'] is None or (('No record' in m['key']) == m['hatched'])
@@ -531,6 +547,9 @@ def strip_begins(browser, base):
             'the key names the hatching when there is some': all(names_hatching(m) for m in seen.values()) and bool(floor['hatched'] and (floor['key'] is None or 'No record' in floor['key'])),
             'the page fits': all(m['tall'] <= 0 and m['wide'] <= 0 for m in seen.values()),
         }
+        if floor['the strip away']:
+            row['Honolulu on a 360 by 640 phone'] = floor['the strip away']
+            checks['where a short phone puts the strip away, the mark goes with it'] = (floor['the strip away'] == {'in the past': {'the strip': True, 'the mark': True}, 'ahead of today': {'the strip': False, 'the mark': False}})
         if 'the tag says' in floor:
             row['the tag under the pointer'] = floor['the tag says']
             checks['the tag says why there is no reading before the ground formed'] = (floor['the tag says']['before its ground formed'] == 'A spot: its ground did not exist yet'
