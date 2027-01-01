@@ -7,6 +7,10 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { FLOOR_AGE_KEY_MY, FLOOR_AGE_STOPS, rampGlsl } from '../src/globe/tints.js';
 import { LIMITS } from '../src/limits.js';
+import { ageOf, agesReader, floorAgeLine, pixelOf } from '../src/floor-age.js';
+import { readout } from '../src/readout.js';
+import { DEEP, LAND } from '../src/sea.js';
+import { STORIES } from '../src/stories.js';
 
 const read = (name) => fs.readFileSync(new URL(`../${name}`, import.meta.url), 'utf8');
 const bytes = (name) => fs.readFileSync(new URL(`../${name}`, import.meta.url));
@@ -132,7 +136,7 @@ test('the switch is a button above "Plates view" on a large stage, and a link at
 test('it belongs to the plates view and to the past: both switches and the key follow one rule', () => {
   const main = read('src/main.js');
   assert.match(main, /const floorCan = state\.plates && !ahead\(\) && !state\.story && !NO_KEYS\.matches;/);
-  // a story is drawn as its steps were written: the ages stand down when one begins and come back when it is left
+  // a story is drawn as its steps were written: the visitor's ages stand down when one begins and come back when it is left
   assert.match(main, /const wasInStory = app\.classList\.contains\('in-story'\);\s+app\.classList\.toggle\('in-story', inStory\);\s+if \(wasInStory !== inStory && state\.plates\) showPlatesView\(\);/);
   // a phone on its side has no keys under the timeline, so no switch and no colors: the page asks the same question the styles do
   const side = '(min-width: 540px) and (max-height: 519px)';
@@ -142,7 +146,9 @@ test('it belongs to the plates view and to the past: both switches and the key f
   assert.match(sideways.slice(0, sideways.indexOf('\n}\n')), /\.lede, \.foot, \.legend \{ display: none; \}/);
   assert.match(main, /for \(const control of \[el\.floorAge, el\.floorAgeSmall\]\) \{[^}]*control\.hidden = !floorCan;\s+control\.setAttribute\('aria-pressed', String\(state\.floorAge\)\);/);
   assert.match(main, /el\.floorAgeSmall\.textContent = `Sea-floor age: \$\{state\.floorAge \? 'on' : 'off'\}`;/);
-  assert.match(main, /const floorShown = floorCan && state\.floorAge && floor\.ready;\s+el\.floorKey\.hidden = !floorShown;\s+app\.classList\.toggle\('floor-by-age', floorShown\);[^\n]*\s+globe\.setFloor\(floorShown\);/);
+  // in a story the ages show at a step written to be told with them, under the same three conditions, and the switch plays no part
+  assert.match(main, /const told = Boolean\(state\.story\?\.story\.steps\[state\.story\.index\]\?\.floor\) && state\.plates && !ahead\(\) && !NO_KEYS\.matches;/);
+  assert.match(main, /const floorShown = \(state\.story \? told : floorCan && state\.floorAge\) && floor\.ready;\s+floor\.shown = floorShown;\s+el\.floorKey\.hidden = !floorShown;\s+app\.classList\.toggle\('floor-by-age', floorShown\);[^\n]*\s+globe\.setFloor\(floorShown\);/);
   assert.match(main, /floorAge: false,/, 'off until asked for');
   // both controls do the one thing
   assert.match(main, /for \(const control of \[el\.floorAge, el\.floorAgeSmall\]\) \{\s+control\.addEventListener\('click', \(\) => \{\s+state\.floorAge = !state\.floorAge;\s+showFloorAge\(\);/);
@@ -154,7 +160,7 @@ test('the ages are fetched when first switched on, never on a first visit, and a
   const load = main.slice(main.indexOf('function loadFloorAge()'), main.indexOf('async function showFloorAge()'));
   assert.match(load, /fetch\(`\$\{DATA\}floor-age\.json`\)/);
   assert.match(load, /globe\.loadFloorAge\(DATA \+ meta\.file, meta\.age_step\)/);
-  assert.equal(main.split('loadFloorAge()').length - 1, 2, 'defined, and called from one place');
+  assert.equal(main.split('loadFloorAge()').length - 1, 3, 'defined, and called from two places: a press on a switch, and a story with a step told with the ages');
   const show = main.slice(main.indexOf('async function showFloorAge()'));
   assert.match(show.slice(0, show.indexOf('\n}\n')), /await loadFloorAge\(\);[^]*state\.floorAge = false;\s+toast\('The sea-floor ages did not load\. Check the connection and try again\.'\);/);
   assert.equal(main.split('showFloorAge()').length - 1, 2, 'defined, and called only when a visitor presses a switch');
@@ -232,8 +238,18 @@ test('the device pass keeps the record of the switch on phones, small windows an
     assert.ok(r['page taller by'] <= (r.screen === '320x568' ? 18 : 0), `${r.screen}: and the page its length, but on the one phone too small for one screen`);
   }
   assert.ok(record['a phone turned on its side'].passed, 'put away with the keys, and back when the phone is upright again');
+  // a story is drawn as it was written: the ages at the steps written to be told with them and at no other,
+  // whatever the visitor's own switch says, and never a switch
+  const told = STORIES.find((story) => story.key === 'how-we-know').steps.flatMap((step, i) => (step.floor ? [i + 1] : []));
   assert.ok(record['in a story'].passed);
-  assert.equal(record['in a story']['steps with a switch, a key or the colors'], 0, 'a story is drawn as it was written');
+  for (const run of ['with the visitor’s own ages on', 'with them off, and the plates view off'].map((name) => record['in a story'][name])) {
+    assert.ok(run.passed);
+    assert.deepEqual(run['steps with the key and the colors'], told);
+    assert.deepEqual(run['steps with either'], told);
+    assert.deepEqual(run['steps that credit the ages’ source'], told, 'the credit names the ages’ source while they show');
+    assert.equal(run['steps with a switch'], 0);
+    assert.deepEqual(run.after, run.before, 'the view is the visitor’s own again when the story is left');
+  }
 });
 
 test('the device pass read the colors the globe draws, at spots of known age', () => {
@@ -249,6 +265,137 @@ test('the device pass read the colors the globe draws, at spots of known age', (
   assert.ok(colors['no age'].length === 2 && colors['no age'].every((s) => s.passed), 'land and a shelf sea take no color');
 });
 
+// ---- the age under a pin
+
+test('a point of the globe is read from the pixel that holds it: rows north to south, columns from 180 west', () => {
+  const meta = json(`${DATA}floor-age.json`);
+  assert.match(meta.layout, /rows north to south, columns from 180 west\. red: age in steps of age_step million years.* green: the share of the pixel that is sea floor with an age, out of 255\./);
+  const [w, h] = meta.size;
+  assert.deepEqual(pixelOf(-180, 90, w, h), [0, 0]);
+  assert.deepEqual(pixelOf(0, 0, w, h), [w / 2, h / 2]);
+  assert.deepEqual(pixelOf(179.999, -89.999, w, h), [w - 1, h - 1]);
+  assert.deepEqual(pixelOf(180, -90, w, h), [0, h - 1], 'the far edge of the map is its near edge again, and the south pole is the last row');
+  assert.deepEqual(pixelOf(-540, 95, w, h), [0, 0], 'a longitude a turn away is the same place');
+  // the spots the device pass pins, as its own reading of the picture finds them
+  assert.deepEqual(pixelOf(-22.88, -12.38, w, h), [893, 582]);
+  assert.deepEqual(pixelOf(155, 20, w, h), [1905, 398]);
+});
+
+test('a pixel stands for an age only where at least half of it is floor with one, as the colors do', () => {
+  assert.equal(ageOf(34, 255, 1.4), 34 * 1.4);
+  assert.equal(ageOf(34, 128, 1.4), 34 * 1.4);
+  assert.equal(ageOf(34, 127, 1.4), null, 'the red byte there only repeats the nearest floor’s');
+  assert.equal(ageOf(112, 0, 1.4), null);
+  assert.equal(ageOf(0, 255, 1.4), 0);
+  // the globe mixes the color in across the same middle: half a pixel of floor is half way
+  assert.match(read('src/globe/renderer.js'), /float isFloor = smoothstep\(0\.35, 0\.65, floorAge\.g\);/);
+});
+
+test('the card says the age in whole million years, and gives the youngest floor no number it does not have', () => {
+  assert.equal(floorAgeLine(47.6), 'The sea floor under it is about 48 million years old.');
+  assert.equal(floorAgeLine(165.2), 'The sea floor under it is about 165 million years old.');
+  assert.equal(floorAgeLine(2.8), 'The sea floor under it is about 3 million years old.');
+  assert.equal(floorAgeLine(1.4), 'The sea floor under it is less than 2 million years old.', 'the picture keeps ages in steps of 1.4 million years');
+  assert.equal(floorAgeLine(0), 'The sea floor under it is less than 2 million years old.');
+  assert.equal(floorAgeLine(null), '');
+  assert.equal(floorAgeLine(undefined), '');
+  // crust made at a ridge that stands above the sea today, as Iceland does: not called sea floor
+  assert.equal(floorAgeLine(1.4, true), 'The crust under it is less than 2 million years old.');
+  assert.equal(floorAgeLine(89.6, true), 'The crust under it is about 90 million years old.');
+});
+
+test('it is said at today, first in the note, and never in the past or ahead of it', () => {
+  const pin = { name: 'A spot', lat: -12.38, lon: -22.88, until: 47.9 };
+  const hint = 'Move the timeline to see where it has been.';
+  assert.equal(readout(pin, 0, pin.lat).note, hint);
+  assert.equal(readout(pin, 0, pin.lat, null, 47.6).note, 'The sea floor under it is about 48 million years old.', 'in place of the hint');
+  assert.equal(readout(pin, 0, pin.lat, { then: DEEP, summary: '' }, 47.6).note, 'The sea floor under it is about 48 million years old.');
+  assert.equal(readout(pin, 0, pin.lat, { then: DEEP, summary: '' }, null).note, hint, 'no age, no line');
+  // where the place has a line on its own record, that follows; and land today is not called sea floor
+  const record = 'Never clearly under the sea in the 20 million years on record, though near the shoreline for about 20 million of them.';
+  assert.equal(readout(pin, 0, pin.lat, { then: LAND, summary: record }, 1.4).note, `The crust under it is less than 2 million years old. ${record}`);
+  assert.equal(readout(pin, 0, pin.lat, { then: DEEP, summary: record }, null).note, record);
+  // in the past the card is the model's own account, which dates the same floor a little otherwise
+  for (const age of [10, 47]) assert.doesNotMatch(JSON.stringify(readout(pin, age, -14, { then: DEEP, summary: '' }, 47.6)), /million years old/);
+  const main = read('src/main.js');
+  assert.match(main, /readout\(state\.pin, shown, lat, seaFor\(state\.pin, shown\), shown === 0 \? floorUnder\(state\.pin\) : null\);/);
+  // only while the ages are on the globe: the number is the one the color under the pin stands for, read once for each pin
+  assert.match(main, /function floorUnder\(pin\) \{\s+if \(!floor\.shown \|\| !floor\.read\) return null;\s+if \(pin\.floorMy === undefined\) pin\.floorMy = floor\.read\(pin\.lon, pin\.lat\);\s+return pin\.floorMy;/);
+  assert.match(main, /globe\.loadFloorAge\(DATA \+ meta\.file, meta\.age_step\)\.then\(\(image\) => \{\s+floor\.read = agesReader\(image, meta\.age_step\);/);
+  assert.match(read('src/globe/renderer.js'), /this\.uniforms\.uFloorStep\.value = step;\s+return t\.image;/, 'the same picture the colors come from');
+});
+
+test('the reader reads one pixel, and reads nothing where the browser does not hand back what was painted', () => {
+  // a stand-in for a canvas: `kept` is what a read gives back, `blur` what a wary browser does to it
+  const fake = (blur = (px) => px) => {
+    let kept = [0, 0, 0, 0];
+    const drawn = [];
+    const ctx = {
+      set fillStyle(v) { this.fill = v.match(/\d+/g).map(Number); },
+      fillRect() { kept = [...this.fill, 255]; },
+      clearRect() { kept = [0, 0, 0, 0]; },
+      drawImage(image, sx, sy, sw, sh) { drawn.push([sx, sy, sw, sh]); kept = [...image.at(sx, sy), 255]; },
+      getImageData() { return { data: blur(kept) }; },
+    };
+    return { doc: { createElement: () => ({ getContext: () => ctx }) }, drawn };
+  };
+  const image = { naturalWidth: 2048, naturalHeight: 1024, at: (x, y) => (x === 893 && y === 582 ? [34, 255, 0] : [112, 0, 0]) };
+  const honest = fake();
+  const read = agesReader(image, 1.4, honest.doc);
+  assert.equal(read(-22.88, -12.38), 34 * 1.4);
+  assert.deepEqual(honest.drawn, [[893, 582, 1, 1]], 'one pixel, the one that holds the place');
+  assert.equal(read(-98.49, 29.42), null, 'a continent has no age');
+  // a browser that blanks or blurs what a page reads back: the test color comes back changed, and nothing is read
+  for (const blur of [() => [255, 255, 255, 255], (px) => [px[0] ^ 1, px[1], px[2], px[3]]]) {
+    const wary = fake(blur);
+    const none = agesReader(image, 1.4, wary.doc);
+    assert.equal(none(-22.88, -12.38), null);
+    assert.deepEqual(wary.drawn, [], 'not even tried');
+  }
+  // no canvas at all, or one that throws
+  assert.equal(agesReader(image, 1.4, { createElement: () => ({ getContext: () => null }) })(-22.88, -12.38), null);
+  const throws = fake();
+  throws.doc.createElement().getContext().getImageData = () => { throw new Error('refused'); };
+  assert.equal(agesReader(image, 1.4, throws.doc)(-22.88, -12.38), null);
+  // and it keeps nothing: the site's promise not to store anything in the browser is untouched
+  assert.doesNotMatch(fs.readFileSync(new URL('../src/floor-age.js', import.meta.url), 'utf8'), /toDataURL|toBlob|localStorage|sessionStorage|indexedDB|fetch\(/);
+});
+
+test('the device pass read the age off the card at places of known age, on a phone and a computer', () => {
+  const rows = json('../passes/results/sizes.json').sea_floor_age['under a pin'];
+  assert.deepEqual(rows.map((r) => r.screen), ['390x844', '1280x720']);
+  for (const row of rows) {
+    assert.ok(row.passed, row.screen);
+    const said = Object.fromEntries(row.places.map((p) => [p.place, p['the card should say']]));
+    assert.equal(said['sea floor in the south Atlantic'], 'The sea floor under it is about 48 million years old.');
+    assert.equal(said['old floor in the west Pacific'], 'The sea floor under it is about 165 million years old.');
+    assert.equal(said['the Red Sea’s young floor'], 'The sea floor under it is less than 2 million years old.');
+    assert.equal(said['Reykjavik, on a ridge above the sea'], 'The crust under it is less than 2 million years old.');
+    assert.equal(said['San Antonio, on a continent'], null);
+    assert.equal(said['the Black Sea, with no measured age'], null);
+    for (const place of row.places) assert.ok(Object.values(place.checks).every(Boolean), `${row.screen}, ${place.place}: ${JSON.stringify(place.checks)}`);
+  }
+});
+
+// ---- in a story
+
+test('a story step can be told with the ages: only in the plates view, in the past or at today, and in words that do not lean on the colors', () => {
+  const flagged = STORIES.flatMap((story) => story.steps.filter((step) => step.floor).map((step) => ({ story: story.key, ...step })));
+  assert.deepEqual(flagged.map((step) => [step.story, step.age]), [['how-we-know', 0], ['how-we-know', 90]], 'the ridge step and the step that dates the strips');
+  for (const step of flagged) {
+    assert.equal(step.plates, true, 'the ages belong to the plates view');
+    assert.ok(step.age >= 0, 'no floor ahead of today has an age');
+    // a phone on its side is shown no colors, and the picture may not arrive: the words have to stand without them
+    assert.doesNotMatch(step.text, /colou?r|pale|dark|yellow|purple|shade/i);
+  }
+  const main = read('src/main.js');
+  // the picture is asked for when such a story starts, and a failure costs the step nothing but the colors
+  assert.match(main, /if \(story\.steps\.some\(\(step\) => step\.floor\)\) wantFloorAges\(\);/);
+  assert.match(main, /function wantFloorAges\(\) \{\s+if \(floor\.ready\) return;\s+loadFloorAge\(\)\.then\(\(\) => \{\s+if \(state\.story\) showPlatesView\(\);\s+\}\)\.catch\(\(error\) => console\.warn\('The sea-floor ages did not load\.', error\)\);/);
+  // each step brings the globe in line, also where the plates view stays on from the step before
+  assert.match(main, /const inPlates = state\.plates;\s+setPlatesView\(Boolean\(step\.plates\) \|\| s\.platesWas\);[^]*?if \(step\.floor\) wantFloorAges\(\);\s+if \(state\.plates && inPlates\) showPlatesView\(\);/);
+});
+
 test('the other passes cover it: never in a first visit, audited for access, and drawn by other engines', () => {
   assert.match(read('../passes/speed.py'), /HEAVY = re\.compile\(r'[^']*\|floor-age'\)/);
   assert.deepEqual(json('../passes/results/speed.json').first_visit.heavy_files_fetched_unasked, []);
@@ -256,5 +403,6 @@ test('the other passes cover it: never in a first visit, audited for access, and
   const browsers = json('../passes/results/browsers.json');
   for (const engine of browsers.engines.filter((e) => e.state === 'ready')) {
     assert.deepEqual(engine.sea_floor_age, { key: true, colored: 1, picture: [2048, 1024], step: 1.4 }, `${engine.engine} takes the picture of ages as it is stored`);
+    assert.equal(engine.age_under_a_pin, 'The sea floor under it is about 48 million years old.', `${engine.engine} reads one pixel of it back as stored`);
   }
 });

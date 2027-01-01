@@ -110,7 +110,8 @@ test('the card makes those words links, letter for letter, and a press runs time
   // only moments the pin's own ground reaches
   assert.match(main, /pin\.seaJumps = story\.jumps\.filter\(\(jump\) => jump\.age <= pin\.until\);/);
   // only at today, on the line about the whole record
-  assert.match(main, /showNote\(r\.note, shown === 0 && r\.note === state\.pin\.seaSummary \? state\.pin\.seaJumps \?\? \[\] : \[\]\);/);
+  // the line on the record may follow the age of the sea floor under the pin, so the note ends with it
+  assert.match(main, /showNote\(r\.note, shown === 0 && state\.pin\.seaSummary && r\.note\.endsWith\(state\.pin\.seaSummary\) \? state\.pin\.seaJumps \?\? \[\] : \[\]\);/);
   const show = /function showNote\(text, jumps\) \{(.*?)\n\}/s.exec(main)[1];
   // text before, the link with the words as they stand, text after: nothing added, nothing dropped
   assert.match(show, /parts\.push\(rest\.slice\(0, at\)\)/);

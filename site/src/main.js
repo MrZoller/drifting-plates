@@ -29,6 +29,7 @@ import { PERIOD_NOTES } from './period-notes.js';
 import { Places, placeLabel } from './places.js';
 import { drawPlace, placeId } from './draw-place.js';
 import { NONE, SEA_WORDS, Sea, readingAt, seaStory, stripOf } from './sea.js';
+import { agesReader } from './floor-age.js';
 import { crustToday, makePin, pinPosition } from './pin.js';
 import { decodeLink, encodeLink, shareAddress } from './link.js';
 import { MOMENTS, momentAt } from './moments.js';
@@ -642,14 +643,17 @@ async function showPlatesView() {
     // The sea floor's age belongs to the plates view, and to the past and present: ahead of today no one
     // has an age for a floor that has not formed. Its switch stands only where it can do something. A phone
     // on its side has no keys at all, and the colors are not shown without theirs. And a story is told with
-    // the globe as its steps were written and checked: the ages wait until it is left.
+    // the globe as its steps were written and checked: the visitor's own switch waits until it is left, and
+    // the ages show in a story only at a step written to be told with them (stories.js).
     const floorCan = state.plates && !ahead() && !state.story && !NO_KEYS.matches;
+    const told = Boolean(state.story?.story.steps[state.story.index]?.floor) && state.plates && !ahead() && !NO_KEYS.matches;
     for (const control of [el.floorAge, el.floorAgeSmall]) {      // a button for a large stage, a link for everywhere else: the styles show whichever fits
       control.hidden = !floorCan;
       control.setAttribute('aria-pressed', String(state.floorAge));
     }
     el.floorAgeSmall.textContent = `Sea-floor age: ${state.floorAge ? 'on' : 'off'}`;
-    const floorShown = floorCan && state.floorAge && floor.ready;
+    const floorShown = (state.story ? told : floorCan && state.floorAge) && floor.ready;
+    floor.shown = floorShown;
     el.floorKey.hidden = !floorShown;
     app.classList.toggle('floor-by-age', floorShown);      // the credit under the globe names the ages' source while they show
     globe.setFloor(floorShown);
@@ -675,7 +679,9 @@ async function showPlatesView() {
 
 // The sea floor colored by its age, within the plates view. The picture of ages is fetched the first time
 // it is asked for: most visits never need it, and it is no part of the first load.
-const floor = { ready: false, loading: null };
+// read: the age under one point, from the same picture, for the card (floor-age.js). shown: whether the
+// ages are on the globe now.
+const floor = { ready: false, loading: null, read: null, shown: false };
 // The screens on which the keys under the timeline are put away: a phone on its side (styles.css). When a screen
 // turns into one or out of one, the plates view is brought in line again.
 const NO_KEYS = window.matchMedia('(min-width: 540px) and (max-height: 519px)');
@@ -685,7 +691,9 @@ function loadFloorAge() {
   floor.loading ??= fetch(`${DATA}floor-age.json`).then((r) => {
     if (!r.ok) throw new Error(`floor-age.json: ${r.status}`);
     return r.json();
-  }).then((meta) => globe.loadFloorAge(DATA + meta.file, meta.age_step)).then(() => {
+  }).then((meta) => globe.loadFloorAge(DATA + meta.file, meta.age_step).then((image) => {
+    floor.read = agesReader(image, meta.age_step);
+  })).then(() => {
     floor.ready = true;
   }).catch((error) => {
     floor.loading = null;
@@ -965,9 +973,20 @@ async function startStory(story) {
   // A place's own story is about the pin the visitor already has: it is the story's pin from the start, and
   // theirs to keep when the story is left.
   if (story.of) Object.assign(state.story, { pin: story.of, pinWas: story.of });
+  if (story.steps.some((step) => step.floor)) wantFloorAges();
   showCard();
   goToStep(0);
   el.storyNext.focus({ preventScroll: true });
+}
+
+// A step told with the sea floor's ages needs their picture. It is asked for as soon as such a story starts,
+// to be here by the step that shows it. If it does not come the step is told without: no step's words lean
+// on the colors.
+function wantFloorAges() {
+  if (floor.ready) return;
+  loadFloorAge().then(() => {
+    if (state.story) showPlatesView();
+  }).catch((error) => console.warn('The sea-floor ages did not load.', error));
 }
 
 // Shows a step: its words at once, to read while time runs to its age and the globe turns to its place.
@@ -979,7 +998,12 @@ function goToStep(index) {
   touched();
   if (state.playing) stopPlaying();
   hideToast();
+  const inPlates = state.plates;
   setPlatesView(Boolean(step.plates) || s.platesWas);
+  // A step told with the sea floor's ages turns them on, and the next step that is not turns them off.
+  // Where the plates view stayed as it was, nothing else has brought the globe in line with the step.
+  if (step.floor) wantFloorAges();
+  if (state.plates && inPlates) showPlatesView();
   // A story about a place pins it, so the strip under the timeline is that place's own history. If the
   // visitor has dropped a pin of their own since, that one is now theirs to get back.
   const place = s.story.pin;
@@ -1299,10 +1323,11 @@ function setReadout(now) {
   const there = state.age < 0 ? (ahead.data ? pinAhead(state.pin, turnsAt(-state.age)) : null) : now;
   const lat = there ? vecToLonLat(there)[1] : null;
   const r = shown < 0 ? readoutAhead(state.pin, -shown, lat, scenarioNamed(state.scenario)?.name ?? null)
-    : readout(state.pin, shown, lat, seaFor(state.pin, shown));
+    : readout(state.pin, shown, lat, seaFor(state.pin, shown), shown === 0 ? floorUnder(state.pin) : null);
   if (el.main.textContent !== r.main) el.main.textContent = r.main;
   // At today the note is the line on the place's whole record, and the moments it names are ways to go there.
-  showNote(r.note, shown === 0 && r.note === state.pin.seaSummary ? state.pin.seaJumps ?? [] : []);
+  // While the sea floor is colored by its age, the age under the pin comes first in it.
+  showNote(r.note, shown === 0 && state.pin.seaSummary && r.note.endsWith(state.pin.seaSummary) ? state.pin.seaJumps ?? [] : []);
   // How fast and how far, for the last 180 million years: never ahead of today, and not where the ground did not
   // exist yet. Nor in the plates view, whose streaks show motion against the spin axis: two speeds by two
   // yardsticks do not belong side by side.
@@ -1325,6 +1350,14 @@ function setReadout(now) {
     cardHolds = holds;
     fitTravel();
   }
+}
+
+// The measured age of the sea floor under a pin, while the ages are on the globe: the number its color
+// stands for. Read once for each pin, from the picture the colors come from.
+function floorUnder(pin) {
+  if (!floor.shown || !floor.read) return null;
+  if (pin.floorMy === undefined) pin.floorMy = floor.read(pin.lon, pin.lat);
+  return pin.floorMy;
 }
 
 // The note under the place's sentence. Where its words name a moment of the place's own past, those words are

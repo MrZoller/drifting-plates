@@ -4,7 +4,8 @@
 // oldest surviving sea floor is inferred, so the site does not print a longitude for the past.
 
 import { SPAN, ageWords, oldestRest } from './time.js';
-import { seaThen } from './sea.js';
+import { ICE, LAND, SHORE, seaThen } from './sea.js';
+import { floorAgeLine } from './floor-age.js';
 
 const round = (lat) => Math.round(Math.abs(lat));
 
@@ -37,10 +38,15 @@ const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 // name is not a place name, such as "this spot near Lima".
 // sea: what the sea history says, when it is loaded: { then, summary }, where `then` is the
 // reading at this age (or null where there is no map) and `summary` is the line on the whole record.
-export function readout(pin, age, latThen, sea = null) {
+// floorMy: while the sea floor is colored by its age, the measured age of the floor under the pin, or
+// null where it has none. It is said at today only: the measurement is of the floor as it is now, and
+// in the past the card speaks of this globe's own model, which dates the same floor a little otherwise.
+export function readout(pin, age, latThen, sea = null, floorMy = null) {
   const name = pin.subject ?? pin.name;
   if (age < 0.0005) {
-    return { main: `${capital(name)} today, ${where(pin.lat)}.`, note: sea?.summary || 'Move the timeline to see where it has been.' };
+    const dry = sea ? [LAND, SHORE, ICE].includes(sea.then) : false;
+    const note = [floorAgeLine(floorMy, dry), sea?.summary].filter(Boolean).join(' ');
+    return { main: `${capital(name)} today, ${where(pin.lat)}.`, note: note || 'Move the timeline to see where it has been.' };
   }
   if (age > pin.until + 1e-6 || latThen === null) {
     const born = pin.until < 1 ? 'less than a million years ago' : ageWords(pin.until);
