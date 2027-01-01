@@ -25,9 +25,11 @@ const USGS_HIMALAYA = ['U.S. Geological Survey', 'https://pubs.usgs.gov/gip/dyna
 const NOAA_RIDGES = ['NOAA', 'https://pmel.noaa.gov/eoi/nemo/explorer/concepts/mor.html'];
 const NOAA_BOUNDARIES = ['NOAA', 'https://oceanexplorer.noaa.gov/facts/plate-boundaries.html'];
 const WHOI_RIDGES = ['Woods Hole Oceanographic Institution', 'https://www.whoi.edu/ocean-learning-hub/ocean-topics/how-the-ocean-works/seafloor-below/mid-ocean-ridges/'];
-const WHOI_COLLISION = ['Woods Hole Oceanographic Institution', 'https://www.whoi.edu/ocean-learning-hub/multimedia/plate-collision/'];
-// the same page the story of India's run rests on for the top of Everest (stories.js)
-const MSU_EVEREST = ['Montana State University', 'https://montana.edu/everest/facts/summit-limestone.html'];
+// deep seismic profiles across the join between India and Tibet: how far India's crust goes under, and how thick the crust is there
+const GUO_2017 = ['Guo and others, 2017', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5624955/'];
+// the height Nepal and China announced together in December 2020, 8,848.86 m, as reported that day
+const EVEREST_HEIGHT = ['Al Jazeera, on the 2020 survey', 'https://www.aljazeera.com/news/2020/12/8/mt-everest-nepal-china-announce-revised-height-at-8848-metres'];
+const IUGS_EVEREST = ['International Union of Geological Sciences', 'https://iugs-geoheritage.org/geoheritage_sites/the-ordovician-rocks-of-the-mount-everest/'];
 
 // Sea floor in a drawing takes the colors the globe gives the sea floor by its age (tints.js), so a card and
 // the globe say the same thing with the same color. ageStops(from, to): the colors for a run of floor whose
@@ -132,24 +134,26 @@ const FAULT = `<svg class="section" viewBox="0 0 280 176" role="img" aria-labell
   <text x="140" y="82" text-anchor="middle">Fault</text>
 </svg>`;
 
-// Two continents pressed together. Neither sinks, so the crust between them buckles and piles up.
+// Two continents pressed together. The crust between them buckles and thickens, and the edge of one slides a
+// little way under the other: the arrow along the join shows which way.
 const COLLISION = `<svg class="section" viewBox="0 0 280 176" role="img" aria-labelledby="why-collision-shows">
-  <desc id="why-collision-shows">A slice through two continents that have met. The plates carrying them push together. Neither continent sinks into the mantle, so the crust between them buckles and piles up into a belt of mountains with a high plateau behind it, and is thickest under the mountains.</desc>
+  <desc id="why-collision-shows">A slice through two continents that have met. The plates carrying them push together. The crust between them buckles and thickens into a belt of mountains with a high plateau behind it, and is thickest under the mountains. The edge of one continent slides a little way under the other.</desc>
   <path class="mantle" d="M0 120Q90 120 150 150Q220 136 280 126V170H0Z"/>
   <path class="plate" d="M0 84Q80 86 128 108Q156 122 186 116Q240 100 280 90V126Q220 136 150 150Q90 120 0 120Z"/>
   <path class="land" d="M0 56H84L100 48L110 38L116 42L124 24L131 34L138 18L146 31L152 28L160 34H226L246 44L280 50V90Q240 100 186 116Q156 122 128 108Q80 86 0 84Z"/>
   <path class="line thin" d="M0 84Q80 86 128 108Q156 122 186 116Q240 100 280 90M0 120Q90 120 150 150Q220 136 280 126"/>
-  <path class="line thin" d="M104 44Q128 76 172 118M120 33Q140 64 196 112M88 54Q108 82 142 114"/>
+  <path class="line thin" d="M120 33Q140 64 196 112"/>
+  <path class="line" d="M104 44Q128 76 172 118"/>
   <path class="line" d="M0 56H84L100 48L110 38L116 42L124 24L131 34L138 18L146 31L152 28L160 34H226L246 44L280 50"/>
   <path class="line" d="M0.75 56V170M279.25 50V170"/>
   <path class="base" d="M0 170H280"/>
-  <path class="line" d="M24 102H64M256 108H216"/>
-  <path class="head" d="M70 102l-8-4v8ZM210 108l8-4v8Z"/>
+  <path class="line" d="M24 102H64M256 108H216M98 66L124 94"/>
+  <path class="head" d="M70 102l-8-4v8ZM210 108l8-4v8ZM129.4 99.9L121 97.2L127 91.6Z"/>
   <text x="128" y="12" text-anchor="middle">Mountains</text>
   <text x="198" y="28" text-anchor="middle">High plateau</text>
   <text x="8" y="74">Continent</text>
   <text x="272" y="70" text-anchor="end">Continent</text>
-  <text x="140" y="164" text-anchor="middle">Too light to sink, the crust piles up</text>
+  <text x="140" y="164" text-anchor="middle">The crust buckles and thickens</text>
 </svg>`;
 
 const sign = (paths) => `<svg class="sign" viewBox="0 0 26 10" aria-hidden="true">${paths}</svg>`;
@@ -266,15 +270,15 @@ export const WHY = [
       {
         q: 'Why does it happen?',
         a: ['Continental rock is light, and it resists sinking into the mantle.',
-          'So when two continents meet, neither goes under.',
-          'The crust between them buckles, piles up and is pushed up or sideways.',
-          'India met Asia about 50 million years ago. The Himalayas now reach 8,854 m, and the Tibetan Plateau behind them stands at about 4,600 m.'],
-        from: [USGS_BOUNDARIES, WHOI_COLLISION],
+          'So when two continents meet, the crust between them buckles and thickens, and is pushed up or sideways.',
+          'In the Himalayas, part of India’s crust also slides a little way under southern Tibet, where the crust is about twice as thick as the world’s average.',
+          'India met Asia about 50 million years ago. Everest now stands 8,849 m high, and the Tibetan Plateau behind it at about 4,600 m.'],
+        from: [USGS_BOUNDARIES, GUO_2017, EVEREST_HEIGHT],
       },
       {
         q: 'How do we know?',
-        a: ['The top of Everest is limestone with sea shells in it, laid down under a sea, and the Himalayas are still rising by more than 1 cm a year.'],
-        from: [MSU_EVEREST, USGS_HIMALAYA],
+        a: ['The limestone at the top of Everest holds fossils of sea animals: it formed in a shallow sea, and the collision lifted it there.'],
+        from: [IUGS_EVEREST],
         see: { label: 'Follow India’s run into Asia', story: 'india' },
       },
     ],

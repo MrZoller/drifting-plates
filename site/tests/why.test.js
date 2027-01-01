@@ -85,6 +85,30 @@ test('every card can be reached: from the key, from another card, or from a stor
   assert.match(main, /for \(const link of document\.querySelectorAll\('\[data-why\]'\)\) link\.addEventListener\('click', \(\) => openWhy\(link\.dataset\.why\)\);/);
 });
 
+test('the collision card says what the newer measurements say', () => {
+  const card = whyNamed('collision');
+  const words = card.answers.flatMap((answer) => answer.a).join(' ');
+  // Everest by the survey Nepal and China announced in 2020, 8,848.86 m, and not an older book's figure
+  assert.match(words, /Everest now stands 8,849 m high/);
+  assert.doesNotMatch(words, /8,854/);
+  // continents do not simply stop at the join: part of India's crust goes under southern Tibet, a little way
+  assert.match(words, /part of India’s crust also slides a little way under southern Tibet/);
+  assert.doesNotMatch(words, /neither goes under|neither sinks/);
+  assert.match(words, /buckles and thickens/);
+  // and no rate of rise for the whole range: the evidence given is the sea fossils at the summit
+  assert.doesNotMatch(words, /\bcm a year\b|still rising/);
+  assert.match(card.answers[2].a[0], /limestone at the top of Everest holds fossils of sea animals: it formed in a shallow sea, and the collision lifted it there\./);
+  const pages = card.answers.flatMap((answer) => answer.from.map(([, where]) => where));
+  for (const page of ['https://pmc.ncbi.nlm.nih.gov/articles/PMC5624955/', 'https://www.aljazeera.com/news/2020/12/8/mt-everest-nepal-china-announce-revised-height-at-8848-metres', 'https://iugs-geoheritage.org/geoheritage_sites/the-ordovician-rocks-of-the-mount-everest/']) {
+    assert.ok(pages.includes(page), page);
+  }
+  for (const page of pages) assert.doesNotMatch(page, /utm_|[?&]ref=/, 'a source is linked as itself, with nothing added to the address');
+  // the drawing says the same: in its words, in its label, and with an arrow along the join
+  assert.match(card.drawing, /The crust between them buckles and thickens into a belt of mountains[^<]*The edge of one continent slides a little way under the other\./);
+  assert.match(card.drawing, />The crust buckles and thickens<\/text>/);
+  assert.doesNotMatch(card.drawing, /Too light to sink|Neither continent/);
+});
+
 test('what a card offers to show is something the globe can show, and is not offered where it cannot', () => {
   const sees = WHY.flatMap((card) => card.answers.filter((answer) => answer.see).map((answer) => [card.key, answer.see]));
   assert.deepEqual(sees.map(([key, see]) => [key, see.layer ?? see.story]), [['ridge', 'floor-age'], ['collision', 'india']]);
