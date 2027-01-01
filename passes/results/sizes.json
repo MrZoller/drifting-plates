@@ -1,8 +1,8 @@
 {
  "screens_measured": 38,
- "views": 17,
+ "views": 18,
  "stories_walked": true,
- "measured": 826,
+ "measured": 864,
  "rule": {
   "globe_at_least": 170,
   "one_screen_from": [
@@ -17,7 +17,7 @@
   {
    "screen": "320x568",
    "kind": "phone",
-   "views": 26,
+   "views": 27,
    "one_screen": false,
    "page_past_the_screen_by": 198,
    "globe_at_least": 170,
@@ -32,7 +32,7 @@
   {
    "screen": "360x640",
    "kind": "phone",
-   "views": 26,
+   "views": 27,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 170,
@@ -41,6 +41,7 @@
     "the deep past with a pin": 9,
     "the plates view with a pin": 4,
     "the sea floor by its age, with a pin": 4,
+    "the sea floor by its age, with a pin on it today": 8,
     "the fork with a pin": 40,
     "a scenario with a pin": 17
    },
@@ -54,7 +55,7 @@
   {
    "screen": "360x660",
    "kind": "phone",
-   "views": 26,
+   "views": 27,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 170,
@@ -71,7 +72,7 @@
   {
    "screen": "360x680",
    "kind": "phone",
-   "views": 26,
+   "views": 27,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 171,
@@ -86,7 +87,7 @@
   {
    "screen": "375x667",
    "kind": "phone",
-   "views": 26,
+   "views": 27,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 170,
@@ -103,7 +104,7 @@
   {
    "screen": "390x664",
    "kind": "phone",
-   "views": 26,
+   "views": 27,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 175,
@@ -118,7 +119,7 @@
   {
    "screen": "393x659",
    "kind": "phone",
-   "views": 26,
+   "views": 27,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 170,
@@ -133,7 +134,7 @@
   {
    "screen": "384x700",
    "kind": "phone",
-   "views": 26,
+   "views": 27,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 174,
@@ -148,7 +149,7 @@
   {
    "screen": "414x719",
    "kind": "phone",
-   "views": 26,
+   "views": 27,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 198,
@@ -163,7 +164,7 @@
   {
    "screen": "360x740",
    "kind": "phone",
-   "views": 26,
+   "views": 27,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 180,
@@ -181,7 +182,7 @@
   {
    "screen": "390x740",
    "kind": "phone",
-   "views": 26,
+   "views": 27,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 186,
@@ -196,7 +197,7 @@
   {
    "screen": "390x760",
    "kind": "phone",
-   "views": 26,
+   "views": 27,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 188,
@@ -211,7 +212,7 @@
   {
    "screen": "412x780",
    "kind": "phone",
-   "views": 26,
+   "views": 27,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 193,
@@ -226,7 +227,7 @@
   {
    "screen": "430x740",
    "kind": "phone",
-   "views": 26,
+   "views": 27,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 186,
@@ -241,7 +242,7 @@
   {
    "screen": "360x800",
    "kind": "phone",
-   "views": 26,
+   "views": 27,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 184,
@@ -256,7 +257,7 @@
   {
    "screen": "375x812",
    "kind": "phone",
-   "views": 26,
+   "views": 27,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 193,
@@ -271,7 +272,7 @@
   {
    "screen": "390x844",
    "kind": "phone",
-   "views": 26,
+   "views": 27,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 217,
@@ -286,7 +287,7 @@
   {
    "screen": "393x852",
    "kind": "phone",
-   "views": 26,
+   "views": 27,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 225,
@@ -301,7 +302,7 @@
   {
    "screen": "412x915",
    "kind": "phone",
-   "views": 26,
+   "views": 27,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 288,
@@ -316,7 +317,7 @@
   {
    "screen": "430x932",
    "kind": "phone",
-   "views": 26,
+   "views": 27,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 323,
@@ -331,7 +332,7 @@
   {
    "screen": "568x320",
    "kind": "phone on its side",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 181,
@@ -345,6 +346,7 @@
     "before the maps, with a pin": 17,
     "the plates view with a pin": 43,
     "the sea floor by its age, with a pin": 43,
+    "the sea floor by its age, with a pin on it today": 84,
     "the fork": 62,
     "the fork with a pin": 125,
     "a scenario with a pin": 101,
@@ -360,13 +362,14 @@
   {
    "screen": "667x375",
    "kind": "phone on its side",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 236,
    "card_scrolls_inside_itself": {
     "a place pinned today": 47,
     "the deep past with a pin": 48,
+    "the sea floor by its age, with a pin on it today": 29,
     "the fork": 7,
     "the fork with a pin": 70,
     "a scenario with a pin": 46,
@@ -382,7 +385,7 @@
   {
    "screen": "740x360",
    "kind": "phone on its side",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 221,
@@ -393,6 +396,7 @@
     "the deep past with a pin": 63,
     "the plates view with a pin": 3,
     "the sea floor by its age, with a pin": 3,
+    "the sea floor by its age, with a pin on it today": 44,
     "the fork": 22,
     "the fork with a pin": 85,
     "a scenario with a pin": 61,
@@ -408,13 +412,14 @@
   {
    "screen": "844x390",
    "kind": "phone on its side",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 251,
    "card_scrolls_inside_itself": {
     "a place pinned today": 32,
     "the deep past with a pin": 33,
+    "the sea floor by its age, with a pin on it today": 14,
     "the fork with a pin": 55,
     "a scenario with a pin": 31
    },
@@ -428,7 +433,7 @@
   {
    "screen": "932x430",
    "kind": "phone on its side",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 291,
@@ -446,7 +451,7 @@
   {
    "screen": "768x1024",
    "kind": "tablet",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 478,
@@ -461,7 +466,7 @@
   {
    "screen": "1024x768",
    "kind": "tablet",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 538,
@@ -476,7 +481,7 @@
   {
    "screen": "820x1180",
    "kind": "tablet",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 634,
@@ -491,7 +496,7 @@
   {
    "screen": "1180x820",
    "kind": "tablet",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 590,
@@ -506,7 +511,7 @@
   {
    "screen": "900x600",
    "kind": "computer",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 409,
@@ -521,7 +526,7 @@
   {
    "screen": "1024x600",
    "kind": "computer",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 409,
@@ -536,7 +541,7 @@
   {
    "screen": "1280x650",
    "kind": "computer",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 420,
@@ -551,7 +556,7 @@
   {
    "screen": "1366x650",
    "kind": "computer",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 420,
@@ -566,7 +571,7 @@
   {
    "screen": "1280x720",
    "kind": "computer",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 490,
@@ -581,7 +586,7 @@
   {
    "screen": "1366x768",
    "kind": "computer",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 538,
@@ -596,7 +601,7 @@
   {
    "screen": "1440x900",
    "kind": "computer",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 670,
@@ -611,7 +616,7 @@
   {
    "screen": "1536x864",
    "kind": "computer",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 634,
@@ -626,7 +631,7 @@
   {
    "screen": "1920x1080",
    "kind": "computer",
-   "views": 17,
+   "views": 18,
    "one_screen": true,
    "page_past_the_screen_by": 0,
    "globe_at_least": 850,
@@ -1170,8 +1175,8 @@
   ],
   "elsewhere": {
    "a run where motion is allowed": {
-    "ages": 16,
-    "ms": 2392,
+    "ages": 19,
+    "ms": 2578,
     "age": 445,
     "passed": true
    },
@@ -1993,8 +1998,8 @@
   ],
   "elsewhere": {
    "a run where motion is allowed": {
-    "ages": 40,
-    "ms": 3850,
+    "ages": 45,
+    "ms": 4045,
     "age": 1000,
     "passed": true
    },
@@ -2784,24 +2789,372 @@
    "passed": true
   },
   "in a story": {
-   "before": {
-    "shown": 1,
-    "key": true,
-    "colored": 1,
-    "the plates view": "true"
+   "with the visitor\u2019s own ages on": {
+    "before": {
+     "shown": 1,
+     "key": true,
+     "colored": 1,
+     "the plates view": "true"
+    },
+    "story": "How we know",
+    "steps": 8,
+    "steps with the plates view": 8,
+    "steps written to be told with the ages": [
+     2,
+     3
+    ],
+    "steps with the key and the colors": [
+     2,
+     3
+    ],
+    "steps with either": [
+     2,
+     3
+    ],
+    "steps that credit the ages\u2019 source": [
+     2,
+     3
+    ],
+    "steps with a switch": 0,
+    "after": {
+     "shown": 1,
+     "key": true,
+     "colored": 1,
+     "the plates view": "true"
+    },
+    "passed": true
    },
-   "story": "How we know",
-   "steps": 8,
-   "steps with the plates view": 8,
-   "steps with a switch, a key or the colors": 0,
-   "after": {
-    "shown": 1,
-    "key": true,
-    "colored": 1,
-    "the plates view": "true"
+   "with them off, and the plates view off": {
+    "before": {
+     "shown": 0,
+     "key": false,
+     "colored": 0,
+     "the plates view": "false"
+    },
+    "story": "How we know",
+    "steps": 8,
+    "steps with the plates view": 4,
+    "steps written to be told with the ages": [
+     2,
+     3
+    ],
+    "steps with the key and the colors": [
+     2,
+     3
+    ],
+    "steps with either": [
+     2,
+     3
+    ],
+    "steps that credit the ages\u2019 source": [
+     2,
+     3
+    ],
+    "steps with a switch": 0,
+    "after": {
+     "shown": 0,
+     "key": false,
+     "colored": 0,
+     "the plates view": "false"
+    },
+    "passed": true
    },
    "passed": true
-  }
+  },
+  "under a pin": [
+   {
+    "screen": "390x844",
+    "places": [
+     {
+      "place": "sea floor in the south Atlantic",
+      "the picture has": 47.6,
+      "the card should say": "The sea floor under it is about 48 million years old.",
+      "before the ages": "Move the timeline to see where it has been.",
+      "with the ages": "The sea floor under it is about 48 million years old.",
+      "its links": [],
+      "in the past": {
+       "age": 47,
+       "note": "It has since moved 9\u00b0 north. On this globe its crust had just formed: this is as far back as it goes.",
+       "main": "47 million years ago, A spot sat about 21\u00b0 south of the equator, in the tropics."
+      },
+      "checks": {
+       "without the ages the card is as it was": true,
+       "with them it says the age, first in the note": true,
+       "and keeps the line on the place\u2019s own record after it": true,
+       "whose links are still links": true,
+       "the hint to move the timeline gives way to it": true,
+       "no speed beside it: the plates view has none": true,
+       "in the past the card says nothing of it": true
+      },
+      "passed": true
+     },
+     {
+      "place": "old floor in the west Pacific",
+      "the picture has": 165.2,
+      "the card should say": "The sea floor under it is about 165 million years old.",
+      "before the ages": "Move the timeline to see where it has been.",
+      "with the ages": "The sea floor under it is about 165 million years old.",
+      "its links": [],
+      "in the past": {
+       "age": 168,
+       "note": "It has since moved 32\u00b0 north. On this globe its crust had just formed: this is as far back as it goes.",
+       "main": "168 million years ago, A spot sat about 12\u00b0 south of the equator, in the tropics."
+      },
+      "checks": {
+       "without the ages the card is as it was": true,
+       "with them it says the age, first in the note": true,
+       "and keeps the line on the place\u2019s own record after it": true,
+       "whose links are still links": true,
+       "the hint to move the timeline gives way to it": true,
+       "no speed beside it: the plates view has none": true,
+       "in the past the card says nothing of it": true
+      },
+      "passed": true
+     },
+     {
+      "place": "the Red Sea\u2019s young floor",
+      "the picture has": 0.0,
+      "the card should say": "The sea floor under it is less than 2 million years old.",
+      "before the ages": "Move the timeline to see where it has been.",
+      "with the ages": "The sea floor under it is less than 2 million years old.",
+      "its links": [],
+      "in the past": {
+       "age": 250,
+       "note": "It has since moved 44\u00b0 north. Its latitude is known from rock magnetism; how far east or west it sat is inferred.",
+       "main": "250 million years ago, A spot sat about 24\u00b0 south of the equator."
+      },
+      "checks": {
+       "without the ages the card is as it was": true,
+       "with them it says the age, first in the note": true,
+       "and keeps the line on the place\u2019s own record after it": true,
+       "whose links are still links": true,
+       "the hint to move the timeline gives way to it": true,
+       "no speed beside it: the plates view has none": true,
+       "in the past the card says nothing of it": true
+      },
+      "passed": true
+     },
+     {
+      "place": "Reykjavik, on a ridge above the sea",
+      "the picture has": 1.4,
+      "the card should say": "The crust under it is less than 2 million years old.",
+      "before the ages": "Never clearly under the sea in the 20 million years on record, though near the shoreline for about 20 million of them.",
+      "with the ages": "The crust under it is less than 2 million years old. Never clearly under the sea in the 20 million years on record, though near the shoreline for about 20 million of them.",
+      "its links": [],
+      "in the past": {
+       "age": 0,
+       "note": "The crust under it is less than 2 million years old. Never clearly under the sea in the 20 million years on record, though near the shoreline for about 20 million of them.",
+       "main": "A spot today, about 64\u00b0 north of the equator."
+      },
+      "checks": {
+       "without the ages the card is as it was": true,
+       "with them it says the age, first in the note": true,
+       "and keeps the line on the place\u2019s own record after it": true,
+       "whose links are still links": true,
+       "the hint to move the timeline gives way to it": true,
+       "no speed beside it: the plates view has none": true,
+       "in the past the card says nothing of it": true
+      },
+      "passed": true
+     },
+     {
+      "place": "San Antonio, on a continent",
+      "the picture has": null,
+      "the card should say": null,
+      "before the ages": "Under the sea for about 200 million of the last 540 million years, and near the shoreline for about 120 million more. It was last under the sea about 80 million years ago.",
+      "with the ages": "Under the sea for about 200 million of the last 540 million years, and near the shoreline for about 120 million more. It was last under the sea about 80 million years ago.",
+      "its links": [
+       "about 80 million years ago"
+      ],
+      "in the past": {
+       "age": 250,
+       "note": "It has since moved 25\u00b0 north. Its latitude is known from rock magnetism; how far east or west it sat is inferred.",
+       "main": "250 million years ago, A spot sat about 4\u00b0 north of the equator, in the tropics. It was dry land."
+      },
+      "checks": {
+       "without the ages the card is as it was": true,
+       "with them it says the age, first in the note": true,
+       "and keeps the line on the place\u2019s own record after it": true,
+       "whose links are still links": true,
+       "the hint to move the timeline gives way to it": true,
+       "no speed beside it: the plates view has none": true,
+       "in the past the card says nothing of it": true
+      },
+      "passed": true
+     },
+     {
+      "place": "the Black Sea, with no measured age",
+      "the picture has": null,
+      "the card should say": null,
+      "before the ages": "Under the sea for about 75 million of the 105 million years on record, and near the shoreline for about 30 million more. It is under water today.",
+      "with the ages": "Under the sea for about 75 million of the 105 million years on record, and near the shoreline for about 30 million more. It is under water today.",
+      "its links": [],
+      "in the past": {
+       "age": 250,
+       "note": "It has since moved 18\u00b0 north. Its latitude is known from rock magnetism; how far east or west it sat is inferred. On this globe its crust had just formed: this is as far back as it goes.",
+       "main": "250 million years ago, A spot sat about 25\u00b0 north of the equator."
+      },
+      "checks": {
+       "without the ages the card is as it was": true,
+       "with them it says the age, first in the note": true,
+       "and keeps the line on the place\u2019s own record after it": true,
+       "whose links are still links": true,
+       "the hint to move the timeline gives way to it": true,
+       "no speed beside it: the plates view has none": true,
+       "in the past the card says nothing of it": true
+      },
+      "passed": true
+     }
+    ],
+    "passed": true
+   },
+   {
+    "screen": "1280x720",
+    "places": [
+     {
+      "place": "sea floor in the south Atlantic",
+      "the picture has": 47.6,
+      "the card should say": "The sea floor under it is about 48 million years old.",
+      "before the ages": "Move the timeline to see where it has been.",
+      "with the ages": "The sea floor under it is about 48 million years old.",
+      "its links": [],
+      "in the past": {
+       "age": 47,
+       "note": "It has since moved 9\u00b0 north. On this globe its crust had just formed: this is as far back as it goes.",
+       "main": "47 million years ago, A spot sat about 21\u00b0 south of the equator, in the tropics."
+      },
+      "checks": {
+       "without the ages the card is as it was": true,
+       "with them it says the age, first in the note": true,
+       "and keeps the line on the place\u2019s own record after it": true,
+       "whose links are still links": true,
+       "the hint to move the timeline gives way to it": true,
+       "no speed beside it: the plates view has none": true,
+       "in the past the card says nothing of it": true
+      },
+      "passed": true
+     },
+     {
+      "place": "old floor in the west Pacific",
+      "the picture has": 165.2,
+      "the card should say": "The sea floor under it is about 165 million years old.",
+      "before the ages": "Move the timeline to see where it has been.",
+      "with the ages": "The sea floor under it is about 165 million years old.",
+      "its links": [],
+      "in the past": {
+       "age": 168,
+       "note": "It has since moved 32\u00b0 north. On this globe its crust had just formed: this is as far back as it goes.",
+       "main": "168 million years ago, A spot sat about 12\u00b0 south of the equator, in the tropics."
+      },
+      "checks": {
+       "without the ages the card is as it was": true,
+       "with them it says the age, first in the note": true,
+       "and keeps the line on the place\u2019s own record after it": true,
+       "whose links are still links": true,
+       "the hint to move the timeline gives way to it": true,
+       "no speed beside it: the plates view has none": true,
+       "in the past the card says nothing of it": true
+      },
+      "passed": true
+     },
+     {
+      "place": "the Red Sea\u2019s young floor",
+      "the picture has": 0.0,
+      "the card should say": "The sea floor under it is less than 2 million years old.",
+      "before the ages": "Move the timeline to see where it has been.",
+      "with the ages": "The sea floor under it is less than 2 million years old.",
+      "its links": [],
+      "in the past": {
+       "age": 250,
+       "note": "It has since moved 44\u00b0 north. Its latitude is known from rock magnetism; how far east or west it sat is inferred.",
+       "main": "250 million years ago, A spot sat about 24\u00b0 south of the equator."
+      },
+      "checks": {
+       "without the ages the card is as it was": true,
+       "with them it says the age, first in the note": true,
+       "and keeps the line on the place\u2019s own record after it": true,
+       "whose links are still links": true,
+       "the hint to move the timeline gives way to it": true,
+       "no speed beside it: the plates view has none": true,
+       "in the past the card says nothing of it": true
+      },
+      "passed": true
+     },
+     {
+      "place": "Reykjavik, on a ridge above the sea",
+      "the picture has": 1.4,
+      "the card should say": "The crust under it is less than 2 million years old.",
+      "before the ages": "Never clearly under the sea in the 20 million years on record, though near the shoreline for about 20 million of them.",
+      "with the ages": "The crust under it is less than 2 million years old. Never clearly under the sea in the 20 million years on record, though near the shoreline for about 20 million of them.",
+      "its links": [],
+      "in the past": {
+       "age": 0,
+       "note": "The crust under it is less than 2 million years old. Never clearly under the sea in the 20 million years on record, though near the shoreline for about 20 million of them.",
+       "main": "A spot today, about 64\u00b0 north of the equator."
+      },
+      "checks": {
+       "without the ages the card is as it was": true,
+       "with them it says the age, first in the note": true,
+       "and keeps the line on the place\u2019s own record after it": true,
+       "whose links are still links": true,
+       "the hint to move the timeline gives way to it": true,
+       "no speed beside it: the plates view has none": true,
+       "in the past the card says nothing of it": true
+      },
+      "passed": true
+     },
+     {
+      "place": "San Antonio, on a continent",
+      "the picture has": null,
+      "the card should say": null,
+      "before the ages": "Under the sea for about 200 million of the last 540 million years, and near the shoreline for about 120 million more. It was last under the sea about 80 million years ago.",
+      "with the ages": "Under the sea for about 200 million of the last 540 million years, and near the shoreline for about 120 million more. It was last under the sea about 80 million years ago.",
+      "its links": [
+       "about 80 million years ago"
+      ],
+      "in the past": {
+       "age": 250,
+       "note": "It has since moved 25\u00b0 north. Its latitude is known from rock magnetism; how far east or west it sat is inferred.",
+       "main": "250 million years ago, A spot sat about 4\u00b0 north of the equator, in the tropics. It was dry land."
+      },
+      "checks": {
+       "without the ages the card is as it was": true,
+       "with them it says the age, first in the note": true,
+       "and keeps the line on the place\u2019s own record after it": true,
+       "whose links are still links": true,
+       "the hint to move the timeline gives way to it": true,
+       "no speed beside it: the plates view has none": true,
+       "in the past the card says nothing of it": true
+      },
+      "passed": true
+     },
+     {
+      "place": "the Black Sea, with no measured age",
+      "the picture has": null,
+      "the card should say": null,
+      "before the ages": "Under the sea for about 75 million of the 105 million years on record, and near the shoreline for about 30 million more. It is under water today.",
+      "with the ages": "Under the sea for about 75 million of the 105 million years on record, and near the shoreline for about 30 million more. It is under water today.",
+      "its links": [],
+      "in the past": {
+       "age": 250,
+       "note": "It has since moved 18\u00b0 north. Its latitude is known from rock magnetism; how far east or west it sat is inferred. On this globe its crust had just formed: this is as far back as it goes.",
+       "main": "250 million years ago, A spot sat about 25\u00b0 north of the equator."
+      },
+      "checks": {
+       "without the ages the card is as it was": true,
+       "with them it says the age, first in the note": true,
+       "and keeps the line on the place\u2019s own record after it": true,
+       "whose links are still links": true,
+       "the hint to move the timeline gives way to it": true,
+       "no speed beside it: the plates view has none": true,
+       "in the past the card says nothing of it": true
+      },
+      "passed": true
+     }
+    ],
+    "passed": true
+   }
+  ]
  },
  "where_the_ground_begins": [
   {

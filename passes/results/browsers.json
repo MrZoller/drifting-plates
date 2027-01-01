@@ -33,7 +33,7 @@
    "webgl2": true,
    "state": "ready",
    "pin": "San Antonio",
-   "readout_once_pinned": "51 million years ago, San Antonio sat about 32\u00b0 north of the equator. It was near the shor",
+   "readout_once_pinned": "50 million years ago, San Antonio sat about 32\u00b0 north of the equator. It was near the shor",
    "readout_90": "San Antonio\u00a0 Texas, United States Remove pin  90 million years ago, San Antonio sat about 33\u00b0 north of the equator. It lay under a shallow sea.  It has since mo",
    "ancient_maps_loaded": true,
    "sea_history_unpacked": true,
@@ -61,6 +61,7 @@
     ],
     "step": 1.4
    },
+   "age_under_a_pin": "The sea floor under it is about 48 million years old.",
    "globe_passed": true,
    "methods": {
     "limits": 33,

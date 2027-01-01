@@ -97,9 +97,24 @@ def visit(browser, base, name):
         page.wait_for_timeout(2500)
         out['sea_floor_age'] = page.evaluate("""() => { const u = window.driftingPlates.globe.uniforms, picture = u.uFloorAge.value && u.uFloorAge.value.image;
           return { key: !document.getElementById('floor-key').hidden, colored: u.uFloor.value, picture: picture ? [picture.width, picture.height] : null, step: u.uFloorStep.value }; }""")
+        # and the age under a pin: the engine has to read one pixel of that picture back as it is stored, through a canvas of its own
+        page.goto('about:blank')
+        page.goto(base + '#p=-12.38,-22.88&n=A%20spot')
+        ready(page)
+        page.wait_for_timeout(1500)
+        page.click('#plates')
+        page.wait_for_function("document.getElementById('plates').getAttribute('aria-busy') === null && !document.getElementById('plates-legend').hidden", timeout=30000)
+        page.click('#floor-age')
+        for _ in range(80):
+            if page.evaluate("!document.getElementById('floor-key').hidden"):
+                break
+            page.wait_for_timeout(250)
+        page.wait_for_timeout(1500)
+        out['age_under_a_pin'] = page.evaluate("document.getElementById('readout-note').textContent")
         out['globe_passed'] = (bool(out['pin']) and out['ancient_maps_loaded'] and out['sea_history_unpacked'] and out['story']['age'] == 200 and out['sources_listed'] >= 8
                                and out['postcard']['drawn'] and out['postcard']['wide'] == 2400 and out['postcard']['fits'] is True and (out['postcard']['bytes'] or 0) > 60_000
-                               and out['sea_floor_age'] == {'key': True, 'colored': 1, 'picture': [2048, 1024], 'step': 1.4})
+                               and out['sea_floor_age'] == {'key': True, 'colored': 1, 'picture': [2048, 1024], 'step': 1.4}
+                               and out['age_under_a_pin'] == 'The sea floor under it is about 48 million years old.')
     else:
         out['fallback'] = {'words': page.inner_text('#pick')[:70].replace('\n', ' '), 'still_picture': page.evaluate("Boolean(document.querySelector('#stage img')?.naturalWidth)")}
         out['globe_passed'] = None

@@ -1042,3 +1042,43 @@ The order dates from when there were two stories. Each story written since joine
 
 - **A screen reader's reading of the list.** The heading is a real heading inside the list, which the audit accepts; how each reader announces it was not heard.
 - **Real devices.**
+
+## Two finishers for the sea floor's ages
+
+1 January 2027. Two things left open when the sea floor was first colored by its age: a pin that says the age under it, and "How we know" told with the ages where it explains them.
+
+### What a visitor gets
+
+- **The age under a pin.** With "Sea-floor age" on and time at today, a pinned place's card says it: "The sea floor under it is about 48 million years old." It is the number the color under the pin stands for. It takes the place of the hint to move the timeline, or comes before the line on the place's own record where there is one.
+- **"How we know", told with the ages.** Step 2, where new floor forms at a ridge and moves away to both sides, and step 3, where the strips are dated and the young ones taken away, now show the floor colored by its age, with the key. The Atlantic at step 2 is the picture of what the words say: palest along the ridge and darker toward each shore.
+
+### Decided on the way
+
+- **The measured age, not the model's.** The grid of measured ages is what the colors are drawn from, and the card gives the same. The plate model that moves this globe has the same floor begin a little otherwise, typically by about 5 million years, and it is the model that decides where a run back in time stops. The list of limits now says that the two can be that far apart.
+- **Only while the ages show, and only at today.** The plates view shows no speed or distance line, so the card never sets the measured age beside the model's "since its ground formed". In the past the card speaks of where the place sat, by the model, and a measured age beside "its crust had just formed" would read as a contradiction.
+- **No new line on the card.** On most sea floor the note at today was only the hint to move the timeline. The age takes its place.
+- **"Crust" where the place is land today.** The grid has ages under Iceland and under ocean islands. Reykjavik's card goes on to say the place was never clearly under the sea, so "sea floor" there would argue with the next sentence.
+- **Read from the picture the colors come from.** The page reads one pixel of it through a canvas. That adds no data file, so the data bundle and its record on the host stand as they were. Some browsers blur or blank what a page reads back from a canvas. The reader first reads back a color it has just painted, and where that comes back changed it reads nothing: the card goes without the line sooner than say a wrong age.
+- **Two steps, and their words as they were.** A phone on its side has no keys and is shown no colors, and the picture of ages may not arrive, so a step's words cannot lean on the colors. These two already say what the colors show. The steps at 150 and 180 million years ago stay plain: little dated floor is left that far back, and their subjects are the trenches and the record running out.
+- **No switch in a story.** The ages come and go with the step, as the plates view does. The visitor's own switch is as they left it when the story ends.
+- **The picture is asked for when the story starts**, a step ahead of where it is shown. If it does not come, the story is told without it.
+
+### What was checked
+
+- **Tests.** 271 in all, seven of them new: the pixel that holds a place, when a pixel stands for an age, the card's words, where the line goes and when it is left out, the reader with a stand-in canvas that answers honestly, blurs or refuses, the steps marked to be told with the ages, and the two records below.
+- **The card against the picture**, a new check in the device pass, on a 390 by 844 phone and a 1280 by 720 computer. The pass reads the picture itself and compares. Sea floor in the south Atlantic: about 48 million years. Old floor in the west Pacific: about 165. The Red Sea's young floor: less than 2. Reykjavik: "crust", less than 2, followed by the line on its own record. San Antonio and the Black Sea have no measured age, and their cards are as they were. At every place the card is as it was with the ages off, and says nothing of the age in the past.
+- **The story**, in the device pass, begun twice: with the visitor's own ages on, and with them and the plates view off. Both times steps 2 and 3 of the 8 have the key, the colors and the credit to the ages' source, no other step has any of them, no step has a switch, and the view is as it was when the story is left.
+- **All eight passes**, run on the finished build, and all passed.
+- **The device pass in all.** 864 views on 38 screens, and all fit. One view is new on each screen: Reykjavik pinned today with the ages on, the longest the note gets. Every other view's record is the same as before, the story's steps among them, which on phones are now measured with the key on the page. On a 360 by 640 phone the new view's card scrolls 8 px inside itself, as six other views there do.
+- **Other engines.** WebKit reads the same age off the card as Chromium, to the word. Firefox has no WebGL 2 on this machine and shows the still picture.
+- **Access**: 35 views audited, none with violations. **Speed**: the first visit is 2.19 MB against a budget of 2.5, and the picture of ages is still fetched only when asked for.
+- **By eye and on the branch's preview**, on a phone size and a computer size: the card at four places, and the story's first five steps.
+
+### What was not
+
+- **A browser that really does blur what a page reads from a canvas**, such as one with fingerprinting protection turned up. The reader's answer to one is tested with a stand-in only.
+- **Real devices**, and a geoscientist's read of the two steps as they now look.
+
+### Left open
+
+- **A place's line on its own record still counts maps older than its ground.** Reykjavik's ground begins today on this globe, and its card speaks of "the 20 million years on record". The strip under the timeline stopped showing those older readings when it was made to start where the ground begins; the line was not changed with it.

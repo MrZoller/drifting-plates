@@ -650,6 +650,7 @@ export class Globe {
     t.needsUpdate = true;
     this.uniforms.uFloorAge.value = t;
     this.uniforms.uFloorStep.value = step;
+    return t.image;                     // for the card, which reads one place's age from the same picture
   }
 
   // Within the plates view, the sea floor colored by its age. It comes and goes as the view itself does.

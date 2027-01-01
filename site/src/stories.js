@@ -12,6 +12,9 @@
 //          an ocean, whose floor near the ridge did not exist yet and so cannot be followed back
 //   plates true to show the step in the plates view: ridges, trenches and how each plate is moving.
 //          The view goes back to how the visitor had it at the next step that does not ask for it
+//   floor  true to color the sea floor by its age at a plates-view step, with the key that says what the
+//          colors mean. The step's words must not lean on the colors: a phone on its side has no room
+//          for the key and is shown none, and the picture of ages may not have arrived
 //
 // A story about one place carries a `pin`: its name, the state or country, and where it is today.
 // The story drops that pin while it runs, so the strip under the timeline shows the place's own sea
@@ -109,12 +112,12 @@ export const STORIES = [
         from: ['U.S. Geological Survey', 'https://pubs.usgs.gov/gip/dynamic/historical.html'],
       },
       {
-        age: 0, look: [-28, 5], plates: true,
+        age: 0, look: [-28, 5], plates: true, floor: true,
         text: 'The proof lay under the sea. New floor forms at the ridges, drawn here as double lines, and moves away to both sides.',
         from: USGS_SEA_FLOOR,
       },
       {
-        age: 90, look: [-18, 5], plates: true,
+        age: 90, look: [-18, 5], plates: true, floor: true,
         text: 'As each strip of floor cooled it recorded Earth’s magnetic field, so it can be dated. Take away the young strips and the ocean narrows.',
         from: ['U.S. Geological Survey', 'https://pubs.usgs.gov/gip/dynamic/understanding.html'],
       },

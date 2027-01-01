@@ -53,6 +53,8 @@ VIEWS = [
     # the sea floor by its age: the switch is a button on a large stage and a link elsewhere, and only the one that shows is pressed
     ('the sea floor by its age', '#t=90', ['#plates', '#floor-age', '#floor-age-small']),
     ('the sea floor by its age, with a pin', f'#t=90&{PIN}', ['#plates', '#floor-age', '#floor-age-small']),
+    # today, on crust with a measured age: the card says the age, and here the line on the place's own record follows it, the longest that note gets
+    ('the sea floor by its age, with a pin on it today', '#p=64.15,-21.94&n=Reykjavik', ['#plates', '#floor-age', '#floor-age-small']),
     ('the period note open', '#t=90', ['#period-button']),
     ('the fork', '#t=-25', []),
     ('the fork with a pin', f'#t=-25&{PIN}', []),
@@ -364,41 +366,136 @@ def sea_floor_age(browser, base, log, screens=None):
 
 
 def sea_floor_in_a_story(browser, base):
-    """The ages on, then a story begun and left: a story's steps are drawn as they were written."""
-    ctx = browser.new_context(viewport={'width': 1280, 'height': 720}, device_scale_factor=1, reduced_motion='reduce')
-    page = ctx.new_page()
-    page.goto(base + '#t=90')
-    ready(page)
-    page.wait_for_timeout(600)
-    page.click('#plates')
-    page.wait_for_function("document.getElementById('plates').getAttribute('aria-busy') === null && !document.getElementById('plates-legend').hidden", timeout=20000)
-    page.click('#floor-age')
-    page.wait_for_function(KEY_SHOWN, timeout=20000)
-    page.wait_for_timeout(700)
-    seen = lambda: {**{k: v for k, v in page.evaluate(FLOOR).items() if k in ('shown', 'key', 'colored')}, 'the plates view': page.get_attribute('#plates', 'aria-pressed')}
-    out = {'before': seen()}
-    page.click('#story-offer')
-    page.wait_for_timeout(250)
-    page.click('.story-row >> nth=1')          # "How we know": its steps show the plates view
-    page.wait_for_timeout(1200)
-    steps = page.evaluate('window.driftingPlates.state.story.story.steps.length')
-    during = []
-    for i in range(steps):
-        if i:
-            page.click('#story-next')
+    """A story begun and left, with the visitor's own ages on and then off: the steps written to be told with the ages have them, and no others."""
+    seen_js = """() => { const dp = window.driftingPlates, both = [document.getElementById('floor-age'), document.getElementById('floor-age-small')].filter((e) => !e.hidden && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
+      const key = document.getElementById('floor-key'), step = dp.state.story ? dp.state.story.story.steps[dp.state.story.index] : null, credit = document.getElementById('credit');
+      return { shown: both.length, key: !key.hidden && key.getClientRects().length > 0, colored: dp.globe.uniforms.uFloor.value, 'the plates view': document.getElementById('plates').getAttribute('aria-pressed'),
+        told: step ? Boolean(step.floor) : null, 'credits the ages': credit.getClientRects().length ? /Sea-floor ages from/.test(credit.innerText) : null }; }"""
+    out = {}
+    for name, own in (('with the visitor’s own ages on', True), ('with them off, and the plates view off', False)):
+        ctx = browser.new_context(viewport={'width': 1280, 'height': 720}, device_scale_factor=1, reduced_motion='reduce')
+        page = ctx.new_page()
+        page.goto(base + '#t=90')
+        ready(page)
+        page.wait_for_timeout(600)
+        if own:
+            page.click('#plates')
+            page.wait_for_function("document.getElementById('plates').getAttribute('aria-busy') === null && !document.getElementById('plates-legend').hidden", timeout=20000)
+            page.click('#floor-age')
+            page.wait_for_function(KEY_SHOWN, timeout=20000)
             page.wait_for_timeout(700)
-        during.append(seen())
-    out['story'] = page.evaluate('window.driftingPlates.state.story.story.title')
-    out['steps'] = steps
-    out['steps with the plates view'] = sum(1 for s in during if s['the plates view'] == 'true')
-    out['steps with a switch, a key or the colors'] = sum(1 for s in during if s['shown'] or s['key'] or s['colored'])
-    page.click('#story-leave')
-    page.wait_for_timeout(900)
-    out['after'] = seen()
-    ctx.close()
-    shows = {'shown': 1, 'key': True, 'colored': 1, 'the plates view': 'true'}
-    out['passed'] = out['before'] == shows and out['steps with the plates view'] >= 1 and out['steps with a switch, a key or the colors'] == 0 and out['after'] == shows
+        seen = lambda: {k: v for k, v in page.evaluate(seen_js).items() if k not in ('told', 'credits the ages')}
+        run = {'before': seen()}
+        page.click('#story-offer')
+        page.wait_for_timeout(250)
+        page.click('.story-row >> nth=1')          # "How we know": its steps show the plates view, and two of them the ages
+        page.wait_for_timeout(1200)
+        steps = page.evaluate('window.driftingPlates.state.story.story.steps.length')
+        during = []
+        for i in range(steps):
+            if i:
+                page.click('#story-next')
+                page.wait_for_timeout(700)
+            if page.evaluate(seen_js)['told']:          # the picture of ages is fetched when the story starts, and may take a moment
+                page.wait_for_function(KEY_SHOWN, timeout=20000)
+                page.wait_for_timeout(500)
+            during.append(page.evaluate(seen_js))
+        run['story'] = page.evaluate('window.driftingPlates.state.story.story.title')
+        run['steps'] = steps
+        run['steps with the plates view'] = sum(1 for d in during if d['the plates view'] == 'true')
+        run['steps written to be told with the ages'] = [i + 1 for i, d in enumerate(during) if d['told']]
+        run['steps with the key and the colors'] = [i + 1 for i, d in enumerate(during) if d['key'] and d['colored'] == 1]
+        run['steps with either'] = [i + 1 for i, d in enumerate(during) if d['key'] or d['colored']]
+        run['steps that credit the ages’ source'] = [i + 1 for i, d in enumerate(during) if d['credits the ages']]
+        run['steps with a switch'] = sum(1 for d in during if d['shown'])
+        page.click('#story-leave')
+        page.wait_for_timeout(900)
+        run['after'] = seen()
+        ctx.close()
+        as_it_was = {'shown': 1, 'key': True, 'colored': 1, 'the plates view': 'true'} if own else {'shown': 0, 'key': False, 'colored': 0, 'the plates view': 'false'}
+        told = run['steps written to be told with the ages']
+        run['passed'] = (run['before'] == as_it_was and run['after'] == as_it_was and run['steps with a switch'] == 0 and len(told) >= 1
+                         and run['steps with the key and the colors'] == told and run['steps with either'] == told and run['steps that credit the ages’ source'] == told)
+        out[name] = run
+    out['passed'] = all(run['passed'] for run in out.values())
     return out
+
+
+# The age of the sea floor under a pin, said on its card while the ages are on the globe. What it should say is read
+# here from the same picture the page reads, by the same rule (site/src/floor-age.js).
+UNDER = [('sea floor in the south Atlantic', -12.38, -22.88, 'sea floor'), ('old floor in the west Pacific', 20, 155, 'sea floor'), ('the Red Sea’s young floor', 20, 38.5, 'sea floor'),
+         ('Reykjavik, on a ridge above the sea', 64.15, -21.94, 'crust'), ('San Antonio, on a continent', 29.424, -98.494, None), ('the Black Sea, with no measured age', 43, 34, None)]
+NOTE_CARD = """() => { const note = document.getElementById('readout-note'), key = document.getElementById('floor-key');
+  return { main: document.getElementById('readout-main').textContent, note: note.textContent, links: [...note.querySelectorAll('a')].map((a) => a.textContent),
+    ages: !key.hidden && key.getClientRects().length > 0, travel: document.getElementById('readout-travel').getClientRects().length > 0 }; }"""
+
+
+def sea_floor_under_a_pin(browser, base):
+    from PIL import Image
+    import json
+    meta = json.loads((SITE / 'public' / 'data' / 'v1' / 'floor-age.json').read_text(encoding='utf-8'))
+    picture = Image.open(SITE / 'public' / 'data' / 'v1' / meta['file']).convert('RGB')
+    wide, tall = picture.size
+
+    def measured(lat, lon):
+        x = min(wide - 1, int(((lon + 180) % 360) / 360 * wide))
+        y = min(tall - 1, max(0, int((90 - lat) / 180 * tall)))
+        red, green, _ = picture.getpixel((x, y))
+        return None if green < 128 else red * meta['age_step']
+
+    def line(my, noun):
+        if my is None:
+            return None
+        return f"The {noun} under it is {'less than 2' if my < 2 else 'about ' + str(int(my + 0.5))} million years old."
+
+    rows = []
+    for (w, h), touch in (((390, 844), True), ((1280, 720), False)):
+        ctx = browser.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1, has_touch=touch, is_mobile=touch, reduced_motion='reduce')
+        page = ctx.new_page()
+        switch = '#floor-age-small' if touch else '#floor-age'
+        places = []
+        for name, lat, lon, noun in UNDER:
+            page.goto('about:blank')
+            page.goto(base + f'#p={lat},{lon}&n=A%20spot')
+            ready(page)
+            page.wait_for_function("window.driftingPlates.state.pin && window.driftingPlates.state.pin.sea !== undefined", timeout=20000)
+            page.wait_for_timeout(700)
+            plain = page.evaluate(NOTE_CARD)
+            page.click('#plates')
+            page.wait_for_function("document.getElementById('plates').getAttribute('aria-busy') === null && !document.getElementById('plates-legend').hidden", timeout=20000)
+            page.wait_for_timeout(300)
+            plates = page.evaluate(NOTE_CARD)
+            page.click(switch)
+            page.wait_for_function(KEY_SHOWN, timeout=20000)
+            page.wait_for_timeout(500)
+            on = page.evaluate(NOTE_CARD)
+            page.click(switch)
+            page.wait_for_timeout(400)
+            off = page.evaluate(NOTE_CARD)
+            page.click(switch)
+            page.wait_for_timeout(300)
+            page.evaluate("window.driftingPlates.state.pin && document.getElementById('go-back').click()")
+            page.wait_for_timeout(1500)
+            past = page.evaluate("({ age: window.driftingPlates.state.age, note: document.getElementById('readout-note').textContent, main: document.getElementById('readout-main').textContent })")
+            my = measured(lat, lon)
+            want = line(my, noun) if noun else None
+            row = {'place': name, 'the picture has': None if my is None else round(my, 1), 'the card should say': want, 'before the ages': plain['note'], 'with the ages': on['note'], 'its links': on['links'], 'in the past': past}
+            checks = {
+                'without the ages the card is as it was': plates['note'] == plain['note'] and off['note'] == plain['note'],
+                'with them it says the age, first in the note': (on['note'].startswith(want) if want else on['note'] == plain['note'] and 'million years old' not in on['note']),
+                'and keeps the line on the place’s own record after it': want is None or plain['note'] == 'Move the timeline to see where it has been.' or on['note'] == f"{want} {plain['note']}",
+                'whose links are still links': on['links'] == plain['links'],
+                'the hint to move the timeline gives way to it': want is None or 'Move the timeline' not in on['note'],
+                'no speed beside it: the plates view has none': on['ages'] and not on['travel'],
+                # Reykjavik's ground begins today on this globe, so its card has no way into the past and time stays put
+                'in the past the card says nothing of it': ('million years old' not in past['note'] and 'million years old' not in past['main']) if past['age'] > 0.5 else name.startswith('Reykjavik'),
+            }
+            row['checks'] = checks
+            row['passed'] = all(checks.values())
+            places.append(row)
+        ctx.close()
+        rows.append({'screen': f'{w}x{h}', 'places': places, 'passed': all(r['passed'] for r in places)})
+    return rows
 
 
 def sea_floor_turned(browser, base):
@@ -1134,6 +1231,10 @@ def main():
                                 if i:
                                     page.click('#story-next')
                                     page.wait_for_timeout(700)
+                                # a step told with the sea floor's ages is measured with their key on the page: the picture of ages may take a moment to come
+                                if page.evaluate("Boolean(window.driftingPlates.state.story.story.steps[window.driftingPlates.state.story.index].floor) && !matchMedia('(min-width: 540px) and (max-height: 519px)').matches"):
+                                    page.wait_for_function(KEY_SHOWN, timeout=20000)
+                                    page.wait_for_timeout(200)
                                 m = page.evaluate(MEASURE)
                                 worst = {'tall': max(worst['tall'], m['tall']), 'wide': max(worst['wide'], m['wide']), 'globe': min(worst['globe'], m['globe']),
                                          'card_hidden': max(worst['card_hidden'], m['card_hidden'])}
@@ -1177,7 +1278,7 @@ def main():
             today = back_to_today(browser, base) if not only or '--today' in sys.argv[1:] else None
             moments = (own_moments(browser, base), own_moments_elsewhere(browser, base)) if not only or '--moments' in sys.argv[1:] else None
             story = (place_story(browser, base), place_story_elsewhere(browser, base)) if not only or '--story' in sys.argv[1:] else None
-            floor = (sea_floor_age(browser, base, log), sea_floor_colors(browser, base), sea_floor_turned(browser, base), sea_floor_in_a_story(browser, base)) if not only or '--floor' in sys.argv[1:] else None
+            floor = (sea_floor_age(browser, base, log), sea_floor_colors(browser, base), sea_floor_turned(browser, base), sea_floor_in_a_story(browser, base), sea_floor_under_a_pin(browser, base)) if not only or '--floor' in sys.argv[1:] else None
             ground = ground_begins(browser, base) if not only or '--ground' in sys.argv[1:] else None
             strips = strip_begins(browser, base) if not only or '--strip' in sys.argv[1:] else None
             sheet = sheet_of_moments(browser, base) if not only or '--sheet' in sys.argv[1:] else None
@@ -1215,14 +1316,19 @@ def main():
             if isinstance(check, dict):
                 print(f"  {name}: " + ('passed' if check['passed'] else f'MISSED: {check}'))
     if floor is not None:
-        result['sea_floor_age'] = {'screens': floor[0], 'colors': floor[1], 'a phone turned on its side': floor[2], 'in a story': floor[3]}
-        result['passed'] = result['passed'] and all(r['passed'] for r in floor[0]) and floor[1]['passed'] and floor[2]['passed'] and floor[3]['passed']
+        result['sea_floor_age'] = {'screens': floor[0], 'colors': floor[1], 'a phone turned on its side': floor[2], 'in a story': floor[3], 'under a pin': floor[4]}
+        result['passed'] = result['passed'] and all(r['passed'] for r in floor[0]) and floor[1]['passed'] and floor[2]['passed'] and floor[3]['passed'] and all(r['passed'] for r in floor[4])
         for r in floor[0]:
             print(f"sea-floor age on {r['screen']}: " + ((f"a button on the stage, {r['clear of the globe by']} px clear of the globe" if r['where'] == 'floor-age' else "a link at the end of the plates view's key")
                                                          + f", {r['tall']} px tall; pressing it brings the key and the colors, and the globe stays {r['globe with them']} px"
                                                          + (f"; the page is {r['page taller by']} px longer" if r['page taller by'] > 0 else '') if r['passed'] else f'MISSED: {r}'))
         print('a phone turned on its side with the ages on: ' + ('they are put away with the keys, and come back when it is upright again' if floor[2]['passed'] else f'MISSED: {floor[2]}'))
-        print('a story begun with the ages on: ' + (f"none of the {floor[3]['steps']} steps of “{floor[3]['story']}” has them, {floor[3]['steps with the plates view']} in the plates view, and they come back when it is left" if floor[3]['passed'] else f'MISSED: {floor[3]}'))
+        for name, run in ((k, v) for k, v in floor[3].items() if isinstance(v, dict)):
+            print(f'a story begun {name}: ' + (f"steps {run['steps with the key and the colors']} of the {run['steps']} of “{run['story']}” are told with the ages, as written, with no switch at any step, and the view is as it was when the story is left" if run['passed'] else f'MISSED: {run}'))
+        for r in floor[4]:
+            for place in r['places']:
+                print(f"  the age under a pin on {r['screen']}, {place['place']}: " + ((f"“{place['the card should say']}”" if place['the card should say'] else 'no age, and the card is as it was') if place['passed']
+                                                                                   else 'MISSED: ' + ', '.join(k for k, v in place['checks'].items() if not v) + f" {place}"))
         for r in floor[1]['spots'] + [floor[1]['an earlier time']]:
             print(f"  {r['spot']}{', ' + r['shown'] if 'shown' in r else ''}: " + (f"drawn in the color of {r['reads as']['age']} million years, for {r.get('age then', r['age today'])}" if r['passed'] else f'MISSED: {r}'))
         for r in floor[1]['no age']:
