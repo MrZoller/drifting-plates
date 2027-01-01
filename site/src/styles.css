@@ -468,7 +468,7 @@ dialog::backdrop { background: rgba(27, 29, 30, 0.45); }
 .moments { list-style: none; margin: 0; padding: 0; }
 .moments li + li { border-top: 1px solid var(--ink); }
 /* the stories follow the moments under a heading of their own: a heavier rule, the sheet's title face a size down, and a line that says what a story is */
-.moments .moments-part { border-top-width: 3px; padding: 18px 0 12px; scroll-margin-top: 66px; }
+.moments .moments-part { border-top-width: 3px; padding: 18px 0 12px; }
 .moments-part h3 { margin: 0; font-family: var(--display); font-size: 28px; font-weight: 800; letter-spacing: -0.6px; line-height: 1; }
 .moments-part p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.4; color: var(--ink-soft); }
 /* the way down to them is the list's first line, a link and not a row */

@@ -53,11 +53,13 @@ test('the sheet named for moments lists the moments first, then the stories unde
   // a pinned place's own story leads the stories, not the sheet
   assert.match(main, /storiesHead\.after\(ownItem\);/);
   assert.doesNotMatch(main, /momentList\.prepend\(/);
-  // the way down brings the heading up and hands the keyboard the first story, without scrolling again
+  // the way down brings the heading up under the sheet's name, however many lines that name takes, and hands the
+  // keyboard the first story without scrolling again
   assert.match(build, /textContent: 'Skip to the stories'/);
-  assert.match(build, /storiesHead\.scrollIntoView\(\{ block: 'start' \}\);\s+storiesHead\.nextElementSibling\.querySelector\('\.story-row'\)\.focus\(\{ preventScroll: true \}\);/);
+  assert.match(build, /const name = el\.moments\.querySelector\('\.sheet-head'\)\.getBoundingClientRect\(\);\s+el\.moments\.scrollTop \+= storiesHead\.getBoundingClientRect\(\)\.top \+ storiesHead\.clientTop - name\.bottom;/);
+  assert.match(build, /storiesHead\.nextElementSibling\.querySelector\('\.story-row'\)\.focus\(\{ preventScroll: true \}\);/);
   const css = read('src/styles.css');
-  assert.match(css, /\.moments \.moments-part \{ border-top-width: 3px;[^}]*scroll-margin-top: \d+px; \}/, 'a heavier rule sets the stories off, and the sheet\'s name never covers their heading');
+  assert.match(css, /\.moments \.moments-part \{ border-top-width: 3px;[^}]*\}/, 'a heavier rule sets the stories off');
   assert.match(css, /\.moments-skip \.link \{ min-height: 44px;/, 'big enough to press');
   // "Show me a story" opens the same sheet with the stories alone: no moments, no way down, no heading, and no rule over the first of them
   assert.match(main, /\$\('moments-title'\)\.textContent = storiesOnly \? 'Pick a story' : 'Jump to a moment';/);

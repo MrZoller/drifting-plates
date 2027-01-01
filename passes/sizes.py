@@ -612,7 +612,8 @@ def sheet_of_moments(browser, base):
             'a heavier rule sets the stories off': plain['rule over the heading'] == '3px',
             'the row where time is resting is still marked': plain['resting'] == 'Today',
             'the way down is big enough to press': bool(plain['way down']) and plain['way down']['says'] == 'Skip to the stories' and plain['way down']['tall'] >= 44,
-            'it brings the heading up under the sheet’s name, in full': bool(down['heading']) and down['heading']['title top'] >= down['head bottom'] and (down['at its end'] or down['heading']['top'] <= down['head bottom'] + 1),
+            # in full and with air over it, on a phone so narrow that the sheet's name takes two lines as well
+            'it brings the heading up under the sheet’s name, in full': bool(down['heading']) and down['heading']['title top'] >= down['head bottom'] + 12 and (down['at its end'] or down['heading']['top'] <= down['head bottom'] + 1),
             'and hands the keyboard the first story': down['focus'] == story_names[0],
             'a moment’s row still jumps there': jumped['open'] is False and jumped['target'] > 0,
             'a pinned place’s own story is first among the stories': pinned['kinds'] == plain['kinds'][:1 + moments] + ['heading'] + ['story'] * (len(story_names) + 1)

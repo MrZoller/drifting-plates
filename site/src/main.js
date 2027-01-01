@@ -2064,9 +2064,11 @@ function bindUi() {
     item.append(row);
     el.momentList.append(item);
   }
-  // The way down brings the heading up under the sheet's name, and hands the keyboard the first story.
+  // The way down brings the heading up under the sheet's name, its rule tucked behind that name, and hands the
+  // keyboard the first story. It measures the name: on a narrow phone it takes two lines.
   skip.addEventListener('click', () => {
-    storiesHead.scrollIntoView({ block: 'start' });
+    const name = el.moments.querySelector('.sheet-head').getBoundingClientRect();
+    el.moments.scrollTop += storiesHead.getBoundingClientRect().top + storiesHead.clientTop - name.bottom;
     storiesHead.nextElementSibling.querySelector('.story-row').focus({ preventScroll: true });
   });
   // storiesOnly: the sheet as a short list to pick a story from, without the moments or the heading, since its name says what it lists.
