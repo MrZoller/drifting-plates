@@ -7,22 +7,22 @@
      "picking": true,
      "age": 0
     },
-    "place": "Santiago, Santiago Metropolitan, Chile",
+    "place": "Bangui, Central African Republic",
     "fit_to_draw": true,
     "no_run": {
      "ages": 1,
      "ran": false
     },
     "age_after": 0,
-    "turned_by": 21.3,
+    "turned_by": 110.4,
     "off_facing": {
-     "lon": 0.01,
-     "lat": 0.02
+     "lon": 0.02,
+     "lat": 0.0
     },
-    "status": "Picked for you: Santiago, Santiago Metropolitan, Chile. Today, Quaternary. Santiago today, about 33\u00b0 south of the equator.",
+    "status": "Picked for you: Bangui, Central African Republic. Today, Quaternary. Bangui today, about 4\u00b0 north of the equator.",
     "focus": "card",
-    "address": "#p=-33.457,-70.648&c=2901&n=Santiago&v=-71,-28",
-    "address_opens_on": "Santiago",
+    "address": "#p=4.361,18.555&c=77017&n=Bangui&v=19,4",
+    "address_opens_on": "Bangui",
     "passed": true
    },
    "computer": {
@@ -30,49 +30,49 @@
      "picking": true,
      "age": 0
     },
-    "place": "Harbin, Heilongjiang, China",
+    "place": "Kampala, Central Region, Uganda",
     "fit_to_draw": true,
     "no_run": {
      "ages": 1,
      "ran": false
     },
     "age_after": 0,
-    "turned_by": 140.3,
+    "turned_by": 124.3,
     "off_facing": {
-     "lon": 0.02,
+     "lon": 0.01,
      "lat": 0.0
     },
-    "status": "Picked for you: Harbin, Heilongjiang, China. Today, Quaternary. Harbin today, about 46\u00b0 north of the equator.",
+    "status": "Picked for you: Kampala, Central Region, Uganda. Today, Quaternary. Kampala today, on the equator.",
     "focus": "card",
-    "address": "#p=45.750,126.650&c=453&n=Harbin&v=127,39",
-    "address_opens_on": "Harbin",
+    "address": "#p=0.316,32.582&c=712&n=Kampala&v=33,0",
+    "address_opens_on": "Kampala",
     "passed": true
    },
    "passed": true
   },
   "pressed again and again": {
    "places": [
-    "Sanaa, Amanat Alasimah, Yemen",
-    "Turin, Piedmont, Italy",
-    "Conakry, Guinea",
-    "Johannesburg, Gauteng, South Africa",
-    "Ciudad Bol\u00edvar, Bol\u00edvar, Venezuela",
-    "Budapest, Hungary",
-    "Novosibirsk, Novosibirsk Oblast, Russia",
-    "Guayaquil, Guayas, Ecuador",
-    "Nampula, Mozambique",
-    "Serang, Banten, Indonesia",
-    "Kinshasa, Democratic Republic of the Congo",
-    "Lima, Lima Province, Peru",
-    "Beira, Sofala, Mozambique",
-    "Chengdu, Sichuan, China"
+    "Naha, Okinawa, Japan",
+    "Raleigh, North Carolina, United States",
+    "Hong Kong, Hong Kong",
+    "Honolulu, Hawaii, United States",
+    "Hyderabad, Telangana, India",
+    "Namangan, Uzbekistan",
+    "Cairo, Egypt",
+    "Durban, KwaZulu-Natal, South Africa",
+    "San Pedro Sula, Cort\u00e9s Department, Honduras",
+    "Callao, Peru",
+    "Bogot\u00e1, Bogota D.C., Colombia",
+    "Tianjin, China",
+    "Colombo, Western Province, Sri Lanka",
+    "Guatemala City, Guatemala"
    ],
    "different_places": 14,
    "presses": 14,
    "same_part_of_the_world_in_a_row": 0,
    "same_plate_in_a_row": 0,
-   "parts_of_the_world": 10,
-   "plates": 11,
+   "parts_of_the_world": 12,
+   "plates": 13,
    "kept_in_the_browser": {
     "local": 0,
     "session": 0,
@@ -82,7 +82,7 @@
   },
   "at another time": {
    "300 million years ago": {
-    "place": "New York City, New York, United States",
+    "place": "Bissau, Guinea-Bissau",
     "fit_to_draw": true,
     "age_before": 300,
     "age_after": 300,
@@ -90,8 +90,8 @@
      "ages": 1,
      "ran": false
     },
-    "says": "300 million years ago, New York City sat about 4\u00b0 south of the equator, in the tropics. It was dry land.",
-    "status": "Picked for you: New York City, New York, United States. 300 million years ago, Carboniferous. 300 million years ago, New York City sat about 4\u00b0 south of the equator, in the tropics.",
+    "says": "300 million years ago, Bissau sat about 14\u00b0 south of the equator, in the tropics. It was dry land.",
+    "status": "Picked for you: Bissau, Guinea-Bissau. 300 million years ago, Carboniferous. 300 million years ago, Bissau sat about 14\u00b0 south of the equator, in the tropics.",
     "off_facing": {
      "lon": 0.02,
      "lat": 0.01
@@ -99,7 +99,7 @@
     "passed": true
    },
    "100 million years ahead, in a scenario": {
-    "place": "Davao, Davao Region, Philippines",
+    "place": "Beira, Sofala, Mozambique",
     "fit_to_draw": true,
     "age_before": -100,
     "age_after": -100,
@@ -107,14 +107,14 @@
      "ages": 1,
      "ran": false
     },
-    "says": "100 million years ahead, in the Aurica scenario, Davao would sit about 8\u00b0 south of the equator, in the tropics.",
-    "status": "Picked for you: Davao, Davao Region, Philippines. 100 million years ahead, in the Aurica scenario. 100 million years ahead, in the Aurica scenario, Davao would sit about 8\u00b0 south of the equator, in the tropics.",
+    "says": "100 million years ahead, in the Aurica scenario, Beira would sit about 35\u00b0 south of the equator.",
+    "status": "Picked for you: Beira, Sofala, Mozambique. 100 million years ahead, in the Aurica scenario. 100 million years ahead, in the Aurica scenario, Beira would sit about 35\u00b0 south of the equator.",
     "passed": true
    },
    "passed": true
   },
   "where the device asks for less motion": {
-   "place": "New York City, New York, United States",
+   "place": "Tyumen, Tyumen Oblast, Russia",
    "off_facing_a_quarter_second_on": {
     "lon": 0.0,
     "lat": 0.0
@@ -131,7 +131,7 @@
     "locate"
    ],
    "tab_from_the_heading_reaches": "pick-one",
-   "enter_pins": "Bogot\u00e1",
+   "enter_pins": "Taipei",
    "focus_after": "card",
    "passed": true
   },
