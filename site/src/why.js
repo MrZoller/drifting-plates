@@ -97,8 +97,8 @@ const TRENCH = `<svg class="section" viewBox="0 0 280 176" role="img" aria-label
   <path class="surface" d="M0 34H156"/>
   <path class="line" d="M0.75 70V170M279.25 30V170"/>
   <path class="base" d="M0 170H280"/>
-  <path class="wet" d="M188 150L189.6 143M201 161L201.4 150"/>
-  <path class="wet-head" d="M190.6 137.6l-3.6 5 5.6 1.2ZM201.6 144.4l-3 5.8h5.6Z"/>
+  <path class="wet" d="M190 152L191.4 145"/>
+  <path class="wet-head" d="M192.4 139.6l-3.6 5 5.6 1.2Z"/>
   <path class="line" d="M38 94H66M120 113L151 145M119.5 28V72"/>
   <path class="head" d="M72 94l-8-4v8ZM155.2 149.3l-2.7-8.5-5.7 5.6ZM119.5 77l-3.4-6.5h6.8Z"/>
   <text x="119.5" y="23" text-anchor="middle">Trench</text>

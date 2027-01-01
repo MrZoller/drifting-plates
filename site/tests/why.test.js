@@ -177,4 +177,6 @@ test('the device pass opened every card on five screens, and the access pass aud
     for (const card of Object.values(row.cards)) assert.ok(card['label px'] >= 10, `${row.screen}: a label can be read`);
   }
   assert.match(read('../passes/access.py'), /\('a why card', '#t=90', why\),/);
+  // and the page on how the site was made says where a card's sentences come from
+  assert.match(read('methods.html'), /names the page it rests on, and a why card lists the pages its sentences rest on\./);
 });
