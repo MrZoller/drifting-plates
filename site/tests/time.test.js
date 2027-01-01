@@ -139,3 +139,17 @@ test('the run back, the card\'s button and the card\'s words all stop at that on
   assert.doesNotMatch(main, /Math\.floor\([^)]*until/, 'no second way of rounding the ground\'s age');
   assert.match(fs.readFileSync(new URL('../src/readout.js', import.meta.url), 'utf8'), /if \(pin\.until < SPAN && age >= oldestRest\(pin\.until\)\) note \+= ` \$\{BEGINS\}`;/);
 });
+
+test('the device pass pressed the card\'s button on young ground, with motion and without, and keeps the record', () => {
+  const record = JSON.parse(fs.readFileSync(new URL('../../passes/results/sizes.json', import.meta.url), 'utf8')).where_the_ground_begins;
+  assert.ok(record.length >= 6 && record.every((r) => r.passed));
+  assert.deepEqual([...new Set(record.map((r) => r.motion))].sort(), ['allowed', 'as the device asks: less']);
+  for (const r of record) {
+    assert.equal(r['the run stopped at'], oldestRest(r['its ground formed']), `${r.place}: the run stops at the oldest age its ground has`);
+    assert.ok(r['the card says there'].endsWith(BEGINS), `${r.place}: the card says that this is where it begins`);
+    assert.equal(r['the button there'], null, `${r.place}: and the button to go further is gone`);
+    assert.equal(r['one step older'], 'This ground did not exist yet.');
+  }
+  // the case that once left the button standing: an age with a fraction above a half, which rests a whole number below it
+  assert.ok(record.some((r) => r['its ground formed'] % 1 > 0.5 && r['the run stopped at'] === Math.floor(r['its ground formed'])));
+});
