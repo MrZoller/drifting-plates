@@ -1171,7 +1171,7 @@
   "elsewhere": {
    "a run where motion is allowed": {
     "ages": 16,
-    "ms": 2532,
+    "ms": 2621,
     "age": 445,
     "passed": true
    },
@@ -1993,8 +1993,8 @@
   ],
   "elsewhere": {
    "a run where motion is allowed": {
-    "ages": 39,
-    "ms": 3456,
+    "ages": 38,
+    "ms": 3877,
     "age": 1000,
     "passed": true
    },
@@ -2976,6 +2976,16 @@
      "the key": null
     }
    },
+   "Honolulu on a 360 by 640 phone": {
+    "in the past": {
+     "the strip": true,
+     "the mark": true
+    },
+    "ahead of today": {
+     "the strip": false,
+     "the mark": false
+    }
+   },
    "checks": {
     "young ground: the strip starts later than the oldest map": true,
     "the younger ground starts nearer today": true,
@@ -2985,7 +2995,8 @@
     "ground as old as the timeline has no mark": true,
     "ground that formed today has no strip, key or mark": true,
     "the key names the hatching when there is some": true,
-    "the page fits": true
+    "the page fits": true,
+    "where a short phone puts the strip away, the mark goes with it": true
    },
    "passed": true
   },
