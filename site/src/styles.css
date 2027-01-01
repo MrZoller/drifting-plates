@@ -493,6 +493,39 @@ dialog::backdrop { background: rgba(27, 29, 30, 0.45); }
   background: var(--pin); border: 1.5px solid var(--ink); border-radius: 50%; box-sizing: border-box;
 }
 
+/* Why cards: a cross-section, then three short answers. The drawing is the card's one bold thing; the words around it stay plain.
+   On a wide screen the drawing stands beside the words, so it stays in sight while they are read. */
+#why h2 { display: flex; align-items: center; gap: 10px; }
+#why h2 .sign { width: 39px; height: 15px; }
+.why { display: flex; flex-direction: column; gap: 12px; }
+.why-figure { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+.why-words { display: flex; flex-direction: column; gap: 10px; }
+.section { display: block; width: 100%; max-width: 430px; height: auto; overflow: visible; }
+.section text { font-family: var(--text); font-size: 12px; font-weight: 500; fill: var(--ink-soft); }
+.section .water { fill: var(--shallow); opacity: 0.42; }
+.section .surface { fill: none; stroke: var(--deep); stroke-width: 1; }
+.section .mantle { fill: #f3e3cb; }
+.section .plate { fill: #d6cfbf; }
+.section .melting { fill: var(--pin); opacity: 0.2; }
+.section .melt { fill: var(--pin); }
+.section .line { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.section .line.thin { stroke-width: 0.75; }
+.section .base { fill: none; stroke: var(--ink); stroke-width: 3; }
+.section .head { fill: var(--ink); }
+.why-scale { font-size: 12.5px; color: var(--ink-soft); }
+.why-answer { display: flex; flex-direction: column; gap: 3px; }
+.why-answer + .why-answer { border-top: 1px solid var(--ink); padding-top: 10px; }
+.why-answer h3 { margin: 0; }
+.why-see { min-height: 0; font-size: 14.5px; }
+.why-from { font-size: 12.5px; color: var(--ink-soft); }
+@media (min-width: 800px) {
+  #why { width: min(800px, calc(100vw - 24px)); }
+  .why { flex-direction: row; align-items: flex-start; gap: 24px; }
+  .why-figure { flex: 0 0 340px; position: sticky; top: 0; }
+  .why-words { flex: 1 1 0; min-width: 0; }
+}
+/* a key's word that opens the card for what it names: as tall as the key's other words, so it adds nothing to its row */
+.legend .key-why { display: inline-flex; align-items: center; gap: 6px; min-height: 0; min-width: 0; padding: 8px 0 0; margin-top: -8px; line-height: 16px; font-weight: 500; }
 .futures { display: flex; flex-direction: column; gap: 14px; }
 .futures-intro { display: flex; flex-direction: column; gap: 8px; }
 /* the four at a glance, by what tells them apart: which ocean closes */

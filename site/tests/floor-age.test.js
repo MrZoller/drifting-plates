@@ -163,7 +163,7 @@ test('the ages are fetched when first switched on, never on a first visit, and a
   assert.equal(main.split('loadFloorAge()').length - 1, 3, 'defined, and called from two places: a press on a switch, and a story with a step told with the ages');
   const show = main.slice(main.indexOf('async function showFloorAge()'));
   assert.match(show.slice(0, show.indexOf('\n}\n')), /await loadFloorAge\(\);[^]*state\.floorAge = false;\s+toast\('The sea-floor ages did not load\. Check the connection and try again\.'\);/);
-  assert.equal(main.split('showFloorAge()').length - 1, 2, 'defined, and called only when a visitor presses a switch');
+  assert.equal(main.split('showFloorAge()').length - 1, 3, 'defined, and called only when a visitor asks: by a switch, or by a why card’s link to see the ages');
   // nothing about it is kept: not in the browser, and not in the address
   for (const file of ['src/link.js', 'src/share.js']) assert.doesNotMatch(read(file), /floor/i, `${file} carries nothing of it`);
 });

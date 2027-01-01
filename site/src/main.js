@@ -30,6 +30,7 @@ import { Places, placeLabel } from './places.js';
 import { drawPlace, placeId } from './draw-place.js';
 import { NONE, SEA_WORDS, Sea, readingAt, seaStory, stripOf } from './sea.js';
 import { agesReader } from './floor-age.js';
+import { buildWhy, whyNamed } from './why.js';
 import { crustToday, makePin, pinPosition } from './pin.js';
 import { decodeLink, encodeLink, shareAddress } from './link.js';
 import { MOMENTS, momentAt } from './moments.js';
@@ -2138,6 +2139,34 @@ function bindUi() {
   el.savePostcard.addEventListener('click', savePostcard);
   $('open-sources').addEventListener('click', () => el.sources.showModal());
   $('close-sources').addEventListener('click', () => el.sources.close());
+
+  // Why cards: each opens from the thing it explains. A card's last answer can point at evidence the globe
+  // itself can show; where the page cannot show it now, the card goes without that link.
+  const why = $('why');
+  const seeEvidence = (layer) => {
+    why.close();
+    if (layer !== 'floor-age') return;
+    state.floorAge = true;
+    if (state.plates) showFloorAge();
+    else {
+      state.plates = true;
+      showPlatesView().then(showFloorAge);
+    }
+  };
+  for (const link of document.querySelectorAll('[data-why]')) {
+    link.addEventListener('click', () => {
+      const card = whyNamed(link.dataset.why);
+      if (!card) return;
+      $('why-title').innerHTML = card.sign ?? '';          // the card's own sign, written in why.js
+      $('why-title').append(card.title);
+      const can = !state.story && state.age >= 0 && !NO_KEYS.matches && !(state.floorAge && floor.shown);
+      buildWhy($('why-body'), card, { see: can ? seeEvidence : null });
+      why.showModal();
+      why.scrollTop = 0;
+    });
+  }
+  $('close-why').addEventListener('click', () => why.close());
+  why.addEventListener('click', (e) => { if (e.target === why) why.close(); });
   el.sources.addEventListener('click', (e) => { if (e.target === el.sources) el.sources.close(); });
   // Motion, where the device asks for less of it: off until the visitor turns it on, for this visit.
   el.motion.addEventListener('click', () => lessMotion.choose(lessMotion.still));
