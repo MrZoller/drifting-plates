@@ -1002,3 +1002,43 @@ With a place pinned, a strip under the timeline shows its record of land, sea an
 
 - **A place with every kind of reading and some hatching**, on a narrow phone. Its key would have six entries, which may take a second row there. The places the passes pin have at most four.
 - **A geoscientist's reading**, and **real devices**.
+
+## Moments first in the sheet the time opens
+
+31 December 2026. Chris, looking at the sheet on his phone: it is named "Jump to a moment", its first section is stories, and nothing tells a story from a moment.
+
+### What was there
+
+Pressing the time opens a sheet, "Jump to a moment". It listed the stories first, seven of them, or eight with a place pinned, and then the ten named moments. A heavier rule between the two was all that set them apart. On a phone the sheet opened on a screen of stories, under a name that promised moments, and the first moment was a scroll away.
+
+The order dates from when there were two stories. Each story written since joined them there.
+
+### What a visitor gets
+
+- **The moments come first**, from just ahead of today back into the past, as before.
+- **The stories follow under a heading of their own.** A heavier rule, then "Stories", set as the sheet's own name is, then one line: "A story takes you through several moments, one step at a time." A pinned place's own story is still the first of them.
+- **A link at the top of the list, "Skip to the stories".** It brings that heading up under the sheet's name and hands the keyboard the first story.
+- **"Show me a story" is as it was.** It opens the same sheet with the stories alone, under the name "Pick a story", with no moments, no link and no heading.
+
+### Decided on the way
+
+- **The sheet lists first what its name promises.** The other way round, a new name for the sheet, would have had to cover both kinds, and the time that opens it is a moment.
+- **A heading with a sentence, not a label.** What a visitor lacked was what a story is. The line says it in terms of the rows above: a story is several moments, taken in steps.
+- **The link is there because the stories moved down.** With a place pinned, the card's own link starts that place's story, and this sheet is the only way to the seven written ones. They now sit below ten moments, out of sight when the sheet opens, and one line at the top says they are there. It was not part of what Chris asked for; it was put to him with the preview, and he said it looks good.
+- **The sheet's name stays put while the list scrolls.** It reads "Jump to a moment" above the stories too. A name that changed as the list moved would be one more thing to notice, and the heading under it says where the reader is.
+
+### What was checked
+
+- **Tests.** 264 in all. One is new, in `site/tests/moments.test.js`: the order the list is filled in, the heading's words, a pinned place's story leading the stories and not the sheet, what the link does, what "Show me a story" hides, and the record below.
+- **The device pass, a new check**, on a 390 by 844 phone, a 320 by 568 phone and a 1280 by 720 computer. Opened from the time, the sheet lists the link, ten moments, the heading and seven stories, in that order, with the row for today marked. The link is 44 px tall. Pressing it puts the heading straight under the sheet's name, in full and with air over it, with the keyboard on the first story. A moment's row still jumps there and closes the sheet. With Lagos pinned, "Lagos through time" is the first story. From "Show me a story" the sheet is named "Pick a story" and holds seven stories and nothing else. The sheet is never wider than its screen.
+- **Found by eye.** On a 320 px phone the sheet's name takes two lines, and the link, which scrolled by a fixed amount, left "Stories" 6 px under it. The link now measures the name and puts the heading about 18 px clear of it on both phones, and the new check asks for that air. On the computer the list ends before the heading can come that far up, and it sits 32 px clear.
+- **All eight passes**, and all passed. They were run on the build before the link learned to measure. The device pass was then run again in full on the finished build; the other seven stand as run before that one change, which touches nothing but what the link does when pressed.
+- **The device pass in all.** 826 views on 38 screens, and all fit. Its record of those views is the same as before on every screen: the sheet lies over the page and moves nothing under it.
+- **Access**: 35 views audited, the sheet among them, none with violations. **Speed**: the first visit is 2.19 MB against a budget of 2.5.
+- **By eye**, on a phone size and a computer size: the sheet opened from the time, with and without a place pinned, after the link, and opened from "Show me a story".
+- **On the preview Cloudflare builds for the branch**, on the same two sizes: the same rows in the same order, and no errors on the page. Chris was sent that preview and pictures of it, and said it looks good.
+
+### What was not
+
+- **A screen reader's reading of the list.** The heading is a real heading inside the list, which the audit accepts; how each reader announces it was not heard.
+- **Real devices.**
