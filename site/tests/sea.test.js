@@ -177,3 +177,25 @@ test('the page draws that strip, marks where the ground begins, and its key says
   // the tag under the pointer says why a place has no reading before its ground formed
   assert.match(main, /el\.tagSea\.textContent = at > state\.pin\.until \? `\$\{state\.pin\.name\}: its ground did not exist yet`/);
 });
+
+test('the device pass keeps the record of where five places\' strips begin, on a phone and a computer', () => {
+  const record = JSON.parse(fs.readFileSync(path.join(here, '..', '..', 'passes', 'results', 'sizes.json'), 'utf8')).where_the_strip_begins;
+  assert.deepEqual(record.map((r) => r.screen), ['390x844', '1280x720']);
+  for (const r of record) {
+    assert.ok(r.passed && Object.values(r.checks).every(Boolean), r.screen);
+    const p = r.places;
+    const floor = p['sea floor in the south Atlantic'];
+    // the younger the ground, the nearer today its strip starts; ground as old as the maps or older starts at the oldest map
+    assert.ok(floor['the strip'].left > p.Honolulu['the strip'].left && p.Honolulu['the strip'].left > p.Lagos['the strip'].left, r.screen);
+    assert.ok(Math.abs(p['San Antonio']['the strip'].left - p.Lagos['the strip'].left) <= 0.5, r.screen);
+    assert.ok(Math.abs(floor['the mark'].right - floor['the strip'].left) <= 1.5, `${r.screen}: the mark ends where the strip starts`);
+    assert.equal(p.Lagos['the mark'], null, 'ground as old as the timeline has no beginning to mark');
+    assert.deepEqual([p.Reykjavik['the strip'], p.Reykjavik['the key'], p.Reykjavik['the mark']], [null, null, null], 'ground that formed today has no strip');
+    assert.ok(floor['the key'].includes('No record') && !p['San Antonio']['the key'].includes('No record'), `${r.screen}: the key names the hatching only where there is some`);
+  }
+  const [phone, computer] = record;
+  assert.equal(computer['the tag under the pointer']['before its ground formed'], 'A spot: its ground did not exist yet');
+  // San Antonio's ground is older than the maps: a mark of its own where there is room, and none on a phone
+  assert.equal(computer.places['San Antonio']['a stroke of its own'], true);
+  assert.equal(phone.places['San Antonio']['the mark'], null);
+});
