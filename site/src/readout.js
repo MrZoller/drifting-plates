@@ -3,7 +3,7 @@
 // Only latitude is given as a number. In this reference frame east-west position before the
 // oldest surviving sea floor is inferred, so the site does not print a longitude for the past.
 
-import { ageWords } from './time.js';
+import { SPAN, ageWords, oldestRest } from './time.js';
 import { seaThen } from './sea.js';
 
 const round = (lat) => Math.round(Math.abs(lat));
@@ -51,8 +51,15 @@ export function readout(pin, age, latThen, sea = null) {
   let note = moved(latThen, pin.lat);
   const sure = howSure(age);
   if (sure) note += ` ${sure}`;
+  // At the oldest moment the ground has, say so. A run back through time stops here, and without this
+  // nothing on the page says why: the card reads like any other moment.
+  if (pin.until < SPAN && age >= oldestRest(pin.until)) note += ` ${BEGINS}`;
   return { main, note };
 }
+
+// Said of a place at the oldest moment its ground has. "On this globe": the plate model decides when a
+// piece of crust begins, and other sources can date it otherwise.
+export const BEGINS = 'On this globe its crust had just formed: this is as far back as it goes.';
 
 // How fast the place was moving and how far it has traveled, or null where the site gives no number.
 // said: what travel.js worked out for this pin at this age. Both are measured against the mantle, and

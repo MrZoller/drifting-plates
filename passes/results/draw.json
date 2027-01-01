@@ -7,22 +7,22 @@
      "picking": true,
      "age": 0
     },
-    "place": "Dili, Dili Municipality, Timor Leste",
+    "place": "Agartala, Tripura, India",
     "fit_to_draw": true,
     "no_run": {
      "ages": 1,
      "ran": false
     },
     "age_after": 0,
-    "turned_by": 142.7,
+    "turned_by": 176.4,
     "off_facing": {
      "lon": 0.02,
      "lat": 0.0
     },
-    "status": "Picked for you: Dili, Dili Municipality, Timor Leste. Today, Quaternary. Dili today, about 9\u00b0 south of the equator.",
+    "status": "Picked for you: Agartala, Tripura, India. Today, Quaternary. Agartala today, about 24\u00b0 north of the equator.",
     "focus": "card",
-    "address": "#p=-8.559,125.574&c=684&n=Dili&v=126,-7",
-    "address_opens_on": "Dili",
+    "address": "#p=23.836,91.279&c=5011&n=Agartala&v=91,20",
+    "address_opens_on": "Agartala",
     "passed": true
    },
    "computer": {
@@ -30,49 +30,49 @@
      "picking": true,
      "age": 0
     },
-    "place": "Maracaibo, Zulia, Venezuela",
+    "place": "Zhengzhou, Henan, China",
     "fit_to_draw": true,
     "no_run": {
      "ages": 1,
      "ran": false
     },
     "age_after": 0,
-    "turned_by": 19.7,
+    "turned_by": 154.0,
     "off_facing": {
-     "lon": 0.01,
-     "lat": 0.01
+     "lon": 0.02,
+     "lat": 0.0
     },
-    "status": "Picked for you: Maracaibo, Zulia, Venezuela. Today, Quaternary. Maracaibo today, about 11\u00b0 north of the equator.",
+    "status": "Picked for you: Zhengzhou, Henan, China. Today, Quaternary. Zhengzhou today, about 35\u00b0 north of the equator.",
     "focus": "card",
-    "address": "#p=10.642,-71.611&c=225&n=Maracaibo&v=-72,9",
-    "address_opens_on": "Maracaibo",
+    "address": "#p=34.758,113.649&c=601&n=Zhengzhou&v=114,30",
+    "address_opens_on": "Zhengzhou",
     "passed": true
    },
    "passed": true
   },
   "pressed again and again": {
    "places": [
-    "Kumamoto, Japan",
-    "El Obeid, North Kordofan, Sudan",
-    "Denver, Colorado, United States",
-    "Arequipa, Peru",
-    "Taiz, Ta\u2018izz, Yemen",
-    "Saratov, Saratov Oblast, Russia",
-    "Lagos, Nigeria",
-    "Bandung, West Java, Indonesia",
-    "S\u00e3o Paulo, Brazil",
-    "Reykjav\u00edk, Capital Region, Iceland",
-    "Paramaribo, Paramaribo District, Suriname",
-    "Ankara, Turkey",
-    "Ahmedabad, Gujarat, India",
-    "Guayaquil, Guayas, Ecuador"
+    "Hanoi, Vietnam",
+    "Dnipro, Dnipropetrovsk, Ukraine",
+    "Shenyang, Liaoning, China",
+    "Algiers, Algeria",
+    "Suez, Egypt",
+    "Tbilisi, Georgia",
+    "Paris, \u00cele-de-France, France",
+    "Pavlodar, Pavlodar Region, Kazakhstan",
+    "Rio de Janeiro, Brazil",
+    "Kaohsiung, Takao, Taiwan",
+    "Praia, Cabo Verde",
+    "Taipei, Taiwan",
+    "New York City, New York, United States",
+    "Denver, Colorado, United States"
    ],
    "different_places": 14,
    "presses": 14,
    "same_part_of_the_world_in_a_row": 0,
    "same_plate_in_a_row": 0,
    "parts_of_the_world": 11,
-   "plates": 11,
+   "plates": 13,
    "kept_in_the_browser": {
     "local": 0,
     "session": 0,
@@ -82,7 +82,7 @@
   },
   "at another time": {
    "300 million years ago": {
-    "place": "Sacramento, California, United States",
+    "place": "Hangzhou, Zhejiang, China",
     "fit_to_draw": true,
     "age_before": 300,
     "age_after": 300,
@@ -90,8 +90,8 @@
      "ages": 1,
      "ran": false
     },
-    "says": "300 million years ago, Sacramento sat about 16\u00b0 north of the equator, in the tropics.",
-    "status": "Picked for you: Sacramento, California, United States. 300 million years ago, Carboniferous. 300 million years ago, Sacramento sat about 16\u00b0 north of the equator, in the tropics.",
+    "says": "300 million years ago, Hangzhou sat about 15\u00b0 north of the equator, in the tropics. It was near the shoreline.",
+    "status": "Picked for you: Hangzhou, Zhejiang, China. 300 million years ago, Carboniferous. 300 million years ago, Hangzhou sat about 15\u00b0 north of the equator, in the tropics.",
     "off_facing": {
      "lon": 0.02,
      "lat": 0.0
@@ -99,7 +99,7 @@
     "passed": true
    },
    "100 million years ahead, in a scenario": {
-    "place": "Kinshasa, Democratic Republic of the Congo",
+    "place": "Tamale, Northern, Ghana",
     "fit_to_draw": true,
     "age_before": -100,
     "age_after": -100,
@@ -107,14 +107,14 @@
      "ages": 1,
      "ran": false
     },
-    "says": "100 million years ahead, in the Aurica scenario, Kinshasa would sit about 19\u00b0 south of the equator, in the tropics.",
-    "status": "Picked for you: Kinshasa, Democratic Republic of the Congo. 100 million years ahead, in the Aurica scenario. 100 million years ahead, in the Aurica scenario, Kinshasa would sit about 19\u00b0 south of the equator, in the tropics.",
+    "says": "100 million years ahead, in the Aurica scenario, Tamale would sit about 4\u00b0 south of the equator, in the tropics.",
+    "status": "Picked for you: Tamale, Northern, Ghana. 100 million years ahead, in the Aurica scenario. 100 million years ahead, in the Aurica scenario, Tamale would sit about 4\u00b0 south of the equator, in the tropics.",
     "passed": true
    },
    "passed": true
   },
   "where the device asks for less motion": {
-   "place": "Jakarta, Indonesia",
+   "place": "London, England, United Kingdom",
    "off_facing_a_quarter_second_on": {
     "lon": 0.0,
     "lat": 0.0
@@ -131,7 +131,7 @@
     "locate"
    ],
    "tab_from_the_heading_reaches": "pick-one",
-   "enter_pins": "Sacramento",
+   "enter_pins": "Sofia",
    "focus_after": "card",
    "passed": true
   },

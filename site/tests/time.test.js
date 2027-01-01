@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PERIODS, SPAN, ageToX, xToAge, periodAt, periodAtX, periodSpan, letteringOn, contrast, ageWords, snapAge, certaintyAt } from '../src/time.js';
-import { readout, coordinateName } from '../src/readout.js';
+import fs from 'node:fs';
+import { PERIODS, SPAN, ageToX, xToAge, periodAt, periodAtX, periodSpan, letteringOn, contrast, ageWords, snapAge, certaintyAt, oldestRest } from '../src/time.js';
+import { BEGINS, readout, coordinateName } from '../src/readout.js';
 
 test('periods tile the whole span with no gaps', () => {
   assert.equal(PERIODS[0].base, SPAN);
@@ -84,4 +85,71 @@ test('readout sentences come from fixed templates', () => {
   const spot = { name: 'Near Lima', subject: 'this spot near Lima', lat: -12, until: 1000, since: 0 };
   assert.equal(readout(spot, 0, -12).main, 'This spot near Lima today, about 12° south of the equator.');
   assert.equal(readout(spot, 90, -20).main, '90 million years ago, this spot near Lima sat about 20° south of the equator, in the tropics.');
+});
+
+// ---- where a pinned place's ground begins
+
+test('the oldest age time can rest at, for ground of a given age, is one the timeline can show', () => {
+  // whole millions of years from ten on, tenths under ten: the ages snapAge rests on
+  assert.equal(oldestRest(47.9), 47);
+  assert.equal(oldestRest(10.9), 10);
+  assert.equal(oldestRest(83), 83);
+  assert.equal(oldestRest(20.100000381469727), 20, 'as the mesh stores 20.1');
+  assert.equal(oldestRest(8.37), 8.3);
+  assert.equal(oldestRest(9.97), 9.9);
+  assert.equal(oldestRest(5), 5);
+  assert.equal(oldestRest(0.4), 0.4);
+  assert.equal(oldestRest(0), 0);
+  assert.equal(oldestRest(1500), SPAN, 'never past the timeline\'s own end');
+  for (const until of [0.4, 3.3, 8.37, 9.97, 10.9, 47.9, 67.7, 83, 120.6, 400]) {
+    const rest = oldestRest(until);
+    assert.equal(snapAge(rest), rest, `${until}: a place time can rest`);
+    assert.ok(rest <= until && until - rest < (until < 10 ? 0.1 : 1) + 1e-9, `${until}: the ground exists there, and it is the last such place`);
+  }
+});
+
+test('at the oldest moment its ground has, a place\'s card says that this is where it begins', () => {
+  const floor = { name: 'A spot', subject: 'this spot', lat: -12.4, until: 47.9, since: 0 };
+  const there = readout(floor, 47, -21.2);
+  assert.equal(there.main, '47 million years ago, this spot sat about 21° south of the equator, in the tropics.');
+  assert.equal(there.note, `It has since moved 9° north. ${BEGINS}`);
+  assert.equal(BEGINS, 'On this globe its crust had just formed: this is as far back as it goes.');
+  // a million years later it is a moment like any other, and a million years earlier the ground is not there
+  assert.equal(readout(floor, 46, -21).note, 'It has since moved 9° north.');
+  assert.equal(readout(floor, 48, null).main, 'This ground did not exist yet.');
+  // young ground rests on a tenth of a million years
+  const young = { name: 'Surtsey', lat: 63.3, until: 3.37, since: 0 };
+  assert.ok(readout(young, 3.3, 63).note.endsWith(BEGINS));
+  assert.ok(!readout(young, 3.2, 63).note.includes(BEGINS));
+  // old ground keeps the sentence about how sure its place is, and then says it
+  const old = { name: 'Lhasa', lat: 29.7, until: 400.5, since: 0 };
+  assert.equal(readout(old, 400, -10).note, `It has since moved 40° north. Its latitude is known from rock magnetism; how far east or west it sat is inferred. ${BEGINS}`);
+  // ground as old as the timeline goes has no beginning to speak of: time stops there for every place
+  const whole = { name: 'San Antonio', lat: 29.42, until: SPAN, since: 0 };
+  assert.ok(!readout(whole, SPAN, 10).note.includes(BEGINS));
+});
+
+test('the run back, the card\'s button and the card\'s words all stop at that one age', () => {
+  const main = fs.readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
+  // a new pin's first run, and the card's button pressed
+  assert.match(main, /const stop = Math\.min\(PANGAEA, oldestRest\(state\.pin\.until\)\);/);
+  assert.match(main, /const oldest = oldestRest\(state\.pin\?\.until \?\? SPAN\);/);
+  // the button is gone at the age the run stops at, so it is never there with nothing left to do
+  assert.match(main, /\$\('go-back'\)\.hidden = state\.age < -0\.5 \|\| shown >= oldestRest\(state\.pin\.until\);/);
+  assert.doesNotMatch(main, /Math\.floor\([^)]*until/, 'no second way of rounding the ground\'s age');
+  assert.match(fs.readFileSync(new URL('../src/readout.js', import.meta.url), 'utf8'), /if \(pin\.until < SPAN && age >= oldestRest\(pin\.until\)\) note \+= ` \$\{BEGINS\}`;/);
+});
+
+test('the device pass pressed the card\'s button on young ground, with motion and without, and keeps the record', () => {
+  const record = JSON.parse(fs.readFileSync(new URL('../../passes/results/sizes.json', import.meta.url), 'utf8')).where_the_ground_begins;
+  assert.ok(record.length >= 6 && record.every((r) => r.passed));
+  assert.deepEqual([...new Set(record.map((r) => r.motion))].sort(), ['allowed', 'as the device asks: less']);
+  for (const r of record) {
+    assert.equal(r['the run stopped at'], oldestRest(r['its ground formed']), `${r.place}: the run stops at the oldest age its ground has`);
+    assert.ok(r['the card says there'].endsWith(BEGINS), `${r.place}: the card says that this is where it begins`);
+    assert.equal(r['the button there'], null, `${r.place}: and the button to go further is gone`);
+    assert.equal(r['one step older'], 'This ground did not exist yet.');
+  }
+  // the case that once left the button standing: an age with a fraction above a half, which rests a whole number below it
+  assert.ok(record.some((r) => r['its ground formed'] % 1 > 0.5 && r['the run stopped at'] === Math.floor(r['its ground formed'])));
 });

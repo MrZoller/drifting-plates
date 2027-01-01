@@ -129,6 +129,16 @@ export function snapAge(age) {
   return Math.abs(a) < 10 ? Math.round(a * 10) / 10 : Math.round(a);
 }
 
+// The oldest age at which time can rest while ground that formed at `until` exists. Time rests on whole
+// millions of years, and on tenths under ten (snapAge), so this is the ground's own age rounded down to
+// one of those. A run back through time for a pinned place stops here, the card's button to go further
+// goes away here, and the card says here that this is where the ground begins: three things that have to
+// agree, which is why they share this.
+export function oldestRest(until) {
+  const a = Math.min(until, SPAN);
+  return a < 10 ? Math.floor(a * 10 + 1e-6) / 10 : Math.floor(a + 1e-6);
+}
+
 // The whole timeline, past and future. The past keeps `past` of the width, 0 to 1, laid out by
 // ageToX; the future has the rest, at an even scale from today to the end of the longest scenario.
 export function ageToTrack(age, past) {

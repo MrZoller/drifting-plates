@@ -159,11 +159,12 @@ Short sentences, plain words, one person talking. It says what it does not know.
 | Middle ages of the record | "Its latitude is known from rock magnetism; how far east or west it sat is inferred." |
 | The deep past | "Positions this old are inferred from sparse evidence." |
 | Young crust | "This ground did not exist yet." |
+| The oldest moment a place's ground has, at the end of its note | "On this globe its crust had just formed: this is as far back as it goes." |
 | Ahead of today | "250 million years ahead, in the Aurica scenario, Miami would sit about 8° north of the equator, in the tropics." |
 | Ahead of today, under it | "That is 18° south of where it is today. A published scenario, not a forecast." |
 | Before a scenario is picked | "20 million years ahead, on the path three of the four scenarios share, ..." |
 | A place no block carries | "The scenarios do not say where Honolulu goes." |
-| Next steps on the card | "Into the past" and "Into the future" at today; "Go further back" or "Go further ahead", and "Back to today", once time has moved |
+| Next steps on the card | "Into the past" and "Into the future" at today; "Go further back" or "Go further ahead", and "Back to today", once time has moved. "Go further back" is gone once time is as far back as the place's ground goes |
 | Beside the time, with no place pinned | "Back to today", once time has moved |
 | At Pangaea, with no pin | "Most of the world's land is one continent here: Pangaea. Play on to go further back." |
 | At the fork | "Four scenarios part here. Pick one to go on." |

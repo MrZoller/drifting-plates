@@ -914,3 +914,48 @@ Two lines under "What to keep in mind" say all of this in the app and on the met
 - **A geoscientist's reading.** Two new lines under "What to keep in mind", one sentence on the methods page and the layer's note in the Sources sheet are unread, and so is the choice to show a strip's age less the time gone back.
 - **Color vision.** The order of the colors rests on lightness, which a test holds, but the colors were not put through a simulation of color-vision differences or tried by anyone who has one.
 - **Real devices.** None yet. Safari on an iPhone and Firefox with WebGL 2 are not covered by any pass.
+
+## Where a pinned place's ground begins
+
+31 December 2026. Chris found it, on young sea floor: going back from the place's card, time "stops when the sea floor was created, which is probably what we want. But it's less obvious that's what's happening", and "the Go further back button still exists but doesn't change anything."
+
+### What was there
+
+A place's card has a button to run back through time: "Into the past" at today, "Go further back" after. The run stops at the oldest age the place's ground has, since before that the plate model has no ground to follow. Two things were wrong at that stop.
+
+- **The button stayed up with nothing left to do.** The run stopped at the ground's age rounded down to a whole million years. The button was taken away once time was within half a million years of the ground's age itself. So for ground whose age has a fraction above a half the two disagreed: floor that formed 47.9 million years ago stopped the run at 47, the button waited for 47.4, and pressing it ran to 47 again. On a quarter-degree grid, a third of the spots of sea floor are like that.
+- **Nothing said why time had stopped.** The card read like any other moment: where the place sat, and how far it has moved since. The words "This ground did not exist yet" were there only for a visitor who dragged the timeline further.
+
+Neither came with the sea floor's ages. With them on, the floor's color makes the stop easier to read, which is how it was noticed.
+
+### What a visitor gets
+
+At the oldest moment its ground has, the note on a place's card now ends: **"On this globe its crust had just formed: this is as far back as it goes."** The button to go further back is gone there, and "Back to today" is the one step left.
+
+"On this globe", because the plate model decides when a piece of crust begins, and other sources can date it otherwise: the age grid behind the sea floor's colors dates most floor a few million years older.
+
+### How
+
+One function, `oldestRest` in `site/src/time.js`, gives the oldest age at which time can rest while ground of a given age exists: whole millions of years from ten on, tenths under ten, which are the ages the timeline rests on. A new pin's first run, the button's run, the rule that takes the button away and the card's sentence all ask it. A test holds that nothing rounds the ground's age a second way.
+
+### Decided on the way
+
+- **The run still stops there.** A place's own run is about the place, and before its ground formed there is nothing of it to show. The play button under the globe still runs on past it, as it always has, and the card then says the ground did not exist yet.
+- **Said in the card's note, not in a notice.** A notice at the foot of the globe goes after four seconds. The sentence is true for as long as time rests there, and the card is where a visitor looks for what the place was doing.
+- **Not said of ground as old as the timeline.** There time stops for every place, and the timeline's own end says so.
+- **The strip under the timeline was left as it is.** It does not mark where a place's ground begins. For a spot of sea floor the old maps hold a record only at today, so its strip is hatched, for "no record", through nearly all of its past, before the floor formed and after alike. Seven places were read to be sure of that. A mark on the timeline where the ground begins is left for later, and so is an entry in the strip's key for the hatching.
+
+### What was checked
+
+- **Tests.** 260 in all. Four are new, in `site/tests/time.test.js`: the shared age and that the timeline can rest on it, the card's sentence at that age and on either side of it, that the run, the button and the sentence all ask the one function, and the record below.
+- **The device pass, a new check**: the card's button pressed from today on three places, sea floor that formed 47.9 and 10.9 million years ago and Honolulu at 83, on a phone where the device asks for less motion and on a computer where a run is allowed. Each time the run stops at the oldest age the ground has, the card's note ends with the new sentence, and the button is gone. One step older, by a link, the card says the ground did not exist yet. On the page as it was, the button was still up at 47 and at 10, which this check does not let pass.
+- **All eight passes**, run on the finished build, each passed.
+- **The device pass in all.** 826 views on 38 screens, and all fit. That is 38 more than before: young ground at its oldest moment, on every screen. On every screen the record is what it was but for that view.
+- **What the longer note costs.** The new view is the tightest for the globe on two phones: 184 px on a 360 by 800 phone, where the least was 188, and 193 on a 375 by 812, where it was 207. The floor is 170. On the smallest one-screen phone, 360 by 640, the card scrolls inside itself by 9 px at that moment, as it already does in the deep past.
+- **Access**: 35 views audited, none with violations. **Speed**: the first visit is 2.19 MB against a budget of 2.5. **Another engine**: WebKit passed its visit.
+- **By eye**, on a phone size and a computer size, and on the preview Cloudflare builds for the branch, with motion and without.
+
+### What was not
+
+- **A geoscientist's reading** of the new sentence.
+- **Real devices.** The measurements come from a test browser set to each screen's size.
