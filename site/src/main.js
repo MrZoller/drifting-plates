@@ -2012,10 +2012,38 @@ function bindUi() {
   });
   el.pinStory.addEventListener('keyup', (e) => { if (e.key === ' ') startPlaceStory(); });
 
-  // The moments sheet: a row for each story, then one for each named moment, from just ahead of today back into the past.
+  // The moments sheet does what its name says first: a row for each named moment, from just ahead of today back
+  // into the past. The stories follow under a heading of their own, which says what a story is, so that the two
+  // kinds of row are told apart by more than their order.
   const rows = new Map();
   const part = (cls, text) => Object.assign(document.createElement('span'), { className: cls, textContent: text });
-  // First, the pinned place's own story, where it has one: its row is put in, and filled in, each time the sheet opens.
+  // The stories sit below every moment, so the list opens with a way straight down to them.
+  const skipItem = document.createElement('li');
+  skipItem.className = 'moments-skip';
+  const skip = Object.assign(document.createElement('button'), { type: 'button', className: 'link', id: 'skip-to-stories', textContent: 'Skip to the stories' });
+  skipItem.append(skip);
+  el.momentList.append(skipItem);
+  for (const m of MOMENTS) {
+    const row = Object.assign(document.createElement('button'), { type: 'button', className: 'moment' });
+    // the name, then the time and what there is to see, as one sentence would say it
+    const line = part('moment-line', m.line);
+    if (m.age !== 0) line.prepend(part('moment-when', `${ageWords(m.age)[0].toUpperCase()}${ageWords(m.age).slice(1)}.`), ' ');
+    row.append(part('moment-name', m.name), line);
+    row.addEventListener('click', () => {
+      el.moments.close();
+      jumpTo(m);
+    });
+    const item = document.createElement('li');
+    item.append(row);
+    el.momentList.append(item);
+    rows.set(m.key, row);
+  }
+  const storiesHead = document.createElement('li');
+  storiesHead.className = 'moments-part';
+  storiesHead.append(Object.assign(document.createElement('h3'), { textContent: 'Stories' }),
+    Object.assign(document.createElement('p'), { textContent: 'A story takes you through several moments, one step at a time.' }));
+  el.momentList.append(storiesHead);
+  // First among the stories, the pinned place's own, where it has one: its row is put in, and filled in, each time the sheet opens.
   const ownItem = document.createElement('li');
   const ownRow = Object.assign(document.createElement('button'), { type: 'button', className: 'moment story-row', id: 'own-story-row' });
   ownRow.addEventListener('click', () => {
@@ -2036,22 +2064,12 @@ function bindUi() {
     item.append(row);
     el.momentList.append(item);
   }
-  for (const m of MOMENTS) {
-    const row = Object.assign(document.createElement('button'), { type: 'button', className: 'moment' });
-    // the name, then the time and what there is to see, as one sentence would say it
-    const line = part('moment-line', m.line);
-    if (m.age !== 0) line.prepend(part('moment-when', `${ageWords(m.age)[0].toUpperCase()}${ageWords(m.age).slice(1)}.`), ' ');
-    row.append(part('moment-name', m.name), line);
-    row.addEventListener('click', () => {
-      el.moments.close();
-      jumpTo(m);
-    });
-    const item = document.createElement('li');
-    item.append(row);
-    el.momentList.append(item);
-    rows.set(m.key, row);
-  }
-  // storiesOnly: the sheet as a short list to pick a story from, without the moments.
+  // The way down brings the heading up under the sheet's name, and hands the keyboard the first story.
+  skip.addEventListener('click', () => {
+    storiesHead.scrollIntoView({ block: 'start' });
+    storiesHead.nextElementSibling.querySelector('.story-row').focus({ preventScroll: true });
+  });
+  // storiesOnly: the sheet as a short list to pick a story from, without the moments or the heading, since its name says what it lists.
   const openMoments = (storiesOnly = false) => {
     setNoteOpen(false);
     const here = storiesOnly ? null : momentAt(state.target);
@@ -2060,7 +2078,7 @@ function bindUi() {
       const line = part('moment-line', own.lead);
       line.prepend(part('moment-when', `A story in ${stepsOf(own)}.`), ' ');
       ownRow.replaceChildren(part('moment-name', own.title), line);
-      el.momentList.prepend(ownItem);
+      storiesHead.after(ownItem);
     } else ownItem.remove();
     for (const [key, row] of rows) {
       if (key === here?.key) row.setAttribute('aria-current', 'true');
