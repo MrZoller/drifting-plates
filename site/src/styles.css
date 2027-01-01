@@ -530,8 +530,13 @@ dialog::backdrop { background: rgba(27, 29, 30, 0.45); }
   .why-figure { flex: 0 0 340px; position: sticky; top: 0; }
   .why-words { flex: 1 1 0; min-width: 0; }
 }
-/* a key's word that opens the card for what it names: as tall as the key's other words, so it adds nothing to its row */
-.legend .key-why { display: inline-flex; align-items: center; gap: 6px; min-height: 0; min-width: 0; padding: 8px 0 0; margin-top: -8px; line-height: 16px; font-weight: 500; }
+/* A key's word that opens the card for what it names: as tall as the key's other words, so it adds nothing to its
+   row, and as wide as the word, on every screen. The 24 px a finger needs reach up over the row above. Over the
+   key's first row that is the foot of the timeline, which takes presses of its own: the word stands in front of
+   it, so that all 24 px are the word's. Where the plates view's key wraps, its rows stand 8 px apart, so that no
+   link's reach lies over a link in the row above. */
+.legend .link.key-why { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 0; min-width: 0; padding: 8px 0 0; margin-top: -8px; line-height: 16px; font-weight: 500; }
+.legend.plates-legend { row-gap: 8px; }          /* named twice over, so that no screen's rule for the keys' gaps undoes it */
 .futures { display: flex; flex-direction: column; gap: 14px; }
 .futures-intro { display: flex; flex-direction: column; gap: 8px; }
 /* the four at a glance, by what tells them apart: which ocean closes */

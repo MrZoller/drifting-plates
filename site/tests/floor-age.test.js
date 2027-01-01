@@ -235,7 +235,7 @@ test('the device pass keeps the record of the switch on phones, small windows an
       assert.ok(r['clear of the globe by'] >= 0, `${r.screen}: the button stands clear of the globe`);
     }
     assert.ok(Math.abs(r['globe with them'] - r['globe without the ages']) < 1, `${r.screen}: pressing it leaves the globe its size`);
-    assert.ok(r['page taller by'] <= (r.screen === '320x568' ? 18 : 0), `${r.screen}: and the page its length, but on the one phone too small for one screen`);
+    assert.ok(r['page taller by'] <= (r.screen === '320x568' ? 26 : 0), `${r.screen}: and the page its length, but on the one phone too small for one screen, where the key gains a row and the gap that keeps its rows apart`);
   }
   assert.ok(record['a phone turned on its side'].passed, 'put away with the keys, and back when the phone is upright again');
   // a story is drawn as it was written: the ages at the steps written to be told with them and at no other,

@@ -161,7 +161,14 @@ test('the card is a sheet like the page\'s others, with the drawing beside the w
   const css = read('src/styles.css');
   assert.match(css, /@media \(min-width: 800px\) \{\s+#why \{ width: min\(800px, calc\(100vw - 24px\)\); \}\s+\.why \{ flex-direction: row; align-items: flex-start; gap: 24px; \}\s+\.why-figure \{ flex: 0 0 340px; position: sticky; top: 0; \}/);
   // a key's word that opens a card is as tall as the key's other words, and still 24 px to press
-  assert.match(css, /\.legend \.key-why \{ display: inline-flex; align-items: center; gap: 6px; min-height: 0; min-width: 0; padding: 8px 0 0; margin-top: -8px; line-height: 16px; font-weight: 500; \}/);
+  // and it stands in front of the timeline's foot, which its reach lies over and which takes presses of its own
+  assert.match(css, /\.legend \.link\.key-why \{ position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 0; min-width: 0; padding: 8px 0 0; margin-top: -8px; line-height: 16px; font-weight: 500; \}/);
+  // no rule for the keys' other links, on any screen, makes it wider than its word: each of those names fewer classes
+  for (const rule of css.match(/\.legend \.link \{[^}]*\}/g)) assert.doesNotMatch(rule, /key-why/);
+  // where the key wraps, the link under a word must not reach up over it: the rows stand apart by that reach
+  assert.match(css, /\.legend\.plates-legend \{ row-gap: 8px; \}/);
+  for (const rule of css.match(/\.legend \{[^}]*\}/g)) assert.doesNotMatch(rule, /plates-legend/, 'a rule for every key\'s gaps names fewer classes, so it cannot close the rows up again');
+  assert.match(css, /#floor-age-small \{ min-height: 0; min-width: 0; padding: 8px 2px 0; margin-top: -8px;/);
   // it keeps nothing and fetches nothing
   assert.doesNotMatch(read('src/why.js'), /fetch\(|localStorage|sessionStorage|document\.cookie|indexedDB/);
 });

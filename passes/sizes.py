@@ -205,7 +205,7 @@ def back_to_today(browser, base, screens=None):
 # side with the ages on must put them away, and bring them back when it is turned upright again. A story is told
 # without them too, and they come back when it is left.
 FLOOR_ON = [(320, 568), (360, 640), (390, 664), (430, 932), (900, 600), (1024, 600), (1024, 768), (1280, 720), (1440, 900), (1920, 1080)]
-A_ROW = 18
+A_ROW = 26          # one more row of the key: its line, the 8 px that keep the key's rows apart, and a little for rounding
 TURNED = ((390, 844), (844, 390))
 KEY_SHOWN = "!document.getElementById('floor-key').hidden"
 FLOOR = """() => { const dp = window.driftingPlates;
