@@ -1102,7 +1102,7 @@ The order dates from when there were two stories. Each story written since joine
 - **The fault is drawn from above.** A slice through a fault shows two blocks and a line. What a fault is for shows only from above: it joins two pieces of a ridge that do not line up, and only between the pieces do the two sides move opposite ways. The card says it is a view from above.
 - **A collision is two continents, with no sea floor and so no age colors.** Its drawing shows the crust thickest under the mountains and sliced by faults, which is what "buckles and piles up" looks like.
 - **Three questions, and the same three on every card**, as the spec lays out: one or two sentences, three or four, and one. A test holds each card to that shape and each sentence to a length a phone can show.
-- **Each sentence was checked against a page that was opened and read**, and the card lists those pages: four of the U.S. Geological Survey's, two of NOAA's, two of Woods Hole's, and the page on Everest's summit that India's story already rests on. Where a source leaves a question open, the card does not close it: the Survey's older page calls the origin of magma at a trench debated, and the card gives the account in its newer one, that water from the sinking plate helps the mantle above it melt.
+- **Each sentence was checked against a page that was opened and read**, and the card lists those pages: four of the U.S. Geological Survey's, two of NOAA's and one of Woods Hole's, and for the collision a seismic study of where India meets Tibet, the International Union of Geological Sciences' page on the rocks of Everest's summit, and a report of the height Nepal and China announced in 2020. Where a source leaves a question open, the card does not close it: the Survey's older page calls the origin of magma at a trench debated, and the card gives the account in its newer one, that water from the sinking plate helps the mantle above it melt.
 - **"Fault" means what the key means by it.** The globe's single lines are the boundaries where plates slide past each other, and the card's first sentence says that is what it is about.
 - **A link to evidence the globe can show.** The spec asks for "a link to the evidence layer or the source" on the last answer. Two cards have one. It is left out where the page cannot show the thing now, and always inside a story, which is told as written.
 
@@ -1117,6 +1117,16 @@ The order dates from when there were two stories. Each story written since joine
 - **Access**: 37 views audited, a why card among them on a phone and a computer, and none with violations. **Taps** passed. **Speed**: the first visit is 2.19 MB against a budget of 2.5; the cards add no file. **Other engines**: WebKit draws the globe and passed its visit.
 - **Each source page was opened** and its card's sentences read against it.
 - **By eye and on the branch's preview**, on a phone size and a computer size: all four cards, and the link from one to another. Chris was shown the first card, on the preview and in a picture, and said it looks good.
+
+### Corrected in review
+
+Chris passed on three points about the Collision card from a review by another assistant of his, while the pull request was open. Each was checked against its source, and each held.
+
+- **Everest's height.** The card said the Himalayas reach 8,854 m, the figure in the Survey's book of the 1990s. Nepal and China surveyed the summit again and announced 8,848.86 m together in December 2020. The card now says Everest stands 8,849 m high. The page the review pointed to, at Nepal's Department of Mines and Geology, could not be read from here, so the card rests on a report of the announcement.
+- **"Neither goes under."** The card said that when two continents meet, neither goes under. That is the Survey's older, simpler account. Deep seismic profiles across the join show part of India's crust sliding a limited way beneath southern Tibet, where the crust is about twice the world's average thickness. The card now says the crust buckles and thickens and that part of India's crust slides a little way under. Its drawing says the same: the join is drawn as the heavier line, an arrow along it shows which way the lower edge goes, and the label under it reads "The crust buckles and thickens".
+- **"Still rising by more than 1 cm a year."** That rate is the older book's, given for the whole range. Satellite positioning since puts Everest's own rise at about 2 mm a year, which is itself more than is expected for the range. The card now gives no rate. Its evidence is the limestone at Everest's summit, which holds fossils of sea animals and formed in a shallow sea.
+- **A test holds the three**, so that none comes back: the height, the crust that slides under, and the absence of a rate.
+- **The device pass was run again in full** on the corrected build. The other seven passes stand as run before the correction, which changes one card's words and one drawing.
 
 ### What was not
 
