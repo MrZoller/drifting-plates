@@ -172,6 +172,8 @@ test('the page draws that strip, marks where the ground begins, and its key says
   assert.match(body, /if \(x \* el\.past\.offsetWidth < mark\.offsetWidth \+ 4\) mark\.hidden = true;/, 'and only where the row has room for the words');
   assert.match(css, /\.sea-begins\.alone \{ border-right: 1px solid var\(--ink\); \}/);
   assert.match(css, /\.sea-begins \{[^}]*pointer-events: none; \}/, 'it never takes a press meant for the timeline');
+  // and the list of what to keep in mind says that the strip leaves out what the maps hold from before the ground formed
+  assert.match(read('src/limits.js'), /The strip under the timeline goes back only as far as the ground does, so it leaves those older readings out\./);
   // the tag under the pointer says why a place has no reading before its ground formed
   assert.match(main, /el\.tagSea\.textContent = at > state\.pin\.until \? `\$\{state\.pin\.name\}: its ground did not exist yet`/);
 });
