@@ -173,9 +173,9 @@
     </div>
     <div class="legend plates-legend" id="plates-legend" hidden>
       <span class="age-key" id="floor-key" hidden><span>Sea floor: new</span><i class="age-bar" aria-hidden="true"></i><span>180 million years or more</span></span>
-      <span><svg class="sign" viewBox="0 0 26 10" aria-hidden="true"><path d="M1 3.4h24M1 6.6h24" /></svg>Ridge</span>
-      <span><svg class="sign" viewBox="0 0 26 10" aria-hidden="true"><path d="M1 7.5h24" /><path class="solid" d="M3 7.5l3.4-5.2 3.4 5.2zM14 7.5l3.4-5.2 3.4 5.2z" /></svg>Trench</span>
-      <span><svg class="sign" viewBox="0 0 26 10" aria-hidden="true"><path d="M1 5h24" /></svg>Fault</span>
+      <button type="button" class="link key-why" data-why="ridge" aria-haspopup="dialog"><svg class="sign" viewBox="0 0 26 10" aria-hidden="true"><path d="M1 3.4h24M1 6.6h24" /></svg>Ridge</button>
+      <button type="button" class="link key-why" data-why="trench" aria-haspopup="dialog"><svg class="sign" viewBox="0 0 26 10" aria-hidden="true"><path d="M1 7.5h24" /><path class="solid" d="M3 7.5l3.4-5.2 3.4 5.2zM14 7.5l3.4-5.2 3.4 5.2z" /></svg>Trench</button>
+      <button type="button" class="link key-why" data-why="fault" aria-haspopup="dialog"><svg class="sign" viewBox="0 0 26 10" aria-hidden="true"><path d="M1 5h24" /></svg>Fault</button>
       <span class="path-key"><svg class="sign" viewBox="0 0 26 10" aria-hidden="true"><path class="faint" d="M2 5h17" /><circle class="solid" cx="21.5" cy="5" r="2.1" /></svg>Path over 10 million years</span>
       <button type="button" class="link" id="floor-age-small" aria-pressed="false" hidden>Sea-floor age: off</button>
     </div>
@@ -225,6 +225,16 @@
       <button type="button" class="link" id="close-moments">Close</button>
     </div>
     <ul class="moments" id="moment-list"></ul>
+  </div>
+</dialog>
+
+<dialog id="why" aria-labelledby="why-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="why-title"></h2>
+      <button type="button" class="link" id="close-why">Close</button>
+    </div>
+    <div class="why" id="why-body"></div>
   </div>
 </dialog>
 

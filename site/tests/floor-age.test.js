@@ -163,7 +163,7 @@ test('the ages are fetched when first switched on, never on a first visit, and a
   assert.equal(main.split('loadFloorAge()').length - 1, 3, 'defined, and called from two places: a press on a switch, and a story with a step told with the ages');
   const show = main.slice(main.indexOf('async function showFloorAge()'));
   assert.match(show.slice(0, show.indexOf('\n}\n')), /await loadFloorAge\(\);[^]*state\.floorAge = false;\s+toast\('The sea-floor ages did not load\. Check the connection and try again\.'\);/);
-  assert.equal(main.split('showFloorAge()').length - 1, 2, 'defined, and called only when a visitor presses a switch');
+  assert.equal(main.split('showFloorAge()').length - 1, 3, 'defined, and called only when a visitor asks: by a switch, or by a why card’s link to see the ages');
   // nothing about it is kept: not in the browser, and not in the address
   for (const file of ['src/link.js', 'src/share.js']) assert.doesNotMatch(read(file), /floor/i, `${file} carries nothing of it`);
 });
@@ -235,7 +235,7 @@ test('the device pass keeps the record of the switch on phones, small windows an
       assert.ok(r['clear of the globe by'] >= 0, `${r.screen}: the button stands clear of the globe`);
     }
     assert.ok(Math.abs(r['globe with them'] - r['globe without the ages']) < 1, `${r.screen}: pressing it leaves the globe its size`);
-    assert.ok(r['page taller by'] <= (r.screen === '320x568' ? 18 : 0), `${r.screen}: and the page its length, but on the one phone too small for one screen`);
+    assert.ok(r['page taller by'] <= (r.screen === '320x568' ? 26 : 0), `${r.screen}: and the page its length, but on the one phone too small for one screen, where the key gains a row and the gap that keeps its rows apart`);
   }
   assert.ok(record['a phone turned on its side'].passed, 'put away with the keys, and back when the phone is upright again');
   // a story is drawn as it was written: the ages at the steps written to be told with them and at no other,

@@ -39,9 +39,9 @@
    "card_scrolls_inside_itself": {
     "young ground at its oldest moment": 9,
     "the deep past with a pin": 9,
-    "the plates view with a pin": 4,
-    "the sea floor by its age, with a pin": 4,
-    "the sea floor by its age, with a pin on it today": 8,
+    "the plates view with a pin": 13,
+    "the sea floor by its age, with a pin": 12,
+    "the sea floor by its age, with a pin on it today": 16,
     "the fork with a pin": 40,
     "a scenario with a pin": 17
    },
@@ -152,7 +152,7 @@
    "views": 27,
    "one_screen": true,
    "page_past_the_screen_by": 0,
-   "globe_at_least": 198,
+   "globe_at_least": 195,
    "card_scrolls_inside_itself": {},
    "speed_line": {
     "a place pinned today": "speed and distance",
@@ -1175,8 +1175,8 @@
   ],
   "elsewhere": {
    "a run where motion is allowed": {
-    "ages": 19,
-    "ms": 2578,
+    "ages": 18,
+    "ms": 2678,
     "age": 445,
     "passed": true
    },
@@ -1998,8 +1998,8 @@
   ],
   "elsewhere": {
    "a run where motion is allowed": {
-    "ages": 45,
-    "ms": 4045,
+    "ages": 36,
+    "ms": 3518,
     "age": 1000,
     "passed": true
    },
@@ -2142,7 +2142,7 @@
     "tall": 24,
     "nearest": {
      "gap": 0,
-     "what": "speed"
+     "what": "Fault"
     },
     "overlaps": null,
     "clear of the globe by": null,
@@ -2173,7 +2173,7 @@
     "the key to the paths, with the ages": false,
     "globe without the ages": 170,
     "globe with them": 170,
-    "page taller by": 15,
+    "page taller by": 23,
     "page wider than the screen by": 0,
     "fetched before it was pressed": {
      "floor-age.json": 0,
@@ -2195,7 +2195,7 @@
     "tall": 24,
     "nearest": {
      "gap": 0,
-     "what": "speed"
+     "what": "Fault"
     },
     "overlaps": null,
     "clear of the globe by": null,
@@ -2224,8 +2224,8 @@
      "says": "Sea-floor age: on"
     },
     "the key to the paths, with the ages": false,
-    "globe without the ages": 211.1,
-    "globe with them": 211.1,
+    "globe without the ages": 202.5,
+    "globe with them": 203.1,
     "page taller by": 0,
     "page wider than the screen by": 0,
     "fetched before it was pressed": {
@@ -2248,7 +2248,7 @@
     "tall": 24,
     "nearest": {
      "gap": 0,
-     "what": "speed"
+     "what": "Fault"
     },
     "overlaps": null,
     "clear of the globe by": null,
@@ -2277,8 +2277,8 @@
      "says": "Sea-floor age: on"
     },
     "the key to the paths, with the ages": false,
-    "globe without the ages": 234.3,
-    "globe with them": 234.3,
+    "globe without the ages": 226.4,
+    "globe with them": 226.4,
     "page taller by": 0,
     "page wider than the screen by": 0,
     "fetched before it was pressed": {
@@ -2300,8 +2300,8 @@
     "where": "floor-age-small",
     "tall": 24,
     "nearest": {
-     "gap": 36.6,
-     "what": "speed"
+     "gap": 0,
+     "what": "Fault"
     },
     "overlaps": null,
     "clear of the globe by": null,
@@ -2330,8 +2330,8 @@
      "says": "Sea-floor age: on"
     },
     "the key to the paths, with the ages": false,
-    "globe without the ages": 377,
-    "globe with them": 376.9,
+    "globe without the ages": 369,
+    "globe with them": 369,
     "page taller by": 0,
     "page wider than the screen by": 0,
     "fetched before it was pressed": {
@@ -3706,6 +3706,871 @@
     "a pinned place\u2019s own story is first among the stories": true,
     "\u201cShow me a story\u201d opens the stories alone, under their own name": true,
     "the sheet is never wider than its screen": true
+   },
+   "passed": true
+  }
+ ],
+ "why_cards": [
+  {
+   "screen": "390x844",
+   "words in the key that open a card": [
+    {
+     "opens": "ridge",
+     "says": "Ridge",
+     "tall": 24,
+     "wide": 63
+    },
+    {
+     "opens": "trench",
+     "says": "Trench",
+     "tall": 24,
+     "wide": 69
+    },
+    {
+     "opens": "fault",
+     "says": "Fault",
+     "tall": 24,
+     "wide": 59
+    }
+   ],
+   "cards": {
+    "ridge": {
+     "open": true,
+     "title": "Ridge",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 63,
+     "drawing": [
+      314,
+      197
+     ],
+     "drawing in the card": true,
+     "label px": 13.5,
+     "labels": 8,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": false,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 4,
+     "see": "See the sea floor by its age",
+     "also": [
+      "Fault",
+      "Trench"
+     ],
+     "focus": "close-why",
+     "focus after closing": "ridge"
+    },
+    "trench": {
+     "open": true,
+     "title": "Trench",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 63,
+     "drawing": [
+      314,
+      197
+     ],
+     "drawing in the card": true,
+     "label px": 13.5,
+     "labels": 9,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": false,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 3,
+     "see": null,
+     "also": [
+      "Collision",
+      "Ridge"
+     ],
+     "focus": "close-why",
+     "focus after closing": "trench"
+    },
+    "fault": {
+     "open": true,
+     "title": "Fault",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 123,
+     "drawing": [
+      314,
+      197
+     ],
+     "drawing in the card": true,
+     "label px": 13.5,
+     "labels": 3,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": false,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 2,
+     "see": null,
+     "also": [
+      "Ridge"
+     ],
+     "focus": "close-why",
+     "focus after closing": "fault"
+    },
+    "collision": {
+     "open": true,
+     "title": "Collision",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 123,
+     "drawing": [
+      314,
+      197
+     ],
+     "drawing in the card": true,
+     "label px": 13.5,
+     "labels": 5,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": false,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 5,
+     "see": "Follow India\u2019s run into Asia",
+     "also": [
+      "Trench"
+     ],
+     "focus": "close-why"
+    },
+    "collision, from the story": {
+     "open": true,
+     "title": "Collision",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 103,
+     "drawing": [
+      314,
+      197
+     ],
+     "drawing in the card": true,
+     "label px": 13.5,
+     "labels": 5,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": false,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 5,
+     "see": null,
+     "also": [
+      "Trench"
+     ],
+     "focus": "close-why"
+    }
+   },
+   "the collision card\u2019s link": {
+    "card": false,
+    "story": "india"
+   },
+   "the ridge card\u2019s link": {
+    "card": false,
+    "ages": 1
+   },
+   "the ridge card with the ages already on": {
+    "offers them": null
+   },
+   "in the story of India\u2019s run": {
+    "step": 7,
+    "says": "More on collisions",
+    "tall": 18,
+    "the story goes on": true
+   },
+   "errors": [],
+   "checks": {
+    "Ridge, Trench and Fault in the key each open a card, 24 px tall to press": true,
+    "closing a card hands the keyboard back to the word that opened it": true,
+    "the trench\u2019s card leads on to the collision\u2019s, in the same sheet": true,
+    "the collision\u2019s card starts the story of India\u2019s run": true,
+    "the ridge\u2019s card turns the sea floor\u2019s ages on, and does not offer them once they show": true,
+    "a phone on its side has no key, and so no word to press": true,
+    "every card opens on the screen, no wider than it": true,
+    "its drawing fits the card, with labels 10 px or larger that stay inside it and clear of each other": true,
+    "three answers in the same order, and its sources": true,
+    "on a wide screen the drawing stands beside the words": true,
+    "the story\u2019s step leads on to the collision card, which offers no way out of the story": true,
+    "no errors on the page": true
+   },
+   "passed": true
+  },
+  {
+   "screen": "320x568",
+   "words in the key that open a card": [
+    {
+     "opens": "ridge",
+     "says": "Ridge",
+     "tall": 24,
+     "wide": 62
+    },
+    {
+     "opens": "trench",
+     "says": "Trench",
+     "tall": 24,
+     "wide": 68
+    },
+    {
+     "opens": "fault",
+     "says": "Fault",
+     "tall": 24,
+     "wide": 58
+    }
+   ],
+   "cards": {
+    "ridge": {
+     "open": true,
+     "title": "Ridge",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 416,
+     "drawing": [
+      244,
+      153
+     ],
+     "drawing in the card": true,
+     "label px": 10.5,
+     "labels": 8,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": false,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 4,
+     "see": "See the sea floor by its age",
+     "also": [
+      "Fault",
+      "Trench"
+     ],
+     "focus": "close-why",
+     "focus after closing": "ridge"
+    },
+    "trench": {
+     "open": true,
+     "title": "Trench",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 437,
+     "drawing": [
+      244,
+      153
+     ],
+     "drawing in the card": true,
+     "label px": 10.5,
+     "labels": 9,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": false,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 3,
+     "see": null,
+     "also": [
+      "Collision",
+      "Ridge"
+     ],
+     "focus": "close-why",
+     "focus after closing": "trench"
+    },
+    "fault": {
+     "open": true,
+     "title": "Fault",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 498,
+     "drawing": [
+      244,
+      153
+     ],
+     "drawing in the card": true,
+     "label px": 10.5,
+     "labels": 3,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": false,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 2,
+     "see": null,
+     "also": [
+      "Ridge"
+     ],
+     "focus": "close-why",
+     "focus after closing": "fault"
+    },
+    "collision": {
+     "open": true,
+     "title": "Collision",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 498,
+     "drawing": [
+      244,
+      153
+     ],
+     "drawing in the card": true,
+     "label px": 10.5,
+     "labels": 5,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": false,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 5,
+     "see": "Follow India\u2019s run into Asia",
+     "also": [
+      "Trench"
+     ],
+     "focus": "close-why"
+    },
+    "collision, from the story": {
+     "open": true,
+     "title": "Collision",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 477,
+     "drawing": [
+      244,
+      153
+     ],
+     "drawing in the card": true,
+     "label px": 10.5,
+     "labels": 5,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": false,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 5,
+     "see": null,
+     "also": [
+      "Trench"
+     ],
+     "focus": "close-why"
+    }
+   },
+   "the collision card\u2019s link": {
+    "card": false,
+    "story": "india"
+   },
+   "the ridge card\u2019s link": {
+    "card": false,
+    "ages": 1
+   },
+   "the ridge card with the ages already on": {
+    "offers them": null
+   },
+   "in the story of India\u2019s run": {
+    "step": 7,
+    "says": "More on collisions",
+    "tall": 18,
+    "the story goes on": true
+   },
+   "errors": [],
+   "checks": {
+    "Ridge, Trench and Fault in the key each open a card, 24 px tall to press": true,
+    "closing a card hands the keyboard back to the word that opened it": true,
+    "the trench\u2019s card leads on to the collision\u2019s, in the same sheet": true,
+    "the collision\u2019s card starts the story of India\u2019s run": true,
+    "the ridge\u2019s card turns the sea floor\u2019s ages on, and does not offer them once they show": true,
+    "a phone on its side has no key, and so no word to press": true,
+    "every card opens on the screen, no wider than it": true,
+    "its drawing fits the card, with labels 10 px or larger that stay inside it and clear of each other": true,
+    "three answers in the same order, and its sources": true,
+    "on a wide screen the drawing stands beside the words": true,
+    "the story\u2019s step leads on to the collision card, which offers no way out of the story": true,
+    "no errors on the page": true
+   },
+   "passed": true
+  },
+  {
+   "screen": "844x390",
+   "words in the key that open a card": [],
+   "cards": {
+    "collision, from the story": {
+     "open": true,
+     "title": "Collision",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 238,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 5,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 5,
+     "see": null,
+     "also": [
+      "Trench"
+     ],
+     "focus": "close-why"
+    }
+   },
+   "in the story of India\u2019s run": {
+    "step": 7,
+    "says": "More on collisions",
+    "tall": 18,
+    "the story goes on": true
+   },
+   "errors": [],
+   "checks": {
+    "a phone on its side has no key, and so no word to press": true,
+    "every card opens on the screen, no wider than it": true,
+    "its drawing fits the card, with labels 10 px or larger that stay inside it and clear of each other": true,
+    "three answers in the same order, and its sources": true,
+    "on a wide screen the drawing stands beside the words": true,
+    "the story\u2019s step leads on to the collision card, which offers no way out of the story": true,
+    "no errors on the page": true
+   },
+   "passed": true
+  },
+  {
+   "screen": "820x1180",
+   "words in the key that open a card": [
+    {
+     "opens": "ridge",
+     "says": "Ridge",
+     "tall": 24,
+     "wide": 63
+    },
+    {
+     "opens": "trench",
+     "says": "Trench",
+     "tall": 24,
+     "wide": 69
+    },
+    {
+     "opens": "fault",
+     "says": "Fault",
+     "tall": 24,
+     "wide": 59
+    }
+   ],
+   "cards": {
+    "ridge": {
+     "open": true,
+     "title": "Ridge",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 0,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 8,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 4,
+     "see": "See the sea floor by its age",
+     "also": [
+      "Fault",
+      "Trench"
+     ],
+     "focus": "close-why",
+     "focus after closing": "ridge"
+    },
+    "trench": {
+     "open": true,
+     "title": "Trench",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 0,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 9,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 3,
+     "see": null,
+     "also": [
+      "Collision",
+      "Ridge"
+     ],
+     "focus": "close-why",
+     "focus after closing": "trench"
+    },
+    "fault": {
+     "open": true,
+     "title": "Fault",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 0,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 3,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 2,
+     "see": null,
+     "also": [
+      "Ridge"
+     ],
+     "focus": "close-why",
+     "focus after closing": "fault"
+    },
+    "collision": {
+     "open": true,
+     "title": "Collision",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 0,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 5,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 5,
+     "see": "Follow India\u2019s run into Asia",
+     "also": [
+      "Trench"
+     ],
+     "focus": "close-why"
+    },
+    "collision, from the story": {
+     "open": true,
+     "title": "Collision",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 0,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 5,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 5,
+     "see": null,
+     "also": [
+      "Trench"
+     ],
+     "focus": "close-why"
+    }
+   },
+   "the collision card\u2019s link": {
+    "card": false,
+    "story": "india"
+   },
+   "the ridge card\u2019s link": {
+    "card": false,
+    "ages": 1
+   },
+   "the ridge card with the ages already on": {
+    "offers them": null
+   },
+   "in the story of India\u2019s run": {
+    "step": 7,
+    "says": "More on collisions",
+    "tall": 18,
+    "the story goes on": true
+   },
+   "errors": [],
+   "checks": {
+    "Ridge, Trench and Fault in the key each open a card, 24 px tall to press": true,
+    "closing a card hands the keyboard back to the word that opened it": true,
+    "the trench\u2019s card leads on to the collision\u2019s, in the same sheet": true,
+    "the collision\u2019s card starts the story of India\u2019s run": true,
+    "the ridge\u2019s card turns the sea floor\u2019s ages on, and does not offer them once they show": true,
+    "a phone on its side has no key, and so no word to press": true,
+    "every card opens on the screen, no wider than it": true,
+    "its drawing fits the card, with labels 10 px or larger that stay inside it and clear of each other": true,
+    "three answers in the same order, and its sources": true,
+    "on a wide screen the drawing stands beside the words": true,
+    "the story\u2019s step leads on to the collision card, which offers no way out of the story": true,
+    "no errors on the page": true
+   },
+   "passed": true
+  },
+  {
+   "screen": "1280x720",
+   "words in the key that open a card": [
+    {
+     "opens": "ridge",
+     "says": "Ridge",
+     "tall": 24,
+     "wide": 64
+    },
+    {
+     "opens": "trench",
+     "says": "Trench",
+     "tall": 24,
+     "wide": 71
+    },
+    {
+     "opens": "fault",
+     "says": "Fault",
+     "tall": 24,
+     "wide": 60
+    }
+   ],
+   "cards": {
+    "ridge": {
+     "open": true,
+     "title": "Ridge",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 0,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 8,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 4,
+     "see": "See the sea floor by its age",
+     "also": [
+      "Fault",
+      "Trench"
+     ],
+     "focus": "close-why",
+     "focus after closing": "ridge"
+    },
+    "trench": {
+     "open": true,
+     "title": "Trench",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 0,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 9,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 3,
+     "see": null,
+     "also": [
+      "Collision",
+      "Ridge"
+     ],
+     "focus": "close-why",
+     "focus after closing": "trench"
+    },
+    "fault": {
+     "open": true,
+     "title": "Fault",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 0,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 3,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 2,
+     "see": null,
+     "also": [
+      "Ridge"
+     ],
+     "focus": "close-why",
+     "focus after closing": "fault"
+    },
+    "collision": {
+     "open": true,
+     "title": "Collision",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 0,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 5,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 5,
+     "see": "Follow India\u2019s run into Asia",
+     "also": [
+      "Trench"
+     ],
+     "focus": "close-why"
+    },
+    "collision, from the story": {
+     "open": true,
+     "title": "Collision",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 0,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 5,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 5,
+     "see": null,
+     "also": [
+      "Trench"
+     ],
+     "focus": "close-why"
+    }
+   },
+   "the collision card\u2019s link": {
+    "card": false,
+    "story": "india"
+   },
+   "the ridge card\u2019s link": {
+    "card": false,
+    "ages": 1
+   },
+   "the ridge card with the ages already on": {
+    "offers them": null
+   },
+   "in the story of India\u2019s run": {
+    "step": 7,
+    "says": "More on collisions",
+    "tall": 18,
+    "the story goes on": true
+   },
+   "errors": [],
+   "checks": {
+    "Ridge, Trench and Fault in the key each open a card, 24 px tall to press": true,
+    "closing a card hands the keyboard back to the word that opened it": true,
+    "the trench\u2019s card leads on to the collision\u2019s, in the same sheet": true,
+    "the collision\u2019s card starts the story of India\u2019s run": true,
+    "the ridge\u2019s card turns the sea floor\u2019s ages on, and does not offer them once they show": true,
+    "a phone on its side has no key, and so no word to press": true,
+    "every card opens on the screen, no wider than it": true,
+    "its drawing fits the card, with labels 10 px or larger that stay inside it and clear of each other": true,
+    "three answers in the same order, and its sources": true,
+    "on a wide screen the drawing stands beside the words": true,
+    "the story\u2019s step leads on to the collision card, which offers no way out of the story": true,
+    "no errors on the page": true
    },
    "passed": true
   }

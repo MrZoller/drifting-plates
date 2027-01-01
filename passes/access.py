@@ -48,6 +48,14 @@ def ages(page):
     page.wait_for_timeout(300)
 
 
+def why(page):
+    # a why card, opened from the plates view's key: its drawing, its three answers and its links
+    press('#plates')(page)
+    page.wait_for_function("document.getElementById('plates').getAttribute('aria-busy') === null && !document.getElementById('plates-legend').hidden", timeout=20000)
+    page.click('.key-why[data-why=trench]')
+    page.wait_for_timeout(500)
+
+
 def story(page):
     page.click('#story-offer' if page.is_visible('#story-offer') else '#open-moments')
     page.wait_for_timeout(300)
@@ -92,6 +100,7 @@ VIEWS = [
     ('the past with a pin', f'#t=90&{PIN}', None),
     ('the plates view', '#t=90', press('#plates')),
     ('the sea floor by its age', '#t=90', ages),
+    ('a why card', '#t=90', why),
     ('the period note open', '#t=90', press('#period-button')),
     ('the fork', '#t=-25', None),
     ('a scenario with a pin', f'#t=-200&s=aurica&{PIN}', None),

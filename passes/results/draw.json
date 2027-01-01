@@ -7,22 +7,22 @@
      "picking": true,
      "age": 0
     },
-    "place": "Bangui, Central African Republic",
+    "place": "Monrovia, Montserrado County, Liberia",
     "fit_to_draw": true,
     "no_run": {
      "ages": 1,
      "ran": false
     },
     "age_after": 0,
-    "turned_by": 110.4,
+    "turned_by": 81.7,
     "off_facing": {
      "lon": 0.02,
      "lat": 0.0
     },
-    "status": "Picked for you: Bangui, Central African Republic. Today, Quaternary. Bangui today, about 4\u00b0 north of the equator.",
+    "status": "Picked for you: Monrovia, Montserrado County, Liberia. Today, Quaternary. Monrovia today, about 6\u00b0 north of the equator.",
     "focus": "card",
-    "address": "#p=4.361,18.555&c=77017&n=Bangui&v=19,4",
-    "address_opens_on": "Bangui",
+    "address": "#p=6.301,-10.797&c=714&n=Monrovia&v=-11,5",
+    "address_opens_on": "Monrovia",
     "passed": true
    },
    "computer": {
@@ -30,42 +30,42 @@
      "picking": true,
      "age": 0
     },
-    "place": "Kampala, Central Region, Uganda",
+    "place": "Georgetown, Demerara-Mahaica, Guyana",
     "fit_to_draw": true,
     "no_run": {
      "ages": 1,
      "ran": false
     },
     "age_after": 0,
-    "turned_by": 124.3,
+    "turned_by": 33.9,
     "off_facing": {
      "lon": 0.01,
-     "lat": 0.0
+     "lat": 0.01
     },
-    "status": "Picked for you: Kampala, Central Region, Uganda. Today, Quaternary. Kampala today, on the equator.",
+    "status": "Picked for you: Georgetown, Demerara-Mahaica, Guyana. Today, Quaternary. Georgetown today, about 7\u00b0 north of the equator.",
     "focus": "card",
-    "address": "#p=0.316,32.582&c=712&n=Kampala&v=33,0",
-    "address_opens_on": "Kampala",
+    "address": "#p=6.804,-58.155&c=201&n=Georgetown&v=-58,6",
+    "address_opens_on": "Georgetown",
     "passed": true
    },
    "passed": true
   },
   "pressed again and again": {
    "places": [
-    "Naha, Okinawa, Japan",
-    "Raleigh, North Carolina, United States",
-    "Hong Kong, Hong Kong",
-    "Honolulu, Hawaii, United States",
-    "Hyderabad, Telangana, India",
-    "Namangan, Uzbekistan",
-    "Cairo, Egypt",
-    "Durban, KwaZulu-Natal, South Africa",
-    "San Pedro Sula, Cort\u00e9s Department, Honduras",
-    "Callao, Peru",
-    "Bogot\u00e1, Bogota D.C., Colombia",
-    "Tianjin, China",
-    "Colombo, Western Province, Sri Lanka",
-    "Guatemala City, Guatemala"
+    "Dubai, United Arab Emirates",
+    "Bangkok, Thailand",
+    "Kanpur, Uttar Pradesh, India",
+    "Georgetown, Demerara-Mahaica, Guyana",
+    "Chiba, Japan",
+    "Guatemala City, Guatemala",
+    "Shanghai, China",
+    "Recife, Pernambuco, Brazil",
+    "Lagos, Nigeria",
+    "London, England, United Kingdom",
+    "Los Angeles, California, United States",
+    "Antananarivo, Analamanga, Madagascar",
+    "Chongqing, China",
+    "Cali, Valle del Cauca Department, Colombia"
    ],
    "different_places": 14,
    "presses": 14,
@@ -82,7 +82,7 @@
   },
   "at another time": {
    "300 million years ago": {
-    "place": "Bissau, Guinea-Bissau",
+    "place": "Dhaka, Dhaka Division, Bangladesh",
     "fit_to_draw": true,
     "age_before": 300,
     "age_after": 300,
@@ -90,8 +90,8 @@
      "ages": 1,
      "ran": false
     },
-    "says": "300 million years ago, Bissau sat about 14\u00b0 south of the equator, in the tropics. It was dry land.",
-    "status": "Picked for you: Bissau, Guinea-Bissau. 300 million years ago, Carboniferous. 300 million years ago, Bissau sat about 14\u00b0 south of the equator, in the tropics.",
+    "says": "300 million years ago, Dhaka sat about 64\u00b0 south of the equator. It lay under an ice sheet.",
+    "status": "Picked for you: Dhaka, Dhaka Division, Bangladesh. 300 million years ago, Carboniferous. 300 million years ago, Dhaka sat about 64\u00b0 south of the equator.",
     "off_facing": {
      "lon": 0.02,
      "lat": 0.01
@@ -99,7 +99,7 @@
     "passed": true
    },
    "100 million years ahead, in a scenario": {
-    "place": "Beira, Sofala, Mozambique",
+    "place": "Krasnodar, Krasnodar Krai, Russia",
     "fit_to_draw": true,
     "age_before": -100,
     "age_after": -100,
@@ -107,14 +107,14 @@
      "ages": 1,
      "ran": false
     },
-    "says": "100 million years ahead, in the Aurica scenario, Beira would sit about 35\u00b0 south of the equator.",
-    "status": "Picked for you: Beira, Sofala, Mozambique. 100 million years ahead, in the Aurica scenario. 100 million years ahead, in the Aurica scenario, Beira would sit about 35\u00b0 south of the equator.",
+    "says": "100 million years ahead, in the Aurica scenario, Krasnodar would sit about 31\u00b0 north of the equator.",
+    "status": "Picked for you: Krasnodar, Krasnodar Krai, Russia. 100 million years ahead, in the Aurica scenario. 100 million years ahead, in the Aurica scenario, Krasnodar would sit about 31\u00b0 north of the equator.",
     "passed": true
    },
    "passed": true
   },
   "where the device asks for less motion": {
-   "place": "Tyumen, Tyumen Oblast, Russia",
+   "place": "Lagos, Nigeria",
    "off_facing_a_quarter_second_on": {
     "lon": 0.0,
     "lat": 0.0
@@ -131,7 +131,7 @@
     "locate"
    ],
    "tab_from_the_heading_reaches": "pick-one",
-   "enter_pins": "Taipei",
+   "enter_pins": "Monrovia",
    "focus_after": "card",
    "passed": true
   },

@@ -205,7 +205,7 @@ def back_to_today(browser, base, screens=None):
 # side with the ages on must put them away, and bring them back when it is turned upright again. A story is told
 # without them too, and they come back when it is left.
 FLOOR_ON = [(320, 568), (360, 640), (390, 664), (430, 932), (900, 600), (1024, 600), (1024, 768), (1280, 720), (1440, 900), (1920, 1080)]
-A_ROW = 18
+A_ROW = 26          # one more row of the key: its line, the 8 px that keep the key's rows apart, and a little for rounding
 TURNED = ((390, 844), (844, 390))
 KEY_SHOWN = "!document.getElementById('floor-key').hidden"
 FLOOR = """() => { const dp = window.driftingPlates;
@@ -718,6 +718,122 @@ def sheet_of_moments(browser, base):
             '“Show me a story” opens the stories alone, under their own name': stories['title'] == 'Pick a story' and stories['kinds'] == ['story'] * len(story_names) and stories['first rule'] == '0px',
             'the sheet is never wider than its screen': max(plain['wide'], down['wide'], pinned['wide'], stories['wide']) <= 0,
         }
+        row['checks'] = checks
+        row['passed'] = all(checks.values())
+        rows.append(row)
+    return rows
+
+
+# Why cards: each opens from what it explains, fits its screen, and leads on to what it says it does.
+WHY_CARD = """() => { const d = document.getElementById('why'), r = d.getBoundingClientRect(), svg = d.querySelector('.section'), s = svg.getBoundingClientRect(), body = document.getElementById('why-body').getBoundingClientRect();
+  const texts = [...svg.querySelectorAll('text')].map((t) => t.getBoundingClientRect());
+  const crossing = texts.filter((a, i) => texts.some((b, j) => j > i && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0.5 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 3)).length;          // a label's box is taller than its letters: two lines set close share a sliver of it
+  return { open: d.open, title: document.getElementById('why-title').textContent, on_screen: r.left >= 0 && r.top >= 0 && r.right <= innerWidth + 0.5 && r.bottom <= innerHeight + 0.5,
+    wide: d.scrollWidth - d.clientWidth, scrolls: d.scrollHeight - d.clientHeight, drawing: [Math.round(s.width), Math.round(s.height)], 'drawing in the card': s.left >= body.left - 0.5 && s.right <= body.right + 0.5,
+    'label px': Math.round(12 * s.width / 280 * 10) / 10, labels: texts.length, 'labels in the drawing': texts.every((t) => t.left >= s.left - 0.5 && t.right <= s.right + 0.5 && t.top >= s.top - 3 && t.bottom <= s.bottom + 3), 'labels crossing': crossing,
+    beside: getComputedStyle(document.querySelector('.why')).flexDirection === 'row', answers: [...d.querySelectorAll('.why-answer h3')].map((h) => h.textContent), sources: d.querySelectorAll('.why-from a[href^="https://"]').length,
+    see: (d.querySelector('.why-answer .why-see') || {}).textContent || null, also: [...d.querySelectorAll('.why-also .link')].map((a) => a.textContent), focus: document.activeElement ? document.activeElement.id || document.activeElement.textContent.slice(0, 24) : null }; }"""
+PLATES_ON = "document.getElementById('plates').getAttribute('aria-busy') === null && !document.getElementById('plates-legend').hidden"
+
+
+def why_cards(browser, base):
+    rows = []
+    for (w, h), touch in (((390, 844), True), ((320, 568), True), ((844, 390), True), ((820, 1180), True), ((1280, 720), False)):
+        ctx = browser.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1, has_touch=touch, is_mobile=touch, reduced_motion='reduce')
+        page = ctx.new_page()
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)[:160]))
+        page.goto(base)
+        ready(page)
+        page.wait_for_timeout(600)
+        page.click('#plates')
+        page.wait_for_function(PLATES_ON, timeout=20000)
+        page.wait_for_timeout(300)
+        keys = page.evaluate("""() => [...document.querySelectorAll('.key-why')].filter((b) => b.getClientRects().length).map((b) => { const r = b.getBoundingClientRect(); return { opens: b.dataset.why, says: b.textContent, tall: Math.round(r.height), wide: Math.round(r.width) }; })""")
+        cards = {}
+        for key in [k['opens'] for k in keys]:
+            page.click(f'.key-why[data-why={key}]')
+            page.wait_for_timeout(350)
+            cards[key] = page.evaluate(WHY_CARD)
+            page.click('#close-why')
+            page.wait_for_timeout(150)
+            cards[key]['focus after closing'] = page.evaluate("document.activeElement.dataset.why || document.activeElement.id")
+        row = {'screen': f'{w}x{h}', 'words in the key that open a card': keys, 'cards': cards}
+        checks = {}
+        if keys:
+            # from the trench's card to the collision's, in the same sheet, and on to the story it offers
+            page.click('.key-why[data-why=trench]')
+            page.wait_for_timeout(300)
+            page.click('.why-also .link >> nth=0')
+            page.wait_for_timeout(350)
+            cards['collision'] = page.evaluate(WHY_CARD)
+            page.click('.why-answer .why-see')
+            page.wait_for_timeout(1200)
+            row['the collision card’s link'] = page.evaluate("({ card: document.getElementById('why').open, story: window.driftingPlates.state.story ? window.driftingPlates.state.story.story.key : null })")
+            page.click('#story-leave')
+            page.wait_for_timeout(600)
+            if page.is_visible('#go-today'):
+                page.click('#go-today')
+                page.wait_for_timeout(900)
+            # the ridge's card turns the ages on
+            if not page.evaluate(PLATES_ON):
+                page.click('#plates')
+                page.wait_for_function(PLATES_ON, timeout=20000)
+            page.click('.key-why[data-why=ridge]')
+            page.wait_for_timeout(300)
+            page.click('.why-answer .why-see')
+            page.wait_for_function(KEY_SHOWN, timeout=20000)
+            page.wait_for_timeout(400)
+            row['the ridge card’s link'] = page.evaluate("({ card: document.getElementById('why').open, ages: window.driftingPlates.globe.uniforms.uFloor.value })")
+            page.click('.key-why[data-why=ridge]')
+            page.wait_for_timeout(300)
+            row['the ridge card with the ages already on'] = {'offers them': page.evaluate(WHY_CARD)['see']}
+            page.click('#close-why')
+            checks.update({
+                'Ridge, Trench and Fault in the key each open a card, 24 px tall to press': [k['opens'] for k in keys] == ['ridge', 'trench', 'fault'] and all(k['tall'] >= 24 for k in keys),
+                'closing a card hands the keyboard back to the word that opened it': all(cards[k]['focus after closing'] == k for k in ('ridge', 'trench', 'fault')),
+                'the trench’s card leads on to the collision’s, in the same sheet': cards['collision']['title'] == 'Collision' and cards['collision']['focus'] == 'close-why',
+                'the collision’s card starts the story of India’s run': row['the collision card’s link'] == {'card': False, 'story': 'india'},
+                'the ridge’s card turns the sea floor’s ages on, and does not offer them once they show': row['the ridge card’s link'] == {'card': False, 'ages': 1} and row['the ridge card with the ages already on']['offers them'] is None,
+            })
+        # the story of India's run leads on to the collision card, which offers no way out of the story
+        page.goto('about:blank')
+        page.goto(base)
+        ready(page)
+        page.wait_for_timeout(600)
+        page.click('#story-offer')
+        page.wait_for_timeout(250)
+        page.click('.story-row:has-text("India")')
+        page.wait_for_timeout(900)
+        steps = page.evaluate('window.driftingPlates.state.story.story.steps.length')
+        told = None
+        for i in range(steps):
+            if i:
+                page.click('#story-next')
+                page.wait_for_timeout(500)
+            if page.is_visible('.story-why'):
+                told = {'step': i + 1, 'says': page.inner_text('.story-why'), 'tall': page.evaluate("Math.round(document.querySelector('.story-why').getBoundingClientRect().height)")}
+                page.click('.story-why')
+                page.wait_for_timeout(350)
+                cards['collision, from the story'] = page.evaluate(WHY_CARD)
+                page.click('#close-why')
+                page.wait_for_timeout(150)
+                told['the story goes on'] = page.evaluate("Boolean(window.driftingPlates.state.story) && window.driftingPlates.state.story.index") == i
+                break
+        row['in the story of India’s run'] = told
+        ctx.close()
+        row['errors'] = errors
+        every = list(cards.values())
+        checks.update({
+            'a phone on its side has no key, and so no word to press': bool(keys) == (not (w >= 540 and h <= 519)),
+            'every card opens on the screen, no wider than it': all(c['open'] and c['on_screen'] and c['wide'] <= 0 for c in every),
+            'its drawing fits the card, with labels 10 px or larger that stay inside it and clear of each other': all(c['drawing in the card'] and c['label px'] >= 10 and c['labels in the drawing'] and c['labels crossing'] == 0 for c in every),
+            'three answers in the same order, and its sources': all(c['answers'] == ['What is this?', 'Why does it happen?', 'How do we know?'] and c['sources'] >= 1 for c in every),
+            'on a wide screen the drawing stands beside the words': all(c['beside'] == (w >= 800) for c in every),
+            'the story’s step leads on to the collision card, which offers no way out of the story': bool(told) and told['says'] == 'More on collisions' and told['the story goes on']
+                and cards['collision, from the story']['title'] == 'Collision' and cards['collision, from the story']['see'] is None,
+            'no errors on the page': not errors,
+        })
         row['checks'] = checks
         row['passed'] = all(checks.values())
         rows.append(row)
@@ -1282,6 +1398,7 @@ def main():
             ground = ground_begins(browser, base) if not only or '--ground' in sys.argv[1:] else None
             strips = strip_begins(browser, base) if not only or '--strip' in sys.argv[1:] else None
             sheet = sheet_of_moments(browser, base) if not only or '--sheet' in sys.argv[1:] else None
+            why = why_cards(browser, base) if not only or '--why' in sys.argv[1:] else None
             browser.close()
     finally:
         server.shutdown()
@@ -1353,6 +1470,14 @@ def main():
             lists = r['opened from the time']['lists']
             print(f"the sheet of moments on {r['screen']}: " + (f"{lists.count('moment')} moments, then {lists.count('story')} stories under their heading; the way down reaches them; “Show me a story” lists the stories alone"
                                                                 if r['passed'] else 'MISSED: ' + ', '.join(k for k, v in r['checks'].items() if not v) + f" {r}"))
+    if why is not None:
+        result['why_cards'] = why
+        result['passed'] = result['passed'] and all(r['passed'] for r in why)
+        for r in why:
+            cards = r['cards']
+            print(f"why cards on {r['screen']}: " + (f"{len(cards)} opened, each on the screen with its drawing and three answers; labels {min(c['label px'] for c in cards.values())} px or larger; "
+                                                    + (f"the key's {len(r['words in the key that open a card'])} words, another card and the story lead to them" if r['words in the key that open a card'] else 'no key here, so the story leads to the one it names')
+                                                    if r['passed'] else 'MISSED: ' + ', '.join(k for k, v in r['checks'].items() if not v) + f" {r}"))
     if not only:
         write_json(RESULTS / 'sizes.json', result)
     print(f"{len(rows)} views measured on {result['screens_measured']} screens: " + ('all fit' if not missed else f'{len(missed)} do not fit'))

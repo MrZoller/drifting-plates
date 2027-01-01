@@ -30,12 +30,13 @@ import { Places, placeLabel } from './places.js';
 import { drawPlace, placeId } from './draw-place.js';
 import { NONE, SEA_WORDS, Sea, readingAt, seaStory, stripOf } from './sea.js';
 import { agesReader } from './floor-age.js';
+import { buildWhy, whyNamed } from './why.js';
 import { crustToday, makePin, pinPosition } from './pin.js';
 import { decodeLink, encodeLink, shareAddress } from './link.js';
 import { MOMENTS, momentAt } from './moments.js';
 import { shareWords } from './share.js';
 import { FACES, STILL_SIDE, drawPostcard, postcardWords } from './postcard.js';
-import { REWIND_SECONDS, STEP_SECONDS, STORIES } from './stories.js';
+import { REWIND_SECONDS, STEP_SECONDS, STORIES, storyNamed } from './stories.js';
 import { placeStory } from './place-story.js';
 import { fillLimits } from './limits.js';
 import { creditLine } from './manifest.js';
@@ -1103,6 +1104,9 @@ function restoreScenario() {
   saveLink();
 }
 
+// Opens the why card of that name (set up with the page's other sheets, below).
+let openWhy = () => {};
+
 function renderStory() {
   const { story, index } = state.story;
   const step = story.steps[index];
@@ -1114,6 +1118,13 @@ function renderStory() {
   const sources = Array.isArray(step.from[0]) ? step.from : [step.from];
   const links = sources.flatMap(([who, url], i) => [i ? '; ' : '', Object.assign(document.createElement('a'), { href: url, textContent: who, target: '_blank', rel: 'noopener' })]);
   el.storyFrom.replaceChildren(sources.length > 1 ? 'Sources: ' : 'Source: ', ...links, '.');
+  // a step about something a why card explains leads on to the card
+  const card = step.why ? whyNamed(step.why) : null;
+  if (card) {
+    const more = Object.assign(document.createElement('button'), { type: 'button', className: 'link story-why', textContent: `More on ${card.many}` });
+    more.addEventListener('click', () => openWhy(card.key));
+    el.storyFrom.append(' ', more);
+  }
   // Back has nowhere to go on the first step. If the keyboard was on it, Next takes the focus before it greys out.
   if (index === 0 && document.activeElement === el.storyBack) el.storyNext.focus({ preventScroll: true });
   el.storyBack.disabled = index === 0;
@@ -2138,6 +2149,38 @@ function bindUi() {
   el.savePostcard.addEventListener('click', savePostcard);
   $('open-sources').addEventListener('click', () => el.sources.showModal());
   $('close-sources').addEventListener('click', () => el.sources.close());
+
+  const why = $('why');
+  // Why cards: each opens from the thing it explains. A card's last answer can point at evidence the globe
+  // itself can show, the sea floor by its age or a story; where the page cannot show it now, the card goes
+  // without that link. A story is told as written, so a card opened from one offers neither.
+  const canSee = (what) => {
+    if (state.story) return false;
+    if (what.story) return Boolean(storyNamed(what.story));
+    return what.layer === 'floor-age' && state.age >= 0 && !NO_KEYS.matches && !floor.shown;
+  };
+  const seeEvidence = (what, asking = false) => {
+    if (asking) return canSee(what);
+    why.close();
+    if (what.story) return startStory(storyNamed(what.story));
+    state.floorAge = true;
+    if (state.plates) return showFloorAge();
+    state.plates = true;
+    return showPlatesView().then(showFloorAge);
+  };
+  openWhy = (key) => {
+    const card = whyNamed(key);
+    if (!card) return;
+    $('why-title').innerHTML = card.sign ?? '';          // the card's own sign, written in why.js
+    $('why-title').append(card.title);
+    buildWhy($('why-body'), card, { see: seeEvidence, open: openWhy });
+    if (!why.open) why.showModal();
+    else $('close-why').focus({ preventScroll: true });          // one card opened from another: the link pressed is gone
+    why.scrollTop = 0;
+  };
+  for (const link of document.querySelectorAll('[data-why]')) link.addEventListener('click', () => openWhy(link.dataset.why));
+  $('close-why').addEventListener('click', () => why.close());
+  why.addEventListener('click', (e) => { if (e.target === why) why.close(); });
   el.sources.addEventListener('click', (e) => { if (e.target === el.sources) el.sources.close(); });
   // Motion, where the device asks for less of it: off until the visitor turns it on, for this visit.
   el.motion.addEventListener('click', () => lessMotion.choose(lessMotion.still));
