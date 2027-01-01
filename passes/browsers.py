@@ -75,7 +75,8 @@ def visit(browser, base, name):
         page.wait_for_timeout(3000)
         page.click('#share')
         for _ in range(80):
-            if page.evaluate("!document.getElementById('postcard').hidden"):
+            # shown, and read by the engine: its size is nothing until the picture has been decoded, which WebKit can do a moment after showing it
+            if page.evaluate("(() => { const i = document.getElementById('postcard'); return !i.hidden && i.naturalWidth > 0; })()"):
                 break
             page.wait_for_timeout(250)
         out['postcard'] = page.evaluate("""() => { const c = window.driftingPlates.postcard, i = document.getElementById('postcard');

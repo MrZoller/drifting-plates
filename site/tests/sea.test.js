@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DEEP, ICE, LAND, NONE, SHALLOW, SHORE, Sea, readingAt, seaSummary, seaThen, spans, unpack } from '../src/sea.js';
+import { DEEP, ICE, LAND, NONE, SHALLOW, SHORE, Sea, readingAt, seaSummary, seaThen, spans, stripOf, unpack } from '../src/sea.js';
 import { readout } from '../src/readout.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -127,4 +127,78 @@ test('the bundle puts ice where the atlas draws ice sheets, and nowhere else it 
   // most of the record has no ice at all
   const icy = meta.ages.filter((age, a) => sea.bytes.subarray(a * meta.rows * meta.cols, (a + 1) * meta.rows * meta.cols).includes(ICE));
   assert.deepEqual(icy, [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 290, 295, 300, 305, 310, 315, 320, 325, 330, 335, 350, 355, 360, 365, 440, 445, 450, 455, 465]);
+});
+
+// ---- the strip under the timeline starts where the place's ground begins
+
+test('a place\'s strip goes back as far as the place does: to where its ground begins, or to the oldest map', () => {
+  // sea floor that formed 22 million years ago: a reading at today, and no record before it
+  const floor = stripOf(reads('D........'), ages, 22);
+  assert.equal(floor.oldest, 22, 'the strip starts where the ground begins');
+  assert.deepEqual(floor.spans, [{ code: DEEP, from: 0, to: 2.5 }, { code: NONE, from: 2.5, to: 22 }], 'and its last stretch is cut off there');
+  // land whose ground is older than the maps keeps the whole record
+  const old = stripOf(reads('LLnssssLL'), ages, 600);
+  assert.equal(old.oldest, 40);
+  assert.deepEqual(old.spans, spans(reads('LLnssssLL'), ages));
+  // ground that begins on the edge between two stretches takes neither side's next stretch
+  assert.deepEqual(stripOf(reads('LLnssssLL'), ages, 12.5).spans, [{ code: LAND, from: 0, to: 7.5 }, { code: SHORE, from: 7.5, to: 12.5 }]);
+  // a reading the maps hold from before the ground formed is not drawn: on this globe there was no such place then
+  assert.deepEqual(stripOf(reads('L.....sss'), ages, 9).spans, [{ code: LAND, from: 0, to: 2.5 }, { code: NONE, from: 2.5, to: 9 }]);
+  // very young ground has a short strip, and ground that formed today none
+  assert.deepEqual(stripOf(reads('L........'), ages, 0.4).spans, [{ code: LAND, from: 0, to: 0.4 }]);
+  assert.deepEqual(stripOf(reads('L........'), ages, 0), { oldest: 0, spans: [] });
+});
+
+test('the page draws that strip, marks where the ground begins, and its key says what the hatching is', () => {
+  const read = (name) => fs.readFileSync(path.join(here, '..', name), 'utf8');
+  const main = read('src/main.js');
+  assert.match(main, /const strip = reads \? stripOf\(reads, sea\.meta\.ages, pin\.until\) : null;/);
+  assert.match(main, /const left = ageToX\(strip\.oldest\);/);
+  // the key lists what is drawn, "no record" among it
+  assert.match(main, /for \(const item of el\.seaLegend\.children\) item\.hidden = !strip\.spans\.some\(\(p\) => p\.code === Number\(item\.dataset\.code\)\);/);
+  const html = read('index.html');
+  const key = html.slice(html.indexOf('id="sea-legend"'), html.indexOf('id="plates-legend"'));
+  assert.match(key, /<span data-code="5"><i class="swatch sea-ice"><\/i>Ice sheet<\/span>\s+<span data-code="0"><i class="swatch sea-none"><\/i>No record<\/span>/);
+  assert.equal((key.match(/data-code="/g) ?? []).length, 6, 'one entry for each thing a strip can show');
+  const css = read('src/styles.css');
+  assert.match(css, /\.swatch\.sea-none \{ background-color: var\(--paper\); \}/, 'hatched on paper, as the strip is');
+  // the mark: two words in the strip's row, ending where the ground begins, only for ground younger than the timeline
+  assert.match(html, /<div class="sea" id="sea" aria-hidden="true" hidden><\/div>\s+<div class="sea-begins" id="sea-begins" aria-hidden="true" hidden>Ground begins<\/div>/);
+  const fit = main.slice(main.indexOf('function fitBegins()'));
+  const body = fit.slice(0, fit.indexOf('\n}\n'));
+  assert.match(body, /if \(!pin\?\.sea \|\| el\.sea\.hidden \|\| pin\.until >= SPAN\) \{\s+mark\.hidden = true;/);
+  assert.match(body, /const x = ageToX\(pin\.until\);/);
+  assert.match(body, /mark\.classList\.toggle\('alone', pin\.until > sea\.meta\.ages\[sea\.meta\.ages\.length - 1\]\);/);
+  assert.match(body, /if \(x \* el\.past\.offsetWidth < mark\.offsetWidth \+ 4\) mark\.hidden = true;/, 'and only where the row has room for the words');
+  assert.match(css, /\.sea-begins\.alone \{ border-right: 1px solid var\(--ink\); \}/);
+  assert.match(css, /\.sea-begins \{[^}]*pointer-events: none; \}/, 'it never takes a press meant for the timeline');
+  // wherever a rule of style puts the strip away, it puts the mark away with it: the words never stand without their strip
+  const hides = [...css.matchAll(/([^{}]*)\{ display: none; \}/g)].map((m) => m[1]).filter((sel) => /\.sea(?![-\w])/.test(sel) && !/\.sea\[hidden\]/.test(sel));
+  assert.ok(hides.length >= 1 && hides.every((sel) => sel.includes('.sea-begins')), `the mark goes with the strip in: ${hides.join(' | ')}`);
+  // and the list of what to keep in mind says that the strip leaves out what the maps hold from before the ground formed
+  assert.match(read('src/limits.js'), /The strip under the timeline goes back only as far as the ground does, so it leaves those older readings out\./);
+  // the tag under the pointer says why a place has no reading before its ground formed
+  assert.match(main, /el\.tagSea\.textContent = at > state\.pin\.until \? `\$\{state\.pin\.name\}: its ground did not exist yet`/);
+});
+
+test('the device pass keeps the record of where five places\' strips begin, on a phone and a computer', () => {
+  const record = JSON.parse(fs.readFileSync(path.join(here, '..', '..', 'passes', 'results', 'sizes.json'), 'utf8')).where_the_strip_begins;
+  assert.deepEqual(record.map((r) => r.screen), ['390x844', '1280x720']);
+  for (const r of record) {
+    assert.ok(r.passed && Object.values(r.checks).every(Boolean), r.screen);
+    const p = r.places;
+    const floor = p['sea floor in the south Atlantic'];
+    // the younger the ground, the nearer today its strip starts; ground as old as the maps or older starts at the oldest map
+    assert.ok(floor['the strip'].left > p.Honolulu['the strip'].left && p.Honolulu['the strip'].left > p.Lagos['the strip'].left, r.screen);
+    assert.ok(Math.abs(p['San Antonio']['the strip'].left - p.Lagos['the strip'].left) <= 0.5, r.screen);
+    assert.ok(Math.abs(floor['the mark'].right - floor['the strip'].left) <= 1.5, `${r.screen}: the mark ends where the strip starts`);
+    assert.equal(p.Lagos['the mark'], null, 'ground as old as the timeline has no beginning to mark');
+    assert.deepEqual([p.Reykjavik['the strip'], p.Reykjavik['the key'], p.Reykjavik['the mark']], [null, null, null], 'ground that formed today has no strip');
+    assert.ok(floor['the key'].includes('No record') && !p['San Antonio']['the key'].includes('No record'), `${r.screen}: the key names the hatching only where there is some`);
+  }
+  const [phone, computer] = record;
+  assert.equal(computer['the tag under the pointer']['before its ground formed'], 'A spot: its ground did not exist yet');
+  // San Antonio's ground is older than the maps: a mark of its own where there is room, and none on a phone
+  assert.equal(computer.places['San Antonio']['a stroke of its own'], true);
+  assert.equal(phone.places['San Antonio']['the mark'], null);
 });

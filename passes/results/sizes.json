@@ -1171,7 +1171,7 @@
   "elsewhere": {
    "a run where motion is allowed": {
     "ages": 16,
-    "ms": 2509,
+    "ms": 2621,
     "age": 445,
     "passed": true
    },
@@ -1541,7 +1541,7 @@
      "the worst step": {
       "tall": 0,
       "wide": 0,
-      "globe": 354,
+      "globe": 365,
       "card_hidden": 0
      },
      "every step in sight": true,
@@ -1993,8 +1993,8 @@
   ],
   "elsewhere": {
    "a run where motion is allowed": {
-    "ages": 40,
-    "ms": 3694,
+    "ages": 38,
+    "ms": 3877,
     "age": 1000,
     "passed": true
    },
@@ -2892,6 +2892,214 @@
    "the card hides": 0,
    "one step older": "This ground did not exist yet.",
    "the button one step older": null,
+   "passed": true
+  }
+ ],
+ "where_the_strip_begins": [
+  {
+   "screen": "390x844",
+   "places": {
+    "sea floor in the south Atlantic": {
+     "its ground formed": 47.9,
+     "the strip": {
+      "left": 234.5,
+      "right": 256,
+      "y": 700
+     },
+     "the mark": {
+      "left": 157.2,
+      "right": 234.5,
+      "y": 701
+     },
+     "a stroke of its own": false,
+     "the key": [
+      "Deep ocean",
+      "No record"
+     ]
+    },
+    "Honolulu": {
+     "its ground formed": 83,
+     "the strip": {
+      "left": 226.2,
+      "right": 256,
+      "y": 700
+     },
+     "the mark": {
+      "left": 149,
+      "right": 226.2,
+      "y": 701
+     },
+     "a stroke of its own": false,
+     "the key": [
+      "Near shore",
+      "No record"
+     ]
+    },
+    "San Antonio": {
+     "its ground formed": 600,
+     "the strip": {
+      "left": 123,
+      "right": 256,
+      "y": 700
+     },
+     "the mark": null,
+     "a stroke of its own": null,
+     "the key": [
+      "Land",
+      "Near shore",
+      "Shallow sea",
+      "Deep ocean"
+     ]
+    },
+    "Lagos": {
+     "its ground formed": 1000,
+     "the strip": {
+      "left": 123,
+      "right": 256,
+      "y": 689
+     },
+     "the mark": null,
+     "a stroke of its own": null,
+     "the key": [
+      "Land",
+      "Near shore",
+      "Shallow sea",
+      "Deep ocean",
+      "Ice sheet"
+     ]
+    },
+    "Reykjavik": {
+     "its ground formed": 0,
+     "the strip": null,
+     "the mark": null,
+     "a stroke of its own": null,
+     "the key": null
+    }
+   },
+   "Honolulu on a 360 by 640 phone": {
+    "in the past": {
+     "the strip": true,
+     "the mark": true
+    },
+    "ahead of today": {
+     "the strip": false,
+     "the mark": false
+    }
+   },
+   "checks": {
+    "young ground: the strip starts later than the oldest map": true,
+    "the younger ground starts nearer today": true,
+    "the mark ends where the strip starts": true,
+    "ground older than the maps starts at the oldest map": true,
+    "and its mark, where there is room, is a stroke of its own to the left": true,
+    "ground as old as the timeline has no mark": true,
+    "ground that formed today has no strip, key or mark": true,
+    "the key names the hatching when there is some": true,
+    "the page fits": true,
+    "where a short phone puts the strip away, the mark goes with it": true
+   },
+   "passed": true
+  },
+  {
+   "screen": "1280x720",
+   "places": {
+    "sea floor in the south Atlantic": {
+     "its ground formed": 47.9,
+     "the strip": {
+      "left": 893.7,
+      "right": 1008.3,
+      "y": 614
+     },
+     "the mark": {
+      "left": 816.4,
+      "right": 893.7,
+      "y": 615
+     },
+     "a stroke of its own": false,
+     "the key": [
+      "Deep ocean",
+      "No record"
+     ]
+    },
+    "Honolulu": {
+     "its ground formed": 83,
+     "the strip": {
+      "left": 849.7,
+      "right": 1008.3,
+      "y": 614
+     },
+     "the mark": {
+      "left": 772.4,
+      "right": 849.7,
+      "y": 615
+     },
+     "a stroke of its own": false,
+     "the key": [
+      "Near shore",
+      "No record"
+     ]
+    },
+    "San Antonio": {
+     "its ground formed": 600,
+     "the strip": {
+      "left": 300.3,
+      "right": 1008.3,
+      "y": 614
+     },
+     "the mark": {
+      "left": 178,
+      "right": 256.2,
+      "y": 615
+     },
+     "a stroke of its own": true,
+     "the key": [
+      "Land",
+      "Near shore",
+      "Shallow sea",
+      "Deep ocean"
+     ]
+    },
+    "Lagos": {
+     "its ground formed": 1000,
+     "the strip": {
+      "left": 300.3,
+      "right": 1008.3,
+      "y": 614
+     },
+     "the mark": null,
+     "a stroke of its own": null,
+     "the key": [
+      "Land",
+      "Near shore",
+      "Shallow sea",
+      "Deep ocean",
+      "Ice sheet"
+     ]
+    },
+    "Reykjavik": {
+     "its ground formed": 0,
+     "the strip": null,
+     "the mark": null,
+     "a stroke of its own": null,
+     "the key": null
+    }
+   },
+   "the tag under the pointer": {
+    "before its ground formed": "A spot: its ground did not exist yet",
+    "since": "A spot: no record"
+   },
+   "checks": {
+    "young ground: the strip starts later than the oldest map": true,
+    "the younger ground starts nearer today": true,
+    "the mark ends where the strip starts": true,
+    "ground older than the maps starts at the oldest map": true,
+    "and its mark, where there is room, is a stroke of its own to the left": true,
+    "ground as old as the timeline has no mark": true,
+    "ground that formed today has no strip, key or mark": true,
+    "the key names the hatching when there is some": true,
+    "the page fits": true,
+    "the tag says why there is no reading before the ground formed": true
+   },
    "passed": true
   }
  ]

@@ -21,6 +21,7 @@ Usage: python3 passes/sizes.py [--stories] [390x664 ...]
   --story      with screens named, also check a pinned place's own story
   --floor      with screens named, also check the switch for the sea floor's age, and the colors it draws
   --ground     with screens named, also check where a pinned place's ground begins
+  --strip      with screens named, also check that a place's strip under the timeline starts where its ground begins
 """
 import re
 import sys
@@ -472,6 +473,90 @@ def ground_begins(browser, base):
                                  and there['tall'] <= 0 and older['main'] == 'This ground did not exist yet.' and older['button'] is None)
             rows.append(row)
         ctx.close()
+    return rows
+
+
+# The strip under the timeline is a place's record for as long as the place has been there. On a phone and a
+# computer, for five places: young sea floor and a young island, whose strips start where their ground begins, the
+# younger one nearer today; a place whose ground is older than the maps and a place as old as the timeline, whose
+# strips both start at the oldest map; and ground that formed today, which has no strip. Where the ground begins
+# inside the timeline a mark ends there, if the row has room for its two words. The key names the hatching when
+# there is some. And the tag under the pointer says why a place has no reading before its ground formed.
+STRIPS = [('sea floor in the south Atlantic', '#t=20&p=-12.38,-22.88&n=A%20spot'), ('Honolulu', '#t=20&p=21.307,-157.858&n=Honolulu'),
+          ('San Antonio', f'#t=20&{PIN}'), ('Lagos', '#t=20&p=6.455,3.394&c=760&n=Lagos'), ('Reykjavik', '#p=64.147,-21.94&n=Reykjavik')]
+STRIP = """() => { const box = (e) => { if (!e || e.hidden || !e.getClientRects().length) return null; const b = e.getBoundingClientRect(); return { left: Math.round(b.left * 10) / 10, right: Math.round(b.right * 10) / 10, y: Math.round(b.top + b.height / 2) }; };
+  const s = window.driftingPlates.state, strip = document.getElementById('sea'), mark = document.getElementById('sea-begins'), key = document.getElementById('sea-legend');
+  return { until: s.pin.until, strip: box(strip), mark: box(mark), alone: mark.classList.contains('alone'), says: mark.textContent,
+    hatched: Boolean(box(strip)) && Boolean(strip.querySelector('.sea-none')), key: box(key) ? [...key.children].filter((e) => !e.hidden).map((e) => e.textContent.trim()) : null,
+    bar: box(document.getElementById('periods')), tall: document.documentElement.scrollHeight - innerHeight, wide: document.documentElement.scrollWidth - innerWidth }; }"""
+SEA_READY = "(() => { const s = window.driftingPlates.state; return Boolean(s.pin && s.pin.sea && 'travel' in s.pin); })()"
+
+
+def strip_begins(browser, base):
+    rows = []
+    for (w, h), touch in (((390, 844), True), ((1280, 720), False)):
+        ctx = browser.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1, has_touch=touch, is_mobile=touch, reduced_motion='reduce')
+        page = ctx.new_page()
+        seen = {}
+        for name, link in STRIPS:
+            page.goto('about:blank')
+            page.goto(base + link)
+            ready(page)
+            page.wait_for_function(SEA_READY, timeout=30000)
+            page.wait_for_timeout(700)
+            seen[name] = page.evaluate(STRIP)
+            if not touch and name == STRIPS[0][0]:
+                # the tag under the pointer, on either side of where this floor begins
+                m = seen[name]
+                said = {}
+                for side, x in (('before its ground formed', m['strip']['left'] - 40), ('since', (m['strip']['left'] + m['strip']['right']) / 2)):
+                    page.mouse.move(x, m['bar']['y'])
+                    page.wait_for_timeout(350)
+                    said[side] = page.inner_text('#period-tag-sea') if page.is_visible('#period-tag-sea') else None
+                page.mouse.move(5, 5)
+                seen[name]['the tag says'] = said
+        ctx.close()
+        floor, island, older, whole, today = (seen[n] for n, _ in STRIPS)
+        floor['the strip away'] = None
+        if touch:
+            # A short phone puts the strip away ahead of today, to give the scenarios its room. The mark must go with it.
+            short = browser.new_context(viewport={'width': 360, 'height': 640}, device_scale_factor=1, has_touch=True, is_mobile=True, reduced_motion='reduce')
+            page = short.new_page()
+            away = {}
+            for when, link in (('in the past', '#t=20&p=21.307,-157.858&n=Honolulu'), ('ahead of today', '#t=-20&p=21.307,-157.858&n=Honolulu')):
+                page.goto('about:blank')
+                page.goto(base + link)
+                ready(page)
+                page.wait_for_function(SEA_READY, timeout=30000)
+                page.wait_for_timeout(900)
+                m = page.evaluate(STRIP)
+                away[when] = {'the strip': m['strip'] is not None, 'the mark': m['mark'] is not None}
+            short.close()
+            floor['the strip away'] = away
+        row = {'screen': f'{w}x{h}', 'places': {n: {'its ground formed': seen[n]['until'], 'the strip': seen[n]['strip'], 'the mark': seen[n]['mark'], 'a stroke of its own': seen[n]['alone'] if seen[n]['mark'] else None, 'the key': seen[n]['key']} for n, _ in STRIPS}}
+        ends_at_strip = lambda m: bool(m['strip'] and m['mark'] and not m['alone'] and abs(m['mark']['right'] - m['strip']['left']) <= 1.5 and m['says'] == 'Ground begins')
+        names_hatching = lambda m: m['key'] is None or (('No record' in m['key']) == m['hatched'])
+        checks = {
+            'young ground: the strip starts later than the oldest map': bool(floor['strip'] and island['strip'] and whole['strip'] and island['strip']['left'] > whole['strip']['left'] + 2),
+            'the younger ground starts nearer today': bool(floor['strip'] and island['strip'] and floor['strip']['left'] > island['strip']['left'] + 1),
+            'the mark ends where the strip starts': ends_at_strip(floor) and ends_at_strip(island),
+            'ground older than the maps starts at the oldest map': bool(older['strip'] and whole['strip'] and abs(older['strip']['left'] - whole['strip']['left']) <= 0.5),
+            'and its mark, where there is room, is a stroke of its own to the left': older['mark'] is None or bool(older['alone'] and older['mark']['right'] < older['strip']['left']),
+            'ground as old as the timeline has no mark': whole['mark'] is None,
+            'ground that formed today has no strip, key or mark': today['strip'] is None and today['key'] is None and today['mark'] is None,
+            'the key names the hatching when there is some': all(names_hatching(m) for m in seen.values()) and bool(floor['hatched'] and (floor['key'] is None or 'No record' in floor['key'])),
+            'the page fits': all(m['tall'] <= 0 and m['wide'] <= 0 for m in seen.values()),
+        }
+        if floor['the strip away']:
+            row['Honolulu on a 360 by 640 phone'] = floor['the strip away']
+            checks['where a short phone puts the strip away, the mark goes with it'] = (floor['the strip away'] == {'in the past': {'the strip': True, 'the mark': True}, 'ahead of today': {'the strip': False, 'the mark': False}})
+        if 'the tag says' in floor:
+            row['the tag under the pointer'] = floor['the tag says']
+            checks['the tag says why there is no reading before the ground formed'] = (floor['the tag says']['before its ground formed'] == 'A spot: its ground did not exist yet'
+                                                                                        and floor['the tag says']['since'] in ('A spot: no record', 'A spot: deep ocean'))
+        row['checks'] = checks
+        row['passed'] = all(checks.values())
+        rows.append(row)
     return rows
 
 
@@ -1027,6 +1112,7 @@ def main():
             story = (place_story(browser, base), place_story_elsewhere(browser, base)) if not only or '--story' in sys.argv[1:] else None
             floor = (sea_floor_age(browser, base, log), sea_floor_colors(browser, base), sea_floor_turned(browser, base), sea_floor_in_a_story(browser, base)) if not only or '--floor' in sys.argv[1:] else None
             ground = ground_begins(browser, base) if not only or '--ground' in sys.argv[1:] else None
+            strips = strip_begins(browser, base) if not only or '--strip' in sys.argv[1:] else None
             browser.close()
     finally:
         server.shutdown()
@@ -1078,6 +1164,14 @@ def main():
         result['passed'] = result['passed'] and all(r['passed'] for r in ground)
         for r in ground:
             print(f"where the ground begins, {r['place']} on {r['screen']}, motion {r['motion']}: " + (f"formed {r['its ground formed']} million years ago; the run stops at {r['the run stopped at']}, the card says so and the button is gone" if r['passed'] else f'MISSED: {r}'))
+    if strips is not None:
+        result['where_the_strip_begins'] = strips
+        result['passed'] = result['passed'] and all(r['passed'] for r in strips)
+        for r in strips:
+            mark = r['places']['San Antonio']['the mark']
+            print(f"a place's strip on {r['screen']}: " + ("it starts where the ground begins, with the mark ending there; the key names the hatching; "
+                                                           + ('ground older than the maps has a mark of its own' if mark else 'no room for a mark beside ground older than the maps') if r['passed']
+                                                           else 'MISSED: ' + ', '.join(k for k, v in r['checks'].items() if not v) + f" {r['places']}"))
     if not only:
         write_json(RESULTS / 'sizes.json', result)
     print(f"{len(rows)} views measured on {result['screens_measured']} screens: " + ('all fit' if not missed else f'{len(missed)} do not fit'))

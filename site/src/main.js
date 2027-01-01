@@ -28,7 +28,7 @@ import { linesAhead, loadFutureLines } from './globe/future-lines.js';
 import { PERIOD_NOTES } from './period-notes.js';
 import { Places, placeLabel } from './places.js';
 import { drawPlace, placeId } from './draw-place.js';
-import { NONE, SEA_WORDS, Sea, readingAt, seaStory, spans } from './sea.js';
+import { NONE, SEA_WORDS, Sea, readingAt, seaStory, stripOf } from './sea.js';
 import { crustToday, makePin, pinPosition } from './pin.js';
 import { decodeLink, encodeLink, shareAddress } from './link.js';
 import { MOMENTS, momentAt } from './moments.js';
@@ -62,7 +62,7 @@ const el = {
   track: $('track'), periods: $('periods'), sure: $('sure'), handle: $('handle'), periodChip: $('period-chip'),
   whenPeriod: $('when-period'), periodButton: $('period-button'), periodNote: $('period-note-text'), periodMore: $('period-note-more'),
   tag: $('period-tag'), tagChip: $('period-tag-chip'), tagName: $('period-tag-name'), tagSpan: $('period-tag-span'),
-  tagSea: $('period-tag-sea'), sea: $('sea'), seaLegend: $('sea-legend'),
+  tagSea: $('period-tag-sea'), sea: $('sea'), seaBegins: $('sea-begins'), seaLegend: $('sea-legend'),
   playPast: $('play-past'), playToday: $('play-today'), credit: $('credit'),
   sources: $('sources'), sourceList: $('source-list'), loadingWords: $('loading-words'),
   past: $('past'), fork: $('fork'), scenarios: $('scenarios'), faceLand: $('face-land'), goAhead: $('go-ahead'),
@@ -516,6 +516,7 @@ function buildTimeline() {
     pastShare = el.past.offsetWidth / el.track.offsetWidth || pastShare;
     fitNames();
     setAgeUi(state.age);
+    fitBegins();          // the room beside the mark where a place's ground begins changes with the timeline's width
   }).observe(el.track);
   document.fonts?.ready.then(fitNames);
 }
@@ -1474,25 +1475,47 @@ function attachSea() {
   drawSea();
 }
 
-// The strip under the timeline: one band per stretch of the same reading, from the oldest map to today.
+// The strip under the timeline: one band per stretch of the same reading, from today back to the oldest
+// map, or to where the place's ground begins if that is younger. Where the ground begins inside the
+// timeline, a mark says so: the start of the strip, or a stroke by itself if the ground is older than the
+// maps, with two words beside it where there is room for them.
 function drawSea() {
   const pin = state.pin;
   const reads = pin?.sea;
-  el.sea.hidden = !reads;
-  el.seaLegend.hidden = !reads;
-  if (!reads) return;
-  // the key lists only what this place has been
-  for (const item of el.seaLegend.children) item.hidden = !reads.includes(Number(item.dataset.code));
-  const { ages } = sea.meta;
-  const left = ageToX(ages[ages.length - 1]);
+  const strip = reads ? stripOf(reads, sea.meta.ages, pin.until) : null;
+  const drawn = Boolean(strip?.spans.length);
+  el.sea.hidden = !drawn;
+  el.seaLegend.hidden = !drawn;
+  el.seaBegins.hidden = true;
+  if (!drawn) return;
+  // the key lists only what this place has been, "no record" among them
+  for (const item of el.seaLegend.children) item.hidden = !strip.spans.some((p) => p.code === Number(item.dataset.code));
+  const left = ageToX(strip.oldest);
   el.sea.style.left = `${(left * 100).toFixed(2)}%`;
   el.sea.style.right = '0';
   const kind = ['sea-none', 'sea-land', 'sea-shore', 'sea-shallow', 'sea-deep', 'sea-ice'];
   const within = (age) => ((ageToX(age) - left) / (1 - left)) * 100;
-  el.sea.innerHTML = spans(reads, ages).map((p) => {
+  el.sea.innerHTML = strip.spans.map((p) => {
     const x0 = within(p.to);
     return `<i class="${kind[p.code]}" style="left:${x0.toFixed(2)}%;width:${(within(p.from) - x0).toFixed(2)}%"></i>`;
   }).join('');
+  fitBegins();
+}
+
+// The mark where a pinned place's ground begins: its right edge stands at that age. It is there only for
+// ground younger than the timeline, and only where the row has room for its words to the left of it.
+function fitBegins() {
+  const pin = state.pin;
+  const mark = el.seaBegins;
+  if (!pin?.sea || el.sea.hidden || pin.until >= SPAN) {
+    mark.hidden = true;
+    return;
+  }
+  const x = ageToX(pin.until);
+  mark.hidden = false;
+  mark.style.right = `${((1 - x) * 100).toFixed(2)}%`;
+  mark.classList.toggle('alone', pin.until > sea.meta.ages[sea.meta.ages.length - 1]);      // older than the maps: the strip starts later, so the mark draws its own stroke
+  if (x * el.past.offsetWidth < mark.offsetWidth + 4) mark.hidden = true;
 }
 
 // A tap on the globe drops a pin and nothing more: time stays where it is and the globe does not turn.
@@ -1665,8 +1688,10 @@ function bindUi() {
     const then = reads ? readingAt(reads, sea.meta.ages, at) : null;
     el.tagSea.hidden = !reads;
     if (reads) {
-      el.tagSea.textContent = then === null ? 'The sea maps do not reach this far back'
-        : then === NONE ? `${state.pin.name}: no record` : `${state.pin.name}: ${SEA_WORDS[then]}`;
+      // before its ground formed the place has no reading to give, and the tag says why
+      el.tagSea.textContent = at > state.pin.until ? `${state.pin.name}: its ground did not exist yet`
+        : then === null ? 'The sea maps do not reach this far back'
+          : then === NONE ? `${state.pin.name}: no record` : `${state.pin.name}: ${SEA_WORDS[then]}`;
     }
     el.tag.hidden = false;
     el.tag.classList.toggle('lifted', e.pointerType !== 'mouse');

@@ -959,3 +959,46 @@ One function, `oldestRest` in `site/src/time.js`, gives the oldest age at which 
 
 - **A geoscientist's reading** of the new sentence.
 - **Real devices.** The measurements come from a test browser set to each screen's size.
+
+## Where a place's strip begins, and a name for its hatching
+
+31 December 2026. Two things left open by the fix before this one, which Chris asked for together: a mark on the timeline where a pinned place's ground begins, and an entry in the key for the hatched part of the strip.
+
+### What was there
+
+With a place pinned, a strip under the timeline shows its record of land, sea and ice. It ran from the oldest map, 540 million years ago, to today for every place, hatched wherever the maps held no reading. Two things were unsaid.
+
+- **The key had no entry for the hatching.** It lists what a place has been, in the strip's own colors, and the hatching was in none of its five entries.
+- **Nothing on the timeline showed where a place's ground begins.** A spot of sea floor that formed 48 million years ago had a strip 540 million years long, hatched nearly all the way, before the floor formed and after alike. For a spot of sea floor the old maps hold a reading only at today.
+
+### What a visitor gets
+
+- **The strip goes back as far as the place does.** It starts where the place's ground begins, or at the oldest map if the ground is older than the maps. Before its ground formed there was no such place on this globe, so nothing is drawn.
+- **Two words mark the start: "Ground begins".** They sit in the strip's own row, in soft ink, and end at that age. For ground older than the maps, such as San Antonio's at 600 million years, the strip starts later, at the oldest map, and the words end in a stroke of their own. They are left out where the row has no room for them: on a phone, for ground older than some 300 to 400 million years, depending on the phone's width.
+- **The key says "No record"** beside a hatched swatch, when the place's strip has some hatching.
+- **The tag under the pointer** on a computer says "its ground did not exist yet" for ages before the ground formed, where it said "no record".
+- **Ground that formed today has no strip.** Reykjavik sits on crust the model dates to the present, and its strip would have no length.
+
+### Decided on the way
+
+- **The start of the strip is the mark.** A separate mark on a strip that still ran the full length would have had to explain itself. A strip that starts where the place does needs two words.
+- **The strip now sides with the plate model.** For about one place in ten the maps hold readings from before the model has any ground there, and the strip drew them, under a card that said the ground did not exist yet. The strip and the card now agree. The line on a place's whole record, at today, still reads from the maps, and the list of what to keep in mind says that the strip leaves those older readings out.
+- **Words, and only where they fit.** Two words in a row that is otherwise empty to the left of a short strip cost nothing. Where the strip starts near the timeline's left end there is no room, and the strip's start is left to speak for itself.
+- **"No record", as the site already says it.** The tag under the pointer and a postcard's key use the same words for the same hatching.
+- **A postcard's strip is left as it is.** It is one band the full width of the card, with its own sentence for a key, and a band that stopped part way across would read as a fault in the picture.
+
+### What was checked
+
+- **Tests.** 263 in all. Three are new, in `site/tests/sea.test.js`: where a strip starts for young ground, old ground, ground that begins between two maps and ground that formed today; that the page draws that strip, marks its start, names the hatching and words the tag; and the record below.
+- **The device pass, a new check**, on a phone and a computer, for five places. Young sea floor and Honolulu have strips that start where their ground begins, the younger nearer today, with the mark ending there. San Antonio, whose ground is older than the maps, and Lagos, whose ground is as old as the timeline, both start at the oldest map; San Antonio has a mark of its own on the computer and none on the phone, and Lagos has none. Reykjavik has no strip, key or mark. The key says "No record" exactly where a strip has hatching. On the computer, the tag under the pointer says "A spot: its ground did not exist yet" to the left of the young floor's strip.
+- **All eight passes**, run on the finished build. Seven passed outright. The pass for other engines missed once, in WebKit, and passed when run again: it had measured the postcard's picture in the moment after it was shown and before the engine had decoded it, which has nothing to do with this change. That pass now waits for the picture's size before it reads it.
+- **The device pass in all.** 826 views on 38 screens, and all fit. On every screen its record is the same as before, number for number: the new key entry and the shorter strip cost no view any room.
+- **Found in review.** On a short phone the strip is put away ahead of today, to give the scenarios its room, and the words "Ground begins" were left standing without it. The rule that hides the strip now hides the mark too, a test holds that for every such rule, and the new check has the case: Honolulu on a 360 by 640 phone, in the past and ahead of today. It misses on the build before the fix. The device pass was run again in full on the fixed build; the other seven passes stand as run on the build before that one rule changed.
+- **Access**: 35 views audited, none with violations. **Speed**: the first visit is 2.19 MB against a budget of 2.5.
+- **By eye**, on a phone size and a computer size, for young sea floor, Honolulu, San Antonio and Reykjavik.
+- **On the preview Cloudflare builds for the branch**, on a phone size and a computer size: the strip, its mark and its key for young sea floor and for San Antonio, with no errors on the page.
+
+### What was not
+
+- **A place with every kind of reading and some hatching**, on a narrow phone. Its key would have six entries, which may take a second row there. The places the passes pin have at most four.
+- **A geoscientist's reading**, and **real devices**.
