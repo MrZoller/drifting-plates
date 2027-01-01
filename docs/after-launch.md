@@ -1082,3 +1082,49 @@ The order dates from when there were two stories. Each story written since joine
 ### Left open
 
 - **A place's line on its own record still counts maps older than its ground.** Reykjavik's ground begins today on this globe, and its card speaks of "the 20 million years on record". The strip under the timeline stopped showing those older readings when it was made to start where the ground begins; the line was not changed with it.
+
+## Why cards for the four kinds of boundary
+
+1 January 2027. The first of the spec's why cards, and with them its cross-section cards: ridge, trench, fault and collision.
+
+### What a visitor gets
+
+- **A card for each kind of boundary.** A drawing, then three short answers under the same three questions: what is this, why does it happen, how do we know. Each card lists the pages its sentences rest on.
+- **A way in from the thing itself.** "Ridge", "Trench" and "Fault" in the plates view's key are now links, and each opens its card. The card's name is led by the line the globe draws that boundary in.
+- **A collision's card**, which has no line on the globe to open it. It opens from "See also" on the trench's card, and from "More on collisions" at the step of India's story that says the crust has piled up into the Himalaya.
+- **Links onward.** "See also" joins the cards to one another. The ridge's card can turn on the sea floor's ages, and the collision's can start the story of India's run into Asia.
+
+### Decided on the way
+
+- **The key's words open the cards, not a tap on a boundary.** The spec had a tap on a boundary in mind. A tap on the globe drops a pin, a boundary is a thin line under a finger, and a phone on its side aside, the key is always beside the lines it names. Chris agreed on the preview of the first card. The spec now says so.
+- **A working first card, before the rest.** "Ridge" was built alone and put on a preview for Chris to judge the look, the length and the way in. The other three followed once he had.
+- **Sea floor in a drawing is colored by its age**, with the colors the globe's own "Sea-floor age" uses. The ridge's floor is palest at the crest. The floor going down a trench is the darkest, because it is old floor that sinks. On the fault's drawing the two bands of age do not line up across the fault, which is the evidence the card's last answer names.
+- **The fault is drawn from above.** A slice through a fault shows two blocks and a line. What a fault is for shows only from above: it joins two pieces of a ridge that do not line up, and only between the pieces do the two sides move opposite ways. The card says it is a view from above.
+- **A collision is two continents, with no sea floor and so no age colors.** Its drawing shows the crust thickest under the mountains and sliced by faults, which is what "buckles and piles up" looks like.
+- **Three questions, and the same three on every card**, as the spec lays out: one or two sentences, three or four, and one. A test holds each card to that shape and each sentence to a length a phone can show.
+- **Each sentence was checked against a page that was opened and read**, and the card lists those pages: four of the U.S. Geological Survey's, two of NOAA's, two of Woods Hole's, and the page on Everest's summit that India's story already rests on. Where a source leaves a question open, the card does not close it: the Survey's older page calls the origin of magma at a trench debated, and the card gives the account in its newer one, that water from the sinking plate helps the mantle above it melt.
+- **"Fault" means what the key means by it.** The globe's single lines are the boundaries where plates slide past each other, and the card's first sentence says that is what it is about.
+- **A link to evidence the globe can show.** The spec asks for "a link to the evidence layer or the source" on the last answer. Two cards have one. It is left out where the page cannot show the thing now, and always inside a story, which is told as written.
+
+### What was checked
+
+- **Tests.** 280 in all, nine of them new, in `site/tests/why.test.js`: the shape of every card, a source for every answer, the key's sign on a boundary's card, a way in to every card, what a card may offer to show and when, what a drawing is made of and says in words, the colors of its sea floor against the globe's own scale, the sheet, and the records below.
+- **Every card on five screens**, a new check in the device pass: a 390 by 844 phone, a 320 by 568 phone, a phone on its side, a tablet and a 1280 by 720 computer. Each card opens on the screen and no wider than it, with its drawing inside the card, its labels 10.5 px or larger, inside the drawing and clear of each other, its three answers and its sources. The key's three words are 24 px to press, and closing a card hands the keyboard back to the word that opened it. The trench's card leads on to the collision's in the same sheet, the collision's starts India's story, and the ridge's turns the ages on and stops offering them once they show. India's story leads to the collision card at step 7, and the card opened there offers no way out of the story. A phone on its side has no key, so the story is its way to a card.
+- **What the passes found, and what was done.** The first full run missed in three places once the key's words were links. On a wide screen a rule for the keys' other links made each word 96 px wide, and with the ages on the key took a second row and the globe lost 17 px. On a phone the link for the sea floor's ages, on the key's second row, reached up over the word above it. And the access audit found the words' own reach lying under the foot of the timeline, which takes presses of its own, so that only 16 px of each word could be pressed. The words are now as wide as themselves and stand in front of the timeline's foot, and the rows of the plates view's key stand 8 px apart.
+- **What that gap costs.** In the plates view on a phone the globe is 8 px smaller: 203 px where it was 211 on a 360 by 640 phone. On the 320 by 568 phone, which already scrolls, turning the ages on now makes the page 23 px longer where it was 15.
+- **All eight passes**, run again in full on the finished build, and all passed.
+- **The device pass in all.** 864 views on 38 screens, and all fit. Against the record before, two screens changed: on 360 by 640 the card scrolls 8 or 9 px more inside itself in three plates views, and on 414 by 719 the smallest globe is 195 px where it was 198.
+- **Access**: 37 views audited, a why card among them on a phone and a computer, and none with violations. **Taps** passed. **Speed**: the first visit is 2.19 MB against a budget of 2.5; the cards add no file. **Other engines**: WebKit draws the globe and passed its visit.
+- **Each source page was opened** and its card's sentences read against it.
+- **By eye and on the branch's preview**, on a phone size and a computer size: all four cards, and the link from one to another. Chris was shown the first card, on the preview and in a picture, and said it looks good.
+
+### What was not
+
+- **A geoscientist's read.** The cards are new explanatory text and drawings, and the spec asks for one. The methods page already says nothing on the site has had it.
+- **A screen reader's reading of a card.** Each drawing carries its content in words for one, and the audit accepts the page; how a reader speaks it was not heard.
+- **Real devices.**
+
+### Still to come
+
+- **The other cards in the spec's list**: five features, four times and three on the engine, each with its own way in.
+- **A card for a boundary in the view ahead of today.** The sketches of future ridges and trenches have their own key, whose words are not links yet.
