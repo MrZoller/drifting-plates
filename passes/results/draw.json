@@ -7,22 +7,22 @@
      "picking": true,
      "age": 0
     },
-    "place": "Agartala, Tripura, India",
+    "place": "Cardiff, Wales, United Kingdom",
     "fit_to_draw": true,
     "no_run": {
      "ages": 1,
      "ran": false
     },
     "age_after": 0,
-    "turned_by": 176.4,
+    "turned_by": 88.6,
     "off_facing": {
      "lon": 0.02,
      "lat": 0.0
     },
-    "status": "Picked for you: Agartala, Tripura, India. Today, Quaternary. Agartala today, about 24\u00b0 north of the equator.",
+    "status": "Picked for you: Cardiff, Wales, United Kingdom. Today, Quaternary. Cardiff today, about 51\u00b0 north of the equator.",
     "focus": "card",
-    "address": "#p=23.836,91.279&c=5011&n=Agartala&v=91,20",
-    "address_opens_on": "Agartala",
+    "address": "#p=51.480,-3.180&c=315&n=Cardiff&v=-3,44",
+    "address_opens_on": "Cardiff",
     "passed": true
    },
    "computer": {
@@ -30,42 +30,42 @@
      "picking": true,
      "age": 0
     },
-    "place": "Zhengzhou, Henan, China",
+    "place": "Shijiazhuang, Hebei, China",
     "fit_to_draw": true,
     "no_run": {
      "ages": 1,
      "ran": false
     },
     "age_after": 0,
-    "turned_by": 154.0,
+    "turned_by": 152.6,
     "off_facing": {
-     "lon": 0.02,
+     "lon": 0.01,
      "lat": 0.0
     },
-    "status": "Picked for you: Zhengzhou, Henan, China. Today, Quaternary. Zhengzhou today, about 35\u00b0 north of the equator.",
+    "status": "Picked for you: Shijiazhuang, Hebei, China. Today, Quaternary. Shijiazhuang today, about 38\u00b0 north of the equator.",
     "focus": "card",
-    "address": "#p=34.758,113.649&c=601&n=Zhengzhou&v=114,30",
-    "address_opens_on": "Zhengzhou",
+    "address": "#p=38.041,114.479&c=601&n=Shijiazhuang&v=114,32",
+    "address_opens_on": "Shijiazhuang",
     "passed": true
    },
    "passed": true
   },
   "pressed again and again": {
    "places": [
-    "Hanoi, Vietnam",
-    "Dnipro, Dnipropetrovsk, Ukraine",
-    "Shenyang, Liaoning, China",
-    "Algiers, Algeria",
-    "Suez, Egypt",
-    "Tbilisi, Georgia",
-    "Paris, \u00cele-de-France, France",
-    "Pavlodar, Pavlodar Region, Kazakhstan",
-    "Rio de Janeiro, Brazil",
-    "Kaohsiung, Takao, Taiwan",
-    "Praia, Cabo Verde",
-    "Taipei, Taiwan",
-    "New York City, New York, United States",
-    "Denver, Colorado, United States"
+    "Makassar, South Sulawesi, Indonesia",
+    "Arkhangel\u2019sk, Arkhangelskaya, Russia",
+    "Jayapura, Papua, Indonesia",
+    "Amman, Jordan",
+    "Hermosillo, Sonora, Mexico",
+    "Recife, Pernambuco, Brazil",
+    "Shanghai, China",
+    "Canberra, Australian Capital Territory, Australia",
+    "Kisumu, Kisumu County, Kenya",
+    "Helsinki, Uusimaa, Finland",
+    "Yaroslavl, Yaroslavl Oblast, Russia",
+    "Z\u00fcrich, Zurich, Switzerland",
+    "Jakarta, Indonesia",
+    "Gwangju, South Korea"
    ],
    "different_places": 14,
    "presses": 14,
@@ -82,7 +82,7 @@
   },
   "at another time": {
    "300 million years ago": {
-    "place": "Hangzhou, Zhejiang, China",
+    "place": "The Hague, South Holland, The Netherlands",
     "fit_to_draw": true,
     "age_before": 300,
     "age_after": 300,
@@ -90,8 +90,8 @@
      "ages": 1,
      "ran": false
     },
-    "says": "300 million years ago, Hangzhou sat about 15\u00b0 north of the equator, in the tropics. It was near the shoreline.",
-    "status": "Picked for you: Hangzhou, Zhejiang, China. 300 million years ago, Carboniferous. 300 million years ago, Hangzhou sat about 15\u00b0 north of the equator, in the tropics.",
+    "says": "300 million years ago, The Hague sat about 9\u00b0 north of the equator, in the tropics. It was dry land.",
+    "status": "Picked for you: The Hague, South Holland, The Netherlands. 300 million years ago, Carboniferous. 300 million years ago, The Hague sat about 9\u00b0 north of the equator, in the tropics.",
     "off_facing": {
      "lon": 0.02,
      "lat": 0.0
@@ -99,7 +99,7 @@
     "passed": true
    },
    "100 million years ahead, in a scenario": {
-    "place": "Tamale, Northern, Ghana",
+    "place": "New Taipei City, Taipei, Taiwan",
     "fit_to_draw": true,
     "age_before": -100,
     "age_after": -100,
@@ -107,14 +107,14 @@
      "ages": 1,
      "ran": false
     },
-    "says": "100 million years ahead, in the Aurica scenario, Tamale would sit about 4\u00b0 south of the equator, in the tropics.",
-    "status": "Picked for you: Tamale, Northern, Ghana. 100 million years ahead, in the Aurica scenario. 100 million years ahead, in the Aurica scenario, Tamale would sit about 4\u00b0 south of the equator, in the tropics.",
+    "says": "100 million years ahead, in the Aurica scenario, New Taipei City would sit about 10\u00b0 north of the equator, in the tropics.",
+    "status": "Picked for you: New Taipei City, Taipei, Taiwan. 100 million years ahead, in the Aurica scenario. 100 million years ahead, in the Aurica scenario, New Taipei City would sit about 10\u00b0 north of the equator, in the tropics.",
     "passed": true
    },
    "passed": true
   },
   "where the device asks for less motion": {
-   "place": "London, England, United Kingdom",
+   "place": "Melbourne, Victoria, Australia",
    "off_facing_a_quarter_second_on": {
     "lon": 0.0,
     "lat": 0.0
@@ -131,7 +131,7 @@
     "locate"
    ],
    "tab_from_the_heading_reaches": "pick-one",
-   "enter_pins": "Sofia",
+   "enter_pins": "Brisbane",
    "focus_after": "card",
    "passed": true
   },
