@@ -38,6 +38,39 @@ test('the named moments run from just ahead of today back into the past, and eac
   assert.match(MOMENTS.find((m) => m.age === -FORK).line, /scenarios/, 'the future is told as scenarios');
 });
 
+test('the sheet named for moments lists the moments first, then the stories under a heading of their own', () => {
+  const read = (name) => fs.readFileSync(path.join(here, '..', name), 'utf8');
+  const main = read('src/main.js');
+  const build = main.slice(main.indexOf('// The moments sheet does what its name says first'), main.indexOf('const openMoments = '));
+  assert.ok(build.length > 0, 'the sheet is built in one run of the page\'s script');
+  // in the order the list is filled: the way down, the moments, the heading, the stories
+  const order = ['el.momentList.append(skipItem);', 'for (const m of MOMENTS) {', 'el.momentList.append(storiesHead);', 'for (const story of STORIES) {'].map((line) => build.indexOf(line));
+  assert.ok(order.every((at) => at >= 0), 'each part is put in the list');
+  assert.deepEqual(order, [...order].sort((a, b) => a - b), 'and in that order');
+  // the heading says what a story is, in words that set it apart from a moment
+  assert.match(build, /createElement\('h3'\), \{ textContent: 'Stories' \}\)/);
+  assert.match(build, /textContent: 'A story takes you through several moments, one step at a time\.'/);
+  // a pinned place's own story leads the stories, not the sheet
+  assert.match(main, /storiesHead\.after\(ownItem\);/);
+  assert.doesNotMatch(main, /momentList\.prepend\(/);
+  // the way down brings the heading up under the sheet's name, however many lines that name takes, and hands the
+  // keyboard the first story without scrolling again
+  assert.match(build, /textContent: 'Skip to the stories'/);
+  assert.match(build, /const name = el\.moments\.querySelector\('\.sheet-head'\)\.getBoundingClientRect\(\);\s+el\.moments\.scrollTop \+= storiesHead\.getBoundingClientRect\(\)\.top \+ storiesHead\.clientTop - name\.bottom;/);
+  assert.match(build, /storiesHead\.nextElementSibling\.querySelector\('\.story-row'\)\.focus\(\{ preventScroll: true \}\);/);
+  const css = read('src/styles.css');
+  assert.match(css, /\.moments \.moments-part \{ border-top-width: 3px;[^}]*\}/, 'a heavier rule sets the stories off');
+  assert.match(css, /\.moments-skip \.link \{ min-height: 44px;/, 'big enough to press');
+  // "Show me a story" opens the same sheet with the stories alone: no moments, no way down, no heading, and no rule over the first of them
+  assert.match(main, /\$\('moments-title'\)\.textContent = storiesOnly \? 'Pick a story' : 'Jump to a moment';/);
+  assert.match(css, /\.stories-only \.moments li:not\(:has\(\.story-row\)\) \{ display: none; \}/);
+  assert.match(css, /\.stories-only \.moments \.moments-part \+ li \{ border-top: 0; \}/);
+  // and the pass that opens the sheet on three screens has passed
+  const record = JSON.parse(read('../passes/results/sizes.json')).the_sheet_of_moments;
+  assert.ok(Array.isArray(record) && record.length === 3, 'the device pass has looked at the sheet on three screens');
+  for (const row of record) assert.ok(row.passed, `${row.screen}: ${JSON.stringify(row.checks)}`);
+});
+
 test('the timeline knows when it is resting on a named moment', () => {
   assert.equal(momentAt(66).key, 'impact');
   assert.equal(momentAt(66.4).key, 'impact');

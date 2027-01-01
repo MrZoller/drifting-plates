@@ -467,10 +467,15 @@ dialog::backdrop { background: rgba(27, 29, 30, 0.45); }
 /* Named moments to jump to: one row each, from just ahead of today back into the past. */
 .moments { list-style: none; margin: 0; padding: 0; }
 .moments li + li { border-top: 1px solid var(--ink); }
-/* stories come first, and a heavier rule sets them off from the moments */
-.moments li:has(.story-row) + li:not(:has(.story-row)) { border-top-width: 3px; }
-/* opened to pick a story, the sheet holds the stories alone */
+/* the stories follow the moments under a heading of their own: a heavier rule, the sheet's title face a size down, and a line that says what a story is */
+.moments .moments-part { border-top-width: 3px; padding: 18px 0 12px; }
+.moments-part h3 { margin: 0; font-family: var(--display); font-size: 28px; font-weight: 800; letter-spacing: -0.6px; line-height: 1; }
+.moments-part p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.4; color: var(--ink-soft); }
+/* the way down to them is the list's first line, a link and not a row */
+.moments-skip .link { min-height: 44px; font-size: 14.5px; }
+/* opened to pick a story, the sheet holds the stories alone: its own name is their heading, and the first of them sits straight under it */
 .stories-only .moments li:not(:has(.story-row)) { display: none; }
+.stories-only .moments .moments-part + li { border-top: 0; }
 /* the sheet's name and its way out stay in reach while the list scrolls under them */
 #moments .sheet-head { position: sticky; top: 0; z-index: 1; margin: -16px -18px 0; padding: 14px 18px 10px; background: var(--paper); border-bottom: 1px solid var(--ink); }
 #moments .sheet { gap: 0; }

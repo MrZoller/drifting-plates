@@ -1171,7 +1171,7 @@
   "elsewhere": {
    "a run where motion is allowed": {
     "ages": 16,
-    "ms": 2621,
+    "ms": 2392,
     "age": 445,
     "passed": true
    },
@@ -1993,8 +1993,8 @@
   ],
   "elsewhere": {
    "a run where motion is allowed": {
-    "ages": 38,
-    "ms": 3877,
+    "ages": 40,
+    "ms": 3850,
     "age": 1000,
     "passed": true
    },
@@ -3099,6 +3099,260 @@
     "the key names the hatching when there is some": true,
     "the page fits": true,
     "the tag says why there is no reading before the ground formed": true
+   },
+   "passed": true
+  }
+ ],
+ "the_sheet_of_moments": [
+  {
+   "screen": "390x844",
+   "opened from the time": {
+    "named": "Jump to a moment",
+    "lists": [
+     "the way down",
+     "moment",
+     "moment",
+     "moment",
+     "moment",
+     "moment",
+     "moment",
+     "moment",
+     "moment",
+     "moment",
+     "moment",
+     "heading",
+     "story",
+     "story",
+     "story",
+     "story",
+     "story",
+     "story",
+     "story"
+    ],
+    "the heading": {
+     "says": "Stories",
+     "line": "A story takes you through several moments, one step at a time.",
+     "top": 1255.4,
+     "title top": 1276.4
+    },
+    "the way down": {
+     "says": "Skip to the stories",
+     "tall": 44
+    },
+    "resting on": "Today"
+   },
+   "after the way down": {
+    "the heading": {
+     "says": "Stories",
+     "line": "A story takes you through several moments, one step at a time.",
+     "top": 79.4,
+     "title top": 100.4
+    },
+    "the name above it ends at": 82,
+    "the sheet is at its end": false,
+    "the keyboard is on": "Pangaea breaks apart"
+   },
+   "a moment pressed": {
+    "open": false,
+    "target": 250
+   },
+   "with Lagos pinned, the stories begin": [
+    "Lagos through time",
+    "Pangaea breaks apart"
+   ],
+   "opened from \"Show me a story\"": {
+    "named": "Pick a story",
+    "lists": [
+     "story",
+     "story",
+     "story",
+     "story",
+     "story",
+     "story",
+     "story"
+    ],
+    "a rule over its first row": "0px"
+   },
+   "checks": {
+    "the sheet named for moments lists the moments first": true,
+    "then the stories, under a heading that says what a story is": true,
+    "a heavier rule sets the stories off": true,
+    "the row where time is resting is still marked": true,
+    "the way down is big enough to press": true,
+    "it brings the heading up under the sheet\u2019s name, in full": true,
+    "and hands the keyboard the first story": true,
+    "a moment\u2019s row still jumps there": true,
+    "a pinned place\u2019s own story is first among the stories": true,
+    "\u201cShow me a story\u201d opens the stories alone, under their own name": true,
+    "the sheet is never wider than its screen": true
+   },
+   "passed": true
+  },
+  {
+   "screen": "320x568",
+   "opened from the time": {
+    "named": "Jump to a moment",
+    "lists": [
+     "the way down",
+     "moment",
+     "moment",
+     "moment",
+     "moment",
+     "moment",
+     "moment",
+     "moment",
+     "moment",
+     "moment",
+     "moment",
+     "heading",
+     "story",
+     "story",
+     "story",
+     "story",
+     "story",
+     "story",
+     "story"
+    ],
+    "the heading": {
+     "says": "Stories",
+     "line": "A story takes you through several moments, one step at a time.",
+     "top": 1473.8,
+     "title top": 1494.8
+    },
+    "the way down": {
+     "says": "Skip to the stories",
+     "tall": 44
+    },
+    "resting on": "Today"
+   },
+   "after the way down": {
+    "the heading": {
+     "says": "Stories",
+     "line": "A story takes you through several moments, one step at a time.",
+     "top": 90.8,
+     "title top": 111.8
+    },
+    "the name above it ends at": 94,
+    "the sheet is at its end": false,
+    "the keyboard is on": "Pangaea breaks apart"
+   },
+   "a moment pressed": {
+    "open": false,
+    "target": 250
+   },
+   "with Lagos pinned, the stories begin": [
+    "Lagos through time",
+    "Pangaea breaks apart"
+   ],
+   "opened from \"Show me a story\"": {
+    "named": "Pick a story",
+    "lists": [
+     "story",
+     "story",
+     "story",
+     "story",
+     "story",
+     "story",
+     "story"
+    ],
+    "a rule over its first row": "0px"
+   },
+   "checks": {
+    "the sheet named for moments lists the moments first": true,
+    "then the stories, under a heading that says what a story is": true,
+    "a heavier rule sets the stories off": true,
+    "the row where time is resting is still marked": true,
+    "the way down is big enough to press": true,
+    "it brings the heading up under the sheet\u2019s name, in full": true,
+    "and hands the keyboard the first story": true,
+    "a moment\u2019s row still jumps there": true,
+    "a pinned place\u2019s own story is first among the stories": true,
+    "\u201cShow me a story\u201d opens the stories alone, under their own name": true,
+    "the sheet is never wider than its screen": true
+   },
+   "passed": true
+  },
+  {
+   "screen": "1280x720",
+   "opened from the time": {
+    "named": "Jump to a moment",
+    "lists": [
+     "the way down",
+     "moment",
+     "moment",
+     "moment",
+     "moment",
+     "moment",
+     "moment",
+     "moment",
+     "moment",
+     "moment",
+     "moment",
+     "heading",
+     "story",
+     "story",
+     "story",
+     "story",
+     "story",
+     "story",
+     "story"
+    ],
+    "the heading": {
+     "says": "Stories",
+     "line": "A story takes you through several moments, one step at a time.",
+     "top": 991.5,
+     "title top": 1012.5
+    },
+    "the way down": {
+     "says": "Skip to the stories",
+     "tall": 44
+    },
+    "resting on": "Today"
+   },
+   "after the way down": {
+    "the heading": {
+     "says": "Stories",
+     "line": "A story takes you through several moments, one step at a time.",
+     "top": 93.5,
+     "title top": 114.5
+    },
+    "the name above it ends at": 82,
+    "the sheet is at its end": true,
+    "the keyboard is on": "Pangaea breaks apart"
+   },
+   "a moment pressed": {
+    "open": false,
+    "target": 250
+   },
+   "with Lagos pinned, the stories begin": [
+    "Lagos through time",
+    "Pangaea breaks apart"
+   ],
+   "opened from \"Show me a story\"": {
+    "named": "Pick a story",
+    "lists": [
+     "story",
+     "story",
+     "story",
+     "story",
+     "story",
+     "story",
+     "story"
+    ],
+    "a rule over its first row": "0px"
+   },
+   "checks": {
+    "the sheet named for moments lists the moments first": true,
+    "then the stories, under a heading that says what a story is": true,
+    "a heavier rule sets the stories off": true,
+    "the row where time is resting is still marked": true,
+    "the way down is big enough to press": true,
+    "it brings the heading up under the sheet\u2019s name, in full": true,
+    "and hands the keyboard the first story": true,
+    "a moment\u2019s row still jumps there": true,
+    "a pinned place\u2019s own story is first among the stories": true,
+    "\u201cShow me a story\u201d opens the stories alone, under their own name": true,
+    "the sheet is never wider than its screen": true
    },
    "passed": true
   }

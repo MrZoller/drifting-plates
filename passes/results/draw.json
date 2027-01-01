@@ -7,22 +7,22 @@
      "picking": true,
      "age": 0
     },
-    "place": "Cardiff, Wales, United Kingdom",
+    "place": "Santiago, Santiago Metropolitan, Chile",
     "fit_to_draw": true,
     "no_run": {
      "ages": 1,
      "ran": false
     },
     "age_after": 0,
-    "turned_by": 88.6,
+    "turned_by": 21.3,
     "off_facing": {
-     "lon": 0.02,
-     "lat": 0.0
+     "lon": 0.01,
+     "lat": 0.02
     },
-    "status": "Picked for you: Cardiff, Wales, United Kingdom. Today, Quaternary. Cardiff today, about 51\u00b0 north of the equator.",
+    "status": "Picked for you: Santiago, Santiago Metropolitan, Chile. Today, Quaternary. Santiago today, about 33\u00b0 south of the equator.",
     "focus": "card",
-    "address": "#p=51.480,-3.180&c=315&n=Cardiff&v=-3,44",
-    "address_opens_on": "Cardiff",
+    "address": "#p=-33.457,-70.648&c=2901&n=Santiago&v=-71,-28",
+    "address_opens_on": "Santiago",
     "passed": true
    },
    "computer": {
@@ -30,49 +30,49 @@
      "picking": true,
      "age": 0
     },
-    "place": "Shijiazhuang, Hebei, China",
+    "place": "Harbin, Heilongjiang, China",
     "fit_to_draw": true,
     "no_run": {
      "ages": 1,
      "ran": false
     },
     "age_after": 0,
-    "turned_by": 152.6,
+    "turned_by": 140.3,
     "off_facing": {
-     "lon": 0.01,
+     "lon": 0.02,
      "lat": 0.0
     },
-    "status": "Picked for you: Shijiazhuang, Hebei, China. Today, Quaternary. Shijiazhuang today, about 38\u00b0 north of the equator.",
+    "status": "Picked for you: Harbin, Heilongjiang, China. Today, Quaternary. Harbin today, about 46\u00b0 north of the equator.",
     "focus": "card",
-    "address": "#p=38.041,114.479&c=601&n=Shijiazhuang&v=114,32",
-    "address_opens_on": "Shijiazhuang",
+    "address": "#p=45.750,126.650&c=453&n=Harbin&v=127,39",
+    "address_opens_on": "Harbin",
     "passed": true
    },
    "passed": true
   },
   "pressed again and again": {
    "places": [
-    "Makassar, South Sulawesi, Indonesia",
-    "Arkhangel\u2019sk, Arkhangelskaya, Russia",
-    "Jayapura, Papua, Indonesia",
-    "Amman, Jordan",
-    "Hermosillo, Sonora, Mexico",
-    "Recife, Pernambuco, Brazil",
-    "Shanghai, China",
-    "Canberra, Australian Capital Territory, Australia",
-    "Kisumu, Kisumu County, Kenya",
-    "Helsinki, Uusimaa, Finland",
-    "Yaroslavl, Yaroslavl Oblast, Russia",
-    "Z\u00fcrich, Zurich, Switzerland",
-    "Jakarta, Indonesia",
-    "Gwangju, South Korea"
+    "Sanaa, Amanat Alasimah, Yemen",
+    "Turin, Piedmont, Italy",
+    "Conakry, Guinea",
+    "Johannesburg, Gauteng, South Africa",
+    "Ciudad Bol\u00edvar, Bol\u00edvar, Venezuela",
+    "Budapest, Hungary",
+    "Novosibirsk, Novosibirsk Oblast, Russia",
+    "Guayaquil, Guayas, Ecuador",
+    "Nampula, Mozambique",
+    "Serang, Banten, Indonesia",
+    "Kinshasa, Democratic Republic of the Congo",
+    "Lima, Lima Province, Peru",
+    "Beira, Sofala, Mozambique",
+    "Chengdu, Sichuan, China"
    ],
    "different_places": 14,
    "presses": 14,
    "same_part_of_the_world_in_a_row": 0,
    "same_plate_in_a_row": 0,
-   "parts_of_the_world": 11,
-   "plates": 13,
+   "parts_of_the_world": 10,
+   "plates": 11,
    "kept_in_the_browser": {
     "local": 0,
     "session": 0,
@@ -82,7 +82,7 @@
   },
   "at another time": {
    "300 million years ago": {
-    "place": "The Hague, South Holland, The Netherlands",
+    "place": "New York City, New York, United States",
     "fit_to_draw": true,
     "age_before": 300,
     "age_after": 300,
@@ -90,16 +90,16 @@
      "ages": 1,
      "ran": false
     },
-    "says": "300 million years ago, The Hague sat about 9\u00b0 north of the equator, in the tropics. It was dry land.",
-    "status": "Picked for you: The Hague, South Holland, The Netherlands. 300 million years ago, Carboniferous. 300 million years ago, The Hague sat about 9\u00b0 north of the equator, in the tropics.",
+    "says": "300 million years ago, New York City sat about 4\u00b0 south of the equator, in the tropics. It was dry land.",
+    "status": "Picked for you: New York City, New York, United States. 300 million years ago, Carboniferous. 300 million years ago, New York City sat about 4\u00b0 south of the equator, in the tropics.",
     "off_facing": {
      "lon": 0.02,
-     "lat": 0.0
+     "lat": 0.01
     },
     "passed": true
    },
    "100 million years ahead, in a scenario": {
-    "place": "New Taipei City, Taipei, Taiwan",
+    "place": "Davao, Davao Region, Philippines",
     "fit_to_draw": true,
     "age_before": -100,
     "age_after": -100,
@@ -107,14 +107,14 @@
      "ages": 1,
      "ran": false
     },
-    "says": "100 million years ahead, in the Aurica scenario, New Taipei City would sit about 10\u00b0 north of the equator, in the tropics.",
-    "status": "Picked for you: New Taipei City, Taipei, Taiwan. 100 million years ahead, in the Aurica scenario. 100 million years ahead, in the Aurica scenario, New Taipei City would sit about 10\u00b0 north of the equator, in the tropics.",
+    "says": "100 million years ahead, in the Aurica scenario, Davao would sit about 8\u00b0 south of the equator, in the tropics.",
+    "status": "Picked for you: Davao, Davao Region, Philippines. 100 million years ahead, in the Aurica scenario. 100 million years ahead, in the Aurica scenario, Davao would sit about 8\u00b0 south of the equator, in the tropics.",
     "passed": true
    },
    "passed": true
   },
   "where the device asks for less motion": {
-   "place": "Melbourne, Victoria, Australia",
+   "place": "New York City, New York, United States",
    "off_facing_a_quarter_second_on": {
     "lon": 0.0,
     "lat": 0.0
@@ -131,7 +131,7 @@
     "locate"
    ],
    "tab_from_the_heading_reaches": "pick-one",
-   "enter_pins": "Brisbane",
+   "enter_pins": "Bogot\u00e1",
    "focus_after": "card",
    "passed": true
   },

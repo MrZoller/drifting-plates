@@ -3,11 +3,11 @@
   "budget_bytes": 2500000,
   "by_the_first_view": {
    "files": 14,
-   "bytes": 1966970
+   "bytes": 1967206
   },
   "by_itself_in_all": {
    "files": 19,
-   "bytes": 2187098
+   "bytes": 2187334
   },
   "heavy_files_fetched_unasked": [],
   "on_first_use": {
@@ -27,7 +27,7 @@
   "files": [
    {
     "file": "index.html",
-    "bytes": 4210,
+    "bytes": 4207,
     "when": "by the first view"
    },
    {
@@ -36,8 +36,8 @@
     "when": "by the first view"
    },
    {
-    "file": "assets/main-BwPyuuPb.css",
-    "bytes": 6500,
+    "file": "assets/main-De7Bapve.css",
+    "bytes": 6558,
     "when": "by the first view"
    },
    {
@@ -46,18 +46,18 @@
     "when": "by the first view"
    },
    {
-    "file": "assets/main-BfRqmDqT.js",
-    "bytes": 184182,
-    "when": "by the first view"
-   },
-   {
-    "file": "assets/bricolage-grotesque-latin-wght-normal-CSj8YlpE.woff2",
-    "bytes": 41248,
+    "file": "assets/main-DDpyQoHP.js",
+    "bytes": 184363,
     "when": "by the first view"
    },
    {
     "file": "assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2",
     "bytes": 30092,
+    "when": "by the first view"
+   },
+   {
+    "file": "assets/bricolage-grotesque-latin-wght-normal-CSj8YlpE.woff2",
+    "bytes": 41248,
     "when": "by the first view"
    },
    {
@@ -71,23 +71,13 @@
     "when": "by the first view"
    },
    {
-    "file": "data/94d999d36e2b96c6/motion.json",
-    "bytes": 4232,
-    "when": "by the first view"
-   },
-   {
     "file": "data/94d999d36e2b96c6/motion.bin",
     "bytes": 398056,
     "when": "by the first view"
    },
    {
-    "file": "data/94d999d36e2b96c6/manifest.json",
-    "bytes": 5011,
-    "when": "by the first view"
-   },
-   {
-    "file": "data/94d999d36e2b96c6/relief.webp",
-    "bytes": 436994,
+    "file": "data/94d999d36e2b96c6/motion.json",
+    "bytes": 4232,
     "when": "by the first view"
    },
    {
@@ -96,18 +86,28 @@
     "when": "by the first view"
    },
    {
+    "file": "data/94d999d36e2b96c6/relief.webp",
+    "bytes": 436994,
+    "when": "by the first view"
+   },
+   {
+    "file": "data/94d999d36e2b96c6/manifest.json",
+    "bytes": 5011,
+    "when": "by the first view"
+   },
+   {
     "file": "data/94d999d36e2b96c6/outlines.json",
     "bytes": 232,
     "when": "after it, unasked"
    },
    {
-    "file": "data/94d999d36e2b96c6/paleo.json",
-    "bytes": 682,
+    "file": "data/94d999d36e2b96c6/future.json",
+    "bytes": 8050,
     "when": "after it, unasked"
    },
    {
-    "file": "data/94d999d36e2b96c6/future.json",
-    "bytes": 8050,
+    "file": "data/94d999d36e2b96c6/paleo.json",
+    "bytes": 682,
     "when": "after it, unasked"
    },
    {
@@ -135,10 +135,10 @@
    "processor_slowed": 1,
    "seconds": [
     2.33,
-    2.33,
-    2.31
+    2.31,
+    2.3
    ],
-   "middle": 2.33
+   "middle": 2.31
   },
   "for_information": [
    {
@@ -150,9 +150,9 @@
     },
     "processor_slowed": 1,
     "seconds": [
-     11.71
+     11.67
     ],
-    "middle": 11.71
+    "middle": 11.67
    },
    {
     "connection": {
@@ -163,9 +163,9 @@
     },
     "processor_slowed": 4,
     "seconds": [
-     2.65
+     2.52
     ],
-    "middle": 2.65
+    "middle": 2.52
    }
   ],
   "note": "Headless Chromium drawing in software on this machine. A phone draws the first frame faster and may parse the script slower.",

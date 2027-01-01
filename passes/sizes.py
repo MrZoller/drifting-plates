@@ -560,6 +560,73 @@ def strip_begins(browser, base):
     return rows
 
 
+# The sheet the time opens: what it lists, in order, and what "Show me a story" makes of it.
+SHEET = """() => { const sheet = document.getElementById('moments'), head = sheet.querySelector('.sheet-head').getBoundingClientRect();
+  const items = [...document.querySelectorAll('#moment-list > li')].filter((li) => li.getClientRects().length);
+  const kind = (li) => li.classList.contains('moments-skip') ? 'the way down' : li.classList.contains('moments-part') ? 'heading' : li.querySelector('.story-row') ? 'story' : 'moment';
+  const part = document.querySelector('.moments-part'), title = part.querySelector('h3'), skip = document.getElementById('skip-to-stories');
+  const shown = (e) => e.getClientRects().length > 0, now = document.querySelector('#moment-list [aria-current]');
+  return { title: document.getElementById('moments-title').textContent, kinds: items.map(kind), names: items.map((li) => (li.querySelector('.moment-name, h3, .link') || li).textContent),
+    heading: shown(part) ? { says: title.textContent, line: part.querySelector('p').textContent, top: Math.round(part.getBoundingClientRect().top * 10) / 10, 'title top': Math.round(title.getBoundingClientRect().top * 10) / 10 } : null,
+    'way down': shown(skip) ? { says: skip.textContent, tall: Math.round(skip.getBoundingClientRect().height) } : null,
+    'first rule': items.length ? getComputedStyle(items[0]).borderTopWidth : null, 'rule over the heading': getComputedStyle(part).borderTopWidth,
+    'head bottom': Math.round(head.bottom * 10) / 10, 'at its end': sheet.scrollTop + sheet.clientHeight >= sheet.scrollHeight - 1, wide: sheet.scrollWidth - sheet.clientWidth,
+    resting: now ? now.querySelector('.moment-name').textContent : null, focus: document.activeElement ? (document.activeElement.querySelector('.moment-name') || document.activeElement).textContent : null }; }"""
+
+
+def sheet_of_moments(browser, base):
+    rows = []
+    for (w, h), touch in (((390, 844), True), ((320, 568), True), ((1280, 720), False)):
+        ctx = browser.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1, has_touch=touch, is_mobile=touch, reduced_motion='reduce')
+        page = ctx.new_page()
+
+        def start(link, opener):
+            page.goto('about:blank')
+            page.goto(base + link)
+            ready(page)
+            page.wait_for_timeout(600)
+            page.click(opener)
+            page.wait_for_timeout(400)
+            return page.evaluate(SHEET)
+
+        plain = start('', '#open-moments')
+        page.click('#skip-to-stories')
+        page.wait_for_timeout(300)
+        down = page.evaluate(SHEET)
+        page.click('#moment-list .moment:not(.story-row):has-text("Pangaea")')
+        page.wait_for_timeout(600)
+        jumped = page.evaluate("({ open: document.getElementById('moments').open, target: window.driftingPlates.state.target })")
+        pinned = start('#p=6.455,3.394&n=Lagos', '#open-moments')
+        stories = start('', '#story-offer')
+        ctx.close()
+        story_names = [n for k, n in zip(plain['kinds'], plain['names']) if k == 'story']
+        row = {'screen': f'{w}x{h}', 'opened from the time': {'named': plain['title'], 'lists': plain['kinds'], 'the heading': plain['heading'], 'the way down': plain['way down'], 'resting on': plain['resting']},
+               'after the way down': {'the heading': down['heading'], 'the name above it ends at': down['head bottom'], 'the sheet is at its end': down['at its end'], 'the keyboard is on': down['focus']},
+               'a moment pressed': jumped, 'with Lagos pinned, the stories begin': [n for k, n in zip(pinned['kinds'], pinned['names']) if k == 'story'][:2],
+               'opened from "Show me a story"': {'named': stories['title'], 'lists': stories['kinds'], 'a rule over its first row': stories['first rule']}}
+        moments = plain['kinds'].count('moment')
+        checks = {
+            'the sheet named for moments lists the moments first': plain['title'] == 'Jump to a moment' and plain['kinds'][:1 + moments] == ['the way down'] + ['moment'] * moments and moments >= 10,
+            'then the stories, under a heading that says what a story is': plain['kinds'][1 + moments:] == ['heading'] + ['story'] * len(story_names) and len(story_names) >= 7
+                and bool(plain['heading']) and plain['heading']['says'] == 'Stories' and plain['heading']['line'] == 'A story takes you through several moments, one step at a time.',
+            'a heavier rule sets the stories off': plain['rule over the heading'] == '3px',
+            'the row where time is resting is still marked': plain['resting'] == 'Today',
+            'the way down is big enough to press': bool(plain['way down']) and plain['way down']['says'] == 'Skip to the stories' and plain['way down']['tall'] >= 44,
+            # in full and with air over it, on a phone so narrow that the sheet's name takes two lines as well
+            'it brings the heading up under the sheet’s name, in full': bool(down['heading']) and down['heading']['title top'] >= down['head bottom'] + 12 and (down['at its end'] or down['heading']['top'] <= down['head bottom'] + 1),
+            'and hands the keyboard the first story': down['focus'] == story_names[0],
+            'a moment’s row still jumps there': jumped['open'] is False and jumped['target'] > 0,
+            'a pinned place’s own story is first among the stories': pinned['kinds'] == plain['kinds'][:1 + moments] + ['heading'] + ['story'] * (len(story_names) + 1)
+                and [n for k, n in zip(pinned['kinds'], pinned['names']) if k == 'story'][0] == 'Lagos through time',
+            '“Show me a story” opens the stories alone, under their own name': stories['title'] == 'Pick a story' and stories['kinds'] == ['story'] * len(story_names) and stories['first rule'] == '0px',
+            'the sheet is never wider than its screen': max(plain['wide'], down['wide'], pinned['wide'], stories['wide']) <= 0,
+        }
+        row['checks'] = checks
+        row['passed'] = all(checks.values())
+        rows.append(row)
+    return rows
+
+
 def judge(m, one_screen=True):
     travel = not m.get('travel_over') and not m.get('more_would_fit')       # the line neither costs the card its buttons nor is held back for nothing
     return m['wide'] <= 0 and m['globe'] >= GLOBE_AT_LEAST and (m['tall'] <= 0 or not one_screen) and travel
@@ -1113,6 +1180,7 @@ def main():
             floor = (sea_floor_age(browser, base, log), sea_floor_colors(browser, base), sea_floor_turned(browser, base), sea_floor_in_a_story(browser, base)) if not only or '--floor' in sys.argv[1:] else None
             ground = ground_begins(browser, base) if not only or '--ground' in sys.argv[1:] else None
             strips = strip_begins(browser, base) if not only or '--strip' in sys.argv[1:] else None
+            sheet = sheet_of_moments(browser, base) if not only or '--sheet' in sys.argv[1:] else None
             browser.close()
     finally:
         server.shutdown()
@@ -1172,6 +1240,13 @@ def main():
             print(f"a place's strip on {r['screen']}: " + ("it starts where the ground begins, with the mark ending there; the key names the hatching; "
                                                            + ('ground older than the maps has a mark of its own' if mark else 'no room for a mark beside ground older than the maps') if r['passed']
                                                            else 'MISSED: ' + ', '.join(k for k, v in r['checks'].items() if not v) + f" {r['places']}"))
+    if sheet is not None:
+        result['the_sheet_of_moments'] = sheet
+        result['passed'] = result['passed'] and all(r['passed'] for r in sheet)
+        for r in sheet:
+            lists = r['opened from the time']['lists']
+            print(f"the sheet of moments on {r['screen']}: " + (f"{lists.count('moment')} moments, then {lists.count('story')} stories under their heading; the way down reaches them; “Show me a story” lists the stories alone"
+                                                                if r['passed'] else 'MISSED: ' + ', '.join(k for k, v in r['checks'].items() if not v) + f" {r}"))
     if not only:
         write_json(RESULTS / 'sizes.json', result)
     print(f"{len(rows)} views measured on {result['screens_measured']} screens: " + ('all fit' if not missed else f'{len(missed)} do not fit'))
