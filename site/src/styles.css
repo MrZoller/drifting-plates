@@ -507,6 +507,10 @@ dialog::backdrop { background: rgba(27, 29, 30, 0.45); }
 .section .mantle { fill: #f3e3cb; }
 .section .plate { fill: #d6cfbf; }
 .section .melting { fill: var(--pin); opacity: 0.2; }
+.section .land { fill: var(--land); }
+.section .wet { fill: none; stroke: var(--deep); stroke-width: 1.5; }
+.section .wet-head { fill: var(--deep); }
+.section .dashed { stroke-dasharray: 4 3; }
 .section .melt { fill: var(--pin); }
 .section .line { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
 .section .line.thin { stroke-width: 0.75; }
@@ -518,6 +522,8 @@ dialog::backdrop { background: rgba(27, 29, 30, 0.45); }
 .why-answer h3 { margin: 0; }
 .why-see { min-height: 0; font-size: 14.5px; }
 .why-from { font-size: 12.5px; color: var(--ink-soft); }
+.why-also { border-top: 1px solid var(--ink); padding-top: 10px; }
+.story-why { min-height: 0; font-size: 13.5px; }
 @media (min-width: 800px) {
   #why { width: min(800px, calc(100vw - 24px)); }
   .why { flex-direction: row; align-items: flex-start; gap: 24px; }

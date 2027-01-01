@@ -12,6 +12,7 @@
 //          an ocean, whose floor near the ridge did not exist yet and so cannot be followed back
 //   plates true to show the step in the plates view: ridges, trenches and how each plate is moving.
 //          The view goes back to how the visitor had it at the next step that does not ask for it
+//   why    the key of a why card (why.js) the step leads on to: a link after its source, "More on collisions"
 //   floor  true to color the sea floor by its age at a plates-view step, with the key that says what the
 //          colors mean. The step's words must not lean on the colors: a phone on its side has no room
 //          for the key and is shown none, and the picture of ages may not have arrived
@@ -282,7 +283,7 @@ export const STORIES = [
         from: MENG_2012,
       },
       {
-        age: 0, at: [85.32, 27.71],
+        age: 0, at: [85.32, 27.71], why: 'collision',
         text: 'India has not stopped. It still moves north about 5 centimeters a year, and the crust caught between has piled up into the Himalaya.',
         from: GEOLSOC_HIMALAYA,
       },
