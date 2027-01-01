@@ -95,6 +95,17 @@ export function spans(reads, ages) {
   return out;
 }
 
+// The strip under the timeline: a place's history for as long as the place has been there. Before its
+// ground formed there was no such place on this globe, so the strip starts where the ground begins, or
+// at the oldest map if the ground is older than the maps. until: the age at which the place's ground
+// formed. Returns { oldest, spans }: where the strip starts, and the stretches of one reading from
+// today back to there. Ground that formed today has no strip at all.
+export function stripOf(reads, ages, until) {
+  const oldest = Math.min(ages[ages.length - 1], until);
+  const kept = spans(reads, ages).filter((p) => p.from < oldest).map((p) => ({ ...p, to: Math.min(p.to, oldest) }));
+  return { oldest, spans: kept };
+}
+
 // "It lay under a shallow sea." The sentence that follows where a place sat at some age.
 export function seaThen(code) {
   if (code === LAND) return 'It was dry land.';

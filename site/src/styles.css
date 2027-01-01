@@ -357,6 +357,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* The pin's sea history: a band from the oldest map to today, in the map's own tints. */
 .sea { position: absolute; top: 48px; height: 12px; border: 1px solid var(--ink); border-radius: 2px; overflow: hidden; background: var(--paper); }
 .sea[hidden] { display: none; }
+/* Where a pinned place's ground begins: two words in the strip's own row, ending at that age, which is where the
+   strip starts. For ground older than the maps the strip starts later, and the words end in a stroke of their own. */
+.sea-begins { position: absolute; top: 48px; height: 14px; padding-right: 5px; font-size: 10.5px; font-weight: 500; line-height: 14px; white-space: nowrap; color: var(--ink-soft); pointer-events: none; }
+.sea-begins.alone { border-right: 1px solid var(--ink); }
+.sea-begins[hidden] { display: none; }
 .sea i { position: absolute; top: 0; bottom: 0; }
 .sea-land { background: #e9dfbd; }
 .sea-shallow { background: #9fd6ca; }
@@ -365,6 +370,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sea-shore { background: repeating-linear-gradient(135deg, #e9dfbd 0 3px, #9fd6ca 3px 6px); }
 .sea-none { background: repeating-linear-gradient(135deg, transparent 0 4px, rgba(27, 29, 30, 0.16) 4px 5px); }
 .swatch { display: inline-block; width: 14px; height: 10px; border: 1px solid var(--ink); border-radius: 2px; }
+.swatch.sea-none { background-color: var(--paper); }
 .sea-legend { min-height: 22px; }
 .sea-legend span { gap: 5px; }
 /* the credit's last clause is kept for screens with room for it */
