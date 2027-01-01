@@ -7,7 +7,7 @@
    "wcag21aa",
    "wcag22aa"
   ],
-  "views": 35,
+  "views": 37,
   "with_violations": 0,
   "passed": true,
   "rows": [
@@ -45,6 +45,14 @@
    },
    {
     "view": "the sea floor by its age",
+    "screen": "phone",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "a why card",
     "screen": "phone",
     "violations": [],
     "could_not_tell": [
@@ -173,6 +181,14 @@
    },
    {
     "view": "the sea floor by its age",
+    "screen": "computer",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "a why card",
     "screen": "computer",
     "violations": [],
     "could_not_tell": [
