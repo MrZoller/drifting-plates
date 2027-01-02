@@ -764,7 +764,7 @@ def why_cards(browser, base):
             # from the trench's card to the collision's, in the same sheet, and on to the story it offers
             page.click('.key-why[data-why=trench]')
             page.wait_for_timeout(300)
-            page.click('.why-also .link >> nth=0')
+            page.click('.why-also .link:text-is("Collision")')
             page.wait_for_timeout(350)
             cards['collision'] = page.evaluate(WHY_CARD)
             page.click('.why-answer .why-see')
@@ -796,35 +796,88 @@ def why_cards(browser, base):
                 'the collision’s card starts the story of India’s run': row['the collision card’s link'] == {'card': False, 'story': 'india'},
                 'the ridge’s card turns the sea floor’s ages on, and does not offer them once they show': row['the ridge card’s link'] == {'card': False, 'ages': 1} and row['the ridge card with the ages already on']['offers them'] is None,
             })
-        # the story of India's run leads on to the collision card, which offers no way out of the story
-        page.goto('about:blank')
-        page.goto(base)
-        ready(page)
-        page.wait_for_timeout(600)
-        page.click('#story-offer')
-        page.wait_for_timeout(250)
-        page.click('.story-row:has-text("India")')
-        page.wait_for_timeout(900)
-        steps = page.evaluate('window.driftingPlates.state.story.story.steps.length')
-        told = None
-        for i in range(steps):
-            if i:
-                page.click('#story-next')
-                page.wait_for_timeout(500)
-            if page.is_visible('.story-why'):
-                told = {'step': i + 1, 'says': page.inner_text('.story-why'), 'tall': page.evaluate("Math.round(document.querySelector('.story-why').getBoundingClientRect().height)")}
-                page.click('.story-why')
-                page.wait_for_timeout(350)
-                cards['collision, from the story'] = page.evaluate(WHY_CARD)
-                page.click('#close-why')
-                page.wait_for_timeout(150)
-                told['the story goes on'] = page.evaluate("Boolean(window.driftingPlates.state.story) && window.driftingPlates.state.story.index") == i
-                break
+        # a story that tells of one of these things leads on to its card, which offers no way out of the story.
+        # From the rift's card the others are walked in the same sheet, so every card is opened on a screen with no key too
+        walked = []
+
+        def walk(page=page, cards=cards, walked=walked):
+            for title, key in (('Ridge', 'ridge'), ('Fault', 'fault'), ('Ridge', None), ('Trench', 'trench'), ('Collision', 'collision'), ('Trench', None), ('Island arc', 'arc'), ('Hotspot chain', 'hotspot')):
+                page.click(f'.why-also .link:text-is("{title}")')
+                page.wait_for_timeout(300)
+                card = page.evaluate(WHY_CARD)
+                walked.append(card['title'])
+                if key:
+                    cards.setdefault(key, card)
+                    if key in ('arc', 'hotspot'):
+                        cards[key] = card
+
+        in_stories = {}
+        for story, key, says, then in (('India', 'collision', 'More on collisions', None), ('Pangaea breaks apart', 'rift', 'More on rift valleys', walk),
+                                       ('A sea across Texas', 'shallow-sea', 'More on shallow seas', None), ('Before Pangaea', 'mountains', 'More on mountain belts', None)):
+            page.goto('about:blank')
+            page.goto(base)
+            ready(page)
+            page.wait_for_timeout(600)
+            page.click('#story-offer')
+            page.wait_for_timeout(250)
+            page.click(f'.story-row:has-text("{story}")')
+            page.wait_for_timeout(900)
+            steps = page.evaluate('window.driftingPlates.state.story.story.steps.length')
+            told = None
+            for i in range(steps):
+                if i:
+                    page.click('#story-next')
+                    page.wait_for_timeout(500)
+                if page.is_visible('.story-why'):
+                    told = {'step': i + 1, 'says': page.inner_text('.story-why'), 'tall': page.evaluate("Math.round(document.querySelector('.story-why').getBoundingClientRect().height)")}
+                    page.click('.story-why')
+                    page.wait_for_timeout(350)
+                    cards[f'{key}, from the story'] = page.evaluate(WHY_CARD)
+                    if then:
+                        then()
+                    page.click('#close-why')
+                    page.wait_for_timeout(150)
+                    told['the story goes on'] = page.evaluate("Boolean(window.driftingPlates.state.story) && window.driftingPlates.state.story.index") == i
+                    told['as written'] = told['says'] == says
+                    break
+            in_stories[key] = told
+        told = in_stories['collision']
         row['in the story of India’s run'] = told
+        row['in the other stories'] = {key: in_stories[key] for key in ('rift', 'shallow-sea', 'mountains')}
+        row['from the rift’s card, card to card'] = walked
+        # a place that lay under a shallow sea says so in its own sentence, and those words open the card
+        page.goto('about:blank')
+        page.goto(base + '#t=90&p=29.424,-98.494')
+        ready(page)
+        page.wait_for_function("document.querySelector('#readout-main .why-inline')", timeout=20000)
+        page.wait_for_timeout(600)
+        words = page.evaluate("""() => { const m = document.getElementById('readout-main'), a = m.querySelector('.why-inline'), r = a.getBoundingClientRect(), s = getComputedStyle(a), p = getComputedStyle(m);
+          return { sentence: m.textContent, link: a.textContent, role: a.tagName.toLowerCase(), opens: a.getAttribute('aria-haspopup'), 'as the sentence': s.fontSize === p.fontSize && s.fontWeight === p.fontWeight && s.fontFamily === p.fontFamily,
+            underlined: s.textDecorationLine.includes('underline'), lines: a.getClientRects().length, tall: Math.round(r.height) }; }""")
+        page.click('.why-inline')
+        page.wait_for_timeout(350)
+        cards['shallow-sea'] = page.evaluate(WHY_CARD)
+        page.click('#close-why')
+        page.wait_for_timeout(150)
+        words['focus after closing'] = page.evaluate("document.activeElement.className")
+        page.click('.why-inline')
+        page.wait_for_timeout(300)
+        page.click('.why-answer .why-see')
+        page.wait_for_timeout(1200)
+        words['the card’s link'] = page.evaluate("({ card: document.getElementById('why').open, story: window.driftingPlates.state.story ? window.driftingPlates.state.story.story.key : null })")
+        row['in a place’s own sentence'] = words
         ctx.close()
         row['errors'] = errors
         every = list(cards.values())
+        others = row['in the other stories']
         checks.update({
+            'every one of the nine cards was opened': sorted({c['title'] for c in every}) == sorted(['Ridge', 'Trench', 'Fault', 'Collision', 'Hotspot chain', 'Mountain belt', 'Rift valley', 'Island arc', 'Shallow sea']),
+            'a story that tells of a rift, a shallow sea or a mountain belt leads on to its card, and goes on after': all(others[k] and others[k]['as written'] and others[k]['the story goes on'] and others[k]['tall'] >= 24
+                                                                                                                       and cards[f'{k}, from the story']['see'] is None for k in others),
+            'one card leads to the next in the same sheet, from the rift’s to the hotspot chain’s': walked == ['Ridge', 'Fault', 'Ridge', 'Trench', 'Collision', 'Trench', 'Island arc', 'Hotspot chain'],
+            'a place that lay under a shallow sea says so in words that open the card, set as the sentence is': words['link'] == 'a shallow sea' and words['role'] == 'button' and words['opens'] == 'dialog'
+                and words['as the sentence'] and words['underlined'] and cards['shallow-sea']['title'] == 'Shallow sea',
+            'closing that card hands the keyboard back to the words, and its link starts the story of a sea across Texas': 'why-inline' in words['focus after closing'] and words['the card’s link'] == {'card': False, 'story': 'texas-sea'},
             'a phone on its side has no key, and so no word to press': bool(keys) == (not (w >= 540 and h <= 519)),
             'every card opens on the screen, no wider than it': all(c['open'] and c['on_screen'] and c['wide'] <= 0 for c in every),
             'its drawing fits the card, with labels 10 px or larger that stay inside it and clear of each other': all(c['drawing in the card'] and c['label px'] >= 10 and c['labels in the drawing'] and c['labels crossing'] == 0 for c in every),

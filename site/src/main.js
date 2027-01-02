@@ -1335,7 +1335,7 @@ function setReadout(now) {
   const lat = there ? vecToLonLat(there)[1] : null;
   const r = shown < 0 ? readoutAhead(state.pin, -shown, lat, scenarioNamed(state.scenario)?.name ?? null)
     : readout(state.pin, shown, lat, seaFor(state.pin, shown), shown === 0 ? floorUnder(state.pin) : null);
-  if (el.main.textContent !== r.main) el.main.textContent = r.main;
+  showMain(r.main);
   // At today the note is the line on the place's whole record, and the moments it names are ways to go there.
   // While the sea floor is colored by its age, the age under the pin comes first in it.
   showNote(r.note, shown === 0 && state.pin.seaSummary && r.note.endsWith(state.pin.seaSummary) ? state.pin.seaJumps ?? [] : []);
@@ -1361,6 +1361,25 @@ function setReadout(now) {
     cardHolds = holds;
     fitTravel();
   }
+}
+
+// The place's sentence. Where it names something a why card explains, those words open the card.
+const IN_A_SENTENCE = [['a shallow sea', 'shallow-sea']];
+function showMain(text) {
+  if (el.main.textContent === text) return;
+  const found = IN_A_SENTENCE.find(([words, key]) => text.includes(words) && whyNamed(key));
+  if (!found) {
+    el.main.textContent = text;
+    return;
+  }
+  const [words, key] = found;
+  const at = text.indexOf(words);
+  const link = Object.assign(document.createElement('button'), { type: 'button', className: 'link why-inline', textContent: words });
+  link.setAttribute('aria-haspopup', 'dialog');
+  link.addEventListener('click', () => openWhy(key));
+  const held = el.main.contains(document.activeElement);          // the keyboard was on the words this replaces
+  el.main.replaceChildren(text.slice(0, at), link, text.slice(at + words.length));
+  if (held) link.focus({ preventScroll: true });
 }
 
 // The measured age of the sea floor under a pin, while the ages are on the globe: the number its color

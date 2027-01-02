@@ -29,6 +29,12 @@ const WHOI_RIDGES = ['Woods Hole Oceanographic Institution', 'https://www.whoi.e
 const GUO_2017 = ['Guo and others, 2017', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5624955/'];
 // the height Nepal and China announced together in December 2020, 8,848.86 m, as reported that day
 const EVEREST_HEIGHT = ['Al Jazeera, on the 2020 survey', 'https://www.aljazeera.com/news/2020/12/8/mt-everest-nepal-china-announce-revised-height-at-8848-metres'];
+const USGS_HOTSPOTS = ['U.S. Geological Survey', 'https://pubs.usgs.gov/gip/dynamic/hotspots.html'];
+const NPS_MOUNTAINS = ['National Park Service', 'https://www.nps.gov/subjects/geology/plate-tectonics-collisional-mountain-ranges.htm'];
+const NPS_PANGEA = ['National Park Service', 'https://www.nps.gov/subjects/fossils/supercontinent-pangea.htm'];
+const NPS_SEAWAY = ['National Park Service', 'https://www.nps.gov/subjects/fossils/dinosaur-freeway.htm'];
+// the same page the story of a sea across Texas rests on for the limestone under San Antonio (stories.js)
+const EDWARDS = ['Edwards Aquifer Authority', 'https://edwardsaquifer.org/education/learn-about-the-aquifer/'];
 const IUGS_EVEREST = ['International Union of Geological Sciences', 'https://iugs-geoheritage.org/geoheritage_sites/the-ordovician-rocks-of-the-mount-everest/'];
 
 // Sea floor in a drawing takes the colors the globe gives the sea floor by its age (tints.js), so a card and
@@ -156,6 +162,122 @@ const COLLISION = `<svg class="section" viewBox="0 0 280 176" role="img" aria-la
   <text x="140" y="164" text-anchor="middle">The crust buckles and thickens</text>
 </svg>`;
 
+// A plate of sea floor rides over a hot region. Each volcano is carried off it in turn, so the chain is oldest,
+// most worn and lowest at its far end. The floor under the chain is all of one age, and one color.
+const HOTSPOT = `<svg class="section" viewBox="0 0 280 176" role="img" aria-labelledby="why-hotspot-shows">
+  <desc id="why-hotspot-shows">A slice through a chain of volcanoes on the sea floor. A hot region lies under the plate. Above it stands the newest volcano, an island with melt rising into it. The plate moves to the left and has carried the older volcanoes away: each is older, more worn and lower than the one before, and the oldest are under water.</desc>
+  <defs><linearGradient id="why-hotspot-age" gradientUnits="userSpaceOnUse" x1="0" x2="280">${ageStops(100, 80)}</linearGradient></defs>
+  <path class="water" d="M0 40H280V92H0Z"/>
+  <path class="mantle" d="M0 128H280V170H0Z"/>
+  <path class="melting" d="M194 170L205 128H215L226 170Z"/>
+  <path class="plate" d="M0 102H280V128H0Z"/>
+  <path fill="url(#why-hotspot-age)" d="M0 92H280V102H0Z"/>
+  <path class="land" d="M30 92L42 62H50L62 92ZM78 92L92 50H104L118 92ZM126 92L146 40L150 36L154 40L174 92ZM180 92L206 28L210 24L214 28L240 92Z"/>
+  <path class="melt" d="M208.9 128L209.5 30h1L211.1 128Z"/>
+  <path class="line" d="M0 92H30L42 62H50L62 92H78L92 50H104L118 92H126L146 40L150 36L154 40L174 92H180L206 28L210 24L214 28L240 92H280"/>
+  <path class="line thin" d="M0 102H280M0 128H280"/>
+  <path class="surface" d="M0 40H145.5M154.5 40H201M219 40H280"/>
+  <path class="line" d="M0.75 92V170M279.25 92V170"/>
+  <path class="base" d="M0 170H280"/>
+  <path class="line" d="M142 115H110"/>
+  <path class="head" d="M104 115l8-4v8Z"/>
+  <text x="210" y="14" text-anchor="middle">Newest</text>
+  <text x="150" y="28" text-anchor="middle">Older</text>
+  <text x="8" y="32">Oldest, under water</text>
+  <text x="8" y="119">The plate moves</text>
+  <text x="188" y="152" text-anchor="end">Hot region</text>
+</svg>`;
+
+// The same belt twice: newly raised, and long after, worn low.
+const MOUNTAINS = `<svg class="section" viewBox="0 0 280 176" role="img" aria-labelledby="why-mountains-shows">
+  <desc id="why-mountains-shows">Two slices through a mountain belt. On the left the belt is new: the crust is crumpled and thick, with high peaks above and a deep root below. On the right is the same belt hundreds of millions of years later: the peaks are worn down to low hills, and the crust under them is thinner.</desc>
+  <path class="mantle" d="M0 128Q66 168 132 130V170H0ZM148 130Q214 140 280 130V170H148Z"/>
+  <path class="plate" d="M0 100Q66 150 132 102V130Q66 168 0 128ZM148 104Q214 118 280 104V130Q214 140 148 130Z"/>
+  <path class="land" d="M0 70H30L46 52L56 60L68 30L78 46L88 26L98 44L108 40L120 64L132 66V102Q66 150 0 100ZM148 84Q180 84 196 78Q206 74 214 78Q222 82 232 78Q240 75 250 80L280 84V104Q214 118 148 104Z"/>
+  <path class="line thin" d="M0 100Q66 150 132 102M0 128Q66 168 132 130M148 104Q214 118 280 104M148 130Q214 140 280 130"/>
+  <path class="line" d="M0 70H30L46 52L56 60L68 30L78 46L88 26L98 44L108 40L120 64L132 66M148 84Q180 84 196 78Q206 74 214 78Q222 82 232 78Q240 75 250 80L280 84"/>
+  <path class="line" d="M0.75 70V170M131.25 66V170M148.75 84V170M279.25 84V170"/>
+  <path class="base" d="M0 170H132M148 170H280"/>
+  <text x="66" y="14" text-anchor="middle">New</text>
+  <text x="214" y="14" text-anchor="middle">Long after</text>
+  <text x="66" y="92" text-anchor="middle">Thick crust</text>
+  <text x="214" y="98" text-anchor="middle">Worn down</text>
+</svg>`;
+
+// A continent pulled apart: the crust stretches, thins and drops along faults, and the mantle rises under it.
+const RIFT = `<svg class="section" viewBox="0 0 280 176" role="img" aria-labelledby="why-rift-shows">
+  <desc id="why-rift-shows">A slice through a rift valley. A continent is being pulled apart to the left and to the right. In the middle its crust has stretched and thinned, and a block has dropped between two faults to make a valley with a volcano in it. Under the valley the mantle rises and part of it melts.</desc>
+  <path class="mantle" d="M0 132H60Q140 84 220 132H280V170H0Z"/>
+  <path class="melting" d="M140 110L162 152H118Z"/>
+  <path class="plate" d="M0 106H70Q140 70 210 106H280V132H220Q140 84 60 132H0Z"/>
+  <path class="land" d="M0 56H92L104 50L112 74H132L140 58L148 74H168L176 50L188 56H280V106H210Q140 70 70 106H0Z"/>
+  <path class="melt" d="M138.9 110L139.5 62h1L141.1 110Z"/>
+  <path class="line thin" d="M0 106H70Q140 70 210 106H280M0 132H60Q140 84 220 132H280M104 50L116 84M176 50L164 84"/>
+  <path class="line" d="M0 56H92L104 50L112 74H132L140 58L148 74H168L176 50L188 56H280"/>
+  <path class="line" d="M0.75 56V170M279.25 56V170"/>
+  <path class="base" d="M0 170H280"/>
+  <path class="line" d="M66 94H38M214 94H242"/>
+  <path class="head" d="M32 94l8-4v8ZM248 94l-8-4v8Z"/>
+  <text x="140" y="40" text-anchor="middle">Rift valley</text>
+  <text x="8" y="76">Continent</text>
+  <text x="272" y="76" text-anchor="end">Continent</text>
+  <text x="140" y="166" text-anchor="middle">The crust stretches and thins</text>
+</svg>`;
+
+// A trench between two plates of sea floor: the volcanoes above the sinking plate grow from the sea floor into islands.
+const ARC = `<svg class="section" viewBox="0 0 280 176" role="img" aria-labelledby="why-arc-shows">
+  <desc id="why-arc-shows">A slice through an island arc. A plate of old sea floor bends down at a trench and sinks under another plate of sea floor. Water given off by the sinking plate rises, the mantle above it melts, and the melt comes up to a volcano that has grown from the sea floor until its top stands above the sea as an island.</desc>
+  <defs><linearGradient id="why-arc-old" gradientUnits="userSpaceOnUse" x1="0" x2="140">${ageStops(50, 180)}</linearGradient><linearGradient id="why-arc-young" gradientUnits="userSpaceOnUse" x1="140" x2="280">${ageStops(45, 25)}</linearGradient></defs>
+  <path class="water" d="M0 34H280V66H150L119.5 83Q110 72 82 70H0Z"/>
+  <path class="mantle" d="M0 108H66Q90 110 104 126L147 170H0ZM149.5 112H280V170H206Z"/>
+  <path class="melting" d="M196 114L210 163L182 146Z"/>
+  <path class="plate" d="M0 80H78Q104 82 122 100L190.3 170H147L104 126Q90 110 66 108H0ZM140 78H280V112H149.5L130 92Z"/>
+  <path fill="url(#why-arc-old)" d="M0 70H82Q110 72 130 92L206 170H190.3L122 100Q104 82 78 80H0Z"/>
+  <path fill="url(#why-arc-young)" d="M119.5 83L150 66H280V78H140L130 92Z"/>
+  <path class="land" d="M172 66L190 40L196 26L202 40L220 66Z"/>
+  <path class="melt" d="M194.9 120L195.5 32h1L197.1 120Z"/>
+  <ellipse class="melt" cx="196" cy="122" rx="8" ry="4.5"/>
+  <path class="line" d="M0 70H82Q110 72 130 92L206 170"/>
+  <path class="line thin" d="M0 80H78Q104 82 122 100L190.3 170M0 108H66Q90 110 104 126L147 170M140 78H280M149.5 112H280"/>
+  <path class="line" d="M119.5 83L150 66H172L190 40L196 26L202 40L220 66H280"/>
+  <path class="surface" d="M0 34H193M199 34H280"/>
+  <path class="line" d="M0.75 70V170M279.25 66V170"/>
+  <path class="base" d="M0 170H280"/>
+  <path class="wet" d="M190 152L191.4 145"/>
+  <path class="wet-head" d="M192.4 139.6l-3.6 5 5.6 1.2Z"/>
+  <path class="line" d="M38 94H66M120 113L151 145M119.5 28V72"/>
+  <path class="head" d="M72 94l-8-4v8ZM155.2 149.3l-2.7-8.5-5.7 5.6ZM119.5 77l-3.4-6.5h6.8Z"/>
+  <text x="119.5" y="23" text-anchor="middle">Trench</text>
+  <text x="200" y="16" text-anchor="middle">Island</text>
+  <text x="8" y="50">Sea</text>
+  <text x="8" y="64">Old floor</text>
+  <text x="8" y="98">Plate</text>
+  <text x="8" y="150">The plate sinks</text>
+  <text x="276" y="148" text-anchor="end">Water rises,</text>
+  <text x="276" y="162" text-anchor="end">mantle melts</text>
+</svg>`;
+
+// The edge and the low middle of a continent with the sea standing high: deep water over ocean floor, and
+// a thin sheet of the same sea over the continent's own ground.
+const SHALLOW_SEA = `<svg class="section" viewBox="0 0 280 176" role="img" aria-labelledby="why-shallow-sea-shows">
+  <desc id="why-shallow-sea-shows">A slice through the edge of a continent and its interior. On the left is deep ocean over ocean floor. The continent rises from it to a coast. Behind the coast the continent's ground dips below the level of the sea, and a thin sheet of sea lies over it: a shallow sea, on the continent itself. Higher ground stands beyond it.</desc>
+  <defs><linearGradient id="why-shallow-sea-age" gradientUnits="userSpaceOnUse" x1="0" x2="60">${ageStops(150, 130)}</linearGradient></defs>
+  <path class="water" d="M0 46H102.8L92 52L60 96H0ZM142.5 46H250.2L232 60H164L150 52Z"/>
+  <path class="mantle" d="M0 142H280V170H0Z"/>
+  <path class="plate" d="M0 106H60V120H280V142H0Z"/>
+  <path fill="url(#why-shallow-sea-age)" d="M0 96H60V106H0Z"/>
+  <path class="land" d="M60 96L92 52L110 42L130 36L150 52L164 60H232L258 40L280 34V120H60Z"/>
+  <path class="line thin" d="M0 106H60V120H280M0 142H280"/>
+  <path class="line" d="M0 96H60L92 52L110 42L130 36L150 52L164 60H232L258 40L280 34"/>
+  <path class="surface" d="M0 46H102.8M142.5 46H250.2"/>
+  <path class="line" d="M0.75 96V170M279.25 34V170"/>
+  <path class="base" d="M0 170H280"/>
+  <text x="8" y="72">Deep ocean</text>
+  <text x="196" y="36" text-anchor="middle">Shallow sea</text>
+  <text x="170" y="92" text-anchor="middle">Continent</text>
+  <text x="140" y="161" text-anchor="middle">A high sea spills onto low ground</text>
+</svg>`;
+
 const sign = (paths) => `<svg class="sign" viewBox="0 0 26 10" aria-hidden="true">${paths}</svg>`;
 
 export const WHY = [
@@ -189,7 +311,7 @@ export const WHY = [
         see: { label: 'See the sea floor by its age', layer: 'floor-age' },
       },
     ],
-    also: ['fault', 'trench'],
+    also: ['fault', 'rift', 'trench'],
   },
   {
     key: 'trench',
@@ -220,7 +342,7 @@ export const WHY = [
         from: [USGS_SEA_FLOOR],
       },
     ],
-    also: ['collision', 'ridge'],
+    also: ['arc', 'collision', 'ridge'],
   },
   {
     key: 'fault',
@@ -282,7 +404,153 @@ export const WHY = [
         see: { label: 'Follow India’s run into Asia', story: 'india' },
       },
     ],
-    also: ['trench'],
+    also: ['mountains', 'trench'],
+  },
+  {
+    key: 'hotspot',
+    title: 'Hotspot chain',
+    many: 'hotspot chains',
+    drawing: HOTSPOT,
+    note: 'A slice through a chain of volcanoes. A drawing of the idea, not to scale.',
+    answers: [
+      {
+        q: 'What is this?',
+        a: ['A hotspot chain is a line of volcanoes in the middle of a plate, away from its boundaries.',
+          'The Hawaiian islands are the best known: they are older and more worn toward the north-west.'],
+        from: [USGS_HOTSPOTS],
+      },
+      {
+        q: 'Why does it happen?',
+        a: ['A hotspot is a small, long-lasting and very hot region under a plate.',
+          'Its heat melts rock, and the melt rises and builds a volcano on the sea floor, which can grow into an island.',
+          'The plate keeps moving and carries the volcano away, its eruptions stop, and a new volcano grows over the hotspot.',
+          'How deep hotspots begin, and whether they stay in one place, is still argued over.'],
+        from: [USGS_HOTSPOTS],
+      },
+      {
+        q: 'How do we know?',
+        a: ['The islands are older the farther they are from the hotspot: Kauai’s rocks are about 5.5 million years old, and those of the island of Hawaii less than 0.7 million.'],
+        from: [USGS_HOTSPOTS],
+      },
+    ],
+    also: ['arc'],
+  },
+  {
+    key: 'mountains',
+    title: 'Mountain belt',
+    many: 'mountain belts',
+    drawing: MOUNTAINS,
+    note: 'Two slices through one belt, new and long after. A drawing of the idea, not to scale.',
+    answers: [
+      {
+        q: 'What is this?',
+        a: ['A mountain belt is a long band of mountains raised where two plates push together.',
+          'Some stand beside a trench, as the Andes do, and some where two continents have met, as the Himalayas do.'],
+        from: [USGS_BOUNDARIES],
+      },
+      {
+        q: 'Why does it happen?',
+        a: ['Where an ocean closes and two continents meet, the crust between them is squeezed, crumpled and thickened, and thick crust stands high.',
+          'Once the pushing stops, the mountains are worn down.',
+          'The Appalachians rose in a collision that ended about 300 million years ago, probably as high as the mountains from the Himalayas to the Alps today.',
+          'As much as 25 km of rock has been worn off them since.'],
+        from: [NPS_MOUNTAINS],
+      },
+      {
+        q: 'How do we know?',
+        a: ['The belt the Appalachians belong to now lies in pieces on both sides of the Atlantic: the Atlas in Africa, and the Caledonides in Greenland, the British Isles and Scandinavia.'],
+        from: [NPS_PANGEA],
+        see: { label: 'See the Appalachians rise', story: 'before-pangaea' },
+      },
+    ],
+    also: ['collision', 'trench'],
+  },
+  {
+    key: 'rift',
+    title: 'Rift valley',
+    many: 'rift valleys',
+    drawing: RIFT,
+    note: 'A slice through a rift valley. A drawing of the idea, not to scale.',
+    answers: [
+      {
+        q: 'What is this?',
+        a: ['A rift valley is a long trough where a continent is being pulled apart.',
+          'The East African Rift is one today.',
+          'On this globe a rift is drawn as a ridge is, with a double line.'],
+        from: [USGS_BOUNDARIES],
+      },
+      {
+        q: 'Why does it happen?',
+        a: ['As a continent’s crust is stretched it cracks, and magma rises through the cracks, sometimes to erupt as volcanoes.',
+          'If the stretching goes on, the continent splits, the sea floods in, and the rift becomes a ridge on the floor of a new ocean.',
+          'The Red Sea opened this way when Arabia split from Africa, and the Atlantic may have begun the same way about 200 million years ago.'],
+        from: [USGS_BOUNDARIES],
+      },
+      {
+        q: 'How do we know?',
+        a: ['Each stage can be seen somewhere today: a rift in East Africa, a narrow young sea in the Red Sea, and a wide ocean in the Atlantic.'],
+        from: [USGS_BOUNDARIES],
+        see: { label: 'See Pangaea break apart', story: 'pangaea' },
+      },
+    ],
+    also: ['ridge'],
+  },
+  {
+    key: 'arc',
+    title: 'Island arc',
+    many: 'island arcs',
+    drawing: ARC,
+    note: 'A slice through an island arc. A drawing of the idea, not to scale.',
+    answers: [
+      {
+        q: 'What is this?',
+        a: ['An island arc is a curved chain of volcanic islands that runs beside a trench.',
+          'The Marianas and the Aleutians are island arcs.'],
+        from: [USGS_BOUNDARIES],
+      },
+      {
+        q: 'Why does it happen?',
+        a: ['Where one plate of sea floor sinks under another, it gives off water, which helps the mantle above it melt.',
+          'The melt rises and erupts on the sea floor of the plate on top.',
+          'Lava and debris pile up there over millions of years, until the volcanoes break the surface as islands.'],
+        from: [USGS_SUBDUCTION, USGS_BOUNDARIES],
+      },
+      {
+        q: 'How do we know?',
+        a: ['Island arcs lie beside trenches and run parallel to them, and earthquakes are frequent under them, set off by the sinking plate.'],
+        from: [USGS_BOUNDARIES],
+      },
+    ],
+    also: ['hotspot', 'trench'],
+  },
+  {
+    key: 'shallow-sea',
+    title: 'Shallow sea',
+    many: 'shallow seas',
+    drawing: SHALLOW_SEA,
+    note: 'A slice through the edge of a continent and its interior. A drawing of the idea, not to scale.',
+    answers: [
+      {
+        q: 'What is this?',
+        a: ['A shallow sea on a continent is the ocean spilled over the continent’s own low ground.',
+          'About 100 million years ago one ran through the middle of North America, from the Arctic to the Gulf of Mexico.'],
+        from: [NPS_SEAWAY],
+      },
+      {
+        q: 'Why does it happen?',
+        a: ['It takes low ground and a high sea.',
+          'The middle of North America lay close to sea level then, because the Rocky Mountains had not yet risen.',
+          'There were no large ice caps holding water on land, so the sea stood higher.',
+          'And the ocean basins were shallower: young sea floor is warm and stands high, and a great deal of it was being made as Pangaea broke apart.'],
+        from: [NPS_SEAWAY],
+      },
+      {
+        q: 'How do we know?',
+        a: ['Such a sea leaves its floor behind: the Edwards limestone of south-central Texas began as the corals and shells of a shallow sea, about 105 million years ago.'],
+        from: [EDWARDS],
+        see: { label: 'Follow a sea across Texas', story: 'texas-sea' },
+      },
+    ],
   },
 ];
 
