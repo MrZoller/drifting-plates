@@ -1176,7 +1176,7 @@
   "elsewhere": {
    "a run where motion is allowed": {
     "ages": 18,
-    "ms": 2678,
+    "ms": 2528,
     "age": 445,
     "passed": true
    },
@@ -1998,8 +1998,8 @@
   ],
   "elsewhere": {
    "a run where motion is allowed": {
-    "ages": 36,
-    "ms": 3518,
+    "ages": 42,
+    "ms": 3859,
     "age": 1000,
     "passed": true
    },
@@ -3759,6 +3759,7 @@
      "see": "See the sea floor by its age",
      "also": [
       "Fault",
+      "Rift valley",
       "Trench"
      ],
      "focus": "close-why",
@@ -3788,6 +3789,7 @@
      "sources": 3,
      "see": null,
      "also": [
+      "Island arc",
       "Collision",
       "Ridge"
      ],
@@ -3847,6 +3849,7 @@
      "sources": 5,
      "see": "Follow India\u2019s run into Asia",
      "also": [
+      "Mountain belt",
       "Trench"
      ],
      "focus": "close-why"
@@ -3875,8 +3878,176 @@
      "sources": 5,
      "see": null,
      "also": [
+      "Mountain belt",
       "Trench"
      ],
+     "focus": "close-why"
+    },
+    "rift, from the story": {
+     "open": true,
+     "title": "Rift valley",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 42,
+     "drawing": [
+      314,
+      197
+     ],
+     "drawing in the card": true,
+     "label px": 13.5,
+     "labels": 4,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": false,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 1,
+     "see": null,
+     "also": [
+      "Ridge"
+     ],
+     "focus": "close-why"
+    },
+    "arc": {
+     "open": true,
+     "title": "Island arc",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 0,
+     "drawing": [
+      314,
+      197
+     ],
+     "drawing in the card": true,
+     "label px": 13.5,
+     "labels": 8,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": false,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 2,
+     "see": null,
+     "also": [
+      "Hotspot chain",
+      "Trench"
+     ],
+     "focus": "close-why"
+    },
+    "hotspot": {
+     "open": true,
+     "title": "Hotspot chain",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 103,
+     "drawing": [
+      314,
+      197
+     ],
+     "drawing in the card": true,
+     "label px": 13.5,
+     "labels": 5,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": false,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 2,
+     "see": null,
+     "also": [
+      "Island arc",
+      "Ridge"
+     ],
+     "focus": "close-why"
+    },
+    "shallow-sea, from the story": {
+     "open": true,
+     "title": "Shallow sea",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 42,
+     "drawing": [
+      314,
+      197
+     ],
+     "drawing in the card": true,
+     "label px": 13.5,
+     "labels": 4,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": false,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 2,
+     "see": null,
+     "also": [],
+     "focus": "close-why"
+    },
+    "mountains, from the story": {
+     "open": true,
+     "title": "Mountain belt",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 103,
+     "drawing": [
+      314,
+      197
+     ],
+     "drawing in the card": true,
+     "label px": 13.5,
+     "labels": 4,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": false,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 3,
+     "see": null,
+     "also": [
+      "Collision",
+      "Trench"
+     ],
+     "focus": "close-why"
+    },
+    "shallow-sea": {
+     "open": true,
+     "title": "Shallow sea",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 42,
+     "drawing": [
+      314,
+      197
+     ],
+     "drawing in the card": true,
+     "label px": 13.5,
+     "labels": 4,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": false,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 2,
+     "see": "Follow a sea across Texas",
+     "also": [],
      "focus": "close-why"
     }
    },
@@ -3895,7 +4066,56 @@
     "step": 7,
     "says": "More on collisions",
     "tall": 18,
-    "the story goes on": true
+    "the story goes on": true,
+    "as written": true
+   },
+   "in the other stories": {
+    "rift": {
+     "step": 2,
+     "says": "More on rift valleys",
+     "tall": 18,
+     "the story goes on": true,
+     "as written": true
+    },
+    "shallow-sea": {
+     "step": 4,
+     "says": "More on shallow seas",
+     "tall": 18,
+     "the story goes on": true,
+     "as written": true
+    },
+    "mountains": {
+     "step": 7,
+     "says": "More on mountain belts",
+     "tall": 18,
+     "the story goes on": true,
+     "as written": true
+    }
+   },
+   "from the rift\u2019s card, card to card": [
+    "Ridge",
+    "Fault",
+    "Ridge",
+    "Trench",
+    "Collision",
+    "Trench",
+    "Island arc",
+    "Hotspot chain"
+   ],
+   "in a place\u2019s own sentence": {
+    "sentence": "90 million years ago, this spot sat about 33\u00b0 north of the equator. It lay under a shallow sea.",
+    "link": "a shallow sea",
+    "role": "button",
+    "opens": "dialog",
+    "as the sentence": true,
+    "underlined": true,
+    "lines": 1,
+    "tall": 26,
+    "focus after closing": "link why-inline",
+    "the card\u2019s link": {
+     "card": false,
+     "story": "texas-sea"
+    }
    },
    "errors": [],
    "checks": {
@@ -3904,6 +4124,11 @@
     "the trench\u2019s card leads on to the collision\u2019s, in the same sheet": true,
     "the collision\u2019s card starts the story of India\u2019s run": true,
     "the ridge\u2019s card turns the sea floor\u2019s ages on, and does not offer them once they show": true,
+    "every one of the nine cards was opened": true,
+    "a story that tells of a rift, a shallow sea or a mountain belt leads on to its card, and goes on after": true,
+    "one card leads to the next in the same sheet, from the rift\u2019s to the hotspot chain\u2019s": true,
+    "a place that lay under a shallow sea says so in words that open the card, set as the sentence is": true,
+    "closing that card hands the keyboard back to the words, and its link starts the story of a sea across Texas": true,
     "a phone on its side has no key, and so no word to press": true,
     "every card opens on the screen, no wider than it": true,
     "its drawing fits the card, with labels 10 px or larger that stay inside it and clear of each other": true,
@@ -3962,6 +4187,7 @@
      "see": "See the sea floor by its age",
      "also": [
       "Fault",
+      "Rift valley",
       "Trench"
      ],
      "focus": "close-why",
@@ -3991,6 +4217,7 @@
      "sources": 3,
      "see": null,
      "also": [
+      "Island arc",
       "Collision",
       "Ridge"
      ],
@@ -4050,6 +4277,7 @@
      "sources": 5,
      "see": "Follow India\u2019s run into Asia",
      "also": [
+      "Mountain belt",
       "Trench"
      ],
      "focus": "close-why"
@@ -4078,8 +4306,176 @@
      "sources": 5,
      "see": null,
      "also": [
+      "Mountain belt",
       "Trench"
      ],
+     "focus": "close-why"
+    },
+    "rift, from the story": {
+     "open": true,
+     "title": "Rift valley",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 355,
+     "drawing": [
+      244,
+      153
+     ],
+     "drawing in the card": true,
+     "label px": 10.5,
+     "labels": 4,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": false,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 1,
+     "see": null,
+     "also": [
+      "Ridge"
+     ],
+     "focus": "close-why"
+    },
+    "arc": {
+     "open": true,
+     "title": "Island arc",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 274,
+     "drawing": [
+      244,
+      153
+     ],
+     "drawing in the card": true,
+     "label px": 10.5,
+     "labels": 8,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": false,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 2,
+     "see": null,
+     "also": [
+      "Hotspot chain",
+      "Trench"
+     ],
+     "focus": "close-why"
+    },
+    "hotspot": {
+     "open": true,
+     "title": "Hotspot chain",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 457,
+     "drawing": [
+      244,
+      153
+     ],
+     "drawing in the card": true,
+     "label px": 10.5,
+     "labels": 5,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": false,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 2,
+     "see": null,
+     "also": [
+      "Island arc",
+      "Ridge"
+     ],
+     "focus": "close-why"
+    },
+    "shallow-sea, from the story": {
+     "open": true,
+     "title": "Shallow sea",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 395,
+     "drawing": [
+      244,
+      153
+     ],
+     "drawing in the card": true,
+     "label px": 10.5,
+     "labels": 4,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": false,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 2,
+     "see": null,
+     "also": [],
+     "focus": "close-why"
+    },
+    "mountains, from the story": {
+     "open": true,
+     "title": "Mountain belt",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 457,
+     "drawing": [
+      244,
+      153
+     ],
+     "drawing in the card": true,
+     "label px": 10.5,
+     "labels": 4,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": false,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 3,
+     "see": null,
+     "also": [
+      "Collision",
+      "Trench"
+     ],
+     "focus": "close-why"
+    },
+    "shallow-sea": {
+     "open": true,
+     "title": "Shallow sea",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 416,
+     "drawing": [
+      244,
+      153
+     ],
+     "drawing in the card": true,
+     "label px": 10.5,
+     "labels": 4,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": false,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 2,
+     "see": "Follow a sea across Texas",
+     "also": [],
      "focus": "close-why"
     }
    },
@@ -4098,7 +4494,56 @@
     "step": 7,
     "says": "More on collisions",
     "tall": 18,
-    "the story goes on": true
+    "the story goes on": true,
+    "as written": true
+   },
+   "in the other stories": {
+    "rift": {
+     "step": 2,
+     "says": "More on rift valleys",
+     "tall": 18,
+     "the story goes on": true,
+     "as written": true
+    },
+    "shallow-sea": {
+     "step": 4,
+     "says": "More on shallow seas",
+     "tall": 18,
+     "the story goes on": true,
+     "as written": true
+    },
+    "mountains": {
+     "step": 7,
+     "says": "More on mountain belts",
+     "tall": 18,
+     "the story goes on": true,
+     "as written": true
+    }
+   },
+   "from the rift\u2019s card, card to card": [
+    "Ridge",
+    "Fault",
+    "Ridge",
+    "Trench",
+    "Collision",
+    "Trench",
+    "Island arc",
+    "Hotspot chain"
+   ],
+   "in a place\u2019s own sentence": {
+    "sentence": "90 million years ago, this spot sat about 33\u00b0 north of the equator. It lay under a shallow sea.",
+    "link": "a shallow sea",
+    "role": "button",
+    "opens": "dialog",
+    "as the sentence": true,
+    "underlined": true,
+    "lines": 1,
+    "tall": 26,
+    "focus after closing": "link why-inline",
+    "the card\u2019s link": {
+     "card": false,
+     "story": "texas-sea"
+    }
    },
    "errors": [],
    "checks": {
@@ -4107,6 +4552,11 @@
     "the trench\u2019s card leads on to the collision\u2019s, in the same sheet": true,
     "the collision\u2019s card starts the story of India\u2019s run": true,
     "the ridge\u2019s card turns the sea floor\u2019s ages on, and does not offer them once they show": true,
+    "every one of the nine cards was opened": true,
+    "a story that tells of a rift, a shallow sea or a mountain belt leads on to its card, and goes on after": true,
+    "one card leads to the next in the same sheet, from the rift\u2019s to the hotspot chain\u2019s": true,
+    "a place that lay under a shallow sea says so in words that open the card, set as the sentence is": true,
+    "closing that card hands the keyboard back to the words, and its link starts the story of a sea across Texas": true,
     "a phone on its side has no key, and so no word to press": true,
     "every card opens on the screen, no wider than it": true,
     "its drawing fits the card, with labels 10 px or larger that stay inside it and clear of each other": true,
@@ -4145,8 +4595,293 @@
      "sources": 5,
      "see": null,
      "also": [
+      "Mountain belt",
       "Trench"
      ],
+     "focus": "close-why"
+    },
+    "rift, from the story": {
+     "open": true,
+     "title": "Rift valley",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 177,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 4,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 1,
+     "see": null,
+     "also": [
+      "Ridge"
+     ],
+     "focus": "close-why"
+    },
+    "ridge": {
+     "open": true,
+     "title": "Ridge",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 198,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 8,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 4,
+     "see": null,
+     "also": [
+      "Fault",
+      "Rift valley",
+      "Trench"
+     ],
+     "focus": "close-why"
+    },
+    "fault": {
+     "open": true,
+     "title": "Fault",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 218,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 3,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 2,
+     "see": null,
+     "also": [
+      "Ridge"
+     ],
+     "focus": "close-why"
+    },
+    "trench": {
+     "open": true,
+     "title": "Trench",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 218,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 9,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 3,
+     "see": null,
+     "also": [
+      "Island arc",
+      "Collision",
+      "Ridge"
+     ],
+     "focus": "close-why"
+    },
+    "collision": {
+     "open": true,
+     "title": "Collision",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 238,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 5,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 5,
+     "see": null,
+     "also": [
+      "Mountain belt",
+      "Trench"
+     ],
+     "focus": "close-why"
+    },
+    "arc": {
+     "open": true,
+     "title": "Island arc",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 137,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 8,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 2,
+     "see": null,
+     "also": [
+      "Hotspot chain",
+      "Trench"
+     ],
+     "focus": "close-why"
+    },
+    "hotspot": {
+     "open": true,
+     "title": "Hotspot chain",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 238,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 5,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 2,
+     "see": null,
+     "also": [
+      "Island arc",
+      "Ridge"
+     ],
+     "focus": "close-why"
+    },
+    "shallow-sea, from the story": {
+     "open": true,
+     "title": "Shallow sea",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 156,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 4,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 2,
+     "see": null,
+     "also": [],
+     "focus": "close-why"
+    },
+    "mountains, from the story": {
+     "open": true,
+     "title": "Mountain belt",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 198,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 4,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 3,
+     "see": null,
+     "also": [
+      "Collision",
+      "Trench"
+     ],
+     "focus": "close-why"
+    },
+    "shallow-sea": {
+     "open": true,
+     "title": "Shallow sea",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 177,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 4,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 2,
+     "see": "Follow a sea across Texas",
+     "also": [],
      "focus": "close-why"
     }
    },
@@ -4154,10 +4889,64 @@
     "step": 7,
     "says": "More on collisions",
     "tall": 18,
-    "the story goes on": true
+    "the story goes on": true,
+    "as written": true
+   },
+   "in the other stories": {
+    "rift": {
+     "step": 2,
+     "says": "More on rift valleys",
+     "tall": 18,
+     "the story goes on": true,
+     "as written": true
+    },
+    "shallow-sea": {
+     "step": 4,
+     "says": "More on shallow seas",
+     "tall": 18,
+     "the story goes on": true,
+     "as written": true
+    },
+    "mountains": {
+     "step": 7,
+     "says": "More on mountain belts",
+     "tall": 18,
+     "the story goes on": true,
+     "as written": true
+    }
+   },
+   "from the rift\u2019s card, card to card": [
+    "Ridge",
+    "Fault",
+    "Ridge",
+    "Trench",
+    "Collision",
+    "Trench",
+    "Island arc",
+    "Hotspot chain"
+   ],
+   "in a place\u2019s own sentence": {
+    "sentence": "90 million years ago, this spot sat about 33\u00b0 north of the equator. It lay under a shallow sea.",
+    "link": "a shallow sea",
+    "role": "button",
+    "opens": "dialog",
+    "as the sentence": true,
+    "underlined": true,
+    "lines": 1,
+    "tall": 26,
+    "focus after closing": "link why-inline",
+    "the card\u2019s link": {
+     "card": false,
+     "story": "texas-sea"
+    }
    },
    "errors": [],
    "checks": {
+    "every one of the nine cards was opened": true,
+    "a story that tells of a rift, a shallow sea or a mountain belt leads on to its card, and goes on after": true,
+    "one card leads to the next in the same sheet, from the rift\u2019s to the hotspot chain\u2019s": true,
+    "a place that lay under a shallow sea says so in words that open the card, set as the sentence is": true,
+    "closing that card hands the keyboard back to the words, and its link starts the story of a sea across Texas": true,
     "a phone on its side has no key, and so no word to press": true,
     "every card opens on the screen, no wider than it": true,
     "its drawing fits the card, with labels 10 px or larger that stay inside it and clear of each other": true,
@@ -4216,6 +5005,7 @@
      "see": "See the sea floor by its age",
      "also": [
       "Fault",
+      "Rift valley",
       "Trench"
      ],
      "focus": "close-why",
@@ -4245,6 +5035,7 @@
      "sources": 3,
      "see": null,
      "also": [
+      "Island arc",
       "Collision",
       "Ridge"
      ],
@@ -4304,6 +5095,7 @@
      "sources": 5,
      "see": "Follow India\u2019s run into Asia",
      "also": [
+      "Mountain belt",
       "Trench"
      ],
      "focus": "close-why"
@@ -4332,8 +5124,176 @@
      "sources": 5,
      "see": null,
      "also": [
+      "Mountain belt",
       "Trench"
      ],
+     "focus": "close-why"
+    },
+    "rift, from the story": {
+     "open": true,
+     "title": "Rift valley",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 0,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 4,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 1,
+     "see": null,
+     "also": [
+      "Ridge"
+     ],
+     "focus": "close-why"
+    },
+    "arc": {
+     "open": true,
+     "title": "Island arc",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 0,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 8,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 2,
+     "see": null,
+     "also": [
+      "Hotspot chain",
+      "Trench"
+     ],
+     "focus": "close-why"
+    },
+    "hotspot": {
+     "open": true,
+     "title": "Hotspot chain",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 0,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 5,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 2,
+     "see": null,
+     "also": [
+      "Island arc",
+      "Ridge"
+     ],
+     "focus": "close-why"
+    },
+    "shallow-sea, from the story": {
+     "open": true,
+     "title": "Shallow sea",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 0,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 4,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 2,
+     "see": null,
+     "also": [],
+     "focus": "close-why"
+    },
+    "mountains, from the story": {
+     "open": true,
+     "title": "Mountain belt",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 0,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 4,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 3,
+     "see": null,
+     "also": [
+      "Collision",
+      "Trench"
+     ],
+     "focus": "close-why"
+    },
+    "shallow-sea": {
+     "open": true,
+     "title": "Shallow sea",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 0,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 4,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 2,
+     "see": "Follow a sea across Texas",
+     "also": [],
      "focus": "close-why"
     }
    },
@@ -4352,7 +5312,56 @@
     "step": 7,
     "says": "More on collisions",
     "tall": 18,
-    "the story goes on": true
+    "the story goes on": true,
+    "as written": true
+   },
+   "in the other stories": {
+    "rift": {
+     "step": 2,
+     "says": "More on rift valleys",
+     "tall": 18,
+     "the story goes on": true,
+     "as written": true
+    },
+    "shallow-sea": {
+     "step": 4,
+     "says": "More on shallow seas",
+     "tall": 18,
+     "the story goes on": true,
+     "as written": true
+    },
+    "mountains": {
+     "step": 7,
+     "says": "More on mountain belts",
+     "tall": 18,
+     "the story goes on": true,
+     "as written": true
+    }
+   },
+   "from the rift\u2019s card, card to card": [
+    "Ridge",
+    "Fault",
+    "Ridge",
+    "Trench",
+    "Collision",
+    "Trench",
+    "Island arc",
+    "Hotspot chain"
+   ],
+   "in a place\u2019s own sentence": {
+    "sentence": "90 million years ago, this spot sat about 33\u00b0 north of the equator. It lay under a shallow sea.",
+    "link": "a shallow sea",
+    "role": "button",
+    "opens": "dialog",
+    "as the sentence": true,
+    "underlined": true,
+    "lines": 1,
+    "tall": 26,
+    "focus after closing": "link why-inline",
+    "the card\u2019s link": {
+     "card": false,
+     "story": "texas-sea"
+    }
    },
    "errors": [],
    "checks": {
@@ -4361,6 +5370,11 @@
     "the trench\u2019s card leads on to the collision\u2019s, in the same sheet": true,
     "the collision\u2019s card starts the story of India\u2019s run": true,
     "the ridge\u2019s card turns the sea floor\u2019s ages on, and does not offer them once they show": true,
+    "every one of the nine cards was opened": true,
+    "a story that tells of a rift, a shallow sea or a mountain belt leads on to its card, and goes on after": true,
+    "one card leads to the next in the same sheet, from the rift\u2019s to the hotspot chain\u2019s": true,
+    "a place that lay under a shallow sea says so in words that open the card, set as the sentence is": true,
+    "closing that card hands the keyboard back to the words, and its link starts the story of a sea across Texas": true,
     "a phone on its side has no key, and so no word to press": true,
     "every card opens on the screen, no wider than it": true,
     "its drawing fits the card, with labels 10 px or larger that stay inside it and clear of each other": true,
@@ -4419,6 +5433,7 @@
      "see": "See the sea floor by its age",
      "also": [
       "Fault",
+      "Rift valley",
       "Trench"
      ],
      "focus": "close-why",
@@ -4448,6 +5463,7 @@
      "sources": 3,
      "see": null,
      "also": [
+      "Island arc",
       "Collision",
       "Ridge"
      ],
@@ -4507,6 +5523,7 @@
      "sources": 5,
      "see": "Follow India\u2019s run into Asia",
      "also": [
+      "Mountain belt",
       "Trench"
      ],
      "focus": "close-why"
@@ -4535,8 +5552,176 @@
      "sources": 5,
      "see": null,
      "also": [
+      "Mountain belt",
       "Trench"
      ],
+     "focus": "close-why"
+    },
+    "rift, from the story": {
+     "open": true,
+     "title": "Rift valley",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 0,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 4,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 1,
+     "see": null,
+     "also": [
+      "Ridge"
+     ],
+     "focus": "close-why"
+    },
+    "arc": {
+     "open": true,
+     "title": "Island arc",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 0,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 8,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 2,
+     "see": null,
+     "also": [
+      "Hotspot chain",
+      "Trench"
+     ],
+     "focus": "close-why"
+    },
+    "hotspot": {
+     "open": true,
+     "title": "Hotspot chain",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 0,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 5,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 2,
+     "see": null,
+     "also": [
+      "Island arc",
+      "Ridge"
+     ],
+     "focus": "close-why"
+    },
+    "shallow-sea, from the story": {
+     "open": true,
+     "title": "Shallow sea",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 0,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 4,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 2,
+     "see": null,
+     "also": [],
+     "focus": "close-why"
+    },
+    "mountains, from the story": {
+     "open": true,
+     "title": "Mountain belt",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 0,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 4,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 3,
+     "see": null,
+     "also": [
+      "Collision",
+      "Trench"
+     ],
+     "focus": "close-why"
+    },
+    "shallow-sea": {
+     "open": true,
+     "title": "Shallow sea",
+     "on_screen": true,
+     "wide": 0,
+     "scrolls": 0,
+     "drawing": [
+      340,
+      214
+     ],
+     "drawing in the card": true,
+     "label px": 14.6,
+     "labels": 4,
+     "labels in the drawing": true,
+     "labels crossing": 0,
+     "beside": true,
+     "answers": [
+      "What is this?",
+      "Why does it happen?",
+      "How do we know?"
+     ],
+     "sources": 2,
+     "see": "Follow a sea across Texas",
+     "also": [],
      "focus": "close-why"
     }
    },
@@ -4555,7 +5740,56 @@
     "step": 7,
     "says": "More on collisions",
     "tall": 18,
-    "the story goes on": true
+    "the story goes on": true,
+    "as written": true
+   },
+   "in the other stories": {
+    "rift": {
+     "step": 2,
+     "says": "More on rift valleys",
+     "tall": 18,
+     "the story goes on": true,
+     "as written": true
+    },
+    "shallow-sea": {
+     "step": 4,
+     "says": "More on shallow seas",
+     "tall": 18,
+     "the story goes on": true,
+     "as written": true
+    },
+    "mountains": {
+     "step": 7,
+     "says": "More on mountain belts",
+     "tall": 18,
+     "the story goes on": true,
+     "as written": true
+    }
+   },
+   "from the rift\u2019s card, card to card": [
+    "Ridge",
+    "Fault",
+    "Ridge",
+    "Trench",
+    "Collision",
+    "Trench",
+    "Island arc",
+    "Hotspot chain"
+   ],
+   "in a place\u2019s own sentence": {
+    "sentence": "90 million years ago, this spot sat about 33\u00b0 north of the equator. It lay under a shallow sea.",
+    "link": "a shallow sea",
+    "role": "button",
+    "opens": "dialog",
+    "as the sentence": true,
+    "underlined": true,
+    "lines": 1,
+    "tall": 26,
+    "focus after closing": "link why-inline",
+    "the card\u2019s link": {
+     "card": false,
+     "story": "texas-sea"
+    }
    },
    "errors": [],
    "checks": {
@@ -4564,6 +5798,11 @@
     "the trench\u2019s card leads on to the collision\u2019s, in the same sheet": true,
     "the collision\u2019s card starts the story of India\u2019s run": true,
     "the ridge\u2019s card turns the sea floor\u2019s ages on, and does not offer them once they show": true,
+    "every one of the nine cards was opened": true,
+    "a story that tells of a rift, a shallow sea or a mountain belt leads on to its card, and goes on after": true,
+    "one card leads to the next in the same sheet, from the rift\u2019s to the hotspot chain\u2019s": true,
+    "a place that lay under a shallow sea says so in words that open the card, set as the sentence is": true,
+    "closing that card hands the keyboard back to the words, and its link starts the story of a sea across Texas": true,
     "a phone on its side has no key, and so no word to press": true,
     "every card opens on the screen, no wider than it": true,
     "its drawing fits the card, with labels 10 px or larger that stay inside it and clear of each other": true,

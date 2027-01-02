@@ -80,14 +80,14 @@
    },
    "a run, as the device asks": {
     "ages": 1,
-    "facings": 1,
+    "facings": 2,
     "age": 250,
     "playing": false
    },
    "a run, motion on": {
     "ages": 7,
-    "facings": 6,
-    "age": 166.7,
+    "facings": 7,
+    "age": 161.7,
     "playing": true
    },
    "that run, once motion is turned off": {
@@ -98,7 +98,7 @@
    },
    "a run, off again": {
     "ages": 1,
-    "facings": 2,
+    "facings": 1,
     "age": 250,
     "playing": false
    },
@@ -115,7 +115,7 @@
    },
    "by itself": {
     "ages": 1,
-    "facings": 8,
+    "facings": 10,
     "age": 0,
     "playing": false
    },
@@ -123,7 +123,7 @@
    "a run": {
     "ages": 6,
     "facings": 6,
-    "age": 24.5,
+    "age": 23.9,
     "playing": true
    },
    "passed": true
@@ -181,9 +181,9 @@
     },
     "tall": 32,
     "in_the_stage": true,
-    "stage": 179,
+    "stage": 175,
     "page": 664,
-    "stage without it": 179,
+    "stage without it": 175,
     "page without it": 664,
     "passed": true
    },
@@ -271,7 +271,7 @@
     "a run, motion on": {
      "ages": 8,
      "facings": 7,
-     "age": 171.8,
+     "age": 169.8,
      "playing": true
     },
     "passed": true

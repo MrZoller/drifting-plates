@@ -64,7 +64,7 @@ export const STORIES = [
         from: NPS_PANGEA,
       },
       {
-        age: 200, at: [-7.6, 33.6],
+        age: 200, at: [-7.6, 33.6], why: 'rift',
         text: 'The break begins here, between North America and Africa. Rift valleys open, and about 201 million years ago lava floods out along the join.',
         from: NPS_PANGEA,
       },
@@ -215,7 +215,7 @@ export const STORIES = [
         from: TEXAS_ALMANAC,
       },
       {
-        age: 105,
+        age: 105, why: 'shallow-sea',
         text: '105 million years ago the sea is here too, warm and shallow. Its shells and coral become the limestone of the Edwards Aquifer.',
         from: ['Edwards Aquifer Authority', 'https://edwardsaquifer.org/education/learn-about-the-aquifer/'],
       },
@@ -388,7 +388,7 @@ export const STORIES = [
         from: ['The Geological Society', 'https://www.geolsoc.org.uk/Plate-Tectonics/Chap4-Plate-Tectonics-of-the-UK/Caledonian-Orogeney'],
       },
       {
-        age: 300, at: [-78, 38],
+        age: 300, at: [-78, 38], why: 'mountains',
         text: 'Then Gondwana arrives. About 300 million years ago Africa meets North America, and the Appalachians rise, probably as high as today’s Alps.',
         from: ['National Park Service', 'https://www.nps.gov/subjects/geology/plate-tectonics-collisional-mountain-ranges.htm'],
       },

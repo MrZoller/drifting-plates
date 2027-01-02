@@ -56,6 +56,13 @@ def why(page):
     page.wait_for_timeout(500)
 
 
+def feature(page):
+    # a feature's card, opened from the words in a pinned place's own sentence
+    page.wait_for_selector('#readout-main .why-inline', timeout=20000)
+    page.click('#readout-main .why-inline')
+    page.wait_for_timeout(500)
+
+
 def story(page):
     page.click('#story-offer' if page.is_visible('#story-offer') else '#open-moments')
     page.wait_for_timeout(300)
@@ -101,6 +108,7 @@ VIEWS = [
     ('the plates view', '#t=90', press('#plates')),
     ('the sea floor by its age', '#t=90', ages),
     ('a why card', '#t=90', why),
+    ('a feature’s why card, from a place’s sentence', f'#t=90&{PIN}', feature),
     ('the period note open', '#t=90', press('#period-button')),
     ('the fork', '#t=-25', None),
     ('a scenario with a pin', f'#t=-200&s=aurica&{PIN}', None),

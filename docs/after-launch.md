@@ -1136,5 +1136,64 @@ Chris passed on three points about the Collision card from a review by another a
 
 ### Still to come
 
-- **The other cards in the spec's list**: five features, four times and three on the engine, each with its own way in.
+- **The other cards in the spec's list**: five features, four times and three on the engine, each with its own way in. The five features followed the same day, below.
 - **A card for a boundary in the view ahead of today.** The sketches of future ridges and trenches have their own key, whose words are not links yet.
+
+## Why cards for five features
+
+1 January 2027. The second group of the spec's why cards: hotspot chain, mountain belt, rift valley, island arc, and shallow sea on a continent. Nine of the sixteen cards in the spec's starting list are now built.
+
+### What a visitor gets
+
+- **Five more cards**, in the shape of the first four: a drawing, three short answers under the same three questions, the cards it leads on to, and the pages its sentences rest on.
+- **A way in from a pinned place.** Where a place's own sentence says "It lay under a shallow sea.", the words "a shallow sea" are a link, and it opens the card. This is the first card a pin's readout leads to, which the spec asks for.
+- **A way in from three stories**, at the step that tells of the thing: "More on rift valleys" where Pangaea's break begins, "More on shallow seas" where the sea covers San Antonio, and "More on mountain belts" where the Appalachians rise.
+- **A way in from the boundaries' cards.** The trench's card leads on to island arcs, the ridge's to rift valleys, the collision's to mountain belts, and the island arc's to hotspot chains.
+- **Links back to the globe.** Three of the five end in a story the globe can tell: the Appalachians rising, Pangaea breaking apart, and a sea across Texas.
+
+### Decided on the way
+
+- **A feature has no line on the globe and no word in a key**, so none of the five opens from the key. The words of the sea key ("Shallow sea") were considered as a link and set aside: the boundary cards showed what a link in a key costs in reach and in room on a phone, and the place's own sentence is nearer to the thing.
+- **The link in the sentence is a button set as the sentence is.** It opens a sheet and leads nowhere, so it is a button; it takes the sentence's size and weight and a link's color and underline, so the card reads as it did. The link itself stays in the page while the words around it change, as they do at every step of time, so a press that began on it still lands on it and the keyboard stays where it was. It stands in its line as one piece, 26 px to press, with its 2 px of reach above and below taken back as margin so the line is no taller.
+- **A hotspot chain's way in is the island arc's card**, two presses from the key. It is no boundary, no story tells of one, and the page knows nothing that says a pin stands on one. The two cards lead to each other because they are the two ways a line of volcanic islands is made, and a reader of one is likely to be asking about the other.
+- **What is unsettled is said to be.** The Survey's page on hotspots carries its authors' later note that how deep hotspots begin and whether they stay put is debated. The card's account is the plain one, and its last sentence on why says that much is still argued over.
+- **A mountain belt is drawn twice**, new and long after, because what the card has to say is in the difference: thick crust stands high, and 25 km of rock can be worn off it.
+- **A rift is drawn as a continent stretched thin over rising mantle**, with its valley dropped between two faults. The card says that this globe draws a rift with the ridge's double line, which is how the plate model's rifts reach the page, and which East Africa shows in the plates view today.
+- **The island arc's drawing is the trench's with sea floor on both sides**, and an island where the trench's has a volcano on a continent. The two cards say the same thing about water and melting, from the same page.
+- **The shallow sea's drawing is the edge of a continent and its low middle**, with deep water over ocean floor and a thin sheet of the same sea over the continent's own ground. The card's three reasons are the three its source gives for North America 100 million years ago: low ground, no large ice caps, and shallower ocean basins.
+- **Sea floor keeps the globe's colors for its age.** Under the hotspot chain it is one age and nearly one color, and the test that asked every drawing with sea floor for a long run of colors now asks for a long run only where the floor's age is the point.
+- **Each sentence was checked against a page that was opened and read**: the Survey's pages on hotspots, on plate boundaries and on what goes on at a subduction zone, and the National Park Service's on mountain ranges raised by collisions, on Pangaea and on the seaway through North America, and the Edwards Aquifer Authority's on the limestone under San Antonio. Two evidence sentences were changed on reading: the mountain belt's now names the pieces of the Appalachians' belt on both sides of the Atlantic, which is what the page says, and the shallow sea's says the Edwards limestone began about 105 million years ago in south-central Texas.
+
+### Corrected in review
+
+Chris passed on one point about the Hotspot chain card from a review by another assistant of his, while the pull request was open. It was checked against its source, and it held.
+
+- **"In the middle of a plate, away from its boundaries."** The card opened by saying where a hotspot chain lies. That is true of Hawaii and not of hotspots in general: the Survey's own page on hotspots says that most lie under plate interiors and that some occur near spreading boundaries, Iceland among them, and the Hawaiian Volcano Observatory's article that the review pointed to sets the two side by side, Iceland at a spreading boundary with a hot spot beneath it and Hawaii over one under the middle of a plate. The card now says how a chain is built, "a line of volcanoes built one after another as a plate moves over a long-lasting source of heat", names Hawaii in the middle of the Pacific plate, and says that other hotspots lie on or near a boundary, with Iceland standing where one lies under a ridge. The Observatory's article is among the card's sources.
+- **Two things changed with it.** The card called the Hawaiian islands the best known, which no page it rests on says, and the words are gone. Its evidence gave the ages of "Kauai's rocks"; the Survey gives the ages of the oldest rocks exposed on each island, and the card now says "the oldest rocks seen on".
+- **The card now leads on to the ridge's**, since it names a ridge. Its way in is unchanged.
+- **The review's own wording was not used as it stood.** It spoke of "a long-lived source of magma", where the Survey's page speaks of a hot region that supplies heat, and the card's next answer is about that heat.
+
+### What was checked
+
+- **Tests.** 282 in all, one more than before, for the correction above. The card tests in `site/tests/why.test.js` were otherwise widened, not added to. They now hold nine cards to the shape of the first four, ask that every card can be reached, name the four story steps that lead to a card and the words in a place's sentence that do, and read the record below.
+- **Every card on five screens**, in the device pass: a 390 by 844 phone, a 320 by 568 phone, a phone on its side, a tablet and a 1280 by 720 computer. On each, all nine cards were opened, eleven openings in all. Each opens on the screen and no wider than it, with its drawing inside the card, its labels 10.5 px or larger, inside the drawing and clear of each other, its three answers and its sources. The stories lead to their cards at step 2 of "Pangaea breaks apart", step 4 of "A sea across Texas" and step 7 of "Before Pangaea", and each story goes on after. From the rift's card the others were walked card to card in the same sheet, which is how a phone on its side, with no key, reaches the boundaries' cards. The words "a shallow sea" in San Antonio's sentence 90 million years ago open the card, closing it hands the keyboard back to them, and the card's own link starts the story of a sea across Texas.
+- **What the passes found, and what was done.** All eight passed on the first full run, and the device pass's record still showed a cost. A button stands in a line of text as one piece, so the 2 px of reach given to the link above and below made its line 4 px taller: the card scrolled 4 px more inside itself on five screens, and the smallest globe was 4 px smaller on two. The reach is now taken back as margin. The device pass and the access pass were run again in full on that build.
+- **The device pass in all.** 864 views on 38 screens, and all fit. Against the record on main, no screen's measurements changed.
+- **Access**: 39 views audited, two more than before: a feature's card opened from a place's sentence, on a phone and a computer. None has violations. The place's card with the link in its sentence was already among the views.
+- **After the correction in review**, the device pass was run in full once more, so its record holds the card as it now reads. 864 views on 38 screens all fit, no screen's measurements changed against main, and every card opened on the five screens; the hotspot's shows its two source pages and leads on to the island arc's card and the ridge's.
+- **The other seven passes** stand as run before that correction, which changed the words of one card and added one link to it; six of them (speed, other engines, taps, postcard, motion, drawing) were run on the build before the margin, which differs by one more declaration. **Speed**: the first visit is 2.20 MB against a budget of 2.5, where it was 2.19; the cards add no file. **Other engines**: WebKit draws the globe and passed its visit.
+- **The link while time runs.** With time running from 80 million years ago, the sentence changed 34 times in five seconds, and for as long as it said "a shallow sea" the link was the same element in the page.
+- **Each source page was opened** and its card's sentences read against it.
+- **By eye**, on a phone size and a computer size: all five cards, the link in the sentence, and East Africa in the plates view today, where the rift is drawn with the ridge's double line.
+
+### What was not
+
+- **A geoscientist's read**, as for the first four.
+- **A screen reader's reading of a card or of the link in a place's sentence.** The audit accepts both; how a reader speaks them was not heard.
+- **Real devices.**
+
+### Still to come
+
+- **The other cards in the spec's list**: four on times (why Pangaea formed, why it broke apart, why seas ran high in the Cretaceous, ice ages and sea level) and three on the engine (what moves the plates, why plates move at different speeds, why sea floor is young and continents are old).
+- **More words in a place's sentence.** "An ice sheet" and "deep ocean" could open cards of their own once those are written.
+- **A card for a boundary in the view ahead of today**, as before.

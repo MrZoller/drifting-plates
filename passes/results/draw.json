@@ -7,22 +7,22 @@
      "picking": true,
      "age": 0
     },
-    "place": "Monrovia, Montserrado County, Liberia",
+    "place": "Sucre, Chuquisaca Department, Bolivia",
     "fit_to_draw": true,
     "no_run": {
      "ages": 1,
      "ran": false
     },
     "age_after": 0,
-    "turned_by": 81.7,
+    "turned_by": 26.9,
     "off_facing": {
-     "lon": 0.02,
-     "lat": 0.0
+     "lon": 0.01,
+     "lat": 0.02
     },
-    "status": "Picked for you: Monrovia, Montserrado County, Liberia. Today, Quaternary. Monrovia today, about 6\u00b0 north of the equator.",
+    "status": "Picked for you: Sucre, Chuquisaca Department, Bolivia. Today, Quaternary. Sucre today, about 19\u00b0 south of the equator.",
     "focus": "card",
-    "address": "#p=6.301,-10.797&c=714&n=Monrovia&v=-11,5",
-    "address_opens_on": "Monrovia",
+    "address": "#p=-19.033,-65.263&c=201&n=Sucre&v=-65,-16",
+    "address_opens_on": "Sucre",
     "passed": true
    },
    "computer": {
@@ -30,48 +30,48 @@
      "picking": true,
      "age": 0
     },
-    "place": "Georgetown, Demerara-Mahaica, Guyana",
+    "place": "Austin, Texas, United States",
     "fit_to_draw": true,
     "no_run": {
      "ages": 1,
      "ran": false
     },
     "age_after": 0,
-    "turned_by": 33.9,
+    "turned_by": 6.1,
     "off_facing": {
-     "lon": 0.01,
+     "lon": 0.02,
      "lat": 0.01
     },
-    "status": "Picked for you: Georgetown, Demerara-Mahaica, Guyana. Today, Quaternary. Georgetown today, about 7\u00b0 north of the equator.",
+    "status": "Picked for you: Austin, Texas, United States. Today, Quaternary. Austin today, about 30\u00b0 north of the equator.",
     "focus": "card",
-    "address": "#p=6.804,-58.155&c=201&n=Georgetown&v=-58,6",
-    "address_opens_on": "Georgetown",
+    "address": "#p=30.267,-97.743&c=10105&n=Austin&v=-98,26",
+    "address_opens_on": "Austin",
     "passed": true
    },
    "passed": true
   },
   "pressed again and again": {
    "places": [
-    "Dubai, United Arab Emirates",
-    "Bangkok, Thailand",
-    "Kanpur, Uttar Pradesh, India",
-    "Georgetown, Demerara-Mahaica, Guyana",
-    "Chiba, Japan",
-    "Guatemala City, Guatemala",
-    "Shanghai, China",
-    "Recife, Pernambuco, Brazil",
-    "Lagos, Nigeria",
-    "London, England, United Kingdom",
+    "Jinan, Shandong, China",
+    "Santo Domingo de los Colorados, Santo Domingo de los Ts\u00e1chilas, Ecuador",
+    "Canberra, Australian Capital Territory, Australia",
+    "Lahore, Punjab, Pakistan",
     "Los Angeles, California, United States",
-    "Antananarivo, Analamanga, Madagascar",
-    "Chongqing, China",
-    "Cali, Valle del Cauca Department, Colombia"
+    "Harare, Zimbabwe",
+    "Ouagadougou, Centre, Burkina Faso",
+    "Georgetown, Demerara-Mahaica, Guyana",
+    "Dar es Salaam, Dar es Salaam Region, Tanzania",
+    "Bogot\u00e1, Bogota D.C., Colombia",
+    "Paris, \u00cele-de-France, France",
+    "Chicago, Illinois, United States",
+    "Jakarta, Indonesia",
+    "Dire Dawa, Ethiopia"
    ],
    "different_places": 14,
    "presses": 14,
    "same_part_of_the_world_in_a_row": 0,
    "same_plate_in_a_row": 0,
-   "parts_of_the_world": 12,
+   "parts_of_the_world": 13,
    "plates": 13,
    "kept_in_the_browser": {
     "local": 0,
@@ -82,7 +82,7 @@
   },
   "at another time": {
    "300 million years ago": {
-    "place": "Dhaka, Dhaka Division, Bangladesh",
+    "place": "Murcia, Spain",
     "fit_to_draw": true,
     "age_before": 300,
     "age_after": 300,
@@ -90,16 +90,16 @@
      "ages": 1,
      "ran": false
     },
-    "says": "300 million years ago, Dhaka sat about 64\u00b0 south of the equator. It lay under an ice sheet.",
-    "status": "Picked for you: Dhaka, Dhaka Division, Bangladesh. 300 million years ago, Carboniferous. 300 million years ago, Dhaka sat about 64\u00b0 south of the equator.",
+    "says": "300 million years ago, Murcia sat about 7\u00b0 south of the equator, in the tropics. It was dry land.",
+    "status": "Picked for you: Murcia, Spain. 300 million years ago, Carboniferous. 300 million years ago, Murcia sat about 7\u00b0 south of the equator, in the tropics.",
     "off_facing": {
-     "lon": 0.02,
-     "lat": 0.01
+     "lon": 0.01,
+     "lat": 0.0
     },
     "passed": true
    },
    "100 million years ahead, in a scenario": {
-    "place": "Krasnodar, Krasnodar Krai, Russia",
+    "place": "Nairobi, Nairobi County, Kenya",
     "fit_to_draw": true,
     "age_before": -100,
     "age_after": -100,
@@ -107,14 +107,14 @@
      "ages": 1,
      "ran": false
     },
-    "says": "100 million years ahead, in the Aurica scenario, Krasnodar would sit about 31\u00b0 north of the equator.",
-    "status": "Picked for you: Krasnodar, Krasnodar Krai, Russia. 100 million years ahead, in the Aurica scenario. 100 million years ahead, in the Aurica scenario, Krasnodar would sit about 31\u00b0 north of the equator.",
+    "says": "100 million years ahead, in the Aurica scenario, Nairobi would sit about 16\u00b0 south of the equator, in the tropics.",
+    "status": "Picked for you: Nairobi, Nairobi County, Kenya. 100 million years ahead, in the Aurica scenario. 100 million years ahead, in the Aurica scenario, Nairobi would sit about 16\u00b0 south of the equator, in the tropics.",
     "passed": true
    },
    "passed": true
   },
   "where the device asks for less motion": {
-   "place": "Lagos, Nigeria",
+   "place": "Xi\u2019an, Shaanxi, China",
    "off_facing_a_quarter_second_on": {
     "lon": 0.0,
     "lat": 0.0
@@ -131,7 +131,7 @@
     "locate"
    ],
    "tab_from_the_heading_reaches": "pick-one",
-   "enter_pins": "Monrovia",
+   "enter_pins": "Fortaleza",
    "focus_after": "card",
    "passed": true
   },

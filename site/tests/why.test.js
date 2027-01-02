@@ -9,13 +9,13 @@ import { STORIES, storyNamed } from '../src/stories.js';
 
 const read = (name) => fs.readFileSync(new URL(`../${name}`, import.meta.url), 'utf8');
 
-test('the first four cards are the four kinds of boundary, each named as the page names it', () => {
-  assert.deepEqual(WHY.map((card) => card.key), ['ridge', 'trench', 'fault', 'collision']);
-  assert.deepEqual(WHY.map((card) => card.title), ['Ridge', 'Trench', 'Fault', 'Collision']);
+test('the first four cards are the four kinds of boundary and the next five are features, each named as the page names it', () => {
+  assert.deepEqual(WHY.map((card) => card.key), ['ridge', 'trench', 'fault', 'collision', 'hotspot', 'mountains', 'rift', 'arc', 'shallow-sea']);
+  assert.deepEqual(WHY.map((card) => card.title), ['Ridge', 'Trench', 'Fault', 'Collision', 'Hotspot chain', 'Mountain belt', 'Rift valley', 'Island arc', 'Shallow sea']);
   assert.equal(new Set(WHY.map((card) => card.key)).size, WHY.length);
   for (const card of WHY) {
     assert.equal(whyNamed(card.key), card);
-    assert.match(card.many, /^[a-z]+s$/, 'the word a link uses for more than one');
+    assert.match(card.many, /^[a-z]+( [a-z]+)?s$/, 'the word or two a link uses for more than one');
   }
   assert.equal(whyNamed('no-such-card'), null);
 });
@@ -63,26 +63,71 @@ test('a boundary the globe draws is led by the sign the key gives it, and is tol
 
 test('every card can be reached: from the key, from another card, or from a story', () => {
   const html = read('index.html');
-  const fromKey = new Set([...html.matchAll(/data-why="([a-z]+)"/g)].map((m) => m[1]));
-  const fromCards = new Set(WHY.flatMap((card) => (fromKey.has(card.key) ? card.also ?? [] : [])));
+  const main = read('src/main.js');
+  const fromKey = new Set([...html.matchAll(/data-why="([a-z-]+)"/g)].map((m) => m[1]));
   const fromStories = new Set(STORIES.flatMap((story) => story.steps.map((step) => step.why).filter(Boolean)));
-  for (const key of [...fromKey, ...fromStories]) assert.ok(whyNamed(key), `${key} is a card`);
+  // words in a place's own sentence that open a card
+  const inSentence = [...main.match(/const IN_A_SENTENCE = \[([^\n]+)\];/)[1].matchAll(/\['([^']+)', '([a-z-]+)'\]/g)].map((m) => [m[1], m[2]]);
+  const fromSentences = new Set(inSentence.map(([, key]) => key));
+  for (const key of [...fromKey, ...fromStories, ...fromSentences]) assert.ok(whyNamed(key), `${key} is a card`);
+  // a card has a way in if the page opens it, or a card that has a way in leads on to it
+  const reached = new Set([...fromKey, ...fromStories, ...fromSentences]);
+  for (let before = -1; before !== reached.size;) {
+    before = reached.size;
+    for (const card of WHY) if (reached.has(card.key)) for (const other of card.also ?? []) reached.add(other);
+  }
   for (const card of WHY) {
-    assert.ok(fromKey.has(card.key) || fromCards.has(card.key) || fromStories.has(card.key), `${card.key} has a way in`);
+    assert.ok(reached.has(card.key), `${card.key} has a way in`);
     for (const other of card.also ?? []) {
       assert.ok(whyNamed(other), `${card.key} leads on to a card that exists`);
       assert.notEqual(other, card.key);
     }
+    // and a feature is one press from a boundary's card or from the page itself
+    const near = fromStories.has(card.key) || fromSentences.has(card.key) || fromKey.has(card.key)
+      || WHY.some((from) => (fromKey.has(from.key) || fromStories.has(from.key)) && (from.also ?? []).includes(card.key));
+    assert.ok(near || card.key === 'hotspot', `${card.key} is near`);
   }
-  // the story of India's run leads on to collisions, at the step that says the crust has piled up
-  const india = storyNamed('india');
-  const leads = india.steps.filter((step) => step.why);
-  assert.equal(leads.length, 1);
-  assert.equal(leads[0].why, 'collision');
-  assert.match(leads[0].text, /the crust caught between has piled up into the Himalaya/);
-  const main = read('src/main.js');
+  // a hotspot chain is no boundary and no story tells of one: its way in is the other chain of volcanic islands
+  assert.ok(whyNamed('arc').also.includes('hotspot') && whyNamed('hotspot').also.includes('arc'));
+  // a story leads on to a card at the step that tells of the thing itself
+  const leads = STORIES.flatMap((story) => story.steps.filter((step) => step.why).map((step) => [story.key, step.why, step.text]));
+  assert.deepEqual(leads.map(([story, why]) => [story, why]), [['pangaea', 'rift'], ['texas-sea', 'shallow-sea'], ['india', 'collision'], ['before-pangaea', 'mountains']]);
+  const told = Object.fromEntries(leads.map(([, why, text]) => [why, text]));
+  assert.match(told.collision, /the crust caught between has piled up into the Himalaya/);
+  assert.match(told.rift, /Rift valleys open/);
+  assert.match(told['shallow-sea'], /the sea is here too, warm and shallow/);
+  assert.match(told.mountains, /the Appalachians rise/);
+  // a place that lay under a shallow sea says so in its own sentence, and those words open the card
+  assert.deepEqual(inSentence, [['a shallow sea', 'shallow-sea']]);
+  assert.match(read('src/sea.js'), /if \(code === SHALLOW\) return 'It lay under a shallow sea\.';/);
+  assert.match(main, /const link = Object\.assign\(document\.createElement\('button'\), \{ type: 'button', className: 'link why-inline', textContent: words \}\);\s+link\.setAttribute\('aria-haspopup', 'dialog'\);\s+link\.addEventListener\('click', \(\) => openWhy\(key\)\);/);
+  // the link is made once and stays in the page while the words around it change at every step of time,
+  // so a press that began on it still lands on it, and the keyboard stays where it was
+  assert.match(main, /if \(mainLink\?\.key !== key \|\| mainLink\.link\.parentNode !== el\.main\) \{[^}]+\}\);[^}]+\{ key, link, before: document\.createTextNode\(''\), after: document\.createTextNode\(''\) \};\s+el\.main\.replaceChildren\(mainLink\.before, link, mainLink\.after\);\s+\}\s+mainLink\.before\.data = text\.slice\(0, at\);\s+mainLink\.after\.data = text\.slice\(at \+ words\.length\);/);
+  assert.match(main, /function showMain\(text\) \{\s+if \(el\.main\.textContent === text\) return;/);
+  assert.match(main, /if \(!found\) \{\s+mainLink = null;\s+el\.main\.textContent = text;/);
+  // set in the line: the sentence's type, and 26 px to press without making the line taller
+  assert.match(read('src/styles.css'), /\.why-inline \{ display: inline; min-height: 0; padding: 2px 0; margin: -2px 0; font: inherit; \}/);
   assert.match(main, /const card = step\.why \? whyNamed\(step\.why\) : null;\s+if \(card\) \{\s+const more = Object\.assign\(document\.createElement\('button'\), \{ type: 'button', className: 'link story-why', textContent: `More on \$\{card\.many\}` \}\);\s+more\.addEventListener\('click', \(\) => openWhy\(card\.key\)\);/);
   assert.match(main, /for \(const link of document\.querySelectorAll\('\[data-why\]'\)\) link\.addEventListener\('click', \(\) => openWhy\(link\.dataset\.why\)\);/);
+});
+
+test('the hotspot card does not put every hotspot away from a boundary', () => {
+  const card = whyNamed('hotspot');
+  const [what, , how] = card.answers;
+  const words = card.answers.flatMap((answer) => answer.a).join(' ');
+  // a chain is named by how it is built, and not by where it lies: Hawaii is in the middle of a plate, Iceland is on a ridge
+  assert.doesNotMatch(words, /away from its boundaries|away from plate boundaries/);
+  assert.match(what.a[0], /^A hotspot chain is a line of volcanoes built one after another as a plate moves over a long-lasting source of heat\.$/);
+  assert.match(what.a[1], /The Hawaiian islands are one, in the middle of the Pacific plate\./);
+  assert.match(what.a[2], /Other hotspots lie on or near a boundary: Iceland stands where one lies under a ridge\./);
+  // the page that sets the two side by side is among the card's sources, and the card leads on to the ridge it names
+  assert.ok(what.from.some(([, where]) => where === 'https://www.usgs.gov/observatories/hvo/news/volcano-watch-europeans-wanted-cash-not-ash-iceland'));
+  assert.deepEqual(card.also, ['arc', 'ridge']);
+  // the ages are those of the oldest rocks seen on each island, as the Survey gives them
+  assert.match(how.a[0], /older and more worn toward the north-west: the oldest rocks seen on Kauai are about 5\.5 million years old, and on the island of Hawaii less than 0\.7 million\./);
+  // and what is unsettled is still said to be
+  assert.match(words, /is still argued over/);
 });
 
 test('the collision card says what the newer measurements say', () => {
@@ -111,7 +156,7 @@ test('the collision card says what the newer measurements say', () => {
 
 test('what a card offers to show is something the globe can show, and is not offered where it cannot', () => {
   const sees = WHY.flatMap((card) => card.answers.filter((answer) => answer.see).map((answer) => [card.key, answer.see]));
-  assert.deepEqual(sees.map(([key, see]) => [key, see.layer ?? see.story]), [['ridge', 'floor-age'], ['collision', 'india']]);
+  assert.deepEqual(sees.map(([key, see]) => [key, see.layer ?? see.story]), [['ridge', 'floor-age'], ['collision', 'india'], ['mountains', 'before-pangaea'], ['rift', 'pangaea'], ['shallow-sea', 'texas-sea']]);
   for (const [key, see] of sees) {
     assert.ok(see.label.length > 8 && !/[.:]$/.test(see.label), `${key}: the link says what pressing it does`);
     if (see.story) assert.ok(storyNamed(see.story), `${key}: the story exists`);
@@ -129,7 +174,7 @@ test('a drawing says in words what it shows, says it is not to scale, and is mad
   const css = read('src/styles.css');
   for (const card of WHY) {
     const svg = card.drawing;
-    assert.match(svg, /^<svg class="section" viewBox="0 0 280 176" role="img" aria-labelledby="why-[a-z]+-shows">/, `${card.key}: one size, read as a picture`);
+    assert.match(svg, new RegExp(`^<svg class="section" viewBox="0 0 280 176" role="img" aria-labelledby="why-${card.key}-shows">`), `${card.key}: one size, read as a picture`);
     const id = svg.match(/aria-labelledby="([a-z-]+)"/)[1];
     const desc = svg.match(new RegExp(`<desc id="${id}">([^<]+)</desc>`));
     assert.ok(desc && desc[1].length > 120, `${card.key}: the same in words, for a reader who cannot see it`);
@@ -146,8 +191,12 @@ test('a drawing says in words what it shows, says it is not to scale, and is mad
     }
     const colors = new Set([...svg.matchAll(/stop-color="(#[0-9A-F]{6})"/g)].map((m) => m[1]));
     assert.doesNotMatch(svg.replace(/stop-color="#[0-9A-F]{6}"/g, ''), /#[0-9a-fA-F]{3,6}\b/, `${card.key}: no color of its own outside the run of ages`);
-    if (card.key !== 'collision') assert.ok(colors.size >= 4, `${card.key}: its sea floor is colored by age`);
-    else assert.equal(colors.size, 0, 'two continents, and no sea floor between them');
+    // sea floor takes the globe's colors for its age: a long run of them where the floor's age is the point, a short one where it is not
+    const floor = { ridge: 4, trench: 4, fault: 4, arc: 4, hotspot: 2, 'shallow-sea': 2 }[card.key] ?? 0;
+    if (floor) assert.ok(colors.size >= floor, `${card.key}: its sea floor is colored by age`);
+    else assert.equal(colors.size, 0, `${card.key}: continents only, and no sea floor`);
+    // an id in a drawing is the drawing's own, so two cards' colors cannot be mixed up
+    for (const [, id2] of svg.matchAll(/ id="([^"]+)"/g)) assert.ok(id2.startsWith(`why-${card.key}-`), `${card.key}: ${id2}`);
   }
   assert.match(css, /\.section text \{ font-family: var\(--text\); font-size: 12px; font-weight: 500; fill: var\(--ink-soft\); \}/);
 });
@@ -197,17 +246,18 @@ test('the card is a sheet like the page\'s others, with the drawing beside the w
   assert.doesNotMatch(read('src/why.js'), /fetch\(|localStorage|sessionStorage|document\.cookie|indexedDB/);
 });
 
-test('the device pass opened every card on five screens, and the access pass audited one', () => {
+test('the device pass opened every card on five screens, and the access pass audited two', () => {
   const rows = JSON.parse(read('../passes/results/sizes.json')).why_cards;
   assert.deepEqual(rows.map((row) => row.screen), ['390x844', '320x568', '844x390', '820x1180', '1280x720']);
   for (const row of rows) {
     assert.ok(row.passed, `${row.screen}: ${JSON.stringify(row.checks)}`);
-    // a phone on its side has no key: the story is its one way to a card
-    const sideways = row.screen === '844x390';
-    assert.deepEqual(Object.keys(row.cards).sort(), sideways ? ['collision, from the story'] : ['collision', 'collision, from the story', 'fault', 'ridge', 'trench']);
+    // every card on every screen. A phone on its side has no key: there the boundaries' cards are reached card to card, from a story's
+    assert.deepEqual(Object.keys(row.cards).sort(), ['arc', 'collision', 'collision, from the story', 'fault', 'hotspot', 'mountains, from the story', 'ridge', 'rift, from the story', 'shallow-sea', 'shallow-sea, from the story', 'trench']);
+    assert.equal(new Set(Object.values(row.cards).map((card) => card.title)).size, 9);
+    assert.equal(row['in a place’s own sentence'].link, 'a shallow sea');
     for (const card of Object.values(row.cards)) assert.ok(card['label px'] >= 10, `${row.screen}: a label can be read`);
   }
-  assert.match(read('../passes/access.py'), /\('a why card', '#t=90', why\),/);
+  assert.match(read('../passes/access.py'), /\('a why card', '#t=90', why\),\s+\('a feature’s why card, from a place’s sentence', f'#t=90&\{PIN\}', feature\),/);
   // and the page on how the site was made says where a card's sentences come from
   assert.match(read('methods.html'), /names the page it rests on, and a why card lists the pages its sentences rest on\./);
 });
