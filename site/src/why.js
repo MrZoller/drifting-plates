@@ -30,6 +30,7 @@ const GUO_2017 = ['Guo and others, 2017', 'https://pmc.ncbi.nlm.nih.gov/articles
 // the height Nepal and China announced together in December 2020, 8,848.86 m, as reported that day
 const EVEREST_HEIGHT = ['Al Jazeera, on the 2020 survey', 'https://www.aljazeera.com/news/2020/12/8/mt-everest-nepal-china-announce-revised-height-at-8848-metres'];
 const USGS_HOTSPOTS = ['U.S. Geological Survey', 'https://pubs.usgs.gov/gip/dynamic/hotspots.html'];
+const USGS_ICELAND = ['U.S. Geological Survey', 'https://www.usgs.gov/observatories/hvo/news/volcano-watch-europeans-wanted-cash-not-ash-iceland'];
 const NPS_MOUNTAINS = ['National Park Service', 'https://www.nps.gov/subjects/geology/plate-tectonics-collisional-mountain-ranges.htm'];
 const NPS_PANGEA = ['National Park Service', 'https://www.nps.gov/subjects/fossils/supercontinent-pangea.htm'];
 const NPS_SEAWAY = ['National Park Service', 'https://www.nps.gov/subjects/fossils/dinosaur-freeway.htm'];
@@ -415,9 +416,10 @@ export const WHY = [
     answers: [
       {
         q: 'What is this?',
-        a: ['A hotspot chain is a line of volcanoes in the middle of a plate, away from its boundaries.',
-          'The Hawaiian islands are the best known: they are older and more worn toward the north-west.'],
-        from: [USGS_HOTSPOTS],
+        a: ['A hotspot chain is a line of volcanoes built one after another as a plate moves over a long-lasting source of heat.',
+          'The Hawaiian islands are one, in the middle of the Pacific plate.',
+          'Other hotspots lie on or near a boundary: Iceland stands where one lies under a ridge.'],
+        from: [USGS_HOTSPOTS, USGS_ICELAND],
       },
       {
         q: 'Why does it happen?',
@@ -429,11 +431,11 @@ export const WHY = [
       },
       {
         q: 'How do we know?',
-        a: ['The islands are older the farther they are from the hotspot: Kauai’s rocks are about 5.5 million years old, and those of the island of Hawaii less than 0.7 million.'],
+        a: ['The Hawaiian islands are older and more worn toward the north-west: the oldest rocks seen on Kauai are about 5.5 million years old, and on the island of Hawaii less than 0.7 million.'],
         from: [USGS_HOTSPOTS],
       },
     ],
-    also: ['arc'],
+    also: ['arc', 'ridge'],
   },
   {
     key: 'mountains',

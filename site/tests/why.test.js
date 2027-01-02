@@ -112,6 +112,24 @@ test('every card can be reached: from the key, from another card, or from a stor
   assert.match(main, /for \(const link of document\.querySelectorAll\('\[data-why\]'\)\) link\.addEventListener\('click', \(\) => openWhy\(link\.dataset\.why\)\);/);
 });
 
+test('the hotspot card does not put every hotspot away from a boundary', () => {
+  const card = whyNamed('hotspot');
+  const [what, , how] = card.answers;
+  const words = card.answers.flatMap((answer) => answer.a).join(' ');
+  // a chain is named by how it is built, and not by where it lies: Hawaii is in the middle of a plate, Iceland is on a ridge
+  assert.doesNotMatch(words, /away from its boundaries|away from plate boundaries/);
+  assert.match(what.a[0], /^A hotspot chain is a line of volcanoes built one after another as a plate moves over a long-lasting source of heat\.$/);
+  assert.match(what.a[1], /The Hawaiian islands are one, in the middle of the Pacific plate\./);
+  assert.match(what.a[2], /Other hotspots lie on or near a boundary: Iceland stands where one lies under a ridge\./);
+  // the page that sets the two side by side is among the card's sources, and the card leads on to the ridge it names
+  assert.ok(what.from.some(([, where]) => where === 'https://www.usgs.gov/observatories/hvo/news/volcano-watch-europeans-wanted-cash-not-ash-iceland'));
+  assert.deepEqual(card.also, ['arc', 'ridge']);
+  // the ages are those of the oldest rocks seen on each island, as the Survey gives them
+  assert.match(how.a[0], /older and more worn toward the north-west: the oldest rocks seen on Kauai are about 5\.5 million years old, and on the island of Hawaii less than 0\.7 million\./);
+  // and what is unsettled is still said to be
+  assert.match(words, /is still argued over/);
+});
+
 test('the collision card says what the newer measurements say', () => {
   const card = whyNamed('collision');
   const words = card.answers.flatMap((answer) => answer.a).join(' ');
