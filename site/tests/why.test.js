@@ -106,8 +106,8 @@ test('every card can be reached: from the key, from another card, or from a stor
   assert.match(main, /if \(mainLink\?\.key !== key \|\| mainLink\.link\.parentNode !== el\.main\) \{[^}]+\}\);[^}]+\{ key, link, before: document\.createTextNode\(''\), after: document\.createTextNode\(''\) \};\s+el\.main\.replaceChildren\(mainLink\.before, link, mainLink\.after\);\s+\}\s+mainLink\.before\.data = text\.slice\(0, at\);\s+mainLink\.after\.data = text\.slice\(at \+ words\.length\);/);
   assert.match(main, /function showMain\(text\) \{\s+if \(el\.main\.textContent === text\) return;/);
   assert.match(main, /if \(!found\) \{\s+mainLink = null;\s+el\.main\.textContent = text;/);
-  // set in the line: the sentence's type, and 26 px to press without moving a line
-  assert.match(read('src/styles.css'), /\.why-inline \{ display: inline; min-height: 0; padding: 2px 0; font: inherit; \}/);
+  // set in the line: the sentence's type, and 26 px to press without making the line taller
+  assert.match(read('src/styles.css'), /\.why-inline \{ display: inline; min-height: 0; padding: 2px 0; margin: -2px 0; font: inherit; \}/);
   assert.match(main, /const card = step\.why \? whyNamed\(step\.why\) : null;\s+if \(card\) \{\s+const more = Object\.assign\(document\.createElement\('button'\), \{ type: 'button', className: 'link story-why', textContent: `More on \$\{card\.many\}` \}\);\s+more\.addEventListener\('click', \(\) => openWhy\(card\.key\)\);/);
   assert.match(main, /for \(const link of document\.querySelectorAll\('\[data-why\]'\)\) link\.addEventListener\('click', \(\) => openWhy\(link\.dataset\.why\)\);/);
 });

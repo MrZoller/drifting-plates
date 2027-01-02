@@ -1529,7 +1529,7 @@ def main():
         for r in why:
             cards = r['cards']
             print(f"why cards on {r['screen']}: " + (f"{len(cards)} opened, each on the screen with its drawing and three answers; labels {min(c['label px'] for c in cards.values())} px or larger; "
-                                                    + (f"the key's {len(r['words in the key that open a card'])} words, another card and the story lead to them" if r['words in the key that open a card'] else 'no key here, so the story leads to the one it names')
+                                                    + (f"the key's {len(r['words in the key that open a card'])} words, other cards, four stories and a place's sentence lead to them" if r['words in the key that open a card'] else "no key here: four stories, a place's sentence and other cards lead to them")
                                                     if r['passed'] else 'MISSED: ' + ', '.join(k for k, v in r['checks'].items() if not v) + f" {r}"))
     if not only:
         write_json(RESULTS / 'sizes.json', result)
