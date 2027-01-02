@@ -121,7 +121,7 @@ v1 is five groups of features. Must items define the launch, Should items follow
 | Globe and time | Plates view: one toggle fades the terrain and shows each plate, its boundaries by type, and streaks for direction and speed. Outlines, pins, trails and labels stay | Must |
 | Globe and time | Sea floor colored by age in the plates view: a second switch there colors the sea floor that survives today by its age at the moment shown, from a published grid of today’s ages, with a key. Built on 31 December 2026 | Should |
 | Globe and time | Cross-section cards: a labeled drawing of what happens at each kind of boundary, on that boundary’s why card. Built on 1 January 2027 for ridge, trench, fault and collision. A card opens from the boundary’s word in the plates view’s key, not from a tap on its line, because a tap on the globe drops a pin | Should |
-| Globe and time | Why cards: about 20 short cards, each opened from the thing it explains, saying what it is, why it happens and how we know. The four boundary cards were built on 1 January 2027 | Should |
+| Globe and time | Why cards: about 20 short cards, each opened from the thing it explains, saying what it is, why it happens and how we know. The four boundary cards and the five feature cards were built on 1 January 2027 | Should |
 | Globe and time | Lens: a draggable circle that reveals the plates view inside it | Later |
 | Follow a place | Add a pin by searching for a city, town or country, by tap or by device location. A country offers its capital. Search uses a bundled list, so nothing typed leaves the device | Must |
 | Follow a place | Trail showing the pin’s whole path, colored by age | Must |
@@ -236,7 +236,7 @@ The set is fixed before writing starts, at 20 to 30 cards. A starting list:
 With the four scenario cards, that makes 20.
 
 - **Attached, not separate.** A card opens from a boundary, a feature, a period on the timeline or a scenario. There is no separate learning section.
-- **Periods and features, not places.** The data says when a pin was under water, not why. A pin’s readout links to the card for that period or feature.
+- **Periods and features, not places.** The data says when a pin was under water, not why. A pin’s readout links to the card for that period or feature. Built on 1 January 2027 for a shallow sea: where a pin’s sentence says the place lay under one, those words open the card.
 - **Diagrams are shared.** A boundary’s card carries its cross-section diagram.
 - **Unsettled science is labeled.** Where researchers still disagree, such as on how much each force contributes to moving the plates, the card says so.
 - **Same checks as all explainer text.** Every factual sentence has a reference, and a person checks it.

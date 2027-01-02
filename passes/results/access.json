@@ -7,7 +7,7 @@
    "wcag21aa",
    "wcag22aa"
   ],
-  "views": 37,
+  "views": 39,
   "with_violations": 0,
   "passed": true,
   "rows": [
@@ -53,6 +53,14 @@
    },
    {
     "view": "a why card",
+    "screen": "phone",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "a feature\u2019s why card, from a place\u2019s sentence",
     "screen": "phone",
     "violations": [],
     "could_not_tell": [
@@ -189,6 +197,14 @@
    },
    {
     "view": "a why card",
+    "screen": "computer",
+    "violations": [],
+    "could_not_tell": [
+     "color-contrast"
+    ]
+   },
+   {
+    "view": "a feature\u2019s why card, from a place\u2019s sentence",
     "screen": "computer",
     "violations": [],
     "could_not_tell": [
