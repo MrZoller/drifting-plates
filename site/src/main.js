@@ -1364,22 +1364,29 @@ function setReadout(now) {
 }
 
 // The place's sentence. Where it names something a why card explains, those words open the card.
+// The link stays in the page while the words around it change, as they do at every step of time: a press
+// that began on it still lands on it, and the keyboard stays where it was.
 const IN_A_SENTENCE = [['a shallow sea', 'shallow-sea']];
+let mainLink = null;          // { key, link, before, after } while the sentence holds a link
 function showMain(text) {
   if (el.main.textContent === text) return;
   const found = IN_A_SENTENCE.find(([words, key]) => text.includes(words) && whyNamed(key));
   if (!found) {
+    mainLink = null;
     el.main.textContent = text;
     return;
   }
   const [words, key] = found;
   const at = text.indexOf(words);
-  const link = Object.assign(document.createElement('button'), { type: 'button', className: 'link why-inline', textContent: words });
-  link.setAttribute('aria-haspopup', 'dialog');
-  link.addEventListener('click', () => openWhy(key));
-  const held = el.main.contains(document.activeElement);          // the keyboard was on the words this replaces
-  el.main.replaceChildren(text.slice(0, at), link, text.slice(at + words.length));
-  if (held) link.focus({ preventScroll: true });
+  if (mainLink?.key !== key || mainLink.link.parentNode !== el.main) {
+    const link = Object.assign(document.createElement('button'), { type: 'button', className: 'link why-inline', textContent: words });
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', () => openWhy(key));
+    mainLink = { key, link, before: document.createTextNode(''), after: document.createTextNode('') };
+    el.main.replaceChildren(mainLink.before, link, mainLink.after);
+  }
+  mainLink.before.data = text.slice(0, at);
+  mainLink.after.data = text.slice(at + words.length);
 }
 
 // The measured age of the sea floor under a pin, while the ages are on the globe: the number its color

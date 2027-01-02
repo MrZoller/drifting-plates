@@ -100,11 +100,14 @@ test('every card can be reached: from the key, from another card, or from a stor
   // a place that lay under a shallow sea says so in its own sentence, and those words open the card
   assert.deepEqual(inSentence, [['a shallow sea', 'shallow-sea']]);
   assert.match(read('src/sea.js'), /if \(code === SHALLOW\) return 'It lay under a shallow sea\.';/);
-  assert.match(main, /const link = Object\.assign\(document\.createElement\('button'\), \{ type: 'button', className: 'link why-inline', textContent: words \}\);\s+link\.setAttribute\('aria-haspopup', 'dialog'\);\s+link\.addEventListener\('click', \(\) => openWhy\(key\)\);\s+const held = el\.main\.contains\(document\.activeElement\);[^\n]*\s+el\.main\.replaceChildren\(text\.slice\(0, at\), link, text\.slice\(at \+ words\.length\)\);\s+if \(held\) link\.focus\(\{ preventScroll: true \}\);/);
-  // the sentence is written once per change, so a link in it keeps the keyboard while time stands still,
-  // and when time moves and the words are written again, the keyboard goes to the new link
+  assert.match(main, /const link = Object\.assign\(document\.createElement\('button'\), \{ type: 'button', className: 'link why-inline', textContent: words \}\);\s+link\.setAttribute\('aria-haspopup', 'dialog'\);\s+link\.addEventListener\('click', \(\) => openWhy\(key\)\);/);
+  // the link is made once and stays in the page while the words around it change at every step of time,
+  // so a press that began on it still lands on it, and the keyboard stays where it was
+  assert.match(main, /if \(mainLink\?\.key !== key \|\| mainLink\.link\.parentNode !== el\.main\) \{[^}]+\}\);[^}]+\{ key, link, before: document\.createTextNode\(''\), after: document\.createTextNode\(''\) \};\s+el\.main\.replaceChildren\(mainLink\.before, link, mainLink\.after\);\s+\}\s+mainLink\.before\.data = text\.slice\(0, at\);\s+mainLink\.after\.data = text\.slice\(at \+ words\.length\);/);
   assert.match(main, /function showMain\(text\) \{\s+if \(el\.main\.textContent === text\) return;/);
-  assert.match(read('src/styles.css'), /\.why-inline \{ display: inline; min-height: 0; font: inherit; \}/);
+  assert.match(main, /if \(!found\) \{\s+mainLink = null;\s+el\.main\.textContent = text;/);
+  // set in the line: the sentence's type, and 26 px to press without moving a line
+  assert.match(read('src/styles.css'), /\.why-inline \{ display: inline; min-height: 0; padding: 2px 0; font: inherit; \}/);
   assert.match(main, /const card = step\.why \? whyNamed\(step\.why\) : null;\s+if \(card\) \{\s+const more = Object\.assign\(document\.createElement\('button'\), \{ type: 'button', className: 'link story-why', textContent: `More on \$\{card\.many\}` \}\);\s+more\.addEventListener\('click', \(\) => openWhy\(card\.key\)\);/);
   assert.match(main, /for \(const link of document\.querySelectorAll\('\[data-why\]'\)\) link\.addEventListener\('click', \(\) => openWhy\(link\.dataset\.why\)\);/);
 });
@@ -225,17 +228,18 @@ test('the card is a sheet like the page\'s others, with the drawing beside the w
   assert.doesNotMatch(read('src/why.js'), /fetch\(|localStorage|sessionStorage|document\.cookie|indexedDB/);
 });
 
-test('the device pass opened every card on five screens, and the access pass audited one', () => {
+test('the device pass opened every card on five screens, and the access pass audited two', () => {
   const rows = JSON.parse(read('../passes/results/sizes.json')).why_cards;
   assert.deepEqual(rows.map((row) => row.screen), ['390x844', '320x568', '844x390', '820x1180', '1280x720']);
   for (const row of rows) {
     assert.ok(row.passed, `${row.screen}: ${JSON.stringify(row.checks)}`);
-    // a phone on its side has no key: the story is its one way to a card
-    const sideways = row.screen === '844x390';
-    assert.deepEqual(Object.keys(row.cards).sort(), sideways ? ['collision, from the story'] : ['collision', 'collision, from the story', 'fault', 'ridge', 'trench']);
+    // every card on every screen. A phone on its side has no key: there the boundaries' cards are reached card to card, from a story's
+    assert.deepEqual(Object.keys(row.cards).sort(), ['arc', 'collision', 'collision, from the story', 'fault', 'hotspot', 'mountains, from the story', 'ridge', 'rift, from the story', 'shallow-sea', 'shallow-sea, from the story', 'trench']);
+    assert.equal(new Set(Object.values(row.cards).map((card) => card.title)).size, 9);
+    assert.equal(row['in a place’s own sentence'].link, 'a shallow sea');
     for (const card of Object.values(row.cards)) assert.ok(card['label px'] >= 10, `${row.screen}: a label can be read`);
   }
-  assert.match(read('../passes/access.py'), /\('a why card', '#t=90', why\),/);
+  assert.match(read('../passes/access.py'), /\('a why card', '#t=90', why\),\s+\('a feature’s why card, from a place’s sentence', f'#t=90&\{PIN\}', feature\),/);
   // and the page on how the site was made says where a card's sentences come from
   assert.match(read('methods.html'), /names the page it rests on, and a why card lists the pages its sentences rest on\./);
 });

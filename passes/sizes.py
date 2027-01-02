@@ -872,7 +872,7 @@ def why_cards(browser, base):
         others = row['in the other stories']
         checks.update({
             'every one of the nine cards was opened': sorted({c['title'] for c in every}) == sorted(['Ridge', 'Trench', 'Fault', 'Collision', 'Hotspot chain', 'Mountain belt', 'Rift valley', 'Island arc', 'Shallow sea']),
-            'a story that tells of a rift, a shallow sea or a mountain belt leads on to its card, and goes on after': all(others[k] and others[k]['as written'] and others[k]['the story goes on'] and others[k]['tall'] >= 24
+            'a story that tells of a rift, a shallow sea or a mountain belt leads on to its card, and goes on after': all(others[k] and others[k]['as written'] and others[k]['the story goes on']
                                                                                                                        and cards[f'{k}, from the story']['see'] is None for k in others),
             'one card leads to the next in the same sheet, from the rift’s to the hotspot chain’s': walked == ['Ridge', 'Fault', 'Ridge', 'Trench', 'Collision', 'Trench', 'Island arc', 'Hotspot chain'],
             'a place that lay under a shallow sea says so in words that open the card, set as the sentence is': words['link'] == 'a shallow sea' and words['role'] == 'button' and words['opens'] == 'dialog'

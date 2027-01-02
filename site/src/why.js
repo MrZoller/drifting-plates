@@ -451,7 +451,7 @@ export const WHY = [
       {
         q: 'Why does it happen?',
         a: ['Where an ocean closes and two continents meet, the crust between them is squeezed, crumpled and thickened, and thick crust stands high.',
-          'Once the pushing stops, the mountains are worn down.',
+          'Over time the mountains are worn down.',
           'The Appalachians rose in a collision that ended about 300 million years ago, probably as high as the mountains from the Himalayas to the Alps today.',
           'As much as 25 km of rock has been worn off them since.'],
         from: [NPS_MOUNTAINS],
