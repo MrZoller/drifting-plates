@@ -1175,8 +1175,8 @@
   ],
   "elsewhere": {
    "a run where motion is allowed": {
-    "ages": 17,
-    "ms": 2357,
+    "ages": 18,
+    "ms": 2528,
     "age": 445,
     "passed": true
    },
@@ -1998,8 +1998,8 @@
   ],
   "elsewhere": {
    "a run where motion is allowed": {
-    "ages": 44,
-    "ms": 4053,
+    "ages": 42,
+    "ms": 3859,
     "age": 1000,
     "passed": true
    },
@@ -3945,7 +3945,7 @@
      "title": "Hotspot chain",
      "on_screen": true,
      "wide": 0,
-     "scrolls": 63,
+     "scrolls": 103,
      "drawing": [
       314,
       197
@@ -3961,10 +3961,11 @@
       "Why does it happen?",
       "How do we know?"
      ],
-     "sources": 1,
+     "sources": 2,
      "see": null,
      "also": [
-      "Island arc"
+      "Island arc",
+      "Ridge"
      ],
      "focus": "close-why"
     },
@@ -4372,7 +4373,7 @@
      "title": "Hotspot chain",
      "on_screen": true,
      "wide": 0,
-     "scrolls": 376,
+     "scrolls": 457,
      "drawing": [
       244,
       153
@@ -4388,10 +4389,11 @@
       "Why does it happen?",
       "How do we know?"
      ],
-     "sources": 1,
+     "sources": 2,
      "see": null,
      "also": [
-      "Island arc"
+      "Island arc",
+      "Ridge"
      ],
      "focus": "close-why"
     },
@@ -4777,7 +4779,7 @@
      "title": "Hotspot chain",
      "on_screen": true,
      "wide": 0,
-     "scrolls": 198,
+     "scrolls": 238,
      "drawing": [
       340,
       214
@@ -4793,10 +4795,11 @@
       "Why does it happen?",
       "How do we know?"
      ],
-     "sources": 1,
+     "sources": 2,
      "see": null,
      "also": [
-      "Island arc"
+      "Island arc",
+      "Ridge"
      ],
      "focus": "close-why"
     },
@@ -5204,10 +5207,11 @@
       "Why does it happen?",
       "How do we know?"
      ],
-     "sources": 1,
+     "sources": 2,
      "see": null,
      "also": [
-      "Island arc"
+      "Island arc",
+      "Ridge"
      ],
      "focus": "close-why"
     },
@@ -5631,10 +5635,11 @@
       "Why does it happen?",
       "How do we know?"
      ],
-     "sources": 1,
+     "sources": 2,
      "see": null,
      "also": [
-      "Island arc"
+      "Island arc",
+      "Ridge"
      ],
      "focus": "close-why"
     },
